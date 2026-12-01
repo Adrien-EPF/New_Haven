@@ -959,7 +959,7 @@ Origine / ethnie : New Haven, classe moyenne, enfant de soldats. A toujours baig
 
 Capacité éveillée : éveiller un pouvoir : la glace. Des jumeaux aux pouvoirs opposés, c’est rare ; ils sont célèbres dans le royaume. *(Inchangée.)*
 
-Apparence : blond, coupe dégradée : côtés courts, mèches plus longues et ébouriffées sur le dessus. Yeux verts, peau claire. Mâchoire marquée mais douce. Grand et imposant, un peu plus que sa sœur, épaules larges et bras musclés, traits similaires. Air détendu, un peu rêveur. Tenue : l’uniforme de l’équipe d’élite sans manches, exactement le même que sa sœur.
+Apparence : blond, cheveux courts en bataille, jamais vraiment coiffés : des mèches ébouriffées qui partent dans tous les sens et retombent sur le front, comme s’il sortait du lit. Yeux verts, peau claire. Mâchoire marquée mais douce. Carrure de rugbyman : grand et massif, un peu plus que sa sœur, cou épais, épaules larges, bras et cuisses puissants, traits similaires. Air détendu, un peu rêveur. Tenue : l’uniforme de l’équipe d’élite sans manches, exactement le même que sa sœur, blason au milieu de la poitrine.
 
 Personnalité : tête en l’air et intelligent. Bienveillant et gentil, comme sa sœur.
 
