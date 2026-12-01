@@ -82,7 +82,7 @@ Arc du personnage : Pas d’arc, personnage non central.
 Notes : Possède un brassard qui justifie sa présence au centre-ville. Connaît à peine le Dr Marrow, qu’elle salue comme tout le monde.  
 Chapitre 9 : la veille de l’attaque finale, elle refuse de partir, quoi que dise Maewa.
 
-## Capoeiriste aux cheveux bleu ciel
+## Capoeiriste aux cheveux bleu-vert
 
 Nom : Kaïo, son vrai nom. Nom d’espion à New Haven : Finn Barlow.
 
@@ -94,7 +94,7 @@ Rôle dans l’équipe : Membre de l’équipe d’élite, en réalité espion 
 
 Capacité éveillée : Éveiller un pouvoir : le vent.
 
-Apparence : Cheveux bleu ciel, que le royaume prend pour une excentricité : mi-longs, en pagaille, attachés en queue de cheval haute avec des mèches rebelles qui s’échappent de partout et une longue mèche qui lui cache un œil. Peau claire, qui lui permet de se fondre dans la population de New Haven. Yeux ambre / noisette. Taille moyenne, corps fin et athlétique de capoeiriste. Tenue : la tenue commune de l’équipe d’élite, sans manches. Combat à mains nues.
+Apparence : Cheveux bleu-vert vif (#00ffbd, entre le bleu ciel et le vert d’eau), la teinte des marées de Solmara, que le royaume prend pour une excentricité : mi-longs, en pagaille, attachés en queue de cheval haute avec des mèches rebelles et effilées qui s’échappent de partout, et une longue frange en pointes qui tombe sur le front et lui cache l’œil droit. Visage fin et juvénile, aux traits doux, presque enfantins, qui le font paraître plus jeune que son âge : ovale, menton fin, petit nez discret, petite bouche. Grands yeux ambre / noisette en amande, vifs et expressifs. Peau claire, qui lui permet de se fondre dans la population de New Haven. Taille moyenne, corps fin et athlétique de capoeiriste. Tenue : la tenue commune de l’équipe d’élite, sans manches. Combat à mains nues.
 
 Personnalité : Soutien de l’équipe, personne de confiance, proche de tout le monde.
 
@@ -390,7 +390,7 @@ Rôle dans l’équipe : représente les pays alliés (l’Aliança das Marés)
 
 Capacité éveillée : mettre de l’énergie dans un objet / une arme, comme Maewa : son sabre. Sa spécificité : la marée. Chaque coup de sabre entraîne une vague d’énergie bleu océan et écume qui repousse et submerge l’adversaire.
 
-Apparence : grand et sec. Peau claire hâlée, yeux noisette, comme Kaïo : un air de famille discret entre le maître et l’élève. Barbe courte. Cheveux courts et nets, d’un bleu déteint presque gris : le bleu des marées des jeunes patriotes de Solmara, passé avec l’âge. À New Haven, on n’y voit qu’une vieille excentricité ou des cheveux qui blanchissent. Tenue à New Haven (Dr Thomas Marrow) : tenue de médecin édouardien respectable, en décalage avec le bidonville : longue redingote gris anthracite, gilet gris foncé avec une fine chaîne de montre en laiton, chemise blanche, cravate sombre, chapeau melon noir qui cache presque entièrement ses cheveux, petites lunettes rondes de médecin et sacoche de cuir brun. Tenue dehors (Aurélio Vasqueira) : tenue de commandant solmarien aux couleurs des marées : long manteau ouvert bleu océan brodé de vagues bleu ciel et blanc écume, chemise de lin blanc, ceinture-écharpe en dégradé de bleus, pantalon marine et hautes bottes de cuir brun. Sans lunettes et cheveux visibles, il ne ressemble au médecin qu’en y regardant de près. Arme : un sabre solmarien à la garde en forme de vague, dans lequel il canalise son énergie, et qu’il ne sort jamais à New Haven.
+Apparence : grand et sec. Peau claire hâlée, yeux noisette, comme Kaïo : un air de famille discret entre le maître et l’élève. Barbe courte. Cheveux courts et nets, d’un bleu-vert déteint presque gris : le bleu-vert des marées des jeunes patriotes de Solmara, passé avec l’âge. À New Haven, on n’y voit qu’une vieille excentricité ou des cheveux qui blanchissent. Tenue à New Haven (Dr Thomas Marrow) : tenue de médecin édouardien respectable, en décalage avec le bidonville : longue redingote gris anthracite, gilet gris foncé avec une fine chaîne de montre en laiton, chemise blanche, cravate sombre, chapeau melon noir qui cache presque entièrement ses cheveux, petites lunettes rondes de médecin et sacoche de cuir brun. Tenue dehors (Aurélio Vasqueira) : tenue de commandant solmarien aux couleurs des marées : long manteau ouvert bleu océan brodé de vagues bleu ciel et blanc écume, chemise de lin blanc, ceinture-écharpe en dégradé de bleus, pantalon marine et hautes bottes de cuir brun. Sans lunettes et cheveux visibles, il ne ressemble au médecin qu’en y regardant de près. Arme : un sabre solmarien à la garde en forme de vague, dans lequel il canalise son énergie, et qu’il ne sort jamais à New Haven.
 
 Personnalité : à l’écoute et désarmant en tête-à-tête, il pose des questions plus qu’il ne donne d’ordres ; chaleureux et tribun devant une foule.
 

@@ -214,7 +214,7 @@ SI au Réveil, choix 2 = « Je le porterai toujours. » : HIRÉA : Tu m’as pro
 
 *CD 2, Kaïo. Première personne gentille en ville. Glisser un indice Solmara.*
 
-*[Devant le colisée. Un garçon aux cheveux bleu ciel, assis sur les marches, observe la file.]*
+*[Devant le colisée. Un garçon aux cheveux bleu-vert, assis sur les marches, observe la file.]*
 
 **KAÏO :** Toi, tu n’as pas l’air de quelqu’un qui vient regarder.
 

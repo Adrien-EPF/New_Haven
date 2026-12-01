@@ -125,7 +125,7 @@ Le monde extérieur : Dehors vivent les cousins des tribus, descendants de ceux 
 
 Solmara (nation du capoeiriste) : Un pays lointain d’humains, inspiré du Brésil, membre de la coalition qui veut reprendre le contrôle de la Lumérite. Sa culture se voit peu car le capoeiriste est un espion qui se fond dans le royaume, elle transparaît par des indices :  
 - Un style de combat déguisé en danse, inspiré de la capoeira  
-- Ses cheveux bleu ciel, que le royaume prend pour une excentricité  
+- Ses cheveux bleu-vert vif (#00ffbd), la teinte des marées de Solmara, que le royaume prend pour une excentricité  
 - Des jurons dans une autre langue, une chanson qu’il fredonne quand il se croit seul
 
 ## Déroulé de l’histoire
@@ -322,6 +322,6 @@ Prise de pouvoir : L’héroïne utilise sa sensibilité à la pierre pour pren
 
 ## Idées :
 
-Capoeiriste aux cheveux bleu ciel : Un membre de l’équipe, meilleur ami de l’héroïne, est en fait un espion de l’extérieur, trahir la reine a la fin est significatif de retrouvaille avec ce personnage (relation qui a finit sur une dispute au moment du reveal). Dans le cas d’une alliance avec la reine, significatif d’un combat à mort.
+Capoeiriste aux cheveux bleu-vert : Un membre de l’équipe, meilleur ami de l’héroïne, est en fait un espion de l’extérieur, trahir la reine a la fin est significatif de retrouvaille avec ce personnage (relation qui a finit sur une dispute au moment du reveal). Dans le cas d’une alliance avec la reine, significatif d’un combat à mort.
 
 Jumeaux de feu et de glace : Membres de l’équipe sœur de feu et frère de glace sont les faux aveugles (veulent rejoindre l’héroïne dans la révolte mais sont trop attachés à leur monde). Choisir [Antagoniste] signifie les affronter à mort avec le capoeiriste bleu.

@@ -509,7 +509,7 @@ L’Aliança das Marés (l’Alliance des Marées), fondée en 190 A.F., réunit
 
 En quoi Solmara est opprimée. Le pays n’a plus accès à la pierre et se trouve réduit à la pauvreté. Il lui reste quelques fragments, sur lesquels ses agents s’entraînent. Détails proposés : ports au ralenti, phares éteints, jeunesse qui s’exile.
 
-La culture de Solmara se voit peu dans le jeu, puisque Kaïo est un espion. Indices : un style de combat déguisé en danse, les cheveux teints au bleu des marées (signe d’engagement des jeunes patriotes), des jurons (« *Sal e cinza !* », sel et cendre), une chanson, *A Canção do Largo*, qu’il fredonne quand il se croit seul.
+La culture de Solmara se voit peu dans le jeu, puisque Kaïo est un espion. Indices : un style de combat déguisé en danse, les cheveux teints au bleu-vert des marées (signe d’engagement des jeunes patriotes), des jurons (« *Sal e cinza !* », sel et cendre), une chanson, *A Canção do Largo*, qu’il fredonne quand il se croit seul.
 
 La coalition n’est pas un bloc. Solmara veut la justice, Hestmark veut le marché, Qadira veut la vérité. Les Partis du continent n’ont signé aucun traité, pas même les Manéva libres de la forêt de Verdamar, dont seuls les îlots ont rejoint l’Aliança : [ANTAGONISTE] parle en leur nom, ce que beaucoup contestent. C’est là que le doute du joueur peut s’installer. Chefs rencontrés au chapitre 8 : Torvald Halsen (Hestmark), armateur jovial dont l’honneur nordique a été blessé par la privatisation de la pierre, qui veut les routes à tout prix et voir tomber New Haven ; Samira Al-Nour (Qadira), ancienne savante pragmatique et sérieuse, qui connaît déjà en grande partie la vérité et se méfie d’Aurélio. Les deux se méprisent poliment.
 
@@ -837,7 +837,7 @@ Vingt-trois faits, tous inventés, à semer dans les dialogues, les affiches, le
 
 22. L’Expédition Whitlock. En 131, une colonne de 300 soldats n’est jamais revenue. Version officielle : dévorée. À la Cité-Puits de Saléo, une famille de puisatiers porte encore le nom de Whitlock.
 
-23. Le Phare de Maré Alta. À Solmara, un phare sans lumière domine la capitale depuis l’extinction des gisements. On y monte chaque année allumer une seule bougie. Le jour où il brillera de nouveau, dit le serment des cheveux bleus, « la marée aura tourné ».
+23. Le Phare de Maré Alta. À Solmara, un phare sans lumière domine la capitale depuis l’extinction des gisements. On y monte chaque année allumer une seule bougie. Le jour où il brillera de nouveau, dit le serment des cheveux bleu-vert, « la marée aura tourné ».
 
 ## 10. La carte
 
@@ -887,7 +887,7 @@ Présence au centre-ville : elle possède un brassard qui la justifie.
 
 À écrire : nom, âge, origine / ethnie, rôle, capacité éveillée, apparence, personnalité, motivation, défaut / faille, position face à la vérité, camp à la fin, arc du personnage, notes.
 
-### 11.3 Kaïo, capoeiriste aux cheveux bleu ciel
+### 11.3 Kaïo, capoeiriste aux cheveux bleu-vert
 
 Nom : Kaïo, son vrai nom. Nom d’espion à New Haven : Finn Barlow.
 
@@ -899,7 +899,7 @@ Rôle dans l’équipe : membre de l’équipe d’élite, en réalité espion d
 
 Capacité éveillée : éveiller un pouvoir : le vent. *(Inchangée.)*
 
-Apparence : cheveux bleu ciel, que le royaume prend pour une excentricité : mi-longs, en pagaille, attachés en queue de cheval haute avec des mèches rebelles qui s’échappent de partout et une longue mèche qui lui cache un œil. Peau claire, qui lui permet de se fondre dans la population de New Haven. Yeux ambre / noisette. Taille moyenne, corps fin et athlétique de capoeiriste. Tenue d’élite : tenue sombre et souple, pantalon ample, longue écharpe bleu de Prusse à bordure dorée à la place du manteau, combat à mains nues.
+Apparence : cheveux bleu-vert vif (#00ffbd, entre le bleu ciel et le vert d’eau), la teinte des marées de Solmara, que le royaume prend pour une excentricité : mi-longs, en pagaille, attachés en queue de cheval haute avec des mèches rebelles et effilées qui s’échappent de partout, et une longue frange en pointes qui tombe sur le front et lui cache l’œil droit. Visage fin et juvénile, aux traits doux, presque enfantins, qui le font paraître plus jeune que son âge : ovale, menton fin, petit nez discret, petite bouche. Grands yeux ambre / noisette en amande, vifs et expressifs. Peau claire, qui lui permet de se fondre dans la population de New Haven. Taille moyenne, corps fin et athlétique de capoeiriste. Tenue d’élite : tenue sombre et souple, pantalon ample, longue écharpe bleu de Prusse à bordure dorée à la place du manteau, combat à mains nues.
 
 Personnalité : soutien de l’équipe, personne de confiance, proche de tout le monde.
 
@@ -1152,7 +1152,7 @@ Vous souhaitez que d’autres fins soient possibles : la structure ci-dessus lai
 | Âge | (a) La cinquantaine, âge de la reine : deux héritiers face à face. (b) Trente ans, trop jeune pour tant de certitudes. (c) Très âgé, pressé par le temps |
 | Origine / ethnie | (a) Humain de Solmara. (b) Descendant de la branche cadette de la royauté ahuvéa. (c) Enfant mixte, rejeté des deux côtés |
 | Capacité éveillée | (a) Invocation d’une créature fantastique rare. (b) Aucune, par principe affiché. (c) Un pouvoir de persuasion qu’on ne peut jamais prouver |
-| Apparence | (a) Sobre, sans insigne. (b) Cheveux bleus blanchis. (c) Marévo inachevé |
+| Apparence | (a) Sobre, sans insigne. (b) Cheveux bleu-vert délavés. (c) Marévo inachevé |
 | Personnalité | (a) À l’écoute, désarmant. (b) Froidement logique. (c) Chaleureux, mais jamais seul avec quelqu’un |
 | Défaut / faille | (a) Veut la pierre autant que la justice. (b) Parle au nom de peuples qui ne l’ont pas choisi. (c) Prêt à sacrifier le bidonville pour prendre la ville |
 | Relation avec l’héroïne | (a) Voit en elle un symbole à exhiber. (b) Un lien de lignée réel ou inventé. (c) La courtise comme la reine l’a fait : symétrie |
