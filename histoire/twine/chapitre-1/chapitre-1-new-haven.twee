@@ -1,0 +1,617 @@
+:: StoryTitle
+Chapitre 1 - New Haven
+
+
+:: StoryData
+{
+  "ifid": "94597F08-43C8-4874-830D-6FDFD1F89B08",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Début du jeu",
+  "tag-colors": {
+    "choix": "purple",
+    "dialogue": "blue",
+    "exploration": "green",
+    "pnj": "yellow",
+    "gameplay": "red",
+    "cinematique": "orange",
+    "quete": "orange"
+  },
+  "zoom": 1
+}
+
+
+:: Bidonville [exploration] {"position":"1000,1150","size":"100,100"}
+//(Maewa explore le bidonville, les commerces, elle peut parler aux PNJs, au docteur Marrow, et a la prophétesse Manéva. Quelques PNJs propose des quêtes secondaires. QS 1 (+1, Y$) et QS 2 (+1, Y$).)//
+
+[[Forgeron Pouha->PNJ : Forgeron Pouha]]
+[[Ancien Pikéa->PNJ : Ancien Pikéa]]
+[[Enfants->PNJ : Enfants métis]]
+[[Agent de la Constabulary->PNJ : Agent de la Constabulary]]
+[[Marchande Navaru (boutique)->PNJ : Marchande Navaru]]
+[[Dr Marrow->Dialogue Dr Marrow]]
+[[Prophétesse->Dialogue Prophétesse]]
+(if: $qs1 is not "terminée")[ [[Ancienne Ahuvéa (QS 1)->QS 1 : Le pigment des anciens]] ]
+(if: $qs2 is not "terminée")[ [[Mécanicienne Pouha (QS 2)->QS 2 : La chaudière commune]] ]
+
+[[Rentrer parler à maman->Dialogue Mère : Annonce]]
+
+
+:: Chemin du colisée [exploration] {"position":"1000,2200","size":"100,100"}
+//(Maewa débloque l’accès à la ville. La plupart des accès lui sont refusé car elle est Ahuvéa. Le joueur est naturellement guidé vers le Colisée. Devant le Colisée Kaïo attendra.)//
+
+[[Porte de la ville->PNJ : Bureau des Étrangers]]
+
+
+:: Cinématique combat de Kaïo [cinematique] {"position":"1000,3550","size":"100,100"}
+//(Cinématique : Maewa observe le combat de Kaïo, il est très élégant et facile dans tout ce qu’il fait.)//
+
+[[Continuer->PNJ : Alliés du premier combat]]
+
+
+:: Dialogue Dr Marrow [dialogue] {"position":"2400,1150","size":"100,100"}
+''DR MARROW :'' Maewa, c’est bien ça ? La fille de Hiréa. Assieds-toi, tu saignes.
+//(Ses jointures sont écorchées par l’entraînement de la nuit.)//
+''MAEWA :'' Ce n’est rien. Vous venez de la ville non ?
+''DR MARROW :'' Des mains écorchées sur le bois… Je dirai comme ça que tu t’entraines avec une lance.
+''MAEWA :'' Euh… Non je…
+''DR MARROW :'' (Il sourit.) Et au vu de ta réaction je dirai que j’ai tapé dans le mille. Ne t’en fais pas, je ne dirai rien. Les secrets, c’est mon métier.
+''DR MARROW :'' Ta mère tousse encore ?
+''MAEWA :'' Tous les hivers.
+''DR MARROW :'' La poussière de Deepwell. Ceux qui trient la pierre la respirent pendant des années, et personne là-haut ne s’en soucie. (Il tend un flacon.) Deux fois par jour.
+''MAEWA :'' Merci mais Je n’ai pas de quoi payer…
+''DR MARROW :'' Je ne t’ai rien demandé.
+
+[[« Pourquoi faites-vous ça ? »->Dialogue Dr Marrow – 1A]]
+[[« Merci docteur »->Dialogue Dr Marrow – 1B]]
+
+
+:: Dialogue Dr Marrow – 1A [choix] {"position":"2225,1300","size":"100,100"}
+(set: $marrow_suspect to true)<!-- Élément suspicieux -->
+''MAEWA :'' « Pourquoi faites-vous ça ? »
+''DR MARROW :'' Il faut qu’on s’entraide entre nous. <!-- Doit alerter un joueur attentif car le docteur est Havenais, Effet = Elément suspicieux -->
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: Dialogue Dr Marrow – 1B [choix] {"position":"2400,1300","size":"100,100"}
+''MAEWA :'' « Merci docteur »
+
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: Dialogue Mère : Annonce [dialogue] {"position":"1000,1300","size":"100,100"}
+//(Maison, le soir. Hiréa plie du linge.)//
+''MAEWA :'' Maman. Je vais m’inscrire au colisée. Aujourd’hui.
+''HIRÉA :'' (Le linge lui glisse des mains.) Non.
+
+[[« Je veux te sortir d’ici. Tu tousses toutes les nuits. »->Dialogue Mère : Annonce – 1A]]
+[[« C’est décidé. »->Dialogue Mère : Annonce – 1B]]
+[[« Tu as une meilleure idée ? »->Dialogue Mère : Annonce – 1C]]
+
+
+:: Dialogue Mère : Annonce (suite 1) [dialogue] {"position":"1000,1600","size":"100,100"}
+''HIRÉA :'' Maewa c’est trop dangereux, tu ne vas pas te battre pour amuser quelques Havenais et mourir autour d’une foule qui ne te considère pas comme l’une des leur ? Ton grand père est mort comme ça.
+
+[[« Je me battrai pour toi. Pour nous.»->Dialogue Mère : Annonce – 2A]]
+[[« Je sais. Mais je refuse cette vie-là »->Dialogue Mère : Annonce – 2B]]
+[[« Je ne suis pas grand père »->Dialogue Mère : Annonce – 2C]]
+
+
+:: Dialogue Mère : Annonce (suite 2) [dialogue] {"position":"1000,1900","size":"100,100"}
+''HIRÉA :'' (Un long silence.) Si tu meurs là-bas, je n’aurai plus personne.
+
+[[« Je reviendrai. Je te le promets. »->Dialogue Mère : Annonce – 3A]]
+[[(Ne rien dire)->Dialogue Mère : Annonce – 3B]]
+[[« Continue et c’est moi qui finira seule »->Dialogue Mère : Annonce – 3C]]
+
+
+:: Dialogue Mère : Annonce – 1A [choix] {"position":"825,1450","size":"100,100"}
+(set: $rel_mere to it + 1)
+''MAEWA :'' « Je veux te sortir d’ici. Tu tousses toutes les nuits. »
+
+
+[[Continuer->Dialogue Mère : Annonce (suite 1)]]
+
+
+:: Dialogue Mère : Annonce – 1B [choix] {"position":"1000,1450","size":"100,100"}
+''MAEWA :'' « C’est décidé. »
+
+
+[[Continuer->Dialogue Mère : Annonce (suite 1)]]
+
+
+:: Dialogue Mère : Annonce – 1C [choix] {"position":"1175,1450","size":"100,100"}
+(set: $rel_mere to it - 1)
+''MAEWA :'' « Tu as une meilleure idée ? »
+
+
+[[Continuer->Dialogue Mère : Annonce (suite 1)]]
+
+
+:: Dialogue Mère : Annonce – 2A [choix] {"position":"825,1750","size":"100,100"}
+(set: $rel_mere to it + 1)
+''MAEWA :'' « Je me battrai pour toi. Pour nous.»
+
+
+[[Continuer->Dialogue Mère : Annonce (suite 2)]]
+
+
+:: Dialogue Mère : Annonce – 2B [choix] {"position":"1000,1750","size":"100,100"}
+''MAEWA :'' « Je sais. Mais je refuse cette vie-là »
+
+
+[[Continuer->Dialogue Mère : Annonce (suite 2)]]
+
+
+:: Dialogue Mère : Annonce – 2C [choix] {"position":"1175,1750","size":"100,100"}
+(set: $rel_mere to it - 1)
+''MAEWA :'' « Je ne suis pas grand père »
+
+
+[[Continuer->Dialogue Mère : Annonce (suite 2)]]
+
+
+:: Dialogue Mère : Annonce – 3A [choix] {"position":"825,2050","size":"100,100"}
+(set: $rel_mere to it + 1)
+''MAEWA :'' « Je reviendrai. Je te le promets. »
+''HIRÉA :'' Ne promets pas. Reviens, c’est tout.
+
+[[Continuer->Chemin du colisée]]
+
+
+:: Dialogue Mère : Annonce – 3B [choix] {"position":"1000,2050","size":"100,100"}
+''MAEWA :'' (Ne rien dire)
+''HIRÉA :'' (Elle lui rend son étreinte.)
+
+[[Continuer->Chemin du colisée]]
+
+
+:: Dialogue Mère : Annonce – 3C [choix] {"position":"1175,2050","size":"100,100"}
+(set: $rel_mere to it - 1)
+''MAEWA :'' « Continue et c’est moi qui finira seule »
+''HIRÉA :'' Je ne t’ai jamais retenue. Ni toi, ni ton père.
+
+[[Continuer->Chemin du colisée]]
+
+
+:: Dialogue Mère : Réveil [dialogue] {"position":"1000,400","size":"100,100"}
+//(Maison de Maewa, au petit matin. Hiréa revient du puits avec un seau.)//
+''HIRÉA :'' Maewa ? Je suis rentrée. Je t’ai ramené de quoi faire un gâteau.
+''MAEWA :'' Maman ! Je t’avais dit de pas te ruiner pour ça, tu… Merci Maman.
+''HIRÉA :'' Bien sûr. Bon anniversaire, ma fille. Dix-huit ans c’est pas rien !
+//(TUTO : premier choix de dialogue. Expliquer les trois options.)//
+
+[[« Je suis contente d’être avec toi pour le fêter »->Dialogue Mère : Réveil – 1A]]
+[[« C’est un anniversaire comme un autre (gênée) »->Dialogue Mère : Réveil – 1B]]
+[[« N’en fais pas trop »->Dialogue Mère : Réveil – 1C]]
+
+
+:: Dialogue Mère : Réveil (suite 1) [dialogue] {"position":"1000,700","size":"100,100"}
+''HIRÉA :'' (Elle tousse, puis défait le cordon qu’elle porte au cou.) Le pendentif de ma mère, et de sa mère avant elle. Un éclat de pierre épuisée. Il ne brille plus, mais il se souvient.
+
+[[« Je le porterai toujours. »->Dialogue Mère : Réveil – 2A]]
+[[« Merci, maman. »->Dialogue Mère : Réveil – 2B]]
+[[« Un caillou mort. C’est tout ce qui nous reste ? »->Dialogue Mère : Réveil – 2C]]
+
+
+:: Dialogue Mère : Réveil (suite 2) [dialogue] {"position":"1000,1000","size":"100,100"}
+''HIRÉA :'' Va prendre l’air. Et rentre avant la nuit, la Constabulary tourne.
+
+[[Continuer->Bidonville]]
+
+
+:: Dialogue Mère : Réveil – 1A [choix] {"position":"825,550","size":"100,100"}
+(set: $rel_mere to it + 1)
+''MAEWA :'' « Je suis contente d’être avec toi pour le fêter »
+''HIRÉA :'' Moi aussi.
+
+[[Continuer->Dialogue Mère : Réveil (suite 1)]]
+
+
+:: Dialogue Mère : Réveil – 1B [choix] {"position":"1000,550","size":"100,100"}
+''MAEWA :'' « C’est un anniversaire comme un autre (gênée) »
+''HIRÉA :'' Je sais que tu n’aimes pas l’attention mais quand même Maewa.
+
+[[Continuer->Dialogue Mère : Réveil (suite 1)]]
+
+
+:: Dialogue Mère : Réveil – 1C [choix] {"position":"1175,550","size":"100,100"}
+(set: $rel_mere to it - 1)
+''MAEWA :'' « N’en fais pas trop »
+''HIRÉA :'' Excuse-moi.
+
+[[Continuer->Dialogue Mère : Réveil (suite 1)]]
+
+
+:: Dialogue Mère : Réveil – 2A [choix] {"position":"825,850","size":"100,100"}
+(set: $rel_mere to it + 1)(set: $pendentif_promis to true)
+''MAEWA :'' « Je le porterai toujours. »
+''HIRÉA :'' Je sais.
+
+[[Continuer->Dialogue Mère : Réveil (suite 2)]]
+
+
+:: Dialogue Mère : Réveil – 2B [choix] {"position":"1000,850","size":"100,100"}
+''MAEWA :'' « Merci, maman. »
+''HIRÉA :'' Ne le montre pas en ville.
+
+[[Continuer->Dialogue Mère : Réveil (suite 2)]]
+
+
+:: Dialogue Mère : Réveil – 2C [choix] {"position":"1175,850","size":"100,100"}
+(set: $rel_mere to it - 1)
+''MAEWA :'' « Un caillou mort. C’est tout ce qui nous reste ? »
+''HIRÉA :'' C’est tout ce qu’ils ne nous ont pas pris.
+
+[[Continuer->Dialogue Mère : Réveil (suite 2)]]
+
+
+:: Dialogue Prophétesse [dialogue] {"position":"2925,1150","size":"100,100"}
+(set: $vu_prophetesse to true)
+//(Bidonville, quartier Manéva, sous les fougères suspendues. Elle chante dans la langue ancienne.)//
+''PROPHÉTESSE :'' Approche, fille des Gardiens. Tes yeux ont la couleur de ce qu’ils ont volé.
+''MAEWA :'' Bonjour, grand-mère. Qui a volé quoi ?
+''PROPHÉTESSE :'' La pierre. La terre. Les noms. Avant la Muraille, il n’y avait pas de dehors. Il y avait chez nous.
+''MAEWA :'' Les Fondateurs étaient là avant nous. On l’apprend à l’école.
+''PROPHÉTESSE :'' On apprend aussi aux poules que le renard veille sur elles. Six chants racontent comment ils sont venus. Le septième n’a jamais été chanté. Il attend.
+''MAEWA :'' Il attend quoi ?
+''PROPHÉTESSE :'' Quelqu’un qui le croira.
+''MAEWA :'' (doucement) Je dois y aller, madame.
+''PROPHÉTESSE :'' Va. La pierre te retrouvera.
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: Dialogue Speaker : Arrivée au colisée [dialogue] {"position":"1000,3400","size":"100,100"}
+//(Coulisses du colisée. Le speaker, gilet à rayures, voix déjà prête pour la foule.)//
+''SPEAKER :'' Ah ! Notre nouvelle recrue ! Maewa… Maewa… Non. Trop long. Le public aime ce qui claque. Mae. Tu seras Mae.
+''MAEWA :'' Je m’appelle Maewa.
+''SPEAKER :'' Pour ta mère, sûrement. Pour vingt mille personnes, tu es Mae. Bon, la tenue. (Il tend des plumes teintes, un pagne de raphia et un masque grimaçant.) Authentique !
+''MAEWA :'' Nous ne portons pas ça.
+''SPEAKER :'' Personne ne sait ce que vous portez. Ils savent ce qu’ils veulent voir. Règle numéro un : tu souris. Règle numéro deux : tu frappes fort. Règle numéro trois : quand tu gagnes, tu les remercies. C’est eux qui paient.
+''Maewa :'' Tss
+//(Maewa prend la tenue.)//
+
+[[Continuer->Cinématique combat de Kaïo]]
+
+
+:: Dialogue Speaker : Discours de victoire [dialogue] {"position":"1000,4000","size":"100,100"}
+//(Centre de l’arène, après la victoire. Le speaker lui tend un cornet.)//
+''SPEAKER :'' Mesdames et messieurs, une première victoire pour celle qu’on appelle la sauvage, MAEEEEEEEEE
+//(Foule qui applaudi)//
+
+[[« Merci. Merci d’être venus. »->Dialogue Speaker : Discours de victoire – 1A]]
+[[« Je suis contente d’être encore debout. »->Dialogue Speaker : Discours de victoire – 1B]]
+[[« Je m’appelle Maewa. »->Dialogue Speaker : Discours de victoire – 1C]]
+
+
+:: Dialogue Speaker : Discours de victoire (suite 1) [dialogue] {"position":"1000,4300","size":"100,100"}
+''SPEAKER :'' Et dites-nous, (if: $nom_revele)[Mae… Maewa](else:)[Mae] : pourquoi une fille du bidonville vient-elle risquer sa vie ici ?
+
+[[« Pour ma mère. Pour qu’elle ait enfin une vraie vie dans ce beau pays. »->Dialogue Speaker : Discours de victoire – 2A]]
+[[« Pour l’argent, comme tout le monde. »->Dialogue Speaker : Discours de victoire – 2B]]
+[[« Parce qu’on ne nous laisse entrer nulle part ailleurs. »->Dialogue Speaker : Discours de victoire – 2C]]
+
+
+:: Dialogue Speaker : Discours de victoire (suite 2) [dialogue] {"position":"1000,4600","size":"100,100"}
+//(Réaction du public selon les choix : applaudissements, murmures ou sifflets.)//
+(if: $rel_kaio > 1)[//(Dans les gradins, Kaïo siffle et applaudit plus fort que tout le monde.)//]
+
+[[Continuer->Fin du chapitre 1]]
+
+
+:: Dialogue Speaker : Discours de victoire – 1A [choix] {"position":"825,4150","size":"100,100"}
+(set: $opinion to it + 1)
+''MAEWA :'' « Merci. Merci d’être venus. »
+
+
+[[Continuer->Dialogue Speaker : Discours de victoire (suite 1)]]
+
+
+:: Dialogue Speaker : Discours de victoire – 1B [choix] {"position":"1000,4150","size":"100,100"}
+''MAEWA :'' « Je suis contente d’être encore debout. »
+
+
+[[Continuer->Dialogue Speaker : Discours de victoire (suite 1)]]
+
+
+:: Dialogue Speaker : Discours de victoire – 1C [choix] {"position":"1175,4150","size":"100,100"}
+(set: $opinion to it - 1)(set: $nom_revele to true)
+''MAEWA :'' « Je m’appelle Maewa. »
+
+
+[[Continuer->Dialogue Speaker : Discours de victoire (suite 1)]]
+
+
+:: Dialogue Speaker : Discours de victoire – 2A [choix] {"position":"825,4450","size":"100,100"}
+(set: $opinion to it + 1)
+''MAEWA :'' « Pour ma mère. Pour qu’elle ait enfin une vraie vie dans ce beau pays. »
+
+
+[[Continuer->Dialogue Speaker : Discours de victoire (suite 2)]]
+
+
+:: Dialogue Speaker : Discours de victoire – 2B [choix] {"position":"1000,4450","size":"100,100"}
+''MAEWA :'' « Pour l’argent, comme tout le monde. »
+
+
+[[Continuer->Dialogue Speaker : Discours de victoire (suite 2)]]
+
+
+:: Dialogue Speaker : Discours de victoire – 2C [choix] {"position":"1175,4450","size":"100,100"}
+(set: $opinion to it - 1)
+''MAEWA :'' « Parce qu’on ne nous laisse entrer nulle part ailleurs. »
+
+
+[[Continuer->Dialogue Speaker : Discours de victoire (suite 2)]]
+
+
+:: Dialogue avec Kaïo [dialogue] {"position":"1000,2650","size":"100,100"}
+//(Devant le colisée. Un garçon aux cheveux bleu ciel, assis sur les marches, observe la file.)//
+''KAÏO :'' Toi, tu n’as pas l’air de quelqu’un qui vient regarder.
+''MAEWA :'' Je viens m’inscrire.
+''KAÏO :'' Une Ahuvéa ? Ils ont dû adorer, au Bureau. (Il se lève.) Ils t’ont laissée passer quand même ?
+
+[[« Un permis d’une journée. Ils ont peur de moi faut croire. »->Dialogue avec Kaïo – 1A]]
+[[« Oui. »->Dialogue avec Kaïo – 1B]]
+[[« ça te regarde pas. »->Dialogue avec Kaïo – 1C]]
+
+
+:: Dialogue avec Kaïo (suite 1) [dialogue] {"position":"1000,2950","size":"100,100"}
+''KAÏO :'' Moi, c’est Finn. Finn Barlow. Fils d’ouvrier, futur champion.
+''MAEWA :'' Maewa.
+''KAÏO :'' Maewa. Ça sonne bien. Là d’où je viens les noms sont ennuyants.
+''KAÏO :'' Je combats dans une heure. Tu regardes ? Tu verras, je suis très rapide, pas sûr que t’arrive à suivre. Même des gradins haha.
+
+[[« Je regarderai. Evite de mourir, ce serait embarrassant pour toi. »->Dialogue avec Kaïo – 2A]]
+[[« Si j’ai le temps pourquoi pas. »->Dialogue avec Kaïo – 2B]]
+[[« J’ai des choses un peu plus importantes a faire que de te regarder. »->Dialogue avec Kaïo – 2C]]
+
+
+:: Dialogue avec Kaïo – 1A [choix] {"position":"825,2800","size":"100,100"}
+(set: $rel_kaio to it + 1)(set: $rires_kaio to it + 1)
+''MAEWA :'' « Un permis d’une journée. Ils ont peur de moi faut croire. »
+''KAÏO :'' (Il rit.) J’aime bien ta façon de voir les choses.
+
+[[Continuer->Dialogue avec Kaïo (suite 1)]]
+
+
+:: Dialogue avec Kaïo – 1B [choix] {"position":"1000,2800","size":"100,100"}
+''MAEWA :'' « Oui. »
+''KAÏO :'' Pas bavarde. Ça tombe bien, je parle pour deux.
+
+[[Continuer->Dialogue avec Kaïo (suite 1)]]
+
+
+:: Dialogue avec Kaïo – 1C [choix] {"position":"1175,2800","size":"100,100"}
+(set: $rel_kaio to it - 1)
+''MAEWA :'' « ça te regarde pas. »
+''KAÏO :'' Pardon. Je pose trop de questions, on me le dit souvent.
+
+[[Continuer->Dialogue avec Kaïo (suite 1)]]
+
+
+:: Dialogue avec Kaïo – 2A [choix] {"position":"825,3100","size":"100,100"}
+(set: $rel_kaio to it + 1)(set: $rires_kaio to it + 1)
+''MAEWA :'' « Je regarderai. Evite de mourir, ce serait embarrassant pour toi. »
+''KAÏO :'' Hahaha
+
+[[Continuer->PNJ : Guichetier d’inscription]]
+
+
+:: Dialogue avec Kaïo – 2B [choix] {"position":"1000,3100","size":"100,100"}
+''MAEWA :'' « Si j’ai le temps pourquoi pas. »
+
+
+[[Continuer->PNJ : Guichetier d’inscription]]
+
+
+:: Dialogue avec Kaïo – 2C [choix] {"position":"1175,3100","size":"100,100"}
+(set: $rel_kaio to it - 1)
+''MAEWA :'' « J’ai des choses un peu plus importantes a faire que de te regarder. »
+
+
+[[Continuer->PNJ : Guichetier d’inscription]]
+
+
+:: Début du jeu [cinematique] {"position":"1000,100","size":"100,100"}
+(set: $rel_mere to 0, $rel_kaio to 0, $opinion to 0, $ahuvea to 0, $pouha to 0, $argent to 0)
+(set: $rires_kaio to 0, $pendentif_promis to false, $nom_revele to false)
+(set: $marrow_suspect to false, $vu_prophetesse to false, $qs1 to "aucune", $qs2 to "aucune")
+
+//(Cinématique : Cinématique de départ, la caméra montre la ville, le bidonville, jusqu’à la maison de Maewa.)//
+
+[[Continuer->Entraînement de Maewa]]
+
+
+:: Entraînement de Maewa [gameplay] {"position":"1000,250","size":"100,100"}
+//(GAMEPLAY : Maewa s’entraine avec des mannequins (tutoriel). Le joueur découvre le système de combat.)//
+
+[[Continuer->Dialogue Mère : Réveil]]
+
+
+:: Fin du chapitre 1 [cinematique] {"position":"1000,4750","size":"100,100"}
+<!-- Récapitulatif de test : à retirer -->
+Relation Mère : $rel_mere
+Relation Kaïo : $rel_kaio (rires : $rires_kaio)
+Opinion publique : $opinion
+Ahuvéa : $ahuvea · Pouha : $pouha
+Pendentif promis : (if: $pendentif_promis)[oui](else:)[non] · Nom révélé : (if: $nom_revele)[oui](else:)[non]
+Marrow suspect : (if: $marrow_suspect)[oui](else:)[non] · Prophétesse écoutée : (if: $vu_prophetesse)[oui](else:)[non]
+QS 1 : $qs1 · QS 2 : $qs2
+
+
+:: PNJ : Agent de la Constabulary [pnj] {"position":"1875,1150","size":"100,100"}
+//(Bidonville, entrée du quartier. Agent Pouha, lanterne à pierre à la ceinture.)//
+''AGENT :'' Permis de circulation ? … Tu restes dans le bidonville ? Alors pas de problème. Pour l’instant.
+''MAEWA :'' Tu bosses là-bas maintenant ?
+''AGENT :'' Je travaille pour qui nourrit mes enfants. Circule.
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: PNJ : Alliés du premier combat [pnj] {"position":"1000,3700","size":"100,100"}
+//(Colisée, couloir avant l’arène. Vétéran Pouha et jeune Navaru.)//
+''JEUNE NAVARU :'' On me met avec une Ahuvéa ? Génial. Ils veulent qu’on perde, ou quoi ?
+''MAEWA :'' Tu ne me connais pas.
+''JEUNE NAVARU :'' Pas besoin.
+''VÉTÉRAN POUHA :'' Taisez-vous, tous les deux. Dans l’arène, il n’y a qu’une tribu : celle qui reste debout.
+''VÉTÉRAN POUHA :'' Toi, la nouvelle, tu restes près de moi. Lui, il court vite. Moi, je frappe fort. On verra comment tu t’en sors.
+
+[[Entrer dans l’arène->Premier combat de Maewa]]
+
+
+:: PNJ : Ancien Pikéa [pnj] {"position":"1525,1150","size":"100,100"}
+//(Bidonville, place des tisserands. Une plume blanche dépasse de son col.)//
+''ANCIEN PIKÉA :'' Tu as les mains d’une combattante, et le regard de quelqu’un qui compte ses pièces.
+''MAEWA :'' C’est pour ma mère. Je n’ai pas d’autre chemin.
+''ANCIEN PIKÉA :'' Compte-les. Mais ne leur vends pas ton sang pour qu’ils applaudissent. C’est exactement ce qu’ils attendent de nous.
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: PNJ : Bureau des Étrangers [pnj] {"position":"1000,2350","size":"100,100"}
+//(Porte de la ville. Agent en costume noir, brassard à la Muraille.)//
+''AGENT DU BUREAU :'' Permis. … Ahuvéa. Permis temporaire, une journée, colisée uniquement.
+''AGENT DU BUREAU :'' Si on vous trouve rue des Fondateurs, vous ne rentrerez pas chez vous ce soir.
+''MAEWA :'' (Elle prend le permis sans un mot.)
+''AGENT DU BUREAU :'' Pas de question ? Bien. Suivante !
+
+[[Entrer en ville->Ville]]
+
+
+:: PNJ : Enfants métis [pnj] {"position":"1700,1150","size":"100,100"}
+//(Bidonville, ruelle.)//
+''ENFANT 1 :'' T’as vu ses yeux ? Ils sont dorés, comme ceux de ma grand-mère !
+''ENFANT 2 :'' Ta grand-mère, elle est même pas Ahuvéa. Toi t’es moitié rien.
+''MAEWA :'' Moitié de deux, ça fait un entier. Allez, filez avant que la Constabulary passe.
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: PNJ : Forgeron Pouha [pnj] {"position":"1350,1150","size":"100,100"}
+//(Bidonville, devant la forge.)//
+''FORGERON POUHA :'' Debout avant le soleil, la petite Ahuvéa ? Tu cognes plus fort que mon marteau, on t’entend à travers les tôles.
+''MAEWA :'' Tu ne l’as dit à personne ?
+''FORGERON POUHA :'' Moi ? Je n’ai rien entendu. Les murs du bidonville sont épais quand il le faut. *Clin d’œil*
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: PNJ : Guichetier d’inscription [pnj] {"position":"1000,3250","size":"100,100"}
+//(Colisée, guichet.)//
+''GUICHETIER :'' Nom, âge, tribu.
+''MAEWA :'' Maewa. Dix-huit ans aujourd’hui. Ahuvéa.
+''GUICHETIER :'' Drôle de manière de fêter son anniversaire. Signez ici. Le colisée décline toute responsabilité en cas de décès, de mutilation ou d’ennui du public.
+
+[[Continuer->Dialogue Speaker : Arrivée au colisée]]
+
+
+:: PNJ : Marchande Navaru [pnj] {"position":"2050,1150","size":"100,100"}
+//(Bidonville, étal ambulant. Ouvre la boutique.)//
+''MARCHANDE NAVARU :'' Du sel, des hameçons, et des nouvelles du port. Les nouvelles, c’est plus cher.
+''MARCHANDE NAVARU :'' (en voyant le marévo de Maewa) … Pour une Ahuvéa, c’est le double.
+''MAEWA :'' Pourquoi ?
+''MARCHANDE NAVARU :'' Demande à tes anciens.
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: PNJ : Passants havenais [pnj] {"position":"1525,2500","size":"100,100"}
+//(Ville, rue menant au colisée. Dialogue entendu en passant.)//
+''PASSANTE :'' Tu crois qu’elle vient se battre à Old Park?
+''PASSANT :'' J’espère pas, elle est beaucoup trop frêle, le champion va la tuer.
+''PASSANTE :'' Tant qu’elle ne me fais pas perdre de paris.
+
+[[Retour->Ville]]
+
+
+:: PNJ : Portier d’un établissement [pnj] {"position":"1350,2500","size":"100,100"}
+//(Ville, porte d’un salon de thé. Répété sur plusieurs portes fermées.)//
+''PORTIER :'' Établissement réservé, mademoiselle. Vous comprendrez.
+''PORTIER :'' (deuxième essai) Je vous ai déjà répondu.
+
+[[Retour->Ville]]
+
+
+:: PNJ : Prêtre de la Sainte Lumière [pnj] {"position":"1700,2500","size":"100,100"}
+//(Ville, parvis. Il lit le livre saint à voix haute.)//
+''PRÊTRE :'' … et les Fondateurs, assiégés par les ténèbres du dehors, élevèrent la Muraille, afin que la Lumière ne s’éteigne jamais.
+''PRÊTRE :'' (remarquant Maewa) Toi aussi, enfant du dehors, tu peux être sauvée. La Lumière ne refuse personne.
+
+[[Retour->Ville]]
+
+
+:: Premier combat de Maewa [gameplay] {"position":"1000,3850","size":"100,100"}
+//(GAMEPLAY : Premier combat de Maewa, elle a 2 alliés (découverte du format équipe contre équipe). Victoire obligatoire, sinon game over.)//
+
+[[Victoire->Dialogue Speaker : Discours de victoire]]
+
+
+:: QS 1 : Le pigment des anciens [quete] {"position":"3100,1150","size":"100,100"}
+//(Bidonville. Ancienne Ahuvéa au marévo doré. QS 1 (+1 Ahuvéa, Y$).)//
+(if: $qs1 is "acceptée")[//(Quête en cours.)//
+[[Rapporter (quête terminée)->QS 1 : Le pigment des anciens – terminée]] ]
+(else:)[''ANCIENNE AHUVÉA :'' Te voilà, fille de ta mère. Mes yeux ne voient plus assez loin pour la carrière.
+''ANCIENNE AHUVÉA :'' Le marévo des anciens s’efface. Sans pigment, la cérémonie de la nouvelle lune sera nue.
+''ANCIENNE AHUVÉA :'' Les carriers Pikéa gardent un peu d’ocre au bord du volcan. Rapporte-m’en, et tu seras payée.
+
+[[« J’y vais tout de suite. »->QS 1 : Le pigment des anciens – acceptée]]
+[[« Plus tard, l’ancienne. »->Bidonville]] ]
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: QS 1 : Le pigment des anciens – acceptée [quete] {"position":"3100,1300","size":"100,100"}
+(set: $qs1 to "acceptée")
+//(GAMEPLAY : réaliser la quête, puis revenir voir le PNJ.)//
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: QS 1 : Le pigment des anciens – terminée [quete] {"position":"3100,1450","size":"100,100"}
+(set: $qs1 to "terminée", $ahuvea to it + 1)
+<!-- + Y$ : (set: $argent to it + Y) -->
+''ANCIENNE AHUVÉA :'' Ta mère t’a bien élevée. Tiens. Et souviens-toi : la pierre se souvient de ceux qui se souviennent d’elle.
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: QS 2 : La chaudière commune [quete] {"position":"3275,1150","size":"100,100"}
+//(Bidonville. Mécanicienne Pouha. QS 2 (+1 Pouha, Y$).)//
+(if: $qs2 is "acceptée")[//(Quête en cours.)//
+[[Rapporter (quête terminée)->QS 2 : La chaudière commune – terminée]] ]
+(else:)[''MÉCANICIENNE POUHA :'' La chaudière du quartier a rendu l’âme cette nuit. Pas d’eau chaude, pas de lessive, et les petits toussent déjà.
+''MÉCANICIENNE POUHA :'' Il me faut une soupape. Le ferrailleur en a une, mais il ne me fait plus crédit.
+
+[[« Je m’en occupe. »->QS 2 : La chaudière commune – acceptée]]
+[[« Je n’ai pas le temps aujourd’hui. »->Bidonville]] ]
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: QS 2 : La chaudière commune – acceptée [quete] {"position":"3275,1300","size":"100,100"}
+(set: $qs2 to "acceptée")
+//(GAMEPLAY : réaliser la quête, puis revenir voir le PNJ.)//
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: QS 2 : La chaudière commune – terminée [quete] {"position":"3275,1450","size":"100,100"}
+(set: $qs2 to "terminée", $pouha to it + 1)
+<!-- + Y$ : (set: $argent to it + Y) -->
+''MÉCANICIENNE POUHA :'' Écoute-la ronronner ! Si un jour tu as besoin d’une main, la forge est ouverte.
+
+[[Retour au bidonville->Bidonville]]
+
+
+:: Ville [exploration] {"position":"1000,2500","size":"100,100"}
+//(La plupart des accès sont refusés à Maewa. Le joueur est guidé vers le colisée.)//
+
+[[Salon de thé->PNJ : Portier d’un établissement]]
+[[Écouter les passants->PNJ : Passants havenais]]
+[[Parvis de l’église->PNJ : Prêtre de la Sainte Lumière]]
+
+[[Aller au colisée->Dialogue avec Kaïo]]

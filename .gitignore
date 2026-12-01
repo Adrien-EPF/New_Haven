@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────────────────────
+# Dépôt PUBLIC : les sprites et le travail graphique restent en local.
+# Voir CLAUDE.md pour les règles complètes.
+# ─────────────────────────────────────────────────────────────
+
+# Travail de conception (sprites en cours, sources, essais ratés,
+# références, prompts, .docx originaux) : jamais commité
+/conception/
+
+# Assets graphiques du jeu Godot : jamais commités
+/jeu/assets/
+
+# Godot 4
+.godot/
+/jeu/export_presets.cfg
+/jeu/build/
+*.tmp
+
+# Fichiers temporaires Office (verrous ~$fichier.docx / .xlsx)
+~$*
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
