@@ -16,6 +16,7 @@ New_Haven/
 ├─ histoire/            ✅ publié (⚠️ spoilers, cf. histoire/README.md)
 │  ├─ bible-univers.md, personnages.md, rpg.md
 │  ├─ cartes/           ✅ atlas-monde-new-haven.png, carte-regions.png
+│  ├─ systeme-combat/   ✅ systeme-combat.md, profils-equipe.md
 │  └─ twine/chapitre-N/ ✅ .twee (source), .html (export), doc .md
 ├─ suivi/               ✅ sprites-personnages.xlsx
 ├─ conception/          ❌ IGNORÉ : local uniquement

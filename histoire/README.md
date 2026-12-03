@@ -12,4 +12,5 @@ Ce dossier contient **toute l'histoire de New Haven** : l'univers, ses secrets, 
 | `personnages.md` | Fiches des personnages |
 | `rpg.md` | Document de conception du jeu |
 | `cartes/` | Atlas du monde et carte des régions |
+| `systeme-combat/` | Règles du combat et profils de l'équipe d'élite |
 | `twine/chapitre-1/` | Chapitre 1 jouable sous Twine (`.twee` source, `.html` exporté) et sa doc |
