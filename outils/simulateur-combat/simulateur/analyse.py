@@ -177,7 +177,8 @@ def durees(combats):
     def q(l, p):
         return l[min(len(l) - 1, int(p * len(l)))]
     res = []
-    for serie, nom in (("equipes", "4 contre 4"), ("duels", "Duels 3 × 5")):
+    for serie, nom in (("equipes", "4 contre 4"), ("equipes-bis", "4 contre 4 (IA bis)"),
+                       ("duels", "Duels 3 × 5")):
         ens = [r for r in combats if r["serie"] == serie]
         l = sorted(r["tours"] for r in ens)
         prem, mir = Taux(), Taux()
@@ -191,6 +192,62 @@ def durees(combats):
                     "premier": prem.t, "premier_miroir": mir.t, "marge_miroir": mir.marge,
                     "n_miroir": mir.n, "remplacements": rempl / len(l)})
     return res
+
+
+def _tournoi(combats, cle):
+    """cle : "profils" ou "placements". Rend (confrontations, classement)."""
+    t, tours, bloques = defaultdict(Taux), defaultdict(list), Counter()
+    for r in combats:
+        for camp in (0, 1):
+            k = r[cle][camp], r[cle][1 - camp]
+            t[k].ajouter(points(r, camp))
+            tours[k].append(r["tours"])
+            bloques[k] += r["bloque"]
+    nom = {"profils": "ia", "placements": "placement"}[cle]
+    paires = [{nom: a, "adversaire": b, "victoires": v.t, "marge": v.marge, "combats": v.n,
+               "tours_medians": median(tours[a, b]), "bloques": bloques[a, b]}
+              for (a, b), v in t.items()]
+    res = []
+    for x in dict.fromkeys(a for a, _ in t):
+        moi = [k for k in t if k[0] == x]
+        s = Taux()
+        s.s, s.n = sum(t[k].s for k in moi), sum(t[k].n for k in moi)
+        pire = min(moi, key=lambda k: t[k].t)
+        res.append({nom: x, "victoires": s.t, "marge": s.marge, "combats": s.n,
+                    "pire_adversaire": pire[1], "victoires_contre_lui": t[pire].t,
+                    "tours_medians": median(n for k in moi for n in tours[k]),
+                    "bloques": sum(bloques[k] for k in moi)})
+    return paires, sorted(res, key=lambda x: -x["victoires"])
+
+
+def tournoi_ia(combats):
+    return _tournoi(combats, "profils")
+
+
+def tournoi_placements(combats):
+    """Un tournoi par IA."""
+    paires, classement = [], []
+    for ia in dict.fromkeys(r["profils"][0] for r in combats):
+        a, b = _tournoi([r for r in combats if r["profils"][0] == ia], "placements")
+        paires += [{"ia": ia, **x} for x in a]
+        classement += [{"ia": ia, **x} for x in b]
+    return paires, classement
+
+
+def initiative(combats):
+    """Victoires de l'équipe qui commence, par IA et par placement (premier imposé)."""
+    t, tours, bloques = defaultdict(Taux), defaultdict(list), Counter()
+    for r in combats:
+        k = r["profils"][0], r["placements"][0]
+        for genre in (r["serie"].removeprefix("initiative-"), "total"):
+            t[k, genre].ajouter(points(r, r["premier"]))
+        tours[k].append(r["tours"])
+        bloques[k] += r["bloque"]
+    return [{"ia": k[0], "placement": k[1], "premier_miroir": t[k, "miroir"].t,
+             "marge_miroir": t[k, "miroir"].marge, "premier_divers": t[k, "divers"].t,
+             "marge_divers": t[k, "divers"].marge, "premier": t[k, "total"].t,
+             "marge": t[k, "total"].marge, "combats": t[k, "total"].n,
+             "tours_medians": median(tours[k]), "bloques": bloques[k]} for k in tours]
 
 
 def a_ajuster(d, attaques, spam, seuils):

@@ -9,6 +9,8 @@ from .ia import IA, OFFENSIFS
 from .moteur import Combat
 
 _ctx = {}
+# les autres séries ne gardent que le résultat de chaque combat (mémoire)
+SERIES_DETAILLEES = ("equipes", "equipes-bis", "duels")
 
 
 def _initialiser(dossier, debut, reglages):
@@ -19,7 +21,12 @@ def _initialiser(dossier, debut, reglages):
 def jouer_un(tache, journal=False):
     d, r = _ctx["d"], _ctx["r"]
     g = tache["graine"]
-    ias = []
+    ias, formations = [], []
+    for nom in tache.get("placements") or [r["placement_defaut"]] * 2:
+        formations.append(r["placements"][nom].get("formation")
+                          or d.formats[tache["format"]]["formation"])
+    if not d.formats[tache["format"]]["banc"]:
+        formations = None            # duel : départ fixe
     for camp in (0, 1):
         nom = tache["profils"][camp]
         alea = random.Random(f"{g}-{camp}-spam")
@@ -28,14 +35,18 @@ def jouer_un(tache, journal=False):
             for i in tache["equipes"][camp] + tache["bancs"][camp]:
                 choix = [v["id"] for v in d.personnages[i]["variantes"] if v["genre"] in OFFENSIFS]
                 spam[i] = alea.choice(choix)
-        ias.append(IA(nom, {**r["poids"], **r["profils"][nom]}, f"{g}-{camp}", spam))
+        ias.append(IA(nom, {**r["poids"], **r["profils"][nom]}, f"{g}-{camp}", spam, r["roles"],
+                      r["placements"][(tache.get("placements")
+                                       or [r["placement_defaut"]] * 2)[camp]]))
     c = Combat(d, tache["format"], tache["equipes"], tache["bancs"], f"{g}-combat",
-               r["max_tours"], journal)
+               r["max_tours"], journal, tache.get("premier"), formations)
     c.jouer(ias)
     res = {k: tache[k] for k in ("serie", "format", "profils", "equipes", "graine")}
     res["spam"] = tache.get("spam")
+    res["placements"] = tache.get("placements") or [r["placement_defaut"]] * 2
     res.update(premier=c.premier, gagnant=c.gagnant, bloque=c.bloque, tours=c.tour,
-               stats=[dict(s) for s in c.stats])
+               stats=[dict(s) for s in c.stats] if tache["serie"] in SERIES_DETAILLEES
+               else [{}, {}])
     if journal:
         res["journal"] = c.journal
     return res
@@ -49,13 +60,18 @@ def taches(d, reglages, graine, echelle=1.0):
     alea = random.Random(graine)
     liste = []
 
-    def ajouter(serie, format_, equipes, profils, spam=None):
+    def ajouter(serie, format_, equipes, profils, spam=None, placements=None,
+                premier=None):
         bancs = [[x for x in tous if x not in e] for e in equipes] \
             if d.formats[format_]["banc"] else [[], []]
         t = dict(serie=serie, format=format_, equipes=[list(e) for e in equipes], bancs=bancs,
                  profils=list(profils), graine=f"{graine}-{len(liste)}")
         if spam:
             t["spam"] = spam
+        if placements:
+            t["placements"] = list(placements)
+        if premier is not None:
+            t["premier"] = premier
         liste.append(t)
 
     # 4 contre 4 : toutes les compositions les unes contre les autres
@@ -63,7 +79,7 @@ def taches(d, reglages, graine, echelle=1.0):
     for a, b in combinations_with_replacement(list(combinations(tous, n)), 2):
         for i in range(k["equipes_repetitions"] * (multiplicateur if a == b else 1)):
             ajouter("equipes", "4-contre-4", (a, b) if i % 2 else (b, a), ("glouton", "glouton"))
-    autres = [p for p in reglages["profils"] if p != "glouton"]
+    autres = reglages["profils_scriptes"]
     for p in autres:
         for i in range(k["profils_combats"]):
             e = [alea.sample(tous, n) for _ in (0, 1)]
@@ -84,6 +100,39 @@ def taches(d, reglages, graine, echelle=1.0):
                 for _ in range(k["duels_spam_repetitions"]):
                     ajouter("duels-spam", "duel", ([a], [b]), ("spammeur", "glouton"),
                             ({a: v["id"]}, {}))
+
+    # 4 contre 4 : mêmes équipes qu'en série « equipes », avec une autre IA des deux côtés
+    ia = reglages["ia_equipes_bis"]
+    for a, b in combinations_with_replacement(list(combinations(tous, n)), 2):
+        for i in range(k["equipes_bis_repetitions"]):
+            ajouter("equipes-bis", "4-contre-4", (a, b) if i % 2 else (b, a), (ia, ia))
+    # tournois : équipes au hasard, rejouées en échangeant les IA (ou les placements)
+    for x, y in combinations(reglages["ia_tournoi"], 2):
+        for _ in range(max(1, k["tournoi_ia_combats"] // 2)):
+            e = [alea.sample(tous, n) for _ in (0, 1)]
+            ajouter("tournoi-ia", "4-contre-4", e, (x, y))
+            ajouter("tournoi-ia", "4-contre-4", e, (y, x))
+    for ia in reglages["ia_placements"]:
+        for x, y in combinations(reglages["placements"], 2):
+            for _ in range(max(1, k["tournoi_placements_combats"] // 2)):
+                e = [alea.sample(tous, n) for _ in (0, 1)]
+                ajouter("tournoi-placements", "4-contre-4", e, (ia, ia), placements=(x, y))
+                ajouter("tournoi-placements", "4-contre-4", e, (ia, ia), placements=(y, x))
+    # initiative : premier imposé (chaque camp à tour de rôle), même IA et même placement
+    defaut = reglages["placement_defaut"]
+    cellules = [(ia, defaut) for ia in reglages["ia_tournoi"]]
+    cellules += [(ia, pl) for ia in reglages["ia_placements"] for pl in reglages["placements"]
+                 if (ia, pl) not in cellules]
+    for ia, pl in cellules:
+        for genre in ("miroir", "divers"):
+            for _ in range(max(1, k["initiative_" + genre] // 2)):
+                a = alea.sample(tous, n)
+                b = a if genre == "miroir" else alea.sample(tous, n)
+                while genre == "divers" and set(a) == set(b):
+                    b = alea.sample(tous, n)
+                for premier in (0, 1):
+                    ajouter("initiative-" + genre, "4-contre-4", (a, b), (ia, ia),
+                            placements=(pl, pl), premier=premier)
     return liste
 
 

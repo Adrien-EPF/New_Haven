@@ -12,11 +12,15 @@ OFFENSIFS = ("frappe", "differee", "fil")
 
 
 class IA:
-    def __init__(self, profil="glouton", poids=None, graine=0, spam=None):
+    def __init__(self, profil="glouton", poids=None, graine=0, spam=None, roles=None,
+                 placement=None):
         self.profil = profil
         self.w = poids or {}
         self.alea = random.Random(graine)
         self.spam = spam or {}       # {id personnage: id variante}
+        self.roles = roles or {}     # bloqueurs et fragiles (reglages.json)
+        self.placement = placement or {}
+        self.cible = None            # fragile adverse à concentrer
 
     # ------------------------------------------------------------ interface
     def choisir(self, combat, attente):
@@ -25,11 +29,187 @@ class IA:
             p = self.alea.choice(attente)
             return p, self._hasard(combat, p)
         meilleur = None
+        self.cible = self._fragile_expose(combat, attente[0].camp)
         for p in attente:
             note, plan = self.evaluer(combat, p)
             if meilleur is None or note > meilleur[0]:
                 meilleur = (note, p, plan)
         return meilleur[1], meilleur[2]
+
+    def placer(self, combat, camp):
+        """Placement de départ : {perso: case}, dans la formation du format.
+
+        `critere` choisit qui va devant, `ligne` où (hasard, milieu, bord), et `derriere`
+        si le plus fragile se met juste derrière lui (sinon : au hasard).
+        """
+        critere = {
+            "resistance": lambda p: -p.pvmax * p.defense,
+            "fragilite": lambda p: p.pvmax * p.defense,
+            "vitesse": lambda p: -p.vitesse,
+            "attaque": lambda p: -p.attaque,
+            "hasard": lambda p: 0,
+        }[self.placement.get("critere", "resistance")]
+        equipe = list(combat.terrain[camp])
+        if self.placement.get("critere") == "hasard":
+            combat.alea.shuffle(equipe)
+        else:
+            equipe.sort(key=lambda p: (critere(p), p.id))
+        cases, occupees = {}, []
+        for g in sorted(combat.formations[camp], key=lambda g: -g["colonne"]):
+            groupe, equipe = equipe[:g["nombre"]], equipe[g["nombre"]:]
+            lignes = list(range(combat.lignes))
+            if len(combat.terrain[camp]) == 1:
+                lignes = [combat.lignes // 2]
+            else:
+                combat.alea.shuffle(lignes)
+            milieu = combat.lignes // 2
+            if not occupees and self.placement.get("ligne") == "milieu":
+                lignes.sort(key=lambda l: l != milieu)
+            elif not occupees and self.placement.get("ligne") == "bord":
+                lignes.sort(key=lambda l: l == milieu)
+            if occupees and self.placement.get("derriere") == "fragile":
+                groupe.sort(key=lambda p: p.pvmax * p.defense)
+                lignes.sort(key=lambda l: l not in occupees)
+            for p, l in zip(groupe, lignes):
+                cases[p] = (l, combat.profondeur(camp, g["colonne"]))
+            occupees += lignes[:len(groupe)]
+        return cases
+
+    # ------------------------------------------------------------ rôles (IA protectrices)
+    def _est(self, p, role):
+        return p.id in self.roles.get(role, ())
+
+    def _insistance(self, q):
+        return 1 + self.w.get("cible_fragile", 0) if q is self.cible else 1
+
+    def _devant(self, combat, p, pos):
+        """Un allié se tient devant cette case, sur la même ligne, sans ennemi entre les deux."""
+        sens = 1 if p.camp == 0 else -1
+        c = pos[1] + sens
+        while 0 <= c < combat.colonnes:
+            o = combat.occ.get((pos[0], c))
+            if o and o is not p:
+                return o.camp == p.camp
+            c += sens
+        return False
+
+    def _escorte(self, combat, p, pos, ennemis):
+        """À quel point un bloqueur sur cette case se tient entre l'ennemi et les fragiles."""
+        sens = 1 if p.camp == 0 else -1
+        total = 0
+        for q in combat.persos(p.camp):
+            avance = (pos[1] - q.pos[1]) * sens
+            if q is p or avance <= 0 or not self._est(q, "fragiles"):
+                continue
+            if not any((e.pos[1] - pos[1]) * sens > 0 for e in ennemis):
+                continue
+            ecart = abs(pos[0] - q.pos[0])
+            x = (1 if ecart == 0 else 0.5 if ecart == 1 else 0.2) / (1 + 0.5 * (avance - 1))
+            if ecart == 0 and any(
+                    b is not p and b.pos[0] == q.pos[0] and (b.pos[1] - q.pos[1]) * sens > 0
+                    for b in combat.persos(p.camp) if self._est(b, "bloqueurs")):
+                x *= 0.3            # cette ligne est déjà gardée
+            total += x
+        return total
+
+    def _fragile_expose(self, combat, camp):
+        """Fragile adverse le plus exposé : dégâts possibles rapportés à ses PV."""
+        if not self.w.get("cible_fragile"):
+            return None
+        cibles = [q for q in combat.persos(1 - camp) if self._est(q, "fragiles")]
+        if not cibles:
+            return None
+        menaces = self._menaces(combat, 1 - camp)
+
+        def exposition(q):
+            brut = sum(t[distance(pos, q.pos)] for pos, t in menaces) / q.resistance
+            return brut / q.pv * (0.6 if self._devant(combat, q, q.pos) else 1)
+        return max(cibles, key=lambda q: (exposition(q), q.id))
+
+    def _carte_menace(self, combat, p):
+        """Pour chaque ennemi : {case: plus gros coup possible à son prochain tour}.
+
+        Déplacements et trajectoires exacts ; p est retiré de la grille, puisqu'il cherche
+        une case. Les murs et les alliés de p bloquent l'ennemi comme dans le moteur.
+        """
+        ou = p.pos
+        present = combat.occ.get(ou) is p
+        if present:
+            del combat.occ[ou]
+        cartes = []
+        for e in combat.persos(1 - p.camp):
+            if e.fige:
+                continue
+            carte = {}
+            coups = []
+            for v in e.variantes:
+                if "degats" not in v or v["cout"] > e.nrj or v["genre"] == "attente":
+                    continue
+                f = v["degats"] * v.get("coups", 1) * e.puissance
+                coups.append((f * (0.6 if v["genre"] == "differee" else 1), v))
+            coups.sort(key=lambda x: -x[0])
+            for pos in combat.atteignables(e):
+                for f, v in coups:
+                    if v["genre"] == "fil":
+                        if p not in e.fils:
+                            continue
+                        cases = [(l, c) for l in range(combat.lignes)
+                                 for c in range(combat.colonnes)]
+                    else:
+                        cases = self._portee_exacte(combat, e, pos, v)
+                    for c in cases:
+                        if carte.get(c, 0) < f:
+                            carte[c] = f
+            cartes.append(carte)
+        if present:
+            combat.occ[ou] = p
+        return cartes
+
+    @staticmethod
+    def _portee_exacte(combat, e, pos, v):
+        """Cases que l'attaque v de e peut toucher depuis pos."""
+        z = v["zone"]
+        forme = z["forme"]
+        l, col = pos
+        sens = (1, -1) if combat.regles["orientation_libre"] else ((1, -1)[e.camp],)
+        if forme in ("ligne", "charge", "ligne-voisine"):
+            res = []
+            lignes = (l - 1, l + 1) if forme == "ligne-voisine" else (l,)
+            direct = v.get("trajectoire") == "direct" or forme == "charge"
+            for ligne in lignes:
+                for s in sens:
+                    for i in range(1, (z["portee"] or combat.colonnes) + 1):
+                        c = (ligne, col + s * i)
+                        if not combat.dans(c) or c in combat.murs:
+                            break
+                        res.append(c)
+                        o = combat.occ.get(c)
+                        if o is None or o is e:
+                            if forme == "charge" and not combat.entrable(c, sauf=e):
+                                break
+                            continue
+                        if o.camp == e.camp:
+                            if o.est_mur or forme == "charge" or (
+                                    direct and combat.regles["allies_bloquent_tirs_directs"]):
+                                break
+                            continue
+                        if v.get("explosion"):
+                            res += [(c[0] + a, c[1] + b) for a, b in ORTHO]
+                        if direct or o.est_mur:
+                            break
+            return res
+        if forme == "colonne":
+            return [(a, col + s * z["distance"]) for s in sens for a in range(combat.lignes)]
+        if forme in ("voisine", "croix"):
+            n = 1 + v.get("elan", 0)
+            return [(l + a, col + b) for a in range(-n, n + 1) for b in range(-n, n + 1)
+                    if 0 < abs(a) + abs(b) <= n]
+        if forme == "avant-arriere":
+            return [(l, col + 1), (l, col - 1)]
+        if forme == "avant-cotes":
+            return [(l, col + s) for s in sens] + [(l - 1, col), (l + 1, col)]
+        return [(a, b) for a in range(combat.lignes) for b in range(combat.colonnes)
+                if z["portee_min"] <= distance(pos, (a, b)) <= z["portee"]]
 
     # ------------------------------------------------------------ actions possibles
     def _permises(self, combat, p):
@@ -145,7 +325,7 @@ class IA:
                     z["forme"], z.get("distance", 1) + (1 if z["forme"] == "colonne" else 0))
                 if v["genre"] == "fil" and not e.fils:
                     continue
-                f = v["degats"] * v.get("coups", 1) * e.attaque
+                f = v["degats"] * v.get("coups", 1) * e.puissance
                 if v["genre"] == "differee":
                     f *= 0.6
                 for d in range(min(len(table), portee + bouge + v.get("elan", 0) + 1)):
@@ -159,7 +339,7 @@ class IA:
         """(somme, maximum) des PV que l'ennemi pourrait enlever à p sur cette case."""
         somme = maxi = 0.0
         for q, table in menaces:
-            f = table[abs(q[0] - pos[0]) + abs(q[1] - pos[1])] / p.defense
+            f = table[abs(q[0] - pos[0]) + abs(q[1] - pos[1])] / p.resistance
             somme += f
             if f > maxi:
                 maxi = f
@@ -175,6 +355,10 @@ class IA:
         lasse = w["lassitude"] ** max(0, p.passif - 1)
         w["danger"] *= lasse
         w["defense"] *= lasse
+        for k in ("abri", "derriere", "escorte", "recul"):
+            w[k] = w.get(k, 0) * lasse
+        fragile, bloqueur = self._est(p, "fragiles"), self._est(p, "bloqueurs")
+        carte = self._carte_menace(combat, p) if fragile and w["abri"] else None
         menaces = self._menaces(combat, p.camp)
         ennemis = combat.persos(1 - p.camp)
         par_pv = 60 / p.pvmax
@@ -213,6 +397,18 @@ class IA:
                 note -= w["approche"] * max(0, proche - portee)
                 if proche > portee + p.depl:
                     note -= w["approche"] * (proche - portee - p.depl) * 0.5
+                if w["recul"] and portee >= 2:
+                    note += w["recul"] * min(proche, portee)
+                if self.cible and self.cible in ennemis:
+                    note -= w.get("approche_cible", 0) * max(
+                        0, distance(pos, self.cible.pos) - portee)
+                if carte is not None:
+                    note -= w["abri"] * min(p.pv, sum(
+                        m.get(pos, 0) for m in carte) / p.resistance) * par_pv
+                if fragile and w["derriere"] and self._devant(combat, p, pos):
+                    note += w["derriere"]
+                if bloqueur and w["escorte"]:
+                    note += w["escorte"] * self._escorte(combat, p, pos, ennemis)
             positions[pos] = (note, somme, maxi)
 
         def proposer(note, pos, action):
@@ -299,7 +495,7 @@ class IA:
                 note += signe * 6
                 continue
             n = min(q.pv, combat.degats(p, q, v) * v.get("coups", 1))
-            x = n * 60 / q.pvmax
+            x = n * 60 / q.pvmax * self._insistance(q)
             if n >= q.pv:
                 x += self.w["prime_ko"]
             elif v.get("fige") and not q.fige:
@@ -372,12 +568,15 @@ class IA:
                     if q is not p and distance(q.pos, pos) == 1:
                         s, _ = self._menace(menaces, q, q.pos)
                         s *= w["part_visee"]
-                        note += s * 60 / q.pvmax - s * q.defense / p.defense * par_pv
+                        x = s * 60 / q.pvmax
+                        if self._est(q, "fragiles"):
+                            x *= 1 + w.get("mur_fragile", 0)
+                        note += x - s * q.defense / p.defense * par_pv
                 proposer(base + note * 0.7 * w["defense"], pos, ("attaque", v, None))
             elif g == "differee":
                 for q in self._cibles_differee(combat, p, pos, v):
                     n = min(q.pv, combat.degats(p, q, v))
-                    note = (n * 60 / q.pvmax + (w["prime_ko"] if n >= q.pv else 0)) * 0.6
+                    note = (n * 60 / q.pvmax * self._insistance(q) + (w["prime_ko"] if n >= q.pv else 0)) * 0.6
                     note -= somme * par_pv * 0.1
                     proposer(base + note - cout, pos, ("attaque", v, q))
             elif g == "fil":
@@ -385,7 +584,7 @@ class IA:
                     if q.vivant and q.pos and self._fil_possible(combat, p, pos, q):
                         q2 = combat.cible_effective(p, q)
                         n = min(q2.pv, combat.degats(p, q2, v))
-                        note = n * 60 / q2.pvmax + (w["prime_ko"] if n >= q2.pv else 0)
+                        note = n * 60 / q2.pvmax * self._insistance(q2) + (w["prime_ko"] if n >= q2.pv else 0)
                         if q2.posture and q2.posture.get("esquive"):
                             note = 6
                         elif q2.posture and q2.posture.get("renvoi"):
@@ -500,7 +699,10 @@ class IA:
                     continue
                 ecart = abs(e.pos[0] - c[0])
                 if ecart <= 1 and distance(e.pos, ou) <= 6:
-                    note += (4 if ecart == 0 else 1.5) * min(1, 60 / q.pvmax * 0.7)
+                    x = (4 if ecart == 0 else 1.5) * min(1, 60 / q.pvmax * 0.7)
+                    if self._est(q, "fragiles"):
+                        x *= 1 + self.w.get("mur_fragile", 0)
+                    note += x
                     if ecart == 0 and self._portee_preferee(combat, q) > 1 and not q.a_joue \
                             and not any(v.get("trajectoire") == "cloche" for v in q.variantes):
                         note -= 2

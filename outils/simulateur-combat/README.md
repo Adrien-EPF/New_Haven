@@ -7,23 +7,33 @@ Méthode C de `histoire/systeme-combat/systeme-combat.md` : fait jouer des milli
 Depuis `outils/simulateur-combat/` :
 
 ```
-python simuler.py                        campagne complète, graine 20261203
+python simuler.py                        campagne complète (environ 1 h 30 sur 8 cœurs), graine 20261203
 python simuler.py --graine 42            autre graine
-python simuler.py --echelle 0.25         campagne réduite, pour un essai
+python simuler.py --echelle 0.02         mode rapide (6 min), rangé dans resultats/essai/
+python simuler.py --campagne campagne-3  nom du dossier (défaut : le numéro suivant)
+python simuler.py --comparer             refait seulement resultats/comparaison.csv
 python simuler.py --debut                attaques de départ seulement
 python simuler.py --donnees DOSSIER --sortie DOSSIER   tester une copie modifiée des données
 python -m unittest discover -s tests -t . -p "test*.py"   tests des règles
 ```
 
-Même graine, mêmes données, même code : mêmes résultats. Ils vont dans `resultats/` (ignoré par git) : `rapport.html`, un CSV par tableau, `combats.csv` (un combat par ligne) et `journaux/` (quelques combats racontés, dont les bloqués).
+Même graine, mêmes données, même code : mêmes résultats. Tout va dans `resultats/`, ignoré par git, **un dossier par campagne** :
+
+- `campagne-1/` : première campagne (PV × 10, base × Attaque ÷ Défense, départ 2 + 2). Le code actuel, avec ces anciens réglages, redonne les mêmes combats.
+- `campagne-2/` : règles validées le 3 décembre 2026.
+- `comparaison.csv` : une ligne par mesure, une colonne par campagne (victoires et part des dégâts par personnage, avantage du premier joueur, durée médiane). `ecart` : les deux dernières campagnes.
+
+Une campagne existante n'est jamais remplacée sans `--ecraser`. Chaque dossier contient `rapport.html`, un CSV par tableau, `combats.csv` (un combat par ligne), `journaux/` (quelques combats racontés, dont les bloqués), et à partir de la campagne 2 une copie des données et réglages utilisés.
 
 ## Où changer quoi
 
 | Quoi | Où |
 |---|---|
 | Stats, attaques, dégâts, portées, durées | `jeu/donnees/combat/personnages/*.json` |
-| Effets de case, objets, formats, règles chiffrées | `jeu/donnees/combat/*.json` |
-| Taille des campagnes, arrêt de sécurité, poids des IA, seuils d'alerte | `reglages.json` |
+| PV (`pv_base`, `pv_par_point`) et dégâts (`degats_coefficient`, `degats_reference`, `degats_exposant_attaque`) | `jeu/donnees/combat/regles.json` |
+| Effets de case, objets, formation de départ, autres règles | `jeu/donnees/combat/*.json` |
+| Placements, rôles (bloqueurs, fragiles), poids de chaque IA | `reglages.json` |
+| Taille des campagnes, arrêt de sécurité, seuils d'alerte | `reglages.json` |
 
 Dans les données, `provisoire` liste les champs ◆. Une attaque à plusieurs visées (Rafale) a une liste `visees`. `genre` choisit la mécanique (frappe, posture, couverture, murs, deplacement, case, attente, differee, fil) ; une mécanique nouvelle demande du code dans `simulateur/moteur.py`, une valeur jamais.
 
@@ -35,9 +45,37 @@ Dans les données, `provisoire` liste les champs ◆. Une attaque à plusieurs v
 - **Spammeur** : une attaque offensive par personnage ; faute d'énergie, ses classiques.
 - **Ne change jamais**, **change trop** (40 % de chance de sortir dès qu'il peut atteindre le bord), **varie** (jamais deux fois de suite la même attaque), **prudent**, **fonceur** (ni défense ni remplacement), **hasard**.
 
+### IA protectrices (campagne 2)
+
+Toutes partent de la gloutonne, avec des poids en plus (`reglages.json`, `profils`). Aucune valeur n'est propre à un personnage, seuls les rôles le sont.
+
+| IA | Comportement |
+|---|---|
+| **protectrice** | Les bloqueurs (Ezra, Jordan, Kaïo) se placent entre l'ennemi et les fragiles. Les fragiles (Tess, Sixtine, Lily) cherchent une case derrière un allié et hors de portée au tour suivant. Murs et Couverture comptent plus devant un fragile (c'est ainsi que Mark protège, avec ses Ailes) |
+| **protectrice-legere** | Pareil, à moitié |
+| **protectrice-cible** | Protectrice, et concentre ses coups sur le fragile adverse le plus exposé |
+| **protectrice-recul** | Protectrice, et reste à la plus grande distance d'où elle peut tirer |
+| **protectrice-mixte** | Les deux |
+| **escorte** / **abri** | Une seule moitié de la protectrice : les bloqueurs, ou les fragiles |
+| **cible** / **recul** | La gloutonne, avec seulement la concentration ou le recul |
+
+« Hors de portée » est calculé exactement (déplacements, trajectoires, murs et alliés qui arrêtent les tirs), pour un ennemi qui agirait seul : une poussée adverse suivie d'un tir n'est pas prévue.
+
+Les poids sont des choix de départ. Un réglage rapide (14 variantes, 400 combats chacune contre la gloutonne, graine à part) n'a montré aucune différence au-delà du bruit (± 5 points), donc rien n'a été retenu « au meilleur score ».
+
+### Placements comparés
+
+Dans la formation validée (3 au bord, 1 devant), selon qui va devant : **resistant-devant** (défaut : PV × Défense, ligne au hasard, le plus fragile juste derrière), **resistant-milieu** et **resistant-bord** (même choix, ligne imposée), **rapide-devant**, **frappeur-devant**, **fragile-devant** (témoin), **hasard**. Hors de la règle, pour comparer : **hors-regle-2-2** (campagne 1), **hors-regle-1-3** (3 devant, 1 au bord), **hors-regle-avance** (même forme, une colonne plus loin).
+
+### Séries de la campagne
+
+`equipes` (toutes les compositions, gloutonne : comparable à la campagne 1), `equipes-bis` (les mêmes, IA protectrice des deux côtés), `profils`, `duels`, `duels-profils`, `duels-spam` (inchangées), `tournoi-ia` et `tournoi-placements` (toutes les paires, équipes au hasard, rejouées en échangeant les camps), `initiative-miroir` et `initiative-divers` (premier **imposé**, une fois chaque camp : avantage pur de commencer, par IA et par placement).
+
 ## Limites connues
 
 - Pas encore faits : l'IA qui anticipe plusieurs coups (prévue plus tard) ; les **prédateurs**, car les fiches ne donnent ni stats ni attaques pour eux, et la créature 2 × 2 cases ; la mêlée à 6, la mort et l'abandon.
+- L'anticipation des IA protectrices se limite à la menace du prochain tour adverse, et aucune IA ne prépare de combo.
+- Dans `comparaison.csv`, les règles **et** le placement changent entre les campagnes 1 et 2 : l'écart mesure les deux à la fois. Pour isoler un changement, lancer une campagne avec `--donnees`.
 - L'IA gloutonne ne prépare pas de combo entre deux personnages et n'anticipe pas la riposte. Les attaques de soutien, de placement et de mur sont donc sous-évaluées : une alerte « rare » dessus ne prouve rien.
 - Les poids de l'IA (`reglages.json`) sont communs à tous les personnages, mais ils influencent les usages.
 - Les taux par personnage en 4 contre 4 suivent la composition de départ ; les remplacements brouillent un peu la mesure.
@@ -49,8 +87,8 @@ Chaque ligne est un choix du simulateur là où les fiches sont muettes ou ambig
 
 ### Terrain, déploiement, tours
 
-1. ◆ **Déploiement** : les 2 plus solides (PV × Défense) sur la 2ᵉ colonne, les 2 autres sur la 1ʳᵉ, lignes au hasard. Duel : ligne du milieu, chacun à son bord. Réglable (`formats.json`).
-2. ◆ **Vitesse globale** : somme des Vitesses des personnages sur le terrain. Égalité : tirage au sort.
+1. **Déploiement** (formation validée : 3 au bord, 1 juste devant ; `formats.json`). ◆ Les 3 du bord occupent chacun une ligne. ◆ Le placement par défaut de l'IA : le plus résistant est celui qui a le plus grand PV × Défense, sur une ligne au hasard, avec le plus fragile juste derrière. ◆ Les deux équipes se placent sans voir le placement adverse. Duel : ligne du milieu, chacun à son bord (inchangé).
+2. ◆ **Vitesse globale** : somme des Vitesses des personnages sur le terrain. Égalité : tirage au sort. Le simulateur peut imposer le premier (équipe qui surprend).
 3. ◆ **Orientation libre** : une attaque en ligne ou « devant » peut viser le camp adverse ou son propre camp. Réglable (`orientation_libre`).
 4. ◆ « **Case voisine** » : les 4 cases en croix, pas les diagonales. « En ligne » : toujours le long de la ligne, jamais de la colonne.
 5. ◆ Les distances (portée en cloche, murs, Envol, Cercle) comptent une diagonale pour 2, comme le déplacement.
@@ -62,7 +100,7 @@ Chaque ligne est un choix du simulateur là où les fiches sont muettes ou ambig
 
 ### Dégâts
 
-11. ◆ Tout se multiplie puis s'**arrondit au plus proche**, minimum 1 par coup. Réglable (`degats_minimum`).
+11. Formule « attaque accentuée » et PV = 30 + 7 × stat (validés). ◆ Tout se multiplie puis s'**arrondit au plus proche**, minimum 1 par coup. Réglable (`degats_minimum`).
 12. ◆ **Se préparer** : −7,5 % (milieu de la fourchette 5 à 10 %). Réglable.
 13. ◆ Les **dégâts fixes** (feu, poison) ignorent toute défense. Ils ne comptent ni comme « viser » ni comme « toucher ».
 14. ◆ Les réductions se multiplient (Forme de pierre et Se préparer : 0,5 × 0,925).
@@ -70,11 +108,11 @@ Chaque ligne est un choix du simulateur là où les fiches sont muettes ou ambig
 ### Trajectoires, tir ami, murs
 
 15. ◆ Sans mention « alliés compris », une attaque **passe à travers les alliés** sans les toucher, tir direct compris. Réglable (`allies_bloquent_tirs_directs`).
-16. ◆ **Défense d'un mur** : 5 (une attaque de base 10 avec Attaque 5 lui fait 10). Réglable (`mur_defense`).
+16. ◆ **Défense d'un mur** : 5. ◆ L'attaque accentuée vaut aussi contre les murs (base 10, Attaque 5 : 8 au lieu de 10), dont les 30 PV n'ont pas changé : les murs tiennent donc un peu mieux face aux petites Attaques. Réglable (`mur_defense`).
 17. ◆ Un mur **allié** arrête aussi nos tirs, et un bloc de glace encaisse alors le coup. Ezra en pierre arrête le tir d'un allié sans être blessé, sauf attaque « alliés compris ».
 18. ◆ Les attaques de zone (Toupie, colonnes…) abîment les murs ennemis dans la zone ; elles ne sont pas arrêtées par eux. La **Boule de feu** arrêtée par un mur l'abîme et n'explose pas ; son explosion touche aussi Sixtine si elle est à côté.
 19. ◆ La Boule de feu et la Charge de pierre s'arrêtent aussi sur le premier **allié** rencontré (la Boule explose, la Charge est impossible).
-20. ◆ **« Son mur a ses propres PV (90) »** : ce sont les PV d'Ezra, pas une réserve en plus. Brise-mur ×2 et −50 % s'annulent donc contre lui.
+20. ◆ **« Son mur a ses propres PV (90) »** : la fiche dit encore 90, alors qu'Ezra a maintenant 93 PV. ◆ Le simulateur comprend que ce sont les PV d'Ezra, pas une réserve en plus. Brise-mur ×2 et −50 % s'annulent donc contre lui.
 21. ◆ Rempart de glace : une colonne à 3 cases de Jordan au plus ; les cases occupées n'ont pas de bloc. Un bloc peut être posé sur une case à effet.
 22. ◆ **Fournaise** : brûle les cases des personnages touchés (comme le calcul de sa valeur : 3 cases), pas toute la ligne.
 23. ◆ **Rafale latérale** et **Fil de retour** : ennemis seulement (leur valeur n'a pas le ×0,8), arrêtés par un mur. La Rafale latérale pousse au choix vers le haut ou le bas (sinon l'exemple A vers B de la fiche est impossible).
@@ -123,3 +161,12 @@ Chaque ligne est un choix du simulateur là où les fiches sont muettes ou ambig
 ### Remplacement
 
 50. ◆ Le remplaçant garde PV, énergie et fils ; celui qui sort perd ses postures. Celui qui entre subit l'effet d'entrée de la case.
+
+### IA protectrices et placement (campagne 2)
+
+51. ◆ **Rôles** : bloqueurs Ezra, Jordan, Kaïo ; fragiles Tess, Sixtine, Lily ; Maewa n'a pas de rôle, et Mark protège seulement avec ses Ailes, sans se placer lui-même devant. Réglable (`roles`).
+52. ◆ « **Derrière un allié** » : le premier personnage vers l'ennemi, sur la même ligne, est un allié.
+53. ◆ « **Entre l'ennemi et les fragiles** » : devant le fragile, de préférence sur sa ligne et près de lui, avec au moins un ennemi plus loin. Une ligne déjà gardée par un autre bloqueur compte moins.
+54. ◆ « **Atteindre au tour suivant** » : pouvoir y faire des dégâts, pas seulement y marcher. Les attaques trop chères pour l'ennemi ne comptent pas ; le Cercle de couteaux compte pour 60 %.
+55. ◆ « **Le plus exposé** » : dégâts possibles de notre équipe ÷ PV restants, × 0,6 si un allié est devant lui.
+56. ◆ **Lassitude** : un personnage qui n'attaque pas pendant plusieurs tours se protège de moins en moins, pour éviter que deux équipes prudentes s'attendent sans fin.

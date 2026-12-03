@@ -33,9 +33,9 @@ class Deplacement(Base):
         self.effet(c, (1, 2), "brulure", camp=0)
         p = c.terrain[0][0]
         c.agir(p, ((1, 2),), None)
-        self.assertEqual(p.pv, 86)
+        self.assertEqual(p.pv, 89)
         c.finir(p)
-        self.assertEqual(p.pv, 82)
+        self.assertEqual(p.pv, 85)
 
     def test_medicinale_soigne_les_allies_seulement(self):
         c = self.combat({"ezra": (1, 1)}, {"lily": (0, 7)})
@@ -65,7 +65,7 @@ class Poussees(Base):
                 self.mur(c, (1, 3))
             self.attaque(c, c.terrain[0][0], "rastelha", (0, 1))
             self.assertEqual(c.terrain[1][0].pos, case, obstacle)
-            self.assertEqual(c.terrain[1][0].pv, 90 - 7, obstacle)
+            self.assertEqual(c.terrain[1][0].pv, 93 - 5, obstacle)
 
     def test_glissade_sur_la_glace(self):
         c = self.combat({"kaio": (1, 1)}, {"ezra": (1, 2)})
@@ -78,7 +78,7 @@ class Poussees(Base):
         self.effet(c, (1, 3), "gel")
         self.effet(c, (1, 4), "brulure")
         self.attaque(c, c.terrain[0][0], "rastelha", (0, 1))
-        self.assertEqual(c.terrain[1][0].pv, 90 - 7 - 4)
+        self.assertEqual(c.terrain[1][0].pv, 93 - 5 - 4)
 
     def test_glissade_enchainee(self):
         c = self.combat({"kaio": (1, 1)}, {"ezra": (1, 2)})
@@ -182,7 +182,7 @@ class Fige(Base):
         m.fige = True
         self.effet(c, (1, 2), "poison")
         c.jouer_camp(1, self._Passe())
-        self.assertEqual(m.pv, 57)
+        self.assertEqual(m.pv, 69)
 
 
 class Remplacement(Base):

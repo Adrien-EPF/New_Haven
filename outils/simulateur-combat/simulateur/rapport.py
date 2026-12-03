@@ -95,6 +95,25 @@ def _matrice(d, m):
             f'{"".join(lignes)}</table></div>')
 
 
+def _matrice_ia(paires, noms):
+    m = {(x["ia"], x["adversaire"]): x["victoires"] for x in paires}
+    lignes = []
+    for a in noms:
+        cases = ""
+        for b in noms:
+            x = m.get((a, b))
+            if x is None:
+                cases += "<td>·</td>"
+                continue
+            c = "haut" if x >= .5 else "bas"
+            cases += (f'<td title="{a} contre {b} : {pct(x)}" style="background:color-mix(in srgb,'
+                      f'var(--{c}) {abs(x - .5) * 110:.0f}%,var(--neutre))">{x * 100:.0f}</td>')
+        lignes.append(f"<tr><th>{a}</th>{cases}</tr>")
+    entete = "".join(f"<th>{b}</th>" for b in noms)
+    return (f'<div class="cadre"><table class="matrice"><tr><th></th>{entete}</tr>'
+            f'{"".join(lignes)}</table></div>')
+
+
 def ecrire_html(chemin, d, t, infos):
     vict = [p("Victoires", "victoires"), ("", lambda l: barre50(l["victoires"]), ""),
             p("± 95 %", "marge"), n("Combats", "combats", 0)]
@@ -113,6 +132,34 @@ def ecrire_html(chemin, d, t, infos):
                    p("Premier gagne", "premier"), p("Premier (miroir)", "premier_miroir"),
                    p("± 95 %", "marge_miroir"), n("Remplacements / combat", "remplacements")],
                   t["durees"]))
+    if t.get("initiative"):
+        section("Avantage de l'équipe qui commence",
+                "Premier imposé, une fois chaque camp : l'avantage pur de l'initiative, sans l'effet "
+                "de la Vitesse. 50 % = aucun avantage. Miroir : mêmes personnages des deux côtés ; "
+                "divers : deux équipes différentes. Les placements « hors-regle » ne respectent pas "
+                "la règle validée et servent de comparaison.",
+                table([txt("IA", "ia"), txt("Placement", "placement"), p("Premier", "premier"),
+                       ("", lambda l: barre50(l["premier"]), ""), p("± 95 %", "marge"),
+                       p("Miroir", "premier_miroir"), p("± 95 %", "marge_miroir"),
+                       p("Divers", "premier_divers"), p("± 95 %", "marge_divers"),
+                       n("Tours (médiane)", "tours_medians"), n("Bloqués", "bloques", 0)],
+                      t["initiative"]))
+    for cle, titre, note in (
+            ("tournoi_ia", "Tournoi des IA",
+             "Chaque IA contre toutes les autres, équipes au hasard, rejouées en échangeant les IA."),
+            ("tournoi_placements", "Tournoi des placements",
+             "Même IA des deux côtés, seul le placement change.")):
+        if t.get(cle):
+            nom = "ia" if cle == "tournoi_ia" else "placement"
+            section(titre, note, table(
+                ([txt("IA", "ia")] if nom == "placement" else [])
+                + [txt("IA" if nom == "ia" else "Placement", nom)] + vict
+                + [txt("Pire adversaire", "pire_adversaire"),
+                   p("Contre lui", "victoires_contre_lui"),
+                   n("Tours (médiane)", "tours_medians"), n("Bloqués", "bloques", 0)], t[cle]))
+    if t.get("tournoi_ia_paires"):
+        section("IA : qui bat qui", "% de victoires de la ligne contre la colonne.",
+                _matrice_ia(t["tournoi_ia_paires"], [x["ia"] for x in t["tournoi_ia"]]))
     section("Attaques à ajuster",
             "Alertes automatiques (seuils dans reglages.json). Ce sont des pistes : une attaque "
             "« rare » peut seulement être mal comprise par l'IA gloutonne, surtout les attaques de "
@@ -124,6 +171,11 @@ def ecrire_html(chemin, d, t, infos):
             "l'alignent pas (il reste disponible sur leur banc).",
             table([txt("Personnage", "personnage")] + vict + [p("Part des dégâts", "part_degats")],
                   t["personnages"]))
+    if t.get("personnages_bis"):
+        section("4 contre 4 : personnages, IA bis",
+                "Mêmes équipes, jouées des deux côtés par l'IA bis (reglages.json).",
+                table([txt("Personnage", "personnage")] + vict
+                      + [p("Part des dégâts", "part_degats")], t["personnages_bis"]))
     section("4 contre 4 : duos", "Face à des équipes qui n'ont pas ce duo complet.",
             table([txt("Duo", "duo")] + vict, t["duos"]))
     comps = t["compositions"]

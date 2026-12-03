@@ -1,5 +1,5 @@
 {
-  "_lecture": "Déploiements ◆ : colonnes comptées depuis le bord de chaque équipe (0 = bord, face au banc).",
-  "4-contre-4": {"lignes": 3, "colonnes": 8, "combattants": 4, "banc": true, "objets": 3, "deploiement": {"avant": 1, "arriere": 0, "nombre_avant": 2}},
-  "duel": {"lignes": 3, "colonnes": 5, "combattants": 1, "banc": false, "objets": 3, "deploiement": {"avant": 0, "arriere": 0, "nombre_avant": 1}}
+  "_lecture": "Formation de départ : colonnes comptées depuis le bord de chaque équipe (0 = bord, face au banc). Le joueur choisit qui va où. Validée en 4 contre 4 ; ◆ en duel.",
+  "4-contre-4": {"lignes": 3, "colonnes": 8, "combattants": 4, "banc": true, "objets": 3, "formation": [{"colonne": 1, "nombre": 1}, {"colonne": 0, "nombre": 3}]},
+  "duel": {"lignes": 3, "colonnes": 5, "combattants": 1, "banc": false, "objets": 3, "formation": [{"colonne": 0, "nombre": 1}]}
 }

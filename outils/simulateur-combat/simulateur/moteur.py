@@ -18,7 +18,8 @@ def distance(a, b):
 
 
 def arrondi(x):
-    return int(x + 0.5)
+    # la marge absorbe les erreurs de flottants sur les demis exacts
+    return int(x + 0.5 + 1e-9)
 
 
 class Perso:
@@ -26,7 +27,12 @@ class Perso:
         s = fiche["stats"]
         self.fiche, self.id, self.camp = fiche, fiche["id"], camp
         self.attaque, self.defense, self.vitesse = s["attaque"], s["defense"], s["vitesse"]
-        self.pvmax = self.pv = s["pv"] * regles["pv_par_point"]
+        # facteurs de la formule de dégâts : base × puissance ÷ resistance
+        ref = regles["degats_reference"]
+        self.puissance = (regles["degats_coefficient"]
+                          * (s["attaque"] / ref) ** regles["degats_exposant_attaque"])
+        self.resistance = s["defense"] / ref
+        self.pvmax = self.pv = regles["pv_base"] + s["pv"] * regles["pv_par_point"]
         self.nrjmax = self.nrj = s["energie"] * regles["energie_par_point"]
         self.depl = -(-s["vitesse"] // regles["deplacement_diviseur"])
         self.variantes = fiche["variantes"]
@@ -69,7 +75,7 @@ class Effet:
 
 class Combat:
     def __init__(self, donnees, format_, equipes, bancs=((), ()), graine=0, max_tours=200,
-                 journal=False):
+                 journal=False, premier=None, formations=None):
         self.d, self.regles = donnees, donnees.regles
         self.f = donnees.formats[format_]
         self.lignes, self.colonnes = self.f["lignes"], self.f["colonnes"]
@@ -85,27 +91,30 @@ class Combat:
         self.stats = [Counter(), Counter()]   # (variante ou type, mesure) -> total
         self.tour, self.fini, self.gagnant, self.bloque = 0, False, None, False
         self.journal = [] if journal else None
-        self.premier = self._premier_camp()
+        # premier imposé (équipe qui surprend l'autre) ; sinon, la meilleure Vitesse globale
+        self.premier = self._premier_camp() if premier is None else premier
+        self.formations = formations or [self.f["formation"]] * 2
 
     # ------------------------------------------------------------ mise en place
     def _premier_camp(self):
         v = [sum(p.vitesse for p in t) for t in self.terrain]
         return self.alea.randrange(2) if v[0] == v[1] else int(v[1] > v[0])
 
-    def deployer(self):
-        dep = self.f["deploiement"]
+    def deployer(self, ias):
+        """Chaque joueur place ses personnages librement dans la formation du format."""
         for camp in (0, 1):
-            ordre = sorted(self.terrain[camp], key=lambda p: (-p.pvmax * p.defense, p.id))
-            n = dep["nombre_avant"]
-            for groupe, prof in ((ordre[:n], dep["avant"]), (ordre[n:], dep["arriere"])):
-                lignes = list(range(self.lignes))
-                if len(ordre) == 1:
-                    lignes = [self.lignes // 2]
-                else:
-                    self.alea.shuffle(lignes)
-                col = prof if camp == 0 else self.colonnes - 1 - prof
-                for p, l in zip(groupe, lignes):
-                    self.poser(p, (l, col))
+            cases = ias[camp].placer(self, camp)
+            voulu = Counter({g["colonne"]: g["nombre"] for g in self.formations[camp]})
+            if (set(cases) != set(self.terrain[camp]) or len(set(cases.values())) != len(cases)
+                    or Counter(self.profondeur(camp, c[1]) for c in cases.values()) != voulu
+                    or not all(map(self.dans, cases.values()))):
+                raise ValueError(f"placement interdit : {cases}")
+            for p, c in cases.items():
+                self.poser(p, c)
+
+    def profondeur(self, camp, col):
+        """Colonne comptée depuis le bord de l'équipe (et inversement)."""
+        return col if camp == 0 else self.colonnes - 1 - col
 
     def poser(self, p, pos):
         """Pose sans déclencher d'effet (déploiement et tests)."""
@@ -351,13 +360,13 @@ class Combat:
 
     def degats(self, p, cible, v):
         """Dégâts d'un coup, défenses comprises (esquive exclue)."""
-        x = v["degats"] * p.attaque
+        x = v["degats"] * p.puissance
         if isinstance(cible, Mur):
-            x /= self.regles["mur_defense"]
+            x /= self.regles["mur_defense"] / self.regles["degats_reference"]
             if v.get("brise_mur"):
                 x *= self.regles["mur_brise_multiplicateur"]
         else:
-            x /= cible.defense
+            x /= cible.resistance
             if cible.forme:
                 x *= 1 - cible.forme.get("reduction", 0)
                 if cible.est_mur and v.get("brise_mur"):
@@ -743,7 +752,7 @@ class Combat:
 
     def jouer(self, ias, deployer=True):
         if deployer:
-            self.deployer()
+            self.deployer(ias)
         camp = self.premier
         while not self.fini:
             if self.tour >= self.max_tours:

@@ -27,7 +27,7 @@ class Base(unittest.TestCase):
         c.finir(p)
 
     def degats(self, p, q, base):
-        return int(base * p.attaque / q.defense + 0.5)
+        return int(base * 0.8 * (p.attaque / 5) ** 1.5 / (q.defense / 5) + 0.5)
 
     def effet(self, c, case, type_, camp=0, duree=2):
         c.effets[case] = Effet(type_, camp, "test", duree)

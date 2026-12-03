@@ -6,14 +6,14 @@ class Trajectoires(Base):
         c = self.combat({"tess": (1, 1)}, {"ezra": (1, 3), "lily": (1, 4)})
         self.attaque(c, c.terrain[0][0], "tir-tendu", 1)
         e, l = c.terrain[1]
-        self.assertEqual(e.pvmax - e.pv, 9)
+        self.assertEqual(e.pvmax - e.pv, 10)
         self.assertEqual(l.pv, l.pvmax)
 
     def test_direct_ignore_les_allies(self):
         c = self.combat({"tess": (1, 1), "ezra": (1, 2)}, {"lily": (1, 4)})
         self.attaque(c, c.terrain[0][0], "tir-tendu", 1)
-        self.assertEqual(c.terrain[1][0].pv, 40 - 27)
-        self.assertEqual(c.terrain[0][1].pv, 90)
+        self.assertEqual(c.terrain[1][0].pv, 58 - 29)
+        self.assertEqual(c.terrain[0][1].pv, 93)
 
     def test_percant_touche_toute_la_ligne(self):
         c = self.combat({"maewa": (1, 1)}, {"jordan": (1, 2), "lily": (1, 4), "tess": (1, 5)})
@@ -27,32 +27,32 @@ class Trajectoires(Base):
         c = self.combat({"maewa": (1, 1)}, {"lily": (1, 3)})
         self.mur(c, (1, 2), pv=5)
         self.attaque(c, c.terrain[0][0], "decharge", 1)
-        self.assertNotIn((1, 2), c.murs, "15 × 7 / 5 = 21 : brisé")
-        self.assertEqual(c.terrain[1][0].pv, 40, "un mur brisé arrête quand même")
+        self.assertNotIn((1, 2), c.murs, "15 × 1,33 = 20 : brisé")
+        self.assertEqual(c.terrain[1][0].pv, 58, "un mur brisé arrête quand même")
 
     def test_mur_allie_arrete_aussi(self):
         c = self.combat({"maewa": (1, 1)}, {"lily": (1, 3)})
         self.mur(c, (1, 2), camp=0)
         self.attaque(c, c.terrain[0][0], "decharge", 1)
-        self.assertEqual(c.murs[1, 2].pv, 30 - 21)
-        self.assertEqual(c.terrain[1][0].pv, 40)
+        self.assertEqual(c.murs[1, 2].pv, 30 - 20)
+        self.assertEqual(c.terrain[1][0].pv, 58)
 
     def test_brise_mur_double(self):
         c = self.combat({"mark": (1, 1)}, {"lily": (1, 3)})
         self.mur(c, (1, 2), pv=100)
         self.attaque(c, c.terrain[0][0], "charge-du-griffon", 1)
-        self.assertEqual(c.murs[1, 2].pv, 100 - 20 * 5 // 5 * 2)
+        self.assertEqual(c.murs[1, 2].pv, 100 - 16 * 2)
 
     def test_ezra_en_pierre_arrete_le_percant(self):
         c = self.combat({"maewa": (1, 1)}, {"ezra": (1, 2), "lily": (1, 3)})
         e, l = c.terrain[1]
         self.attaque(c, c.terrain[0][0], "decharge", 1)
-        self.assertLess(l.pv, 40)
-        l.pv, e.pv, c.terrain[0][0].nrj = 40, 90, 10
+        self.assertLess(l.pv, 58)
+        l.pv, e.pv, c.terrain[0][0].nrj = 58, 93, 10
         e.forme = self.v("forme-de-pierre")["posture"]
         self.attaque(c, c.terrain[0][0], "decharge", 1)
-        self.assertEqual(l.pv, 40)
-        self.assertEqual(e.pv, 90 - 6)          # 15 × 7/9 × 0,5 = 5,83
+        self.assertEqual(l.pv, 58)
+        self.assertEqual(e.pv, 93 - 6)          # 15 × 1,33 / 1,8 × 0,5 = 5,52
 
     def test_cloche_passe_au_dessus_et_pas_a_bout_portant(self):
         c = self.combat({"tess": (1, 1)}, {"jordan": (1, 2), "lily": (1, 4)})
@@ -60,19 +60,19 @@ class Trajectoires(Base):
         t = c.terrain[0][0]
         self.assertEqual(set(c.visees(t, t.pos, self.v("tir-en-cloche"))), {(1, 4)})
         self.attaque(c, t, "tir-en-cloche", (1, 4))
-        self.assertEqual(c.terrain[1][1].pv, 40 - 24)
+        self.assertEqual(c.terrain[1][1].pv, 58 - 26)
 
     def test_boule_de_feu_explose_allies_compris(self):
         c = self.combat({"sixtine": (1, 1), "kaio": (0, 3)}, {"jordan": (1, 3), "lily": (1, 4)})
         self.attaque(c, c.terrain[0][0], "boule-de-feu", 1)
-        self.assertEqual(c.terrain[0][1].pv, 50 - 10)
-        self.assertEqual(c.terrain[1][1].pv, 40 - 27)
+        self.assertEqual(c.terrain[0][1].pv, 65 - 10)
+        self.assertEqual(c.terrain[1][1].pv, 58 - 27)
         self.assertEqual(list(c.effets), [(1, 3)])
 
     def test_fil_de_retour_touche_deux_fois(self):
         c = self.combat({"lily": (1, 1)}, {"ezra": (1, 2), "mark": (1, 4)})
         self.attaque(c, c.terrain[0][0], "fil-de-retour", 1)
-        self.assertEqual([q.pv for q in c.terrain[1]], [90 - 14, 60 - 18])
+        self.assertEqual([q.pv for q in c.terrain[1]], [93 - 16, 72 - 20])
 
     def test_rafale_laterale_realigne(self):
         c = self.combat({"kaio": (1, 1)}, {"maewa": (0, 2), "lily": (0, 4)})
@@ -82,10 +82,10 @@ class Trajectoires(Base):
     def test_poison_degats_sur_la_cible_seule(self):
         c = self.combat({"tess": (1, 1)}, {"ezra": (1, 4), "lily": (0, 4)})
         self.attaque(c, c.terrain[0][0], "fleche-empoisonnee", (1, 4))
-        self.assertEqual(c.terrain[1][1].pv, 40)
+        self.assertEqual(c.terrain[1][1].pv, 58)
         self.assertEqual(len(c.effets), 5)
         c.finir(c.terrain[1][1])
-        self.assertEqual(c.terrain[1][1].pv, 37)
+        self.assertEqual(c.terrain[1][1].pv, 55)
 
     def test_charge_de_pierre_avance_et_pousse(self):
         c = self.combat({"ezra": (1, 1)}, {"mark": (1, 4)})

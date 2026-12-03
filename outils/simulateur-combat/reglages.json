@@ -1,13 +1,39 @@
 {
-  "_lecture": "Réglages du simulateur (pas du jeu) : taille des campagnes, poids des IA, seuils d'alerte du rapport.",
+  "_lecture": "Réglages du simulateur (pas du jeu) : taille des campagnes, poids et rôles des IA, placements, seuils d'alerte du rapport. Un poids absent vaut 0.",
   "max_tours": 200,
   "miroirs_multiplicateur": 4,
   "campagne": {
     "equipes_repetitions": 4,
+    "equipes_bis_repetitions": 2,
     "profils_combats": 300,
     "duels_repetitions": 60,
     "duels_profils_repetitions": 12,
-    "duels_spam_repetitions": 12
+    "duels_spam_repetitions": 12,
+    "tournoi_ia_combats": 400,
+    "tournoi_placements_combats": 400,
+    "initiative_miroir": 600,
+    "initiative_divers": 600
+  },
+  "ia_equipes_bis": "protectrice",
+  "profils_scriptes": ["spammeur", "ne-change-jamais", "change-trop", "varie", "prudent", "fonceur", "hasard"],
+  "ia_tournoi": ["glouton", "prudent", "fonceur", "protectrice", "protectrice-legere", "protectrice-cible", "protectrice-recul", "protectrice-mixte", "escorte", "abri", "cible", "recul"],
+  "ia_placements": ["glouton", "protectrice"],
+  "roles": {
+    "bloqueurs": ["ezra", "jordan", "kaio"],
+    "fragiles": ["tess", "sixtine", "lily"]
+  },
+  "placement_defaut": "resistant-devant",
+  "placements": {
+    "resistant-devant": {"critere": "resistance", "derriere": "fragile"},
+    "resistant-milieu": {"critere": "resistance", "derriere": "fragile", "ligne": "milieu"},
+    "resistant-bord": {"critere": "resistance", "derriere": "fragile", "ligne": "bord"},
+    "rapide-devant": {"critere": "vitesse", "derriere": "fragile"},
+    "frappeur-devant": {"critere": "attaque", "derriere": "fragile"},
+    "fragile-devant": {"critere": "fragilite"},
+    "hasard": {"critere": "hasard"},
+    "hors-regle-2-2": {"critere": "resistance", "formation": [{"colonne": 1, "nombre": 2}, {"colonne": 0, "nombre": 2}]},
+    "hors-regle-1-3": {"critere": "resistance", "derriere": "fragile", "formation": [{"colonne": 1, "nombre": 3}, {"colonne": 0, "nombre": 1}]},
+    "hors-regle-avance": {"critere": "resistance", "derriere": "fragile", "formation": [{"colonne": 2, "nombre": 1}, {"colonne": 1, "nombre": 3}]}
   },
   "poids": {
     "risque": 1.0, "danger": 0.12, "approche": 2.0, "prix_energie": 1.2,
@@ -22,7 +48,16 @@
     "varie": {},
     "prudent": {"danger": 0.5, "defense": 1.8, "seuil_sortie": 0.6},
     "fonceur": {"danger": 0, "risque": 0.3, "approche": 4, "sans_defense": true, "sans_remplacement": true},
-    "hasard": {}
+    "hasard": {},
+    "protectrice": {"abri": 0.4, "derriere": 4, "escorte": 6, "mur_fragile": 1.0},
+    "protectrice-legere": {"abri": 0.2, "derriere": 2, "escorte": 3, "mur_fragile": 0.5},
+    "protectrice-cible": {"abri": 0.4, "derriere": 4, "escorte": 6, "mur_fragile": 1.0, "cible_fragile": 0.5, "approche_cible": 0.7},
+    "protectrice-recul": {"abri": 0.4, "derriere": 4, "escorte": 6, "mur_fragile": 1.0, "recul": 2.0},
+    "protectrice-mixte": {"abri": 0.4, "derriere": 4, "escorte": 6, "mur_fragile": 1.0, "cible_fragile": 0.5, "approche_cible": 0.7, "recul": 2.0},
+    "escorte": {"escorte": 6, "mur_fragile": 1.0},
+    "abri": {"abri": 0.4, "derriere": 4},
+    "cible": {"cible_fragile": 0.5, "approche_cible": 0.7},
+    "recul": {"recul": 2.0}
   },
   "seuils": {
     "usage_rare": 0.04,

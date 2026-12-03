@@ -19,26 +19,28 @@ Chaque membre a 2 ou 3 points forts, ou un profil complet.
 
 Même total de points pour tout le monde : un membre qui n'a que 2 points forts les a plus marqués. À surveiller aux tests : si la Vitesse se révèle trop forte en jeu, Kaïo et Lily seront avantagés.
 
-## Règles de conversion ◆
+## Règles de conversion
 
-- Chaque stat est notée de 1 à 10, 30 points au total par membre.
-- PV en combat = stat PV × 10.
-- Réserve d'énergie = stat Énergie × 2.
-- Cases de déplacement = Vitesse ÷ 2, arrondi au-dessus. Si la Vitesse est trop forte, on change cette conversion plutôt que les stats.
-- Dégâts = dégâts de base de l'attaque × Attaque de l'attaquant ÷ Défense de la cible.
+Les PV et la formule de dégâts ont été validés le 3 décembre 2026, après la première simulation ; le reste reste ◆.
+
+- ◆ Chaque stat est notée de 1 à 10, 30 points au total par membre.
+- PV en combat = 30 + 7 × stat PV (validé). La base commune aide surtout les fragiles : Tess et Lily passent de 40 à 58 PV, Ezra de 90 à 93.
+- ◆ Réserve d'énergie = stat Énergie × 2.
+- ◆ Cases de déplacement = Vitesse ÷ 2, arrondi au-dessus (gardé tel quel après la première simulation). Si la Vitesse est trop forte, on change cette conversion plutôt que les stats.
+- Dégâts = base × 0,8 × (Attaque ÷ 5)^1,5 ÷ (Défense ÷ 5), « attaque accentuée » (validé) : seuls les gros frappeurs gardent leurs dégâts. Face à une Défense de 5, par rapport à l'ancienne formule (base × Attaque ÷ Défense) : Attaque 9 +7 %, Attaque 7 −5 %, Attaque 5 −20 %, Attaque 3 −38 %.
 
 ## Stats ◆
 
 | Membre | Attaque | Défense | PV | Vitesse (cases) | Énergie (réserve) |
 |---|---|---|---|---|---|
-| Maewa | 7 | 5 | 6 (60) | 7 (4) | 5 (10) |
-| Kaïo | 5 | 8 | 5 (50) | 9 (5) | 3 (6) |
-| Sixtine | 8 | 2 | 6 (60) | 5 (3) | 9 (18) |
-| Jordan | 3 | 9 | 7 (70) | 3 (2) | 8 (16) |
-| Tess | 9 | 3 | 4 (40) | 6 (3) | 8 (16) |
-| Lily | 9 | 3 | 4 (40) | 8 (4) | 6 (12) |
-| Ezra | 7 | 9 | 9 (90) | 3 (2) | 2 (4) |
-| Mark | 5 | 7 | 6 (60) | 5 (3) | 7 (14) |
+| Maewa | 7 | 5 | 6 (72) | 7 (4) | 5 (10) |
+| Kaïo | 5 | 8 | 5 (65) | 9 (5) | 3 (6) |
+| Sixtine | 8 | 2 | 6 (72) | 5 (3) | 9 (18) |
+| Jordan | 3 | 9 | 7 (79) | 3 (2) | 8 (16) |
+| Tess | 9 | 3 | 4 (58) | 6 (3) | 8 (16) |
+| Lily | 9 | 3 | 4 (58) | 8 (4) | 6 (12) |
+| Ezra | 7 | 9 | 9 (93) | 3 (2) | 2 (4) |
+| Mark | 5 | 7 | 6 (72) | 5 (3) | 7 (14) |
 
 Repères : Kaïo est le plus rapide, Lily juste derrière. Tess a un peu plus d'Attaque que Sixtine, Sixtine un peu plus d'Énergie et de PV que Tess. Ezra reste plus lent que Sixtine.
 
@@ -160,7 +162,7 @@ Notes :
 - Poison : 3 dégâts fixes à quiconque finit son tour sur la case, alliés compris. Valeur : 2,25 points par case et par tour (3 × 0,75, car on peut quitter la case).
 - Soin ◆ : compté comme des dégâts dans la grille. Flèche médicinale : 8 × 2 tours × 0,75 × 1,6 (portée) = 19,2, soit un coût de 1.
 - Les trois classiques couvrent toutes les distances : le Tir en cloche passe au-dessus des bloqueurs et des murs, le Tir tendu touche à bout portant et en ligne droite, le Coup d'arc la dégage quand on arrive à son contact.
-- Avec sa Défense de 3 et 40 PV, elle doit rester derrière un bloqueur ; le Rempart de glace de Jordan la protège sans la gêner, puisque ses tirs en cloche passent au-dessus.
+- Avec sa Défense de 3 et 58 PV, elle doit rester derrière un bloqueur ; le Rempart de glace de Jordan la protège sans la gêner, puisque ses tirs en cloche passent au-dessus.
 - Réserve de 16 : trois Flèches empoisonnées (12) plus quelques Flèches de ronces ou médicinales. Le soin est bon marché : elle peut soigner presque à chaque tour.
 - Combo : une Flèche de ronces cloue un ennemi sur place, Sixtine ou Maewa le frappent ; ou une case empoisonnée où Kaïo pousse un ennemi.
 
@@ -185,7 +187,7 @@ Notes :
 - Fil-éclair : inspiré de la gargouille géante de Clash Royale (aller, gros coup, retour). Il faut une case libre à côté de la cible. Valeur ◆ : 22 × 1,8 (toute la grille) + 4 pour le retour à l'abri = 43,6, soit un coût de 6.
 - Coup et repli : le recul compte comme un déplacement en plus, 2 points ◆. Avec Lame et Éventail, elle frappe au contact, se dégage ou touche une colonne à distance.
 - Fil de retour : comme toute attaque perçante, il s'arrête sur un mur (bloc de glace, Ezra en pierre).
-- Réserve de 12 : un Cercle (5) plus un Fil-éclair (6), ou quatre Fils de retour. Avec 40 PV et une Défense de 3, elle doit frapper puis repartir, ce que permettent Coup et repli et Fil-éclair.
+- Réserve de 12 : un Cercle (5) plus un Fil-éclair (6), ou quatre Fils de retour. Avec 58 PV et une Défense de 3, elle doit frapper puis repartir, ce que permettent Coup et repli et Fil-éclair.
 - Combo : le Harpon tire un ennemi hors de son mur de bloqueurs, dans le feu de Sixtine ou sur une case gelée.
 
 ## Ezra (attaques validées)
@@ -210,6 +212,7 @@ Notes :
 - Réserve de 4 : il doit choisir à chaque combat. Forme de pierre (2) + Séisme (1), ou un seul gros coup (Charge ou Poing de granit, 4). Pas les deux.
 - Les classiques ne se remplacent pas : le Coup de poing frappe une cible, l'Écrasement l'encerclement, la Bousculade compense sa lenteur.
 - Ezra protège avec son corps, Jordan avec sa magie : Ezra en pierre devant, Tess et Sixtine derrière.
+- Il peut rester en tête des dégâts de son équipe : il a 7 en Attaque et survit le plus longtemps (validé après la première simulation). Jordan, autour de 50 % de victoires avec peu de dégâts, sert de modèle si les défenseurs restent trop forts.
 
 ## Mark (attaques validées)
 

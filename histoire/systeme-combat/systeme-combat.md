@@ -11,6 +11,7 @@ Un seul moteur de combat au tour par tour, sur grille, pour tous les modes. Le 4
 - Grille de 3 lignes sur 8 colonnes.
 - Un banc de chaque côté, hors de la grille, face à chaque ligne.
 - 4 personnages sur le terrain par équipe. Le banc n'est pas limité : il contient tous les autres membres disponibles.
+- Placement de départ (validé) : tout au fond, 3 personnages sur la colonne du bord et 1 juste devant. Le joueur choisit qui va où, par exemple le plus résistant devant.
 
 ## 3. Les stats
 
@@ -26,7 +27,7 @@ Chaque personnage a cinq stats, affichées en radar (pentagone) :
 
 En combat, chaque personnage affiche une barre de PV et une barre d'énergie.
 
-Dégâts : l'attaque et la défense sont des coefficients appliqués aux dégâts de base de l'attaque (division plutôt que soustraction, pour ne jamais tomber à zéro dégât).
+Dégâts : l'attaque et la défense sont des coefficients appliqués aux dégâts de base de l'attaque (division plutôt que soustraction, pour ne jamais tomber à zéro dégât). Formule validée après la première simulation, « attaque accentuée » : dégâts = base × 0,8 × (Attaque ÷ 5)^1,5 ÷ (Défense ÷ 5). PV en combat = 30 + 7 × stat PV. Détails dans `profils-equipe.md`.
 
 Chaque personnage a son propre profil, même au sein d'un type de capacité. Exemple : Ezra a moins de portée et de vitesse que Sixtine, mais elle a moins de défense que lui.
 
@@ -103,6 +104,7 @@ Méthode C, le simulateur :
 - Joueurs simulés : une IA qui joue bien, une IA qui calcule quelques coups d'avance (pour repérer les abus qu'un joueur malin trouverait), et des profils scriptés : le spammeur (toujours la même attaque), celui qui ne change jamais de personnage, celui qui change trop, celui qui varie à chaque tour, le prudent, le fonceur, le joueur au hasard.
 - Combats : toutes les compositions d'équipe en 4 contre 4, contre les prédateurs (meute, charge, grosse bête), duels en 3 × 5.
 - Mesures : taux d'utilisation de chaque attaque, dégâts par point d'énergie, contribution aux victoires, victoires par personnage et par duo, durée des combats, liste des attaques à ajuster.
+- IA protectrices (demandées après la première simulation) : les bloqueurs se placent entre l'ennemi et les fragiles, et les fragiles restent derrière un allié, hors de portée au tour suivant. On garde aussi l'IA gloutonne pour comparer, et on teste plusieurs comportements.
 - Remplacements des IA : logiques. Un personnage à bout de forces ou mal placé est remplacé par un membre du banc au profil proche (validé).
 - Limite : les simulations repèrent les gros déséquilibres, elles ne remplacent pas les tests en jeu.
 
