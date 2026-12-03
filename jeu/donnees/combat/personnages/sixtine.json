@@ -1,0 +1,23 @@
+{
+  "id": "sixtine",
+  "nom": "Sixtine",
+  "provisoire": [
+    "stats"
+  ],
+  "stats": {
+    "attaque": 8,
+    "defense": 2,
+    "pv": 6,
+    "vitesse": 5,
+    "energie": 9
+  },
+  "attaques": [
+    {"id": "frappe", "nom": "Frappe", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": true, "valeur_methode_a": 14, "degats": 14, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "elan", "nom": "Élan", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 12, "degats": 10, "elan": 1, "zone": {"forme": "voisine"}, "corps_a_corps": true, "provisoire": ["valeur_methode_a"]},
+    {"id": "garde", "nom": "Garde", "categorie": "classique", "genre": "posture", "cout": 0, "depart": false, "valeur_methode_a": 12.5, "posture": {"reduction": 0.5}},
+    {"id": "boule-de-feu", "nom": "Boule de feu", "categorie": "magique", "genre": "frappe", "cout": 3, "depart": true, "valeur_methode_a": 27.6, "degats": 10, "explosion": "croix", "touche_allies": true, "effets": [{"type": "brulure", "ou": "centre", "duree": 2}], "zone": {"forme": "ligne", "portee": 3}, "trajectoire": "direct"},
+    {"id": "poings-ardents", "nom": "Poings ardents", "categorie": "magique", "genre": "frappe", "cout": 3, "depart": false, "valeur_methode_a": 31, "degats": 25, "effets": [{"type": "brulure", "ou": "cible", "duree": 2}], "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "fournaise", "nom": "Fournaise", "categorie": "magique", "genre": "frappe", "cout": 8, "depart": false, "valeur_methode_a": 52.6, "degats": 16, "touche_allies": true, "effets": [{"type": "brulure", "ou": "cible", "duree": 2}], "zone": {"forme": "ligne", "portee": null}, "trajectoire": "percant"},
+    {"id": "bouclier-de-flammes", "nom": "Bouclier de flammes", "categorie": "magique", "genre": "posture", "cout": 1, "depart": false, "valeur_methode_a": 15, "posture": {"reduction": 0.4, "renvoi": 0.5}, "rembourse_si_non_cible": true}
+  ]
+}

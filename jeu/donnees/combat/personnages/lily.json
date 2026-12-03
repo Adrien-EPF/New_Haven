@@ -1,0 +1,24 @@
+{
+  "id": "lily",
+  "nom": "Lily",
+  "provisoire": [
+    "stats"
+  ],
+  "stats": {
+    "attaque": 9,
+    "defense": 3,
+    "pv": 4,
+    "vitesse": 8,
+    "energie": 6
+  },
+  "laisse_un_fil": true,
+  "attaques": [
+    {"id": "lame", "nom": "Lame", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": true, "valeur_methode_a": 14, "degats": 14, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "coup-et-repli", "nom": "Coup et repli", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 12, "degats": 10, "repli": 1, "zone": {"forme": "voisine"}, "corps_a_corps": true, "provisoire": ["valeur_methode_a"]},
+    {"id": "eventail", "nom": "Éventail", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 12.6, "degats": 7, "zone": {"forme": "colonne", "distance": 2}},
+    {"id": "harpon", "nom": "Harpon", "categorie": "magique", "genre": "frappe", "cout": 1, "depart": false, "valeur_methode_a": 19, "degats": 10, "poussee": {"cases": 2, "sens": "attire"}, "zone": {"forme": "ligne", "portee": 4}, "trajectoire": "direct"},
+    {"id": "fil-de-retour", "nom": "Fil de retour", "categorie": "magique", "genre": "frappe", "cout": 3, "depart": true, "valeur_methode_a": 28.4, "degats": 7, "coups": 2, "zone": {"forme": "ligne", "portee": 3}, "trajectoire": "percant"},
+    {"id": "cercle-de-couteaux", "nom": "Cercle de couteaux", "categorie": "magique", "genre": "differee", "cout": 5, "depart": false, "valeur_methode_a": 38.4, "degats": 40, "zone": {"forme": "cloche", "portee_min": 1, "portee": 5}, "trajectoire": "cloche"},
+    {"id": "fil-eclair", "nom": "Fil-éclair", "categorie": "magique", "genre": "fil", "cout": 6, "depart": false, "valeur_methode_a": 43.6, "degats": 22, "corps_a_corps": true, "provisoire": ["nom", "valeur_methode_a"]}
+  ]
+}

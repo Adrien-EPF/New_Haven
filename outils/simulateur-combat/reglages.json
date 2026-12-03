@@ -1,0 +1,33 @@
+{
+  "_lecture": "Réglages du simulateur (pas du jeu) : taille des campagnes, poids des IA, seuils d'alerte du rapport.",
+  "max_tours": 200,
+  "miroirs_multiplicateur": 4,
+  "campagne": {
+    "equipes_repetitions": 4,
+    "profils_combats": 300,
+    "duels_repetitions": 60,
+    "duels_profils_repetitions": 12,
+    "duels_spam_repetitions": 12
+  },
+  "poids": {
+    "risque": 1.0, "danger": 0.12, "approche": 2.0, "prix_energie": 1.2,
+    "prime_ko": 25, "prime_fige": 15, "tir_ami": 1.1,
+    "part_visee": 0.45, "defense": 1.0, "lassitude": 0.75, "seuil_sortie": 0.3
+  },
+  "profils": {
+    "glouton": {},
+    "spammeur": {},
+    "ne-change-jamais": {"sans_remplacement": true},
+    "change-trop": {},
+    "varie": {},
+    "prudent": {"danger": 0.5, "defense": 1.8, "seuil_sortie": 0.6},
+    "fonceur": {"danger": 0, "risque": 0.3, "approche": 4, "sans_defense": true, "sans_remplacement": true},
+    "hasard": {}
+  },
+  "seuils": {
+    "usage_rare": 0.04,
+    "ecart_spam": 0.08,
+    "usage_dominant": 0.45,
+    "rendement_energie": 1.75
+  }
+}

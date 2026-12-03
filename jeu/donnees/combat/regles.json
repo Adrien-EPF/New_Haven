@@ -1,0 +1,14 @@
+{
+  "_lecture": "Règles chiffrées de histoire/systeme-combat. Les clés de 'provisoire' sont ◆ (fiches non validées, ou interprétation du simulateur : voir outils/simulateur-combat/README.md).",
+  "provisoire": ["pv_par_point", "energie_par_point", "deplacement_diviseur", "preparer_reduction", "mur_defense", "mur_brise_multiplicateur", "degats_minimum", "orientation_libre", "allies_bloquent_tirs_directs"],
+  "pv_par_point": 10,
+  "energie_par_point": 2,
+  "deplacement_diviseur": 2,
+  "cout_diagonale": 2,
+  "preparer_reduction": 0.075,
+  "mur_defense": 5,
+  "mur_brise_multiplicateur": 2,
+  "degats_minimum": 1,
+  "orientation_libre": true,
+  "allies_bloquent_tirs_directs": false
+}

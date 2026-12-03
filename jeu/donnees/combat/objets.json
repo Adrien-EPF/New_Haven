@@ -1,0 +1,6 @@
+{
+  "_lecture": "◆ Les fiches ne donnent que le nombre d'objets (3 par combat, validé, dans formats.json) ; effets et valeurs sont des propositions.",
+  "provisoire": true,
+  "potion-pv": {"nom": "Potion de soin", "pv": 20},
+  "potion-energie": {"nom": "Potion d'énergie", "energie": 5}
+}

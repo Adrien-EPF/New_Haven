@@ -1,0 +1,22 @@
+{
+  "id": "tess",
+  "nom": "Tess",
+  "provisoire": [
+    "stats"
+  ],
+  "stats": {
+    "attaque": 9,
+    "defense": 3,
+    "pv": 4,
+    "vitesse": 6,
+    "energie": 8
+  },
+  "attaques": [
+    {"id": "tir-en-cloche", "nom": "Tir en cloche", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": true, "valeur_methode_a": 12.8, "degats": 8, "zone": {"forme": "cloche", "portee_min": 2, "portee": 5}, "trajectoire": "cloche"},
+    {"id": "tir-tendu", "nom": "Tir tendu", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 13.5, "degats": 9, "zone": {"forme": "ligne", "portee": 4}, "trajectoire": "direct"},
+    {"id": "coup-d-arc", "nom": "Coup d'arc", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 12, "degats": 10, "poussee": {"cases": 1, "sens": "eloigne"}, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "fleche-de-ronces", "nom": "Flèche de ronces", "categorie": "magique", "genre": "frappe", "cout": 1, "depart": false, "valeur_methode_a": 20.8, "degats": 8, "effets": [{"type": "ronces", "ou": "cible", "duree": 2}], "zone": {"forme": "cloche", "portee_min": 2, "portee": 5}, "trajectoire": "cloche"},
+    {"id": "fleche-empoisonnee", "nom": "Flèche empoisonnée", "categorie": "magique", "genre": "frappe", "cout": 4, "depart": false, "valeur_methode_a": 32.1, "degats": 6, "effets": [{"type": "poison", "ou": "croix", "duree": 2}], "zone": {"forme": "cloche", "portee_min": 2, "portee": 5}, "trajectoire": "cloche"},
+    {"id": "fleche-medicinale", "nom": "Flèche médicinale", "categorie": "magique", "genre": "case", "cout": 1, "depart": true, "valeur_methode_a": 19.2, "effets": [{"type": "soin", "ou": "cible", "duree": 2}], "zone": {"forme": "cloche", "portee_min": 2, "portee": 5}, "trajectoire": "cloche"}
+  ]
+}

@@ -24,7 +24,10 @@ New_Haven/
 │  ├─ uniformes/, references/
 │  ├─ archives-docx/       .docx d'origine (contiennent des sprites intégrés)
 │  └─ prompts-retro-diffusion.md, croquis, aperçus
+├─ outils/              ✅ outils de développement
+│  └─ simulateur-combat/  ✅ Python ; resultats/ ❌ IGNORÉ (rapports générés)
 └─ jeu/                 ✅ projet Godot (code, scènes, scripts)
+   ├─ donnees/combat/   ✅ stats, attaques, effets en JSON (simulateur et Godot)
    └─ assets/           ❌ IGNORÉ : sprites utilisés par le jeu
 ```
 

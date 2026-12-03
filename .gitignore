@@ -16,6 +16,10 @@
 /jeu/build/
 *.tmp
 
+# Simulateur de combat : résultats générés
+/outils/simulateur-combat/resultats/
+__pycache__/
+
 # Fichiers temporaires Office (verrous ~$fichier.docx / .xlsx)
 ~$*
 

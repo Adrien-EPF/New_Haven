@@ -1,0 +1,23 @@
+{
+  "id": "ezra",
+  "nom": "Ezra",
+  "provisoire": [
+    "stats"
+  ],
+  "stats": {
+    "attaque": 7,
+    "defense": 9,
+    "pv": 9,
+    "vitesse": 3,
+    "energie": 2
+  },
+  "attaques": [
+    {"id": "coup-de-poing", "nom": "Coup de poing", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": true, "valeur_methode_a": 14, "degats": 14, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "ecrasement", "nom": "Écrasement", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 14, "degats": 8, "zone": {"forme": "croix"}, "corps_a_corps": true},
+    {"id": "bousculade", "nom": "Bousculade", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 12, "degats": 8, "elan": 1, "poussee": {"cases": 1, "sens": "eloigne"}, "zone": {"forme": "voisine"}, "corps_a_corps": true, "provisoire": ["valeur_methode_a"]},
+    {"id": "forme-de-pierre", "nom": "Forme de pierre", "categorie": "magique", "genre": "posture", "cout": 2, "depart": true, "valeur_methode_a": null, "posture": {"reduction": 0.5, "durable": true, "mur": true, "deplacement_max": 1}},
+    {"id": "seisme", "nom": "Séisme", "categorie": "magique", "genre": "frappe", "cout": 1, "depart": false, "valeur_methode_a": 20, "degats": 12, "zone": {"forme": "colonne", "distance": 1}, "brise_mur": true, "provisoire": ["valeur_methode_a"]},
+    {"id": "charge-de-pierre", "nom": "Charge de pierre", "categorie": "magique", "genre": "frappe", "cout": 4, "depart": false, "valeur_methode_a": 33, "degats": 20, "zone": {"forme": "charge", "portee": 3}, "poussee": {"cases": 2, "sens": "eloigne"}, "brise_mur": true, "corps_a_corps": true, "provisoire": ["valeur_methode_a"]},
+    {"id": "poing-de-granit", "nom": "Poing de granit", "categorie": "magique", "genre": "frappe", "cout": 4, "depart": false, "valeur_methode_a": 32, "degats": 30, "brise_mur": true, "zone": {"forme": "voisine"}, "corps_a_corps": true, "provisoire": ["valeur_methode_a"]}
+  ]
+}

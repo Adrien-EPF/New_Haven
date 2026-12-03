@@ -1,0 +1,24 @@
+{
+  "id": "kaio",
+  "nom": "Kaïo",
+  "provisoire": [
+    "stats"
+  ],
+  "stats": {
+    "attaque": 5,
+    "defense": 8,
+    "pv": 5,
+    "vitesse": 9,
+    "energie": 3
+  },
+  "attaques": [
+    {"id": "rastelha", "nom": "Rastelha", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": true, "valeur_methode_a": 14, "degats": 12, "poussee": {"cases": 1, "sens": "eloigne"}, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "martelim", "nom": "Martelim", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 14, "degats": 14, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "volteira", "nom": "Volteira", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 12.5, "degats": 10, "zone": {"forme": "avant-arriere"}, "corps_a_corps": true},
+    {"id": "meia-lumba", "nom": "Meia-lumba", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 13.5, "degats": 9, "zone": {"forme": "avant-cotes"}, "corps_a_corps": true},
+    {"id": "rafale", "nom": "Rafale", "categorie": "magique", "genre": "frappe", "cout": 2, "depart": true, "valeur_methode_a": null, "visees": [{"id": "rafale-droite", "nom": "Rafale, visée droite", "valeur_methode_a": 22.9, "degats": 14, "poussee": {"cases": 2, "sens": "eloigne"}, "zone": {"forme": "ligne", "portee": 3}, "trajectoire": "direct"}, {"id": "rafale-laterale", "nom": "Rafale, visée latérale", "valeur_methode_a": 22.2, "degats": 8, "poussee": {"cases": 1, "sens": "lateral"}, "zone": {"forme": "ligne-voisine", "portee": 3}, "trajectoire": "percant"}]},
+    {"id": "voile-de-vent", "nom": "Voile de vent", "categorie": "magique", "genre": "posture", "cout": 2, "depart": false, "valeur_methode_a": 25, "posture": {"esquive": true}, "rembourse_si_non_cible": true},
+    {"id": "vent-porteur", "nom": "Vent porteur", "categorie": "magique", "genre": "deplacement", "cout": 1, "depart": false, "valeur_methode_a": 6, "deplacement": {"cases": 3, "mode": "ligne"}},
+    {"id": "ouragan", "nom": "Ouragan", "categorie": "magique", "genre": "frappe", "cout": 4, "depart": false, "valeur_methode_a": 31.9, "degats": 12, "poussee": {"cases": 1, "sens": "eloigne"}, "touche_allies": true, "zone": {"forme": "ligne", "portee": null}, "trajectoire": "percant"}
+  ]
+}

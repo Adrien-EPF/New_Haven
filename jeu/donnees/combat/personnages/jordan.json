@@ -1,0 +1,23 @@
+{
+  "id": "jordan",
+  "nom": "Jordan",
+  "provisoire": [
+    "stats"
+  ],
+  "stats": {
+    "attaque": 3,
+    "defense": 9,
+    "pv": 7,
+    "vitesse": 3,
+    "energie": 8
+  },
+  "attaques": [
+    {"id": "charge-d-epaule", "nom": "Charge d'épaule", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": true, "valeur_methode_a": 12, "degats": 10, "poussee": {"cases": 1, "sens": "eloigne"}, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "plaquage", "nom": "Plaquage", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 14, "degats": 12, "elan": 1, "zone": {"forme": "voisine"}, "corps_a_corps": true, "provisoire": ["valeur_methode_a"]},
+    {"id": "couverture", "nom": "Couverture", "categorie": "classique", "genre": "couverture", "cout": 0, "depart": false, "valeur_methode_a": 12.5, "provisoire": ["valeur_methode_a"]},
+    {"id": "poing-de-glace", "nom": "Poing de glace", "categorie": "magique", "genre": "frappe", "cout": 5, "depart": false, "valeur_methode_a": 37, "degats": 18, "fige": true, "effets": [{"type": "gel", "ou": "cible", "duree": 2}], "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "blizzard", "nom": "Blizzard", "categorie": "magique", "genre": "frappe", "cout": 9, "depart": false, "valeur_methode_a": 61.2, "degats": 8, "fige": true, "zone": {"forme": "ligne", "portee": 3}, "trajectoire": "percant"},
+    {"id": "mur-de-glace", "nom": "Mur de glace", "categorie": "magique", "genre": "murs", "cout": 1, "depart": true, "valeur_methode_a": 12, "zone": {"forme": "case", "portee": 3}, "mur": {"nom": "Bloc de glace", "pv": 30, "duree": 2}, "provisoire": ["mur.pv"]},
+    {"id": "rempart-de-glace", "nom": "Rempart de glace", "categorie": "magique", "genre": "murs", "cout": 4, "depart": false, "valeur_methode_a": 36, "zone": {"forme": "colonne", "portee": 3}, "mur": {"nom": "Bloc de glace", "pv": 30, "duree": 2}, "provisoire": ["mur.pv", "zone.portee"]}
+  ]
+}

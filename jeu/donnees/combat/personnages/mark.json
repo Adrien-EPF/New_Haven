@@ -1,0 +1,22 @@
+{
+  "id": "mark",
+  "nom": "Mark",
+  "provisoire": [
+    "stats"
+  ],
+  "stats": {
+    "attaque": 5,
+    "defense": 7,
+    "pv": 6,
+    "vitesse": 5,
+    "energie": 7
+  },
+  "attaques": [
+    {"id": "tir-de-fusil", "nom": "Tir de fusil", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": true, "valeur_methode_a": 12.6, "degats": 7, "zone": {"forme": "ligne", "portee": null}, "trajectoire": "direct"},
+    {"id": "baionnette", "nom": "Baïonnette", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 14, "degats": 14, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "tir-de-couverture", "nom": "Tir de couverture", "categorie": "classique", "genre": "attente", "cout": 0, "depart": false, "valeur_methode_a": 9, "degats": 10, "trajectoire": "direct", "provisoire": ["valeur_methode_a"]},
+    {"id": "charge-du-griffon", "nom": "Charge du griffon", "categorie": "magique", "genre": "frappe", "cout": 8, "depart": true, "valeur_methode_a": 56, "degats": 20, "brise_mur": true, "zone": {"forme": "ligne", "portee": null}, "trajectoire": "percant"},
+    {"id": "envol", "nom": "Envol", "categorie": "magique", "genre": "deplacement", "cout": 1, "depart": false, "valeur_methode_a": 8, "deplacement": {"cases": 4, "mode": "vol"}, "provisoire": ["valeur_methode_a"]},
+    {"id": "ailes-protectrices", "nom": "Ailes protectrices", "categorie": "magique", "genre": "murs", "cout": 1, "depart": false, "valeur_methode_a": 6, "zone": {"forme": "case", "portee": 3}, "mur": {"nom": "Griffon", "pv": 30, "duree": "prochain-tour"}, "provisoire": ["valeur_methode_a", "zone.portee"]}
+  ]
+}
