@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from statistics import median
 
-from .ia import OFFENSIFS
+from .ia import OFFENSIFS, nom_ia
 
 
 def points(r, camp):
@@ -142,10 +142,10 @@ def tableau_duels(d, combats):
     return sorted(res, key=lambda x: -x["victoires"])
 
 
-def tableau_profils(combats):
+def tableau_profils(combats, ref="glouton"):
     t, tours, bloques = defaultdict(Taux), defaultdict(list), Counter()
     for r in combats:
-        camp = 0 if r["profils"][0] != "glouton" else 1
+        camp = 0 if r["profils"][0] != ref else 1
         p = r["profils"][camp]
         t[p].ajouter(points(r, camp))
         tours[p].append(r["tours"])
@@ -156,7 +156,7 @@ def tableau_profils(combats):
 
 
 def tableau_spam(d, spam, duels):
-    """Spammer une attaque, comparé à l'IA gloutonne du même personnage (mêmes adversaires)."""
+    """Spammer une attaque, comparé à l'IA de référence du même personnage (mêmes adversaires)."""
     ref, t = _duels(duels), defaultdict(Taux)
     for r in spam:
         v, = r["spam"][0].values()
@@ -250,7 +250,7 @@ def initiative(combats):
              "tours_medians": median(tours[k]), "bloques": bloques[k]} for k in tours]
 
 
-def a_ajuster(d, attaques, spam, seuils):
+def a_ajuster(d, attaques, spam, seuils, ref="glouton"):
     """Attaques à surveiller, d'après les seuils de reglages.json."""
     res = []
     rend = [a["degats_energie"] for a in attaques
@@ -273,7 +273,7 @@ def a_ajuster(d, attaques, spam, seuils):
         s = par_spam.get(a["id"])
         if s and s["ecart"] > max(seuils["ecart_spam"], s["marge"]):
             raisons.append(("abus possible", f"la spammer en duel fait {s['ecart']:+.0%} de "
-                            "victoires par rapport à l'IA gloutonne"))
+                            f"victoires par rapport à l'IA {nom_ia(ref)}"))
         for type_, texte in raisons:
             res.append({"personnage": a["personnage"], "attaque": a["attaque"],
                         "alerte": type_, "detail": texte})

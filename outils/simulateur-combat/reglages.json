@@ -16,8 +16,8 @@
   },
   "ia_equipes_bis": "protectrice",
   "profils_scriptes": ["spammeur", "ne-change-jamais", "change-trop", "varie", "prudent", "fonceur", "hasard"],
-  "ia_tournoi": ["glouton", "prudent", "fonceur", "protectrice", "protectrice-legere", "protectrice-cible", "protectrice-recul", "protectrice-mixte", "escorte", "abri", "cible", "recul"],
-  "ia_placements": ["glouton", "protectrice"],
+  "ia_tournoi": ["glouton", "prudent", "fonceur", "protectrice", "protectrice-legere", "protectrice-cible", "protectrice-recul", "protectrice-mixte", "escorte", "abri", "cible", "recul", "tacticienne"],
+  "ia_placements": ["glouton", "protectrice", "tacticienne"],
   "roles": {
     "bloqueurs": ["ezra", "jordan", "kaio"],
     "fragiles": ["tess", "sixtine", "lily"]
@@ -57,7 +57,8 @@
     "escorte": {"escorte": 6, "mur_fragile": 1.0},
     "abri": {"abri": 0.4, "derriere": 4},
     "cible": {"cible_fragile": 0.5, "approche_cible": 0.7},
-    "recul": {"recul": 2.0}
+    "recul": {"recul": 2.0},
+    "tacticienne": {"tactique": true, "mur_fragile": 1.0, "duree_forme": 3, "lassitude_defense": false}
   },
   "seuils": {
     "usage_rare": 0.04,

@@ -46,12 +46,17 @@ def main():
     a.add_argument("--comparer", action="store_true",
                    help="refait seulement resultats/comparaison.csv")
     a.add_argument("--processus", type=int)
+    a.add_argument("--ia-reference", default="glouton",
+                   help="IA des séries de base (equipes, profils, duels) et des comparaisons")
     o = a.parse_args()
     if o.comparer:
         print(f"Comparaison : {comparaison.ecrire(RESULTATS)}")
         return
     with open(ICI / "reglages.json", encoding="utf8") as f:
         reglages = json.load(f)
+    if o.ia_reference not in reglages["profils"]:
+        sys.exit(f"IA inconnue : {o.ia_reference} (voir reglages.json, profils)")
+    reglages["ia_reference"] = ref = o.ia_reference
     d = Donnees(o.donnees, o.debut)
     sortie = dossier_sortie(o)
     sortie.mkdir(parents=True, exist_ok=True)
@@ -73,8 +78,8 @@ def main():
         "attaques_duels": analyse.tableau_attaques(d, s["duels"]),
         "duels": analyse.tableau_duels(d, s["duels"]),
         "matrice": analyse.matrice_duels(s["duels"]),
-        "profils": analyse.tableau_profils(s["profils"]),
-        "profils_duels": analyse.tableau_profils(s["duels-profils"]),
+        "profils": analyse.tableau_profils(s["profils"], ref),
+        "profils_duels": analyse.tableau_profils(s["duels-profils"], ref),
         "spam": analyse.tableau_spam(d, s["duels-spam"], s["duels"]),
     }
     t["personnages_bis"] = analyse.tableau_personnages(d, s["equipes-bis"])
@@ -82,7 +87,7 @@ def main():
     t["tournoi_ia_paires"], t["tournoi_ia"] = analyse.tournoi_ia(s["tournoi-ia"])
     t["tournoi_placements_paires"], t["tournoi_placements"] = analyse.tournoi_placements(
         s["tournoi-placements"])
-    t["a_ajuster"] = analyse.a_ajuster(d, t["attaques"], t["spam"], reglages["seuils"])
+    t["a_ajuster"] = analyse.a_ajuster(d, t["attaques"], t["spam"], reglages["seuils"], ref)
     for nom, lignes in t.items():
         if isinstance(lignes, dict):
             lignes = [{"personnage": a, "adversaire": b, "victoires": x}
@@ -96,7 +101,8 @@ def main():
          "tours": r["tours"], "bloque": r["bloque"]} for r in res])
     rapport.ecrire_html(sortie / "rapport.html", d, t,
                         f"Graine {o.graine} · {len(res)} combats · attaques "
-                        f"{'de début de jeu' if o.debut else 'toutes débloquées'}.")
+                        f"{'de début de jeu' if o.debut else 'toutes débloquées'} · IA de référence : "
+                        f"{rapport.nom_ia(ref)}.", ref)
     # quelques journaux lisibles : 3 combats de chaque format, plus les premiers bloqués
     bloques = {r["graine"] for r in res if r["bloque"]}
     choisis = [z for z in liste if z["graine"] in bloques][:5]
@@ -114,7 +120,9 @@ def main():
     copie = sortie / "donnees"
     shutil.rmtree(copie, ignore_errors=True)
     shutil.copytree(o.donnees, copie)
-    shutil.copy(ICI / "reglages.json", sortie / "reglages.json")
+    # réglages utilisés, IA de référence comprise
+    (sortie / "reglages.json").write_text(json.dumps(reglages, ensure_ascii=False, indent=2),
+                                          encoding="utf8")
     print(f"Rapport : {sortie / 'rapport.html'}")
     if not o.sortie:
         print(f"Comparaison : {comparaison.ecrire(RESULTATS)}")

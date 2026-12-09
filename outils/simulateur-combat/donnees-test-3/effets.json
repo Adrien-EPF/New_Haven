@@ -1,0 +1,8 @@
+{
+  "_lecture": "Effets de case : un seul par case, le dernier posé remplace le précédent. Valeurs validées.",
+  "brulure": {"nom": "Case brûlée", "degats_entree": 4, "degats_fin_tour": 4},
+  "gel": {"nom": "Case gelée", "cout_entree": 2, "glisse": 1},
+  "ronces": {"nom": "Ronces", "retient": true, "interdit_entree": true},
+  "poison": {"nom": "Poison", "degats_fin_tour": 3},
+  "soin": {"nom": "Plantes médicinales", "soin_fin_tour": 8}
+}

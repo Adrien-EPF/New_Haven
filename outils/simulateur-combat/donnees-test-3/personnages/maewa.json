@@ -1,0 +1,23 @@
+{
+  "id": "maewa",
+  "nom": "Maewa",
+  "provisoire": [
+    "stats"
+  ],
+  "stats": {
+    "attaque": 7,
+    "defense": 5,
+    "pv": 6,
+    "vitesse": 7,
+    "energie": 5
+  },
+  "attaques": [
+    {"id": "coup-de-lance", "nom": "Coup de lance", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": true, "valeur_methode_a": 13.2, "degats": 11, "zone": {"forme": "ligne", "portee": 2}, "trajectoire": "direct"},
+    {"id": "fauchage", "nom": "Fauchage", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 13.5, "degats": 9, "zone": {"forme": "colonne", "distance": 1}, "corps_a_corps": true},
+    {"id": "toupie", "nom": "Toupie", "categorie": "classique", "genre": "frappe", "cout": 0, "depart": false, "valeur_methode_a": 14, "degats": 8, "zone": {"forme": "croix"}, "corps_a_corps": true},
+    {"id": "parade", "nom": "Parade", "categorie": "classique", "genre": "posture", "cout": 0, "depart": false, "valeur_methode_a": 12.5, "posture": {"reduction": 0.5}},
+    {"id": "decharge", "nom": "Décharge", "categorie": "magique", "genre": "frappe", "cout": 3, "depart": true, "valeur_methode_a": 30.4, "degats": 15, "zone": {"forme": "ligne", "portee": 3}, "trajectoire": "percant"},
+    {"id": "surcharge", "nom": "Surcharge", "categorie": "magique", "genre": "frappe", "cout": 7, "depart": false, "valeur_methode_a": 50, "degats": 50, "zone": {"forme": "voisine"}, "corps_a_corps": true},
+    {"id": "parade-chargee", "nom": "Parade chargée", "categorie": "magique", "genre": "posture", "cout": 3, "depart": false, "valeur_methode_a": 22.5, "posture": {"reduction": 0.5, "renvoi": 1.0}, "rembourse_si_non_cible": true}
+  ]
+}

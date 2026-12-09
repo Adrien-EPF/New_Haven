@@ -2,6 +2,8 @@
 import csv
 import html
 
+from .ia import nom_ia
+
 CSS = """
 :root{--fond:#fcfcfb;--encre:#0b0b0b;--encre2:#52514e;--trait:#e1e0d9;
 --haut:#2a78d6;--bas:#e34948;--neutre:#f0efec}
@@ -114,7 +116,8 @@ def _matrice_ia(paires, noms):
             f'{"".join(lignes)}</table></div>')
 
 
-def ecrire_html(chemin, d, t, infos):
+def ecrire_html(chemin, d, t, infos, ref="glouton"):
+    ia = f"IA {nom_ia(ref)}"
     vict = [p("Victoires", "victoires"), ("", lambda l: barre50(l["victoires"]), ""),
             p("± 95 %", "marge"), n("Combats", "combats", 0)]
     s = []
@@ -162,7 +165,7 @@ def ecrire_html(chemin, d, t, infos):
                 _matrice_ia(t["tournoi_ia_paires"], [x["ia"] for x in t["tournoi_ia"]]))
     section("Attaques à ajuster",
             "Alertes automatiques (seuils dans reglages.json). Ce sont des pistes : une attaque "
-            "« rare » peut seulement être mal comprise par l'IA gloutonne, surtout les attaques de "
+            f"« rare » peut seulement être mal comprise par l'{ia}, surtout les attaques de "
             "soutien et les combos à deux.",
             table([txt("Personnage", "personnage"), txt("Attaque", "attaque"),
                    txt("Alerte", "alerte"), txt("Détail", "detail")], t["a_ajuster"]))
@@ -193,7 +196,7 @@ def ecrire_html(chemin, d, t, infos):
                        n("Dégâts / énergie", "degats_energie"), n("KO / usage", "ko_usage", 2),
                        n("Alliés / usage", "allies_usage"), p("Écart victoires", "ecart", True),
                        txt("Divers", "divers")], t[cle]))
-    section("Duels 3 × 5", "IA gloutonne des deux côtés, avec objets.",
+    section("Duels 3 × 5", f"{ia} des deux côtés, avec objets.",
             table([txt("Personnage", "personnage"), p("Victoires", "victoires"),
                    ("", lambda l: barre50(l["victoires"]), ""), n("Combats", "combats", 0),
                    n("Tours (médiane)", "tours_medians")], t["duels"]))
@@ -201,14 +204,15 @@ def ecrire_html(chemin, d, t, infos):
             "rouge : défavori.", _matrice(d, t["matrice"]))
     cols = [txt("Profil", "profil")] + vict + [n("Tours (médiane)", "tours_medians"),
                                                n("Bloqués", "bloques", 0)]
-    section("Profils contre l'IA gloutonne, 4 contre 4", "Équipes tirées au hasard.",
+    section(f"Profils contre l'{ia}, 4 contre 4", "Équipes tirées au hasard.",
             table(cols, t["profils"]))
-    section("Profils contre l'IA gloutonne, duels", "Toutes les paires de personnages. Sans banc, "
-            "« ne-change-jamais » et « change-trop » équivalent à la gloutonne.",
+    section(f"Profils contre l'{ia}, duels", "Toutes les paires de personnages. Sans banc, "
+            "« ne-change-jamais » et « change-trop » équivalent à la gloutonne. Les profils "
+            "scriptés partent tous de la gloutonne.",
             table(cols, t["profils_duels"]))
-    section("Spammer une seule attaque (duels)", "Écart avec l'IA gloutonne jouant le même personnage "
+    section("Spammer une seule attaque (duels)", f"Écart avec l'{ia} jouant le même personnage "
             "contre les mêmes adversaires. Faute d'énergie, le spammeur se rabat sur ses classiques. "
-            "Un écart positif signale une attaque trop forte, ou une gloutonne qui joue mal.",
+            f"Un écart positif signale une attaque trop forte, ou une {nom_ia(ref)} qui joue mal.",
             table([txt("Personnage", "personnage"), txt("Attaque", "attaque"),
                    p("Écart", "ecart", True), p("Victoires", "victoires"), p("± 95 %", "marge"),
                    p("Référence", "reference"), n("Combats", "combats", 0)], t["spam"]))

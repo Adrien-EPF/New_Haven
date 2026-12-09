@@ -176,6 +176,29 @@ class Fige(Base):
         c.jouer_camp(1, self._Passe())
         self.assertTrue(m.prepare)
 
+    def test_fige_plusieurs_tours(self):
+        """"fige": 2 (Blizzard du test 3) : deux tours perdus, puis l'ennemi rejoue."""
+        c = self.combat({"jordan": (1, 1)}, {"mark": (1, 2)})
+        m = c.terrain[1][0]
+        v = dict(self.v("blizzard"), fige=2)
+        c.debuter(c.terrain[0][0])
+        c.agir(c.terrain[0][0], (), ("attaque", v, 1))
+        c.finir(c.terrain[0][0])
+        self.assertEqual(m.fige, 2)
+        for reste in (1, 0):
+            c.jouer_camp(1, self._Passe())
+            self.assertEqual(m.fige, reste)
+            self.assertFalse(m.prepare, "tour perdu")
+        c.jouer_camp(1, self._Passe())
+        self.assertTrue(m.prepare)
+
+    def test_fige_ne_raccourcit_pas(self):
+        c = self.combat({"jordan": (1, 1)}, {"mark": (1, 2)})
+        m = c.terrain[1][0]
+        m.fige = 2
+        self.attaque(c, c.terrain[0][0], "poing-de-glace", (0, 1))
+        self.assertEqual(m.fige, 2)
+
     def test_fige_subit_la_fin_de_tour(self):
         c = self.combat({"jordan": (1, 1)}, {"mark": (1, 2)})
         m = c.terrain[1][0]

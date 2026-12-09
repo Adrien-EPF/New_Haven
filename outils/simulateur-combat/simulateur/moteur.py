@@ -37,7 +37,8 @@ class Perso:
         self.depl = -(-s["vitesse"] // regles["deplacement_diviseur"])
         self.variantes = fiche["variantes"]
         self.pos = None
-        self.fige = self.prepare = self.couvre = self.a_joue = False
+        self.fige = 0            # nombre de tours encore perdus
+        self.prepare = self.couvre = self.a_joue = False
         self.posture = None      # défense jusqu'au prochain tour
         self.posture_v = None
         self.vise = False        # visé depuis la prise de posture
@@ -47,6 +48,8 @@ class Perso:
         self.fils = set()        # ennemis liés (Fil-éclair)
         self.derniere = None     # dernière action (pour les profils)
         self.passif = 0          # tours de suite sans attaque offensive (pour l'IA)
+        self.calme = 0           # tours de suite sans menace en posture (IA tacticienne)
+        self.calme_tour = None
 
     @property
     def vivant(self):
@@ -417,7 +420,8 @@ class Combat:
         if v.get("fige") and cible.vivant:
             if not cible.fige:
                 self.noter(p.camp, v["id"], "figes")
-            cible.fige = True
+            # "fige": true vaut 1 tour, "fige": n vaut n tours
+            cible.fige = max(int(cible.fige), int(v["fige"]))
         return cible
 
     def blesser(self, cible, n, camp, source):
@@ -441,7 +445,8 @@ class Combat:
         if e:
             e.retenus.discard(p)
         p.posture = p.posture_v = p.forme = p.attente = p.differee = None
-        p.fige = p.couvre = p.prepare = False
+        p.fige = 0
+        p.couvre = p.prepare = False
         self.log(f"  {p} est KO")
 
     # ------------------------------------------------------------ effets, poussées
@@ -734,7 +739,7 @@ class Combat:
             if p:
                 # le tour est perdu, mais il commence et finit (défenses, effets de case)
                 self.debuter(p)
-                p.fige = False
+                p.fige -= 1
                 if not self.fini:
                     self.finir(p)
                 continue

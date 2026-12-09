@@ -56,6 +56,7 @@ def taches(d, reglages, graine, echelle=1.0):
     """Liste de tous les combats de la campagne."""
     k = {n: max(1, round(v * echelle)) for n, v in reglages["campagne"].items()}
     multiplicateur = reglages["miroirs_multiplicateur"]
+    ref = reglages.get("ia_reference", "glouton")   # IA de référence des séries de base
     tous = list(d.personnages)
     alea = random.Random(graine)
     liste = []
@@ -78,27 +79,27 @@ def taches(d, reglages, graine, echelle=1.0):
     n = d.formats["4-contre-4"]["combattants"]
     for a, b in combinations_with_replacement(list(combinations(tous, n)), 2):
         for i in range(k["equipes_repetitions"] * (multiplicateur if a == b else 1)):
-            ajouter("equipes", "4-contre-4", (a, b) if i % 2 else (b, a), ("glouton", "glouton"))
+            ajouter("equipes", "4-contre-4", (a, b) if i % 2 else (b, a), (ref, ref))
     autres = reglages["profils_scriptes"]
     for p in autres:
         for i in range(k["profils_combats"]):
             e = [alea.sample(tous, n) for _ in (0, 1)]
-            ajouter("profils", "4-contre-4", e, (p, "glouton") if i % 2 else ("glouton", p))
+            ajouter("profils", "4-contre-4", e, (p, ref) if i % 2 else (ref, p))
     # duels
     for a, b in combinations_with_replacement(tous, 2):
         for i in range(k["duels_repetitions"]):
-            ajouter("duels", "duel", ([a], [b]) if i % 2 else ([b], [a]), ("glouton", "glouton"))
+            ajouter("duels", "duel", ([a], [b]) if i % 2 else ([b], [a]), (ref, ref))
     for p in autres:
         for a in tous:
             for b in tous:
                 for _ in range(k["duels_profils_repetitions"]):
-                    ajouter("duels-profils", "duel", ([a], [b]), (p, "glouton"))
+                    ajouter("duels-profils", "duel", ([a], [b]), (p, ref))
     for v in d.variantes.values():
         if v["genre"] in OFFENSIFS:
             a = v["personnage"]
             for b in tous:
                 for _ in range(k["duels_spam_repetitions"]):
-                    ajouter("duels-spam", "duel", ([a], [b]), ("spammeur", "glouton"),
+                    ajouter("duels-spam", "duel", ([a], [b]), ("spammeur", ref),
                             ({a: v["id"]}, {}))
 
     # 4 contre 4 : mêmes équipes qu'en série « equipes », avec une autre IA des deux côtés

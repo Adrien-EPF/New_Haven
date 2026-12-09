@@ -14,6 +14,7 @@ python simuler.py --campagne campagne-3  nom du dossier (défaut : le numéro su
 python simuler.py --comparer             refait seulement resultats/comparaison.csv
 python simuler.py --debut                attaques de départ seulement
 python simuler.py --donnees DOSSIER --sortie DOSSIER   tester une copie modifiée des données
+python simuler.py --ia-reference tacticienne           autre IA pour les séries de base (défaut : glouton)
 python -m unittest discover -s tests -t . -p "test*.py"   tests des règles
 ```
 
@@ -62,6 +63,17 @@ Toutes partent de la gloutonne, avec des poids en plus (`reglages.json`, `profil
 « Hors de portée » est calculé exactement (déplacements, trajectoires, murs et alliés qui arrêtent les tirs), pour un ennemi qui agirait seul : une poussée adverse suivie d'un tir n'est pas prévue.
 
 Les poids sont des choix de départ. Un réglage rapide (14 variantes, 400 combats chacune contre la gloutonne, graine à part) n'a montré aucune différence au-delà du bruit (± 5 points), donc rien n'a été retenu « au meilleur score ».
+
+### IA tacticienne (test 4)
+
+La gloutonne avec des défenses notées sur ce qu'elles arrêtent vraiment (`"tactique": true` dans `reglages.json`) :
+
+- **Murs et Ailes protectrices** : dégâts des tirs en ligne (directs ou perçants) que le mur empêcherait au prochain tour adverse, calculés exactement (déplacements, trajectoires), meilleure menace par allié, plafonnés aux PV du mur, × 1,5 pour un mur de 2 tours ; petit bonus si le mur allonge le chemin d'un ennemi au contact vers un fragile.
+- **Forme de pierre** : sa réduction et le mur qu'Ezra fait contre les tirs perçants, × `duree_forme` ; il n'en sort qu'après 2 tours sans menace sur lui ni sur un allié derrière lui.
+- **Couverture** : menace maximale sur le voisin le plus menacé, moins les dégâts que Jordan prendrait.
+- Pas de lassitude sur la défense quand un fragile est menacé (`lassitude_defense`).
+
+`--ia-reference` remplace la gloutonne dans les séries `equipes`, `profils`, `duels`, `duels-profils` et `duels-spam` (les profils scriptés partent toujours de la gloutonne), et l'IA choisie est écrite dans le `reglages.json` de la campagne. Elle défend nettement plus, mais perd environ 60 % de ses combats contre la gloutonne (essai de 400 combats, données du test 3) : défendre coûte un tour qu'une IA sans anticipation ne regagne pas.
 
 ### Placements comparés
 
