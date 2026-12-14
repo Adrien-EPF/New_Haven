@@ -40,3 +40,20 @@ static func utiliser(id_objet: String, indice_cible: int) -> ActionCombat:
 	a.objet = id_objet
 	a.cible = indice_cible
 	return a
+
+
+## Côté vers lequel se tourne celui qui agit depuis `pos` : 1 à droite, -1 à gauche, 0 sans changement.
+func sens(pos: Vector2i) -> int:
+	if type != Type.ATTAQUE or visee == null:
+		return 0
+	match variante.genre:
+		"murs":
+			var colonne: int = visee.x if visee is Vector2i else visee
+			return signi(colonne - pos.x)
+		"deplacement":
+			return signi(visee[1][-1].x - pos.x)
+	if variante.elan > 0:
+		return signi(visee[1].x)
+	if visee is Vector2i:
+		return signi(visee.x)
+	return visee[0] if visee is Array else visee

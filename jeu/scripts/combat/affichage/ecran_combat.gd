@@ -3,7 +3,7 @@ extends Node2D
 ## Fait jouer un combat : le joueur tient le camp 0, l'IA le camp 1.
 ## Les règles sont dans MoteurCombat ; ici, on choisit, on prévoit sur une copie, puis on montre.
 
-enum Phase { PLACEMENT, PERSO, ACTION, VISEE, ANIMATION, FIN }
+enum Phase { PLACEMENT, PERSO, DEPLACEMENT, ACTION, VISEE, ANIMATION, FIN }
 
 const SCENE_COUR := "res://scenes/cour/cour.tscn"
 const SCENE_PERSO := preload("res://scenes/combat/vue_perso.tscn")
@@ -12,6 +12,8 @@ const NULLE_PART := Vector2i(-1, -1)
 const ROUGE := Color("ff6b5e")
 const VERT := Color("8be38b")
 const BLEU := Color("8fd0ff")
+const DIRECTIONS: Dictionary[String, Vector2i] = {
+	"gauche": Vector2i.LEFT, "droite": Vector2i.RIGHT, "haut": Vector2i.UP, "bas": Vector2i.DOWN}
 
 @export var format: String = "2-contre-2"
 @export var equipe_joueur: Array[String] = ["maewa", "kaio"]
@@ -19,6 +21,8 @@ const BLEU := Color("8fd0ff")
 @export_group("Rythme (secondes)")
 @export var pause_avant_coup: float = 0.7
 @export var pause_coup: float = 0.45
+## Vitesse des animations tant que la touche « accelerer » est enfoncée.
+@export var acceleration: float = 3.0
 
 var combat: MoteurCombat
 var phase: Phase = Phase.ANIMATION
@@ -35,10 +39,13 @@ var _base: MoteurCombat
 var _essai: MoteurCombat
 var _chemin: Array[Vector2i] = []
 var _accessibles: Dictionary[Vector2i, Array] = {}
-## Vrai si le déplacement est déjà joué pour de bon (il a traversé du feu).
-var _deplacement_fait: bool
+## Côté regardé au début du tour du personnage, puis au bout du déplacement envisagé.
+var _sens_depart: int
+var _sens_essai: int
 var _visees: Array[ViseePossible] = []
+## Visée montrée, -1 si le curseur n'est sur aucune cible possible.
 var _visee: int = -1
+var _danger_affiche: bool
 ## Tâche de fond de l'IA, -1 si aucune.
 var _reflexion: int = -1
 
@@ -50,18 +57,25 @@ var _reflexion: int = -1
 @onready var _aide: Label = %Aide
 @onready var _fin: Control = %Fin
 @onready var _titre_fin: Label = %TitreFin
+@onready var _bouton_commencer: Button = %Commencer
+@onready var _pause_combat: MenuPause = %MenuPause
 
 
 func _ready() -> void:
 	_menu.action_choisie.connect(_sur_action)
 	_menu.action_survolee.connect(_decrire)
-	(%Commencer as Button).pressed.connect(_commencer)
-	(%Recommencer as Button).pressed.connect(
-		func() -> void: get_tree().reload_current_scene())
+	_bouton_commencer.pressed.connect(_commencer)
+	(%Recommencer as Button).pressed.connect(_recommencer)
 	(%Retour as Button).pressed.connect(
 		func() -> void: get_tree().change_scene_to_file(SCENE_COUR))
-	(%Quitter as Button).pressed.connect(_quitter)
+	_pause_combat.recommencer_demande.connect(_recommencer)
+	_pause_combat.quitter_demande.connect(_quitter)
 	_installer()
+
+
+func _process(_delta: float) -> void:
+	var vite := phase == Phase.ANIMATION and Input.is_action_pressed("accelerer")
+	Engine.time_scale = acceleration if vite else 1.0
 
 
 func _installer() -> void:
@@ -84,6 +98,7 @@ func _installer() -> void:
 		(_fiches.get_child(p.indice) as FicheCombattant).preparer(p)
 	phase = Phase.PLACEMENT
 	_bandeau.text = "Placement"
+	_grille.curseur = combat.persos[0].pos
 	_rafraichir_placement()
 
 
@@ -93,9 +108,10 @@ func _rafraichir_placement() -> void:
 	_grille.effacer_surlignage()
 	for l: int in combat.lignes:
 		_grille.deplacements.append(Vector2i(combat.colonne_bord(0), l))
-	_aide.text = "Clique sur un personnage, puis sur sa ligne de départ." if _choisi < 0 else \
-		"Où placer %s ?" % combat.persos[_choisi].fiche.nom
+	if _choisi >= 0:
+		_grille.case_choisie = combat.persos[_choisi].pos
 	_marquer_choisi()
+	_survoler()
 
 
 func _placer(c: Vector2i) -> void:
@@ -119,7 +135,7 @@ func _placer(c: Vector2i) -> void:
 func _commencer() -> void:
 	if phase != Phase.PLACEMENT:
 		return
-	(%Commencer as Button).hide()
+	_bouton_commencer.hide()
 	_choisi = -1
 	_grille.effacer_surlignage()
 	_marquer_choisi()
@@ -186,6 +202,7 @@ func _finir_reflexion() -> void:
 
 
 func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 	_finir_reflexion()
 
 
@@ -196,8 +213,12 @@ func _terminer() -> void:
 	_titre_fin.text = {"nul": "Match nul", "victoire": "Victoire !", "defaite": "Défaite"}[resultat]
 	_bandeau.text = "Combat terminé"
 	_aide.text = ""
-	(%Quitter as Button).hide()
 	_fin.show()
+	(%Retour as Button).grab_focus()
+
+
+func _recommencer() -> void:
+	get_tree().reload_current_scene()
 
 
 func _quitter() -> void:
@@ -207,78 +228,95 @@ func _quitter() -> void:
 
 # --------------------------------------------------------------- tour du joueur
 
-func _attendre_joueur() -> void:
+## Case, puis action, puis cible : chaque étape s'annule jusqu'à la confirmation de l'action.
+func _attendre_joueur(sur: int = -1) -> void:
 	_choisi = -1
-	_deplacement_fait = false
 	var attente := combat.a_jouer(0)
 	if attente.size() == 1:
 		_choisir_perso(attente[0].indice)
 		return
 	phase = Phase.PERSO
-	_aide.text = "Choisis un personnage."
 	_grille.effacer_surlignage()
 	for p: PersoCombat in attente:
 		_grille.deplacements.append(p.pos)
+	_grille.curseur = attente[0].pos if sur < 0 else combat.persos[sur].pos
 	_marquer_choisi()
+	_survoler()
 
 
 func _choisir_perso(i: int) -> void:
 	_choisi = i
+	_sens_depart = _vues[i].sens
 	_base = combat.cloner()
-	if not _deplacement_fait:
-		_base.debuter(_base.persos[i])
-	_accessibles = _base.atteignables(_base.persos[i], true)
-	if _deplacement_fait:
-		_accessibles.clear()
-	_envisager([] as Array[Vector2i])
+	var p := _base.persos[i]
+	_base.debuter(p)
+	_accessibles = _base.atteignables(p, true)
+	for c: Vector2i in _accessibles.keys():
+		if int(_accessibles[c][0]) >= p.pv:
+			_accessibles.erase(c)     # le feu du trajet le mettrait KO
+	_choisir_case()
 
 
-## Montre le personnage au bout du chemin, sans rien jouer.
-func _envisager(chemin: Array[Vector2i]) -> void:
-	phase = Phase.ACTION
-	_chemin = chemin
-	_essai = _base.cloner()
-	var p := _essai.persos[_choisi]
-	_essai.agir(p, chemin, null)
+## Étape 1 : où aller. Sa propre case veut dire rester.
+func _choisir_case() -> void:
+	phase = Phase.DEPLACEMENT
+	var p := _base.persos[_choisi]
+	_chemin = []
+	_essai = _base
+	_sens_essai = _sens_depart
 	_visees.clear()
-	_visee = -1
+	_menu.hide()
 	_effacer_apercu()
 	_grille.effacer_surlignage()
 	_grille.deplacements.assign(_accessibles.keys())
+	_grille.case_choisie = p.pos
+	_grille.curseur = p.pos
 	_marquer_choisi()
-	_menu.montrer(_essai, p)
-	_aide.text = "%s : choisis une action." % p.fiche.nom if _deplacement_fait else \
-		"%s : clique une case bleue pour bouger, puis choisis une action." % p.fiche.nom
 	(_fiches.get_child(_choisi) as FicheCombattant).actualiser(p)
-	_vues[_choisi].aller_a(_grille.point(p.pos), not chemin.is_empty())
+	_vues[_choisi].regarder(_sens_depart)
+	if _vues[_choisi].position != _grille.point(p.pos):
+		_vues[_choisi].aller_a(_grille.point(p.pos), false)
+	_survoler()
 
 
-func _bouger_vers(c: Vector2i) -> void:
-	if not _accessibles.has(c):
-		return
-	var chemin: Array[Vector2i] = []
-	chemin.assign(_accessibles[c][1])
-	if int(_accessibles[c][0]) == 0:
-		_envisager(chemin)
-		return
-	# le chemin traverse du feu : les dégâts sont pris tout de suite, plus de retour possible
-	phase = Phase.ANIMATION
-	_menu.hide()
+## Étape 2 : montre le personnage au bout du chemin, sans rien jouer, et propose ses actions.
+func _envisager(chemin: Array[Vector2i]) -> void:
+	_chemin = chemin
+	_essai = _base.cloner()
+	var p := _essai.persos[_choisi]
+	var x := p.pos.x
+	for c: Vector2i in chemin:
+		_vues[_choisi].regarder(signi(c.x - x))
+		x = c.x
+	_sens_essai = _vues[_choisi].sens
+	_essai.agir(p, chemin, null)
+	if not chemin.is_empty():
+		_vues[_choisi].aller_a(_grille.point(p.pos))
+	_choisir_action()
+	_menu.montrer(_essai, p)
+
+
+func _choisir_action() -> void:
+	phase = Phase.ACTION
+	_visees.clear()
+	_visee = -1
 	_grille.effacer_surlignage()
-	var p := combat.persos[_choisi]
-	_vues[_choisi].position = _grille.point(p.pos)
-	combat.debuter(p)
-	combat.agir(p, chemin, null)
-	await _montrer()
-	if p.vivant():
-		_deplacement_fait = true
-		_choisir_perso(_choisi)
-	else:
-		combat.finir(p)
-		_choisi = -1
-		_continuer(0)
+	_grille.case_choisie = _essai.persos[_choisi].pos
+	_grille.curseur = _grille.case_choisie
+	_vues[_choisi].regarder(_sens_essai)
+	_annoncer_trajet()
+	_survoler()
 
 
+## PV que le trajet envisagé fera perdre.
+func _annoncer_trajet() -> void:
+	_effacer_apercu()
+	var perdu := _base.persos[_choisi].pv - _essai.persos[_choisi].pv
+	if perdu > 0:
+		_vues[_choisi].montrer_apercu("−%d" % perdu, ROUGE)
+
+
+## Étape 3 : viser.
 func _sur_action(choix: MenuActions.Choix) -> void:
 	if phase != Phase.ACTION and phase != Phase.VISEE:
 		return
@@ -289,40 +327,61 @@ func _sur_action(choix: MenuActions.Choix) -> void:
 		ActionCombat.Type.OBJET:
 			_visees = ViseePossible.pour_objet(_essai, p, choix.objet)
 		ActionCombat.Type.PREPARER:
-			_visees = [ViseePossible.creer(_essai, p, ActionCombat.preparer())]
-	_effacer_apercu()
-	_grille.effacer_surlignage()
+			_attendre()
+			return
 	if _visees.is_empty():
-		phase = Phase.ACTION
-		_grille.deplacements.assign(_accessibles.keys())
+		_choisir_action()
+		_menu.actif = true
 		_aide.text = "%s : aucune cible à portée d'ici." % choix.nom
 		return
 	phase = Phase.VISEE
+	_menu.actif = false
+	_grille.effacer_surlignage()
+	_grille.case_choisie = p.pos
+	_grille.curseur = p.pos
 	for x: ViseePossible in _visees:
 		for c: Vector2i in x.clic:
 			if not c in _grille.cibles_possibles:
 				_grille.cibles_possibles.append(c)
-	var mieux := 0
-	for i: int in _visees.size():
-		if _visees[i].interet(_essai, 0) > _visees[mieux].interet(_essai, 0):
-			mieux = i
-	_montrer_visee(mieux)
+	_visee = -1
+	_viser_sous_curseur()
+
+
+## Garde la visée montrée si le curseur est toujours dessus, sinon prend la plus utile sous le curseur.
+func _viser_sous_curseur() -> void:
+	var possibles := _visees_sous_curseur()
+	if possibles.is_empty():
+		_montrer_visee(-1)
+	elif not _visee in possibles:
+		var mieux := possibles[0]
+		for i: int in possibles:
+			if _visees[i].interet(_essai, 0) > _visees[mieux].interet(_essai, 0):
+				mieux = i
+		_montrer_visee(mieux)
 
 
 func _montrer_visee(i: int) -> void:
 	_visee = i
-	var x := _visees[i]
-	_grille.cibles = x.cases
+	_grille.cibles.clear()
 	_grille.fleches.clear()
-	_effacer_apercu()
+	_grille.queue_redraw()
+	_vues[_choisi].regarder(_sens_essai)
+	_annoncer_trajet()
+	if i < 0:
+		_aide.text = "Choisis une case orange. Espace : revenir aux actions."
+		return
+	var x := _visees[i]
+	_vues[_choisi].regarder(x.sens)
+	_grille.cibles.assign(x.cases)
 	for q: PersoCombat in x.apres.persos:
 		var avant := _essai.persos[q.indice]
+		var pv_avant := _base.persos[q.indice].pv     # les dégâts du trajet comptent aussi
 		var textes: Array[String] = []
 		var couleur := ROUGE
-		if q.pv < avant.pv:
-			textes.append("KO !" if q.pv <= 0 else "−%d" % (avant.pv - q.pv))
-		elif q.pv > avant.pv:
-			textes.append("+%d PV" % (q.pv - avant.pv))
+		if q.pv < pv_avant:
+			textes.append("KO !" if q.pv <= 0 else "−%d" % (pv_avant - q.pv))
+		elif q.pv > pv_avant:
+			textes.append("+%d PV" % (q.pv - pv_avant))
 			couleur = VERT
 		if q.nrj > avant.nrj:
 			textes.append("+%d énergie" % (q.nrj - avant.nrj))
@@ -339,39 +398,43 @@ func _montrer_visee(i: int) -> void:
 			continue
 		var reste := x.apres.murs[c].pv if x.apres.murs.has(c) else 0
 		_vues_murs[c].montrer_apercu("−%d" % (_essai.murs[c].pv - reste))
-	_grille.queue_redraw()
-	_aide.text = "Clique une case orange pour confirmer. Clic droit : annuler."
+	if not x.touche:
+		_aide.text = "Cette attaque ne touche personne ici."
+		return
+	_aide.text = "Entrée : confirmer. Espace : revenir aux actions."
 	if _visees_sous_curseur().size() > 1:
-		_aide.text += " Molette ou Tab : autre visée."
+		_aide.text += " Tab ou molette : autre visée."
 
 
-## Visées possibles sous le curseur, ou toutes s'il est ailleurs.
 func _visees_sous_curseur() -> Array[int]:
 	var r: Array[int] = []
 	for i: int in _visees.size():
 		if _grille.curseur in _visees[i].clic:
 			r.append(i)
-	if r.is_empty():
-		r.assign(range(_visees.size()))
 	return r
 
 
 func _visee_suivante(pas: int) -> void:
 	var possibles := _visees_sous_curseur()
-	var rang := possibles.find(_visee)
-	_montrer_visee(possibles[posmod(rang + pas, possibles.size())])
+	if not possibles.is_empty():
+		_montrer_visee(possibles[posmod(possibles.find(_visee) + pas, possibles.size())])
 
 
-func _confirmer() -> void:
+## Se préparer, en un seul appui, là où le personnage se trouve.
+func _attendre() -> void:
+	_vues[_choisi].regarder(_sens_essai)
+	_jouer_action(ActionCombat.preparer())
+
+
+## Joue pour de bon le déplacement et l'action : fin du tour du personnage.
+func _jouer_action(action: ActionCombat) -> void:
 	phase = Phase.ANIMATION
-	var action := _visees[_visee].action
 	var p := combat.persos[_choisi]
 	_menu.hide()
 	_effacer_apercu()
 	_grille.effacer_surlignage()
 	_aide.text = ""
-	if not _deplacement_fait:
-		combat.debuter(p)
+	combat.debuter(p)
 	combat.agir(p, _chemin, action)
 	combat.finir(p)
 	# le personnage est déjà affiché au bout de son chemin
@@ -400,19 +463,35 @@ func _annuler() -> void:
 			_choisi = -1
 			_rafraichir_placement()
 		Phase.VISEE:
-			_envisager(_chemin)
+			_choisir_action()
+			_menu.actif = true
 		Phase.ACTION:
-			if not _chemin.is_empty():
-				_envisager([] as Array[Vector2i])
-			elif not _deplacement_fait and combat.a_jouer(0).size() > 1:
-				_menu.hide()
+			_choisir_case()
+		Phase.DEPLACEMENT:
+			if combat.a_jouer(0).size() > 1:
 				_synchroniser()
-				_attendre_joueur()
+				_attendre_joueur(_choisi)
+
+
+## Tab : saute au prochain personnage du joueur qui n'a pas joué.
+func _perso_suivant() -> void:
+	var attente := combat.a_jouer(0)
+	var actuel := combat.persos[_choisi] if phase == Phase.DEPLACEMENT else combat.occupant(_grille.curseur)
+	var suivant := attente[(attente.find(actuel) + 1) % attente.size()]
+	if phase != Phase.DEPLACEMENT:
+		_deplacer_curseur(suivant.pos)
+	elif suivant != actuel:
+		_synchroniser()
+		_choisir_perso(suivant.indice)
 
 
 # --------------------------------------------------------------- entrées
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and phase != Phase.FIN:
+		get_viewport().set_input_as_handled()
+		_pause_combat.ouvrir()
+		return
 	if phase == Phase.ANIMATION or phase == Phase.FIN:
 		return
 	var souris := event as InputEventMouseMotion
@@ -421,7 +500,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_deplacer_curseur(_grille.case_sous((make_input_local(event) as InputEventMouse).position))
 	elif bouton != null and bouton.pressed:
 		match bouton.button_index:
-			MOUSE_BUTTON_LEFT:
+			MOUSE_BUTTON_LEFT when phase != Phase.ACTION:
 				_deplacer_curseur(_grille.case_sous((make_input_local(event) as InputEventMouse).position))
 				_valider()
 			MOUSE_BUTTON_RIGHT:
@@ -434,36 +513,61 @@ func _unhandled_input(event: InputEvent) -> void:
 		_valider()
 	elif event.is_action_pressed("annuler"):
 		_annuler()
-	elif event.is_action_pressed("autre_visee") and phase == Phase.VISEE:
-		_visee_suivante(1)
+	elif event.is_action_pressed("autre_visee"):
+		if phase == Phase.VISEE:
+			_visee_suivante(1)
+		elif phase != Phase.ACTION:
+			_perso_suivant()
+	elif event.is_action_pressed("attendre"):
+		if phase in [Phase.DEPLACEMENT, Phase.ACTION, Phase.VISEE]:
+			_attendre()
+	elif event.is_action_pressed("danger"):
+		_danger_affiche = not _danger_affiche
+		_survoler()
 	else:
-		for nom: String in ["gauche", "droite", "haut", "bas"]:
-			if event.is_action_pressed(nom):
-				var d: Vector2i = {"gauche": Vector2i.LEFT, "droite": Vector2i.RIGHT,
-					"haut": Vector2i.UP, "bas": Vector2i.DOWN}[nom]
-				var depart := _grille.curseur if _grille.contient(_grille.curseur) else Vector2i(0, 1) - d
-				_deplacer_curseur((depart + d).clamp(Vector2i.ZERO, _grille.dimensions - Vector2i.ONE))
+		for nom: String in DIRECTIONS:
+			if event.is_action_pressed(nom, true):
+				_diriger(DIRECTIONS[nom])
+
+
+## Flèches et ZQSD, quand aucun bouton ne s'en est servi.
+func _diriger(d: Vector2i) -> void:
+	if phase == Phase.ACTION:
+		if get_viewport().gui_get_focus_owner() == null:
+			_menu.reprendre()
+		return
+	if _bouton_commencer.has_focus():
+		if d == Vector2i.UP:
+			_deplacer_curseur(Vector2i(combat.colonne_bord(0), combat.lignes - 1))
+		return
+	if not _grille.contient(_grille.curseur):
+		# la souris est sortie de la grille : on repart du personnage
+		_deplacer_curseur(combat.a_jouer(0)[0].pos if _choisi < 0 else _grille.case_choisie)
+	elif phase == Phase.PLACEMENT and d == Vector2i.DOWN and _grille.curseur.y == combat.lignes - 1:
+		_deplacer_curseur(NULLE_PART)
+		_bouton_commencer.grab_focus()
+	else:
+		_deplacer_curseur((_grille.curseur + d).clamp(Vector2i.ZERO, _grille.dimensions - Vector2i.ONE))
 
 
 func _deplacer_curseur(c: Vector2i) -> void:
 	if c == _grille.curseur:
 		return
 	_grille.curseur = c
+	_bouton_commencer.release_focus()
 	_grille.queue_redraw()
 	if phase == Phase.VISEE:
-		for i: int in _visees.size():
-			if c in _visees[i].clic:
-				if not c in _visees[_visee].clic:
-					_montrer_visee(i)
-				else:
-					_montrer_visee(_visee)
-				return
-	elif phase == Phase.ACTION and _accessibles.has(c) and int(_accessibles[c][0]) > 0:
-		_aide.text = "Ce chemin traverse le feu : −%d PV, sans retour possible." % int(_accessibles[c][0])
+		_viser_sous_curseur()
+	else:
+		_survoler()
 
 
 func _valider() -> void:
 	var c := _grille.curseur
+	if phase == Phase.ACTION:
+		# le bouton sélectionné est grisé, sinon il aurait pris la touche
+		_aide.text = "Impossible : il manque de l'énergie ou un objet."
+		return
 	if not _grille.contient(c):
 		return
 	match phase:
@@ -473,18 +577,76 @@ func _valider() -> void:
 			var p := combat.occupant(c)
 			if p != null and p.camp == 0 and not p.a_joue:
 				_choisir_perso(p.indice)
-		Phase.ACTION:
+		Phase.DEPLACEMENT:
 			var autre := combat.occupant(c)
-			if autre != null and autre.camp == 0 and autre.indice != _choisi and not autre.a_joue \
-					and not _deplacement_fait:
-				_vues[_choisi].position = _grille.point(combat.persos[_choisi].pos)
+			if _accessibles.has(c):
+				var chemin: Array[Vector2i] = []
+				chemin.assign(_accessibles[c][1])
+				_envisager(chemin)
+			elif autre != null and autre.camp == 0 and not autre.a_joue:
 				_synchroniser()
 				_choisir_perso(autre.indice)
-			else:
-				_bouger_vers(c)
+			elif autre == null:
+				_aide.text = "Impossible d'aller sur cette case."
 		Phase.VISEE:
-			if c in _visees[_visee].clic:
-				_confirmer()
+			if _visee < 0:
+				_aide.text = "Hors de portée."
+			elif not _visees[_visee].touche:
+				_aide.text = "Cette attaque ne touche personne : choisis une autre cible."
+			else:
+				_jouer_action(_visees[_visee].action)
+
+
+# --------------------------------------------------------------- consignes et zones ennemies
+
+func _consigne() -> String:
+	match phase:
+		Phase.PLACEMENT:
+			return "Choisis un personnage, puis sa ligne de départ. Commencer : descends sous la grille." \
+				if _choisi < 0 else "Où placer %s ?" % combat.persos[_choisi].fiche.nom
+		Phase.PERSO:
+			return "Choisis un personnage. Tab : le suivant."
+		Phase.DEPLACEMENT:
+			return "%s : choisis une case bleue, ou sa propre case pour rester sur place." \
+				% combat.persos[_choisi].fiche.nom
+		Phase.ACTION:
+			return "%s : choisis une action. Espace : revenir au déplacement." % combat.persos[_choisi].fiche.nom
+	return ""
+
+
+## Met à jour la consigne, et ce que l'ennemi sous le curseur (ou toute son équipe) peut atteindre.
+func _survoler() -> void:
+	_grille.zone_deplacement.clear()
+	_grille.zone_danger.clear()
+	_grille.queue_redraw()
+	if phase == Phase.VISEE:
+		return     # l'aperçu de l'attaque prend toute la place
+	_aide.text = _consigne()
+	var c := _grille.curseur
+	if phase == Phase.DEPLACEMENT and _accessibles.has(c) and int(_accessibles[c][0]) > 0:
+		_aide.text = "Ce chemin traverse le feu : −%d PV." % int(_accessibles[c][0])
+	var m := _au_tour_adverse()
+	var survole := m.occupant(c)
+	if survole != null and survole.camp == 1:
+		_grille.zone_deplacement.assign(m.atteignables(survole).keys())
+		_grille.zone_danger = _ia.zone_danger(m, survole)
+		_aide.text = "%s perd son prochain tour." % survole.fiche.nom if survole.fige > 0 else \
+			"%s : en violet, ses déplacements possibles ; hachurées, les cases à sa portée." % survole.fiche.nom
+	elif _danger_affiche:
+		for e: PersoCombat in m.debout(1):
+			for x: Vector2i in _ia.zone_danger(m, e):
+				if not x in _grille.zone_danger:
+					_grille.zone_danger.append(x)
+
+
+## Copie du combat telle que l'ennemi la trouvera. Le personnage qui cherche encore sa case n'y est pas :
+## il ne protège pas les cases derrière lui.
+func _au_tour_adverse() -> MoteurCombat:
+	var m := (_essai if phase == Phase.ACTION else combat).cloner()
+	if phase == Phase.DEPLACEMENT:
+		m.occupants.erase(m.persos[_choisi].pos)
+	m.debut_camp(1)
+	return m
 
 
 # --------------------------------------------------------------- affichage
@@ -508,7 +670,7 @@ func _effacer_apercu() -> void:
 
 func _pause(duree: float) -> void:
 	if is_inside_tree():
-		await get_tree().create_timer(duree).timeout
+		await get_tree().create_timer(duree, false).timeout
 
 
 ## Joue à l'écran ce que le moteur vient de noter, puis recopie son état exact.
@@ -524,6 +686,7 @@ func _montrer_un(e: Dictionary) -> void:
 	var vue: VuePerso = _vues[e["perso"]] if e.has("perso") else null
 	match e["type"]:
 		"pas":
+			vue.regarder(signi(e["vers"].x - e["de"].x))
 			await vue.aller_a(_grille.point(e["vers"]))
 		"pousse":
 			await vue.aller_a(_grille.point(e["vers"]), false)
@@ -576,6 +739,7 @@ func _montrer_action(vue: VuePerso, e: Dictionary) -> void:
 	_aide.text = "%s : %s" % [p.fiche.nom, nom]
 	_grille.cibles = e["cases"]
 	_grille.queue_redraw()
+	vue.regarder(action.sens(e["de"]))
 	if p.camp == 1:
 		await _pause(pause_avant_coup)
 	if action.type == ActionCombat.Type.ATTAQUE:

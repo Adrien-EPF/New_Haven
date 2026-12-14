@@ -187,6 +187,21 @@ func _carte_menace(m: MoteurCombat, p: PersoCombat) -> Array[Dictionary]:
 	return cartes
 
 
+## Cases que e peut frapper à son prochain tour, avec l'énergie qu'il a. Sert à l'affichage.
+func zone_danger(m: MoteurCombat, e: PersoCombat) -> Array[Vector2i]:
+	var r: Array[Vector2i] = []
+	if e.fige > 0:
+		return r
+	var vues: Dictionary[Vector2i, bool] = {}
+	for pos: Vector2i in m.atteignables(e):
+		for v: VarianteAttaque in _coups_possibles(e):
+			for c: Vector2i in _portee_exacte(m, e, pos, v):
+				if m.dans(c):
+					vues[c] = true
+	r.assign(vues.keys())
+	return r
+
+
 ## Cases que l'attaque v de e peut toucher depuis pos.
 func _portee_exacte(m: MoteurCombat, e: PersoCombat, pos: Vector2i, v: VarianteAttaque) -> Array[Vector2i]:
 	var r: Array[Vector2i] = []

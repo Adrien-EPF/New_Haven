@@ -227,10 +227,11 @@ func chemin_valide(p: PersoCombat, chemin: Array[Vector2i]) -> bool:
 func _arriver(p: PersoCombat, c: Vector2i, force: bool = false) -> bool:
 	if occupants.get(p.pos, -1) == p.indice:
 		occupants.erase(p.pos)
+	var depart := p.pos
 	p.pos = c
 	if not occupants.has(c):     # sinon : simple passage sur un allié
 		occupants[c] = p.indice
-	_noter("pousse" if force else "pas", {"perso": p.indice, "vers": c})
+	_noter("pousse" if force else "pas", {"perso": p.indice, "de": depart, "vers": c})
 	var degats_case := regle_effet(c, "degats_entree")
 	if degats_case > 0:
 		_blesser(p, degats_case, effets[c].type)
@@ -669,7 +670,8 @@ func agir(p: PersoCombat, chemin: Array[Vector2i], action: ActionCombat) -> void
 	var offensif := action.type == ActionCombat.Type.ATTAQUE and action.variante.offensive()
 	p.passif = 0 if offensif else p.passif + 1
 	if enregistrer:
-		_noter("action", {"perso": p.indice, "action": action, "cases": cases_action(p, action)})
+		_noter("action", {"perso": p.indice, "de": p.pos, "action": action,
+			"cases": cases_action(p, action)})
 	match action.type:
 		ActionCombat.Type.ATTAQUE:
 			_executer(p, action.variante, action.visee)

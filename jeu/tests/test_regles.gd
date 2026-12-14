@@ -108,3 +108,35 @@ func test_l_anticipation_rend_un_coup_valable() -> void:
 	verifier(m.chemin_valide(m.persos[plan.perso], plan.chemin), "chemin valable")
 	m.jouer(m.persos[plan.perso], plan.chemin, plan.action)
 	verifier(m.persos[plan.perso].a_joue, "le coup est joué")
+
+
+func test_sens_d_une_action() -> void:
+	var m := _combat(Vector2i(2, 1), Vector2i(2, 0), Vector2i(1, 1), Vector2i(4, 1))
+	var lance := m.persos[0].fiche.variante("coup-de-lance")
+	egal(ActionCombat.attaque(lance, -1).sens(Vector2i(2, 1)), -1, "ligne vers la gauche")
+	var poing := m.persos[1].fiche.variante("rastelha")
+	egal(ActionCombat.attaque(poing, Vector2i(1, 0)).sens(Vector2i(2, 0)), 1, "case voisine à droite")
+	egal(ActionCombat.attaque(poing, Vector2i(0, 1)).sens(Vector2i(2, 0)), 0, "vers le bas : sens inchangé")
+	var mur := m.persos[3].fiche.variante("mur-de-glace")
+	egal(ActionCombat.attaque(mur, Vector2i(2, 2)).sens(Vector2i(4, 1)), -1, "mur posé à gauche")
+	egal(ActionCombat.preparer().sens(Vector2i(2, 1)), 0, "se préparer : sens inchangé")
+
+
+func test_zone_danger_contient_tout_ce_qui_peut_etre_touche() -> void:
+	var ia := IaCombat.new(donnees, 1)
+	var m := _combat(Vector2i(1, 1), Vector2i(0, 2), Vector2i(3, 1), Vector2i(4, 2))
+	for e: PersoCombat in m.debout(1):
+		var zone := ia.zone_danger(m, e)
+		for c: Vector2i in m.atteignables(e):
+			var essai := m.cloner()
+			var q := essai.persos[e.indice]
+			essai.poser(q, c)
+			for v: VarianteAttaque in q.fiche.variantes:
+				if not v.offensive() or v.cout > q.nrj:
+					continue
+				for visee: Variant in essai.visees_elan(q, c, v) if v.elan > 0 else essai.visees(c, v):
+					var depart: Vector2i = visee[0] if v.elan > 0 else c
+					for x: Array in essai.impacts(q, depart, v, visee[1] if v.elan > 0 else visee):
+						verifier(x[0].pos in zone, "%s peut toucher %s hors de sa zone" % [v.id, x[0].pos])
+	m.persos[2].fige = 1
+	egal(ia.zone_danger(m, m.persos[2]).size(), 0, "un personnage figé ne menace rien")

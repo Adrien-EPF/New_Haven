@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 	var pnj := _pnj_proche()
 	_invite.visible = pnj != null and not _occupe
 	if pnj != null:
-		_invite.text = "E : parler à %s" % pnj.nom
+		_invite.text = "Entrée : parler à %s" % pnj.nom
 		_invite.position = pnj.position + Vector2(-_invite.size.x / 2.0, -72)
 
 

@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/combat/affichage/vue_grille.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/affichage/menu_actions.gd" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/combat/fiche_combattant.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/combat/menu_pause.tscn" id="5"]
 
 [node name="Combat" type="Node2D"]
 script = ExtResource("1")
@@ -70,16 +71,6 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
-[node name="Quitter" type="Button" parent="Interface"]
-unique_name_in_owner = true
-offset_left = 560.0
-offset_top = 40.0
-offset_right = 638.0
-offset_bottom = 55.0
-focus_mode = 0
-theme_override_font_sizes/font_size = 8
-text = "Arrêter le test"
-
 [node name="FondAide" type="ColorRect" parent="Interface"]
 offset_top = 269.0
 offset_right = 640.0
@@ -118,7 +109,6 @@ offset_left = 260.0
 offset_top = 304.0
 offset_right = 380.0
 offset_bottom = 328.0
-focus_mode = 0
 theme_override_font_sizes/font_size = 12
 text = "Commencer"
 
@@ -150,3 +140,6 @@ text = "Retour à la cour"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Recommencer"
+
+[node name="MenuPause" parent="." instance=ExtResource("5")]
+unique_name_in_owner = true

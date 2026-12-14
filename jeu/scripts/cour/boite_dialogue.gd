@@ -32,11 +32,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
-		return
-	if _choix_ouvert:
-		_naviguer(event)
-		return
+	if not visible or _choix_ouvert:
+		return     # les boutons de choix gèrent eux-mêmes la souris et le clavier
 	var clic := event as InputEventMouseButton
 	var clique := clic != null and clic.pressed and clic.button_index == MOUSE_BUTTON_LEFT
 	if clique or event.is_action_pressed("valider"):
@@ -45,21 +42,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_texte.visible_ratio = 1.0
 		else:
 			suite_demandee.emit()
-
-
-## Les boutons gèrent déjà la souris, les flèches et Entrée ; ici, les touches du jeu (E, Z, S).
-func _naviguer(event: InputEvent) -> void:
-	var bouton := get_viewport().gui_get_focus_owner() as Button
-	if bouton == null or bouton.get_parent() != _choix:
-		return
-	if event.is_action_pressed("valider"):
-		get_viewport().set_input_as_handled()
-		choix_fait.emit(bouton.get_index())
-		return
-	for action: String in ["haut", "bas"]:
-		if event.is_action_pressed(action):
-			var rang := bouton.get_index() + (1 if action == "bas" else -1)
-			(_choix.get_child(posmod(rang, _choix.get_child_count())) as Button).grab_focus()
 
 
 ## Joue les répliques et rend ce que demande la dernière ligne « lancer », ou "".

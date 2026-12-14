@@ -11,7 +11,11 @@ const COTE := 96
 ## Moment où le coup porte, en fraction de l'animation d'attaque.
 @export_range(0.0, 1.0) var moment_impact: float = 0.5
 
+## Côté regardé : 1 à droite, -1 à gauche.
+var sens: int = 1
+
 var _ko: bool
+var _trajet: Tween
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _silhouette: Silhouette = $Silhouette
@@ -25,7 +29,7 @@ func preparer(p: PersoCombat) -> void:
 	for v: VarianteAttaque in p.fiche.variantes:
 		noms.append(_nom_planche(v.id))
 	_sprite.sprite_frames = Planches.animations("combat/" + p.fiche.id, noms, COTE, images_par_seconde)
-	_sprite.flip_h = p.camp == 1
+	regarder(1 if p.camp == 0 else -1)
 	_sprite.visible = _sprite.sprite_frames != null
 	_silhouette.visible = not _sprite.visible
 	_silhouette.couleur = Planches.couleur(p.fiche.id)
@@ -57,12 +61,23 @@ func changer_pv(pv: int) -> void:
 	_barres.pv = pv
 
 
+## Se tourne vers la droite (1) ou la gauche (-1) ; 0 ne change rien.
+func regarder(un_sens: int) -> void:
+	if un_sens != 0:
+		sens = un_sens
+		_sprite.flip_h = sens < 0
+
+
 func aller_a(destination: Vector2, marche: bool = true) -> void:
 	if marche:
 		_jouer("marche")
-	var tween := create_tween()
-	tween.tween_property(self, "position", destination, duree_pas)
-	await tween.finished
+	elif _sprite.animation == &"marche":
+		_au_repos()
+	if _trajet != null:
+		_trajet.kill()
+	_trajet = create_tween()
+	_trajet.tween_property(self, "position", destination, duree_pas)
+	await _trajet.finished
 	if marche and _sprite.animation == &"marche":
 		_au_repos()
 
@@ -73,7 +88,7 @@ func attaquer(id_attaque: String) -> void:
 	if not _jouer(nom) and not _jouer("attaque"):
 		return
 	var duree := _sprite.sprite_frames.get_frame_count(_sprite.animation) / images_par_seconde
-	await get_tree().create_timer(duree * moment_impact).timeout
+	await get_tree().create_timer(duree * moment_impact, false).timeout
 
 
 func encaisser() -> void:

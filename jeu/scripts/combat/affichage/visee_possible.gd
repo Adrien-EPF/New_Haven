@@ -9,6 +9,10 @@ var clic: Array[Vector2i] = []
 var cases: Array[Vector2i] = []
 ## Résultat exact, joué sur une copie du combat (les règles n'ont pas de hasard).
 var apres: MoteurCombat
+## Côté vers lequel se tourne le personnage (voir ActionCombat.sens).
+var sens: int
+## Faux pour une frappe dans le vide : l'écran refuse de la jouer.
+var touche: bool = true
 
 
 static func creer(essai: MoteurCombat, p: PersoCombat, une_action: ActionCombat) -> ViseePossible:
@@ -18,7 +22,13 @@ static func creer(essai: MoteurCombat, p: PersoCombat, une_action: ActionCombat)
 	if une_action.type == ActionCombat.Type.ATTAQUE and une_action.variante.genre == "deplacement":
 		x.clic.append(x.cases[-1])
 	else:
-		x.clic = x.cases
+		x.clic = x.cases.duplicate()
+	if une_action.type == ActionCombat.Type.ATTAQUE and une_action.variante.genre == "frappe":
+		if une_action.visee == null:
+			x.clic.append(p.pos)     # autour de soi : rien à viser, on confirme depuis sa case
+		if une_action.variante.elan == 0:
+			x.touche = not essai.impacts(p, p.pos, une_action.variante, une_action.visee).is_empty()
+	x.sens = une_action.sens(p.pos)
 	x.apres = essai.cloner()
 	var sur_place: Array[Vector2i] = []
 	x.apres.agir(x.apres.persos[p.indice], sur_place, une_action)

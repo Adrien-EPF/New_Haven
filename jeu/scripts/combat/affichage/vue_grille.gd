@@ -16,12 +16,20 @@ extends Node2D
 @export var couleur_cible_possible: Color = Color(1.0, 0.75, 0.3, 0.28)
 @export var couleur_cible: Color = Color(1.0, 0.3, 0.25, 0.5)
 @export var couleur_curseur: Color = Color(1, 1, 0.75)
+@export var couleur_choisie: Color = Color(1.0, 0.85, 0.35, 0.5)
+@export var couleur_deplacement_ennemi: Color = Color(0.72, 0.4, 1.0, 0.42)
+@export var couleur_danger: Color = Color(1.0, 0.25, 0.2, 0.75)
 
 var dimensions: Vector2i = Vector2i(5, 3)
 var curseur: Vector2i = Vector2i(-1, -1)
 var deplacements: Array[Vector2i] = []
 var cibles_possibles: Array[Vector2i] = []
 var cibles: Array[Vector2i] = []
+## Case du personnage qui joue, (-1, -1) si aucun.
+var case_choisie: Vector2i = Vector2i(-1, -1)
+## Cases où l'ennemi survolé peut aller, et cases que l'ennemi peut frapper.
+var zone_deplacement: Array[Vector2i] = []
+var zone_danger: Array[Vector2i] = []
 ## Déplacements forcés prévus : [case de départ, case d'arrivée].
 var fleches: Array[Array] = []
 ## Case -> type d'effet, tenu à jour par l'écran de combat.
@@ -61,6 +69,14 @@ func _remplir(c: Vector2i, couleur: Color, marge: float = 2.0) -> void:
 	draw_colored_polygon(contour, couleur)
 
 
+func _hachurer(c: Vector2i, couleur: Color) -> void:
+	var coin := Vector2(c) * taille_case
+	for k: int in range(8, int(taille_case.x + taille_case.y), 12):
+		var a := minf(k, taille_case.x)
+		var b := minf(k, taille_case.y)
+		draw_line(_incliner(coin + Vector2(a, k - a)), _incliner(coin + Vector2(k - b, b)), couleur, 1.0)
+
+
 func _centre(c: Vector2i) -> Vector2:
 	return _incliner((Vector2(c) + Vector2(0.5, 0.5)) * taille_case)
 
@@ -70,6 +86,9 @@ func effacer_surlignage() -> void:
 	cibles_possibles.clear()
 	cibles.clear()
 	fleches.clear()
+	case_choisie = Vector2i(-1, -1)
+	zone_deplacement.clear()
+	zone_danger.clear()
 	queue_redraw()
 
 
@@ -83,8 +102,14 @@ func _draw() -> void:
 				_remplir(c, couleur_gauche if x < milieu else couleur_droite, 0.0)
 			if effets.has(c):
 				_dessiner_effet(c, effets[c])
-			if c in deplacements:
+			if c in zone_deplacement:
+				_remplir(c, couleur_deplacement_ennemi)
+			elif c == case_choisie:
+				_remplir(c, couleur_choisie)
+			elif c in deplacements:
 				_remplir(c, couleur_deplacement)
+			if c in zone_danger:
+				_hachurer(c, couleur_danger)
 			if c in cibles:
 				_remplir(c, couleur_cible)
 			elif c in cibles_possibles:

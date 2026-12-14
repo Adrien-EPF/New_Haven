@@ -7,7 +7,9 @@ S'ajoutent aux règles du `CLAUDE.md` racine (dépôt public, aucun sprite commi
 - Godot 4.8 standard, rendu Compatibility. L'exécutable est hors du dépôt : `../../Godot/Godot_v4.8-stable_win64.exe/Godot_v4.8-stable_win64_console.exe` (noté `godot` plus bas).
 - GDScript avec **types obligatoires** (une déclaration sans type est une erreur du projet).
 - Noms en français sans accents, comme dans les JSON (`degats`, `portee`). Exception à la règle des tirets : scripts, scènes et sprites du jeu en `snake_case` ; les JSON gardent leurs tirets.
-- 640 × 360, agrandi par facteurs entiers. Clavier et souris d'abord, toujours par les actions nommées du projet (`valider`, `annuler`…).
+- 640 × 360, agrandi par facteurs entiers. Toujours passer par les actions nommées du projet (`valider`, `annuler`…).
+- **Tout se joue au clavier seul** ; la souris marche aussi partout, la manette viendra plus tard. Une touche garde le même rôle dans tout le jeu : ZQSD ou flèches pour se diriger, Entrée pour confirmer, Espace pour revenir d'une étape, Échap pour la pause. En combat : Tab (suivant), R (attendre), F (zone de danger), E maintenu (accélérer).
+- Tour d'un personnage : sa case (la sienne pour rester), puis l'action, puis la cible. Tout s'annule jusqu'à la confirmation de l'action, qui finit son tour.
 - Aucune extension Godot sans l'accord de l'auteur.
 
 ## Qui fait quoi

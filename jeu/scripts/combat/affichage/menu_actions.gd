@@ -23,7 +23,18 @@ const FORMES: Dictionary[String, String] = {
 	"avant-arriere": "devant et derrière", "avant-cotes": "devant, au-dessus et en dessous",
 	"ligne-voisine": "ligne voisine", "ligne": "en ligne"}
 
+## Vrai quand les flèches parcourent le menu ; faux pendant la visée, où elles déplacent le curseur.
+var actif: bool:
+	set(valeur):
+		actif = valeur
+		for bouton: Button in _grille.get_children():
+			bouton.focus_mode = Control.FOCUS_ALL if valeur else Control.FOCUS_NONE
+		if valeur:
+			reprendre()
+
 var _choix: Array[Choix] = []
+## Dernière entrée parcourue.
+var _rang: int
 
 @onready var _grille: GridContainer = %GrilleActions
 
@@ -37,8 +48,8 @@ func montrer(m: MoteurCombat, p: PersoCombat) -> void:
 	for v: VarianteAttaque in p.fiche.variantes:
 		var x := _ajouter(ActionCombat.Type.ATTAQUE, v.nom, _decrire(m, v), v.cout <= p.nrj)
 		x.variante = v
-	_ajouter(ActionCombat.Type.PREPARER, "Se préparer",
-		"Réduit un peu les dégâts reçus jusqu'à son prochain tour.", true)
+	_ajouter(ActionCombat.Type.PREPARER, "Attendre (se préparer)",
+		"R : finit le tour tout de suite. Réduit un peu les dégâts reçus jusqu'à son prochain tour.", true)
 	for id: String in m.donnees.objets:
 		var o: Dictionary = m.donnees.objets[id]
 		var effet := "+%d PV" % int(o["pv"]) if o.has("pv") else "+%d énergie" % int(o["energie"])
@@ -47,7 +58,14 @@ func montrer(m: MoteurCombat, p: PersoCombat) -> void:
 			m.objets[p.camp] > 0)
 		x.objet = id
 	_remplir()
+	_rang = 0
 	show()
+	actif = true
+
+
+## Remet la sélection sur la dernière entrée parcourue.
+func reprendre() -> void:
+	(_grille.get_child(_rang) as Button).grab_focus()
 
 
 func _ajouter(type: ActionCombat.Type, nom: String, description: String, possible: bool) -> Choix:
@@ -63,19 +81,29 @@ func _ajouter(type: ActionCombat.Type, nom: String, description: String, possibl
 func _remplir() -> void:
 	for ancien: Node in _grille.get_children():
 		ancien.free()
-	for x: Choix in _choix:
+	for i: int in _choix.size():
+		var x := _choix[i]
 		var bouton := Button.new()
 		bouton.text = x.nom
 		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		bouton.focus_mode = Control.FOCUS_NONE
+		bouton.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bouton.clip_text = true
 		bouton.disabled = not x.possible
 		if x.variante != null and x.variante.magique():
 			bouton.text += "  [%d]" % x.variante.cout
 			bouton.add_theme_color_override("font_color", Color("cdb3ff"))
-		bouton.pressed.connect(func() -> void: action_choisie.emit(x))
-		bouton.mouse_entered.connect(func() -> void: action_survolee.emit(x))
+		bouton.pressed.connect(func() -> void:
+			# sinon le même appui sur Entrée confirmerait aussi la visée qui s'ouvre
+			get_viewport().set_input_as_handled()
+			action_choisie.emit(x))
+		bouton.focus_entered.connect(func() -> void:
+			_rang = i
+			action_survolee.emit(x))
+		bouton.mouse_entered.connect(func() -> void:
+			if actif:
+				bouton.grab_focus()
+			action_survolee.emit(x))
 		_grille.add_child(bouton)
 
 
@@ -86,6 +114,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var rang := TOUCHES.find(touche.physical_keycode)
 	if rang >= 0 and rang < _choix.size() and _choix[rang].possible:
 		get_viewport().set_input_as_handled()
+		_rang = rang
 		action_choisie.emit(_choix[rang])
 
 
