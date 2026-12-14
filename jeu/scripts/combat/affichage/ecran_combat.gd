@@ -146,6 +146,8 @@ func _tour_de(camp: int) -> void:
 
 ## Après chaque coup : fin du combat, personnage suivant, ou changement de camp.
 func _continuer(camp: int) -> void:
+	if not is_inside_tree():
+		return
 	combat.passer_les_figes(camp)
 	await _montrer()
 	if combat.fini:
@@ -166,6 +168,8 @@ func _jouer_ia() -> void:
 		func() -> void: resultat.append(_ia.choisir(copie, 1)))
 	while not WorkerThreadPool.is_task_completed(_reflexion):
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return     # le joueur a quitté le combat pendant la réflexion
 	_finir_reflexion()
 	var plan := resultat[0]
 	_bandeau.text = "Tour adverse"
@@ -503,7 +507,8 @@ func _effacer_apercu() -> void:
 
 
 func _pause(duree: float) -> void:
-	await get_tree().create_timer(duree).timeout
+	if is_inside_tree():
+		await get_tree().create_timer(duree).timeout
 
 
 ## Joue à l'écran ce que le moteur vient de noter, puis recopie son état exact.
