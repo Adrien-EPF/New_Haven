@@ -16,6 +16,7 @@ python simuler.py --debut                attaques de départ seulement
 python simuler.py --donnees DOSSIER --sortie DOSSIER   tester une copie modifiée des données
 python simuler.py --ia-reference tacticienne           autre IA pour les séries de base (défaut : glouton)
 python -m unittest discover -s tests -t . -p "test*.py"   tests des règles
+python exporter_parite.py                combats de référence pour les tests du jeu Godot (jeu/tests/)
 ```
 
 Même graine, mêmes données, même code : mêmes résultats. Tout va dans `resultats/`, ignoré par git, **un dossier par campagne** :

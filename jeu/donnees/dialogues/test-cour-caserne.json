@@ -1,0 +1,39 @@
+{
+  "_lecture": "◆ SCÈNE DE TEST, hors histoire. Répliques provisoires écrites par Claude, à remplacer. Une ligne = {qui, texte} ; un choix = {choix: [{texte, effet, reponse: [lignes]}]} ; {lancer: \"combat\"} démarre le combat.",
+  "jumeaux": [
+    {"qui": "sixtine", "texte": "Maewa ! Parfait, il nous manquait justement deux volontaires."},
+    {"qui": "maewa", "texte": "Deux volontaires pour quoi ?"},
+    {"qui": "jordan", "texte": "L'entraînement. Deux contre deux. Je croyais l'avoir dit hier… ou alors je l'ai juste pensé."},
+    {"qui": "sixtine", "texte": "Juste pensé. Alors, toi et Kaïo contre nous deux, ça te tente ?"},
+    {"choix": [
+      {"texte": "Avec plaisir. J'ai beaucoup à apprendre de vous.", "effet": "+1 Jumeaux", "reponse": [
+        {"qui": "sixtine", "texte": "Oh, je l'aime bien, elle. On la garde."}
+      ]},
+      {"texte": "D'accord. Finissons-en.", "effet": "neutre", "reponse": [
+        {"qui": "jordan", "texte": "Efficace. Ça me va."}
+      ]},
+      {"texte": "Vous allez regretter d'avoir demandé.", "effet": "−1 Jumeaux", "reponse": [
+        {"qui": "sixtine", "texte": "Ah oui ? Jordan, finalement, ne te retiens pas trop."}
+      ]}
+    ]},
+    {"qui": "kaio", "texte": "Reste près de moi, on les aura à la vitesse."},
+    {"lancer": "combat"}
+  ],
+  "kaio": [
+    {"qui": "kaio", "texte": "Les jumeaux te cherchaient. Sixtine a son sourire des mauvais jours. Enfin, des bons."}
+  ],
+  "victoire": [
+    {"qui": "sixtine", "texte": "Bon. On dira que je vous ai laissés gagner."},
+    {"qui": "jordan", "texte": "Non. Ils étaient meilleurs. Bien joué, vous deux."}
+  ],
+  "defaite": [
+    {"qui": "jordan", "texte": "Rien de cassé ? Vous avez bien tenu."},
+    {"qui": "sixtine", "texte": "Reviens me voir quand tu veux ta revanche !"}
+  ],
+  "nul": [
+    {"qui": "jordan", "texte": "Tout le monde par terre en même temps. Statistiquement, c'est remarquable."}
+  ],
+  "abandon": [
+    {"qui": "sixtine", "texte": "On s'arrête là pour aujourd'hui. Reviens quand tu veux !"}
+  ]
+}

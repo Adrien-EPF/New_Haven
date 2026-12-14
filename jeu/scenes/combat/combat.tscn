@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/affichage/ecran_combat.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/affichage/vue_grille.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/affichage/menu_actions.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/combat/fiche_combattant.tscn" id="4"]
+
+[node name="Combat" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="Ciel" type="ColorRect" parent="Decor"]
+offset_right = 640.0
+offset_bottom = 110.0
+mouse_filter = 2
+color = Color(0.32, 0.38, 0.47, 1)
+
+[node name="Muraille" type="ColorRect" parent="Decor"]
+offset_top = 62.0
+offset_right = 640.0
+offset_bottom = 112.0
+mouse_filter = 2
+color = Color(0.36, 0.34, 0.36, 1)
+
+[node name="Sol" type="ColorRect" parent="Decor"]
+offset_top = 110.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.43, 0.38, 0.32, 1)
+
+[node name="Grille" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(29, 122)
+script = ExtResource("2")
+
+[node name="Acteurs" type="Node2D" parent="."]
+unique_name_in_owner = true
+z_index = 1
+y_sort_enabled = true
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Fiches" type="HBoxContainer" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 638.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Fiche0" parent="Interface/Fiches" instance=ExtResource("4")]
+
+[node name="Fiche1" parent="Interface/Fiches" instance=ExtResource("4")]
+
+[node name="Fiche2" parent="Interface/Fiches" instance=ExtResource("4")]
+
+[node name="Fiche3" parent="Interface/Fiches" instance=ExtResource("4")]
+
+[node name="Bandeau" type="Label" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 220.0
+offset_top = 38.0
+offset_right = 420.0
+offset_bottom = 56.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="Quitter" type="Button" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 560.0
+offset_top = 40.0
+offset_right = 638.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 8
+text = "Arrêter le test"
+
+[node name="FondAide" type="ColorRect" parent="Interface"]
+offset_top = 269.0
+offset_right = 640.0
+offset_bottom = 284.0
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.1, 0.8)
+
+[node name="Aide" type="Label" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 4.0
+offset_top = 269.0
+offset_right = 636.0
+offset_bottom = 284.0
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="MenuActions" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 286.0
+offset_right = 638.0
+offset_bottom = 358.0
+script = ExtResource("3")
+
+[node name="GrilleActions" type="GridContainer" parent="Interface/MenuActions"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 4
+
+[node name="Commencer" type="Button" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 260.0
+offset_top = 304.0
+offset_right = 380.0
+offset_bottom = 328.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Commencer"
+
+[node name="Fin" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+offset_left = 220.0
+offset_top = 130.0
+offset_right = 420.0
+offset_bottom = 220.0
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/Fin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TitreFin" type="Label" parent="Interface/Fin/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Retour" type="Button" parent="Interface/Fin/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Retour à la cour"
+
+[node name="Recommencer" type="Button" parent="Interface/Fin/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Recommencer"

@@ -26,7 +26,7 @@ New_Haven/
 │  └─ prompts-retro-diffusion.md, croquis, aperçus
 ├─ outils/              ✅ outils de développement
 │  └─ simulateur-combat/  ✅ Python ; resultats/ ❌ IGNORÉ (rapports générés)
-└─ jeu/                 ✅ projet Godot (code, scènes, scripts)
+└─ jeu/                 ✅ projet Godot (code, scènes, scripts) ; règles de travail dans jeu/CLAUDE.md
    ├─ donnees/combat/   ✅ stats, attaques, effets en JSON (simulateur et Godot)
    └─ assets/           ❌ IGNORÉ : sprites utilisés par le jeu
 ```
@@ -36,7 +36,7 @@ New_Haven/
 1. **Aucun sprite, portrait ou illustration de personnage ne doit être commité.** Ils vivent dans `conception/` (travail) ou `jeu/assets/` (version finale utilisée par Godot), deux dossiers ignorés. Les seules images publiques sont les cartes du monde de `histoire/cartes/`.
 2. **Les prompts Retro Diffusion restent privés** : ce sont la recette du style graphique.
 3. **L'histoire s'écrit en Markdown** (`histoire/*.md`). Les `.docx` de `conception/archives-docx/` sont des archives : ne pas les reconvertir ni les commiter, car ils contiennent des sprites intégrés. Ne jamais insérer d'image de personnage dans un `.md`.
-4. **Nommage** : en français, minuscules, mots séparés par des tirets, **sans accents ni espaces** (`les-jumeaux`, `chapitre-1`). Exception tolérée : les sous-dossiers existants dans `conception/`, qui n'est pas versionné.
+4. **Nommage** : en français, minuscules, mots séparés par des tirets, **sans accents ni espaces** (`les-jumeaux`, `chapitre-1`). Exception tolérée : les sous-dossiers existants dans `conception/`, qui n'est pas versionné. Autre exception : les fichiers Godot, en `snake_case` (voir `jeu/CLAUDE.md`).
 5. **Aperçus générés** (comparaisons avant/après, GIF de test) : à créer dans le dossier temporaire de la session ou dans `conception/`, jamais à la racine ni dans un dossier versionné.
 6. **Avant chaque commit** : lancer `git status` et vérifier qu'aucun `.png/.gif/.jpg/.docx` hors `histoire/cartes/` n'est indexé. Un fichier poussé sur un dépôt public est public pour toujours.
 7. Tout nouveau chapitre Twine va dans `histoire/twine/chapitre-N/`. Tout ce qui contient le scénario est un spoiler et reste derrière l'avertissement de `histoire/README.md`.

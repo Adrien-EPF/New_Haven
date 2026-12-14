@@ -1,0 +1,55 @@
+# Jeu Godot : règles de travail
+
+S'ajoutent aux règles du `CLAUDE.md` racine (dépôt public, aucun sprite commité). Décidées avec l'auteur le 14 décembre 2026.
+
+## Cadre
+
+- Godot 4.8 standard, rendu Compatibility. L'exécutable est hors du dépôt : `../../Godot/Godot_v4.8-stable_win64.exe/Godot_v4.8-stable_win64_console.exe` (noté `godot` plus bas).
+- GDScript avec **types obligatoires** (une déclaration sans type est une erreur du projet).
+- Noms en français sans accents, comme dans les JSON (`degats`, `portee`). Exception à la règle des tirets : scripts, scènes et sprites du jeu en `snake_case` ; les JSON gardent leurs tirets.
+- 640 × 360, agrandi par facteurs entiers. Clavier et souris d'abord, toujours par les actions nommées du projet (`valider`, `annuler`…).
+- Aucune extension Godot sans l'accord de l'auteur.
+
+## Qui fait quoi
+
+Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses retours ne suffisent pas. Donc :
+
+- de vraies scènes `.tscn`, pas une interface fabriquée par le code ;
+- les réglages visuels et de rythme en `@export` ;
+- relire une scène juste avant de la modifier, pour garder les changements de l'auteur.
+
+## Combat
+
+- `scripts/combat/regles/` : les règles, sans aucun affichage. `scripts/combat/ia/` : l'IA. `scripts/combat/affichage/` : l'écran, qui ne décide d'aucune règle.
+- **Aucun chiffre d'équilibrage dans le code** : tout vient de `donnees/combat/*.json`, partagés avec le simulateur. Seules les valeurs validées vont là, pas celles des tests en cours (`donnees-test-N`).
+- Les interprétations ◆ du simulateur (`outils/simulateur-combat/README.md`) sont reprises telles quelles.
+- **Contradiction entre documents, données et simulateur, ou règle manquante : demander à l'auteur**, ne pas trancher.
+- Une attaque dont la mécanique n'est pas portée est refusée au chargement (`variante_attaque.gd`). Pas encore portés : le banc, les mécaniques propres à Tess, Lily, Ezra et Mark.
+
+## Sprites, sons, histoire
+
+- Copier les sprites validés de `conception/` vers `assets/`, sans jamais modifier l'original. Combat : `assets/combat/<id>/<attaque>.png`, en bande de frames 96 × 96 tournées vers la droite ; `fixe.png` s'il n'y a pas d'animation.
+- Le jeu doit se lancer **sans** `assets/` : passer par `Planches`, jamais de lien direct vers `assets/` dans une scène.
+- Éléments manquants : formes simples dessinées par Godot. Ne rien générer ni télécharger sans demander.
+- Un dialogue écrit par Claude est provisoire (◆) jusqu'à validation de l'auteur.
+
+## Vérifier avant de dire « terminé »
+
+Depuis la racine du dépôt :
+
+```
+godot --headless --path jeu --import                                    aucune erreur
+godot --headless --path jeu --script res://tests/lancer_tests.gd        règles, et parité avec le simulateur
+godot --path jeu res://tests/parcours.tscn -- <dossier de captures>     joue la scène dans une fenêtre
+```
+
+- Regarder les captures (dossier temporaire, jamais dans le dépôt).
+- Règles, données ou IA modifiées : mettre d'abord à jour le simulateur, puis `python exporter_parite.py` dans `outils/simulateur-combat/`.
+- IA modifiée : `tests/tournoi_ia.gd` dit si elle joue mieux.
+- Dire ce qui n'a pas été vérifié. « Terminé » veut dire validé par Claude, **puis** par l'auteur.
+
+## Git
+
+- Travailler sur une branche `jeu/<sujet>`, commiter et pousser librement ; fusionner dans `main` **après validation de l'auteur**.
+- Ne jamais réécrire un historique déjà poussé.
+- Commiter les fichiers `.uid` créés par Godot.

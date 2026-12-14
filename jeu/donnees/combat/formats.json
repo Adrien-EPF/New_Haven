@@ -1,5 +1,6 @@
 {
-  "_lecture": "Formation de départ : colonnes comptées depuis le bord de chaque équipe (0 = bord, face au banc). Le joueur choisit qui va où. Validée en 4 contre 4 ; ◆ en duel.",
+  "_lecture": "Formation de départ : colonnes comptées depuis le bord de chaque équipe (0 = bord, face au banc). Le joueur choisit qui va où. Validée en 4 contre 4 ; ◆ en duel et en 2 contre 2 (grille 3 × 5 choisie pour le premier jet du jeu, à revoir).",
   "4-contre-4": {"lignes": 3, "colonnes": 8, "combattants": 4, "banc": true, "objets": 3, "formation": [{"colonne": 1, "nombre": 1}, {"colonne": 0, "nombre": 3}]},
-  "duel": {"lignes": 3, "colonnes": 5, "combattants": 1, "banc": false, "objets": 3, "formation": [{"colonne": 0, "nombre": 1}]}
+  "duel": {"lignes": 3, "colonnes": 5, "combattants": 1, "banc": false, "objets": 3, "formation": [{"colonne": 0, "nombre": 1}]},
+  "2-contre-2": {"lignes": 3, "colonnes": 5, "combattants": 2, "banc": false, "objets": 3, "formation": [{"colonne": 0, "nombre": 2}]}
 }

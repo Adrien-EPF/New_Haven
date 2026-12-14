@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cour/maewa_carte.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/commun/silhouette.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="pieds"]
+size = Vector2(18, 8)
+
+[node name="Maewa" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Forme" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("pieds")
+
+[node name="Silhouette" type="Node2D" parent="."]
+script = ExtResource("2")
+couleur = Color(0.23, 0.37, 0.66, 1)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+hframes = 4
+vframes = 4

@@ -1,0 +1,110 @@
+extends Suite
+## Règles validées de histoire/systeme-combat/, sur de petites situations lisibles.
+
+const PORTES: Array[String] = ["maewa", "kaio", "sixtine", "jordan"]
+
+var donnees := DonneesCombat.new(PORTES)
+
+
+## Maewa (0), Kaïo (1) contre Sixtine (2), Jordan (3), aux cases données.
+func _combat(maewa: Vector2i, kaio: Vector2i, sixtine: Vector2i, jordan: Vector2i) -> MoteurCombat:
+	var m := MoteurCombat.new(donnees, "2-contre-2", ["maewa", "kaio"], ["sixtine", "jordan"])
+	var cases: Array[Vector2i] = [maewa, kaio, sixtine, jordan]
+	for i: int in 4:
+		m.poser(m.persos[i], cases[i])
+	return m
+
+
+func _attaquer(m: MoteurCombat, i: int, id: String, visee: Variant = null) -> void:
+	var sur_place: Array[Vector2i] = []
+	m.jouer(m.persos[i], sur_place, ActionCombat.attaque(m.persos[i].fiche.variante(id), visee))
+
+
+func test_pv_et_deplacement() -> void:
+	var m := _combat(Vector2i(0, 0), Vector2i(0, 1), Vector2i(4, 0), Vector2i(4, 1))
+	egal(m.persos[0].pv, 72, "PV de Maewa (30 + 7 × 6)")
+	egal(m.persos[1].depl, 5, "déplacement de Kaïo (9 ÷ 2 arrondi au-dessus)")
+	egal(m.camp_le_plus_rapide(), 0, "l'équipe la plus rapide commence")
+
+
+func test_direct_protege_derriere_percant_traverse() -> void:
+	var m := _combat(Vector2i(0, 1), Vector2i(0, 0), Vector2i(2, 1), Vector2i(1, 1))
+	_attaquer(m, 0, "coup-de-lance", 1)
+	egal(m.persos[2].pv, m.persos[2].pvmax, "Sixtine est protégée par Jordan")
+	verifier(m.persos[3].pv < m.persos[3].pvmax, "Jordan prend le coup direct")
+	_attaquer(m, 0, "decharge", 1)
+	verifier(m.persos[2].pv < m.persos[2].pvmax, "la Décharge perçante touche Sixtine")
+
+
+func test_un_bloc_de_glace_arrete_un_tir_percant() -> void:
+	var m := _combat(Vector2i(0, 1), Vector2i(0, 0), Vector2i(2, 1), Vector2i(4, 1))
+	_attaquer(m, 3, "mur-de-glace", Vector2i(1, 1))
+	_attaquer(m, 0, "decharge", 1)
+	egal(m.persos[2].pv, m.persos[2].pvmax, "Sixtine est derrière le bloc")
+	verifier(m.murs[Vector2i(1, 1)].pv < 30, "le bloc encaisse")
+
+
+func test_boule_de_feu_touche_les_allies_et_brule_le_centre() -> void:
+	var m := _combat(Vector2i(1, 1), Vector2i(0, 0), Vector2i(3, 1), Vector2i(1, 2))
+	_attaquer(m, 2, "boule-de-feu", -1)
+	verifier(m.persos[3].pv < m.persos[3].pvmax, "Jordan est dans l'explosion")
+	egal(m.effets.keys(), [Vector2i(1, 1)], "seule la case du centre brûle")
+
+
+func test_brulure_a_l_entree_et_en_fin_de_tour() -> void:
+	var m := _combat(Vector2i(0, 1), Vector2i(0, 0), Vector2i(4, 1), Vector2i(4, 2))
+	m.effets[Vector2i(1, 1)] = EffetCombat.new("brulure", 1, 2)
+	var chemin: Array[Vector2i] = [Vector2i(1, 1)]
+	m.jouer(m.persos[0], chemin, ActionCombat.preparer())
+	egal(m.persos[0].pv, 72 - 4 - 4, "4 à l'entrée et 4 en fin de tour")
+
+
+func test_pousse_bloquee_au_bord() -> void:
+	var m := _combat(Vector2i(0, 2), Vector2i(3, 0), Vector2i(4, 0), Vector2i(4, 2))
+	_attaquer(m, 1, "rastelha", Vector2i(1, 0))
+	egal(m.persos[2].pos, Vector2i(4, 0), "Sixtine ne sort pas de la grille")
+
+
+func test_fige_fait_perdre_un_tour() -> void:
+	var m := _combat(Vector2i(3, 1), Vector2i(0, 0), Vector2i(4, 0), Vector2i(4, 1))
+	_attaquer(m, 3, "poing-de-glace", Vector2i(-1, 0))
+	m.debut_camp(0)
+	m.passer_les_figes(0)
+	egal(m.a_jouer(0), [m.persos[1]], "Maewa a perdu son tour")
+	egal(m.persos[0].fige, 0, "elle rejouera au tour suivant")
+
+
+func test_parade_chargee_remboursee_si_personne_ne_vise() -> void:
+	var m := _combat(Vector2i(0, 1), Vector2i(0, 0), Vector2i(4, 0), Vector2i(4, 1))
+	_attaquer(m, 0, "parade-chargee")
+	egal(m.persos[0].nrj, 7, "la parade coûte 3")
+	m.debuter(m.persos[0])
+	egal(m.persos[0].nrj, 10, "remboursée au tour suivant")
+
+
+func test_couverture() -> void:
+	var m := _combat(Vector2i(3, 0), Vector2i(0, 0), Vector2i(4, 0), Vector2i(4, 1))
+	_attaquer(m, 3, "couverture")
+	_attaquer(m, 0, "coup-de-lance", 1)
+	egal(m.persos[2].pv, m.persos[2].pvmax, "Sixtine est couverte")
+	verifier(m.persos[3].pv < m.persos[3].pvmax, "Jordan prend le coup")
+
+
+func test_une_copie_ne_touche_pas_l_original() -> void:
+	var m := _combat(Vector2i(3, 1), Vector2i(0, 0), Vector2i(4, 0), Vector2i(4, 1))
+	m.murs[Vector2i(2, 2)] = MurCombat.new(Vector2i(2, 2), 30, 1, 2)
+	var copie := m.cloner()
+	_attaquer(copie, 0, "surcharge", Vector2i(1, 0))
+	copie.debut_camp(1)
+	egal(m.persos[3].pv, m.persos[3].pvmax, "PV de l'original")
+	egal(m.persos[0].nrj, 10, "énergie de l'original")
+	egal(m.murs[Vector2i(2, 2)].restant, 2, "mur de l'original")
+
+
+func test_l_anticipation_rend_un_coup_valable() -> void:
+	var m := _combat(Vector2i(1, 1), Vector2i(1, 0), Vector2i(4, 0), Vector2i(3, 1))
+	m.debut_camp(1)
+	var plan := IaAnticipation.new(donnees).choisir(m, 1)
+	verifier(m.chemin_valide(m.persos[plan.perso], plan.chemin), "chemin valable")
+	m.jouer(m.persos[plan.perso], plan.chemin, plan.action)
+	verifier(m.persos[plan.perso].a_joue, "le coup est joué")
