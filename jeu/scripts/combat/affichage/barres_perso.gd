@@ -2,7 +2,7 @@ class_name BarresPerso
 extends Node2D
 ## Petites barres de PV et d'énergie sous un combattant.
 
-const LARGEUR := 44.0
+@export var largeur: float = 44.0
 
 var couleur: Color = Color.WHITE
 var pv: int = 1:
@@ -28,5 +28,5 @@ func _draw() -> void:
 
 
 func _barre(y: float, hauteur: float, part: float, teinte: Color) -> void:
-	draw_rect(Rect2(-LARGEUR / 2 - 1, y - 1, LARGEUR + 2, hauteur + 1), Color(0.05, 0.05, 0.08, 0.9))
-	draw_rect(Rect2(-LARGEUR / 2, y, LARGEUR * part, hauteur - 1), teinte)
+	draw_rect(Rect2(-largeur / 2 - 1, y - 1, largeur + 2, hauteur + 1), Color(0.05, 0.05, 0.08, 0.9))
+	draw_rect(Rect2(-largeur / 2, y, largeur * part, hauteur - 1), teinte)

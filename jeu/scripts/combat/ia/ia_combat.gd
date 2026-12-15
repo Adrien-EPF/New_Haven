@@ -67,15 +67,53 @@ func meilleurs_plans(m: MoteurCombat, p: PersoCombat, nombre: int) -> Array[Plan
 	return plans
 
 
-## Placement de départ : {indice: case}, lignes au hasard sur la colonne du bord.
+## Comme `choisir`, mais refait le plan quand commencer le tour du personnage change le terrain
+## (Cercle de couteaux qui tombe, Ailes qui disparaissent). Ne modifie pas `m`.
+func choisir_a_jour(m: MoteurCombat, camp: int) -> Plan:
+	var plan := choisir(m, camp)
+	if not m.debut_change_le_terrain(m.persos[plan.perso]):
+		return plan
+	var suite := m.cloner()
+	suite.debuter(suite.persos[plan.perso])
+	return plan if suite.fini else meilleurs_plans(suite, suite.persos[plan.perso], 1)[0]
+
+
+## Renfort : le plus résistant dans son état actuel.
+func choisir_entrant(options: Array[PersoCombat]) -> PersoCombat:
+	var choix := options[0]
+	for q: PersoCombat in options:
+		if q.pv * q.fiche.defense > choix.pv * choix.fiche.defense:
+			choix = q
+	return choix
+
+
+## Placement de départ : {indice: case} dans la formation du format. Les plus résistants devant, les
+## plus fragiles derrière eux, lignes au hasard.
 func placer(m: MoteurCombat, camp: int) -> Dictionary[int, Vector2i]:
-	var libres: Array[int] = []
-	for l: int in m.lignes:
-		libres.append(l)
+	var equipe := m.debout(camp)
+	equipe.sort_custom(func(a: PersoCombat, b: PersoCombat) -> bool:
+		return a.pvmax * a.fiche.defense > b.pvmax * b.fiche.defense)
+	var groupes := m.formation.duplicate()
+	groupes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["colonne"] > b["colonne"])
 	var cases: Dictionary[int, Vector2i] = {}
-	for p: PersoCombat in m.debout(camp):
-		var l: int = libres.pop_at(alea.randi_range(0, libres.size() - 1))
-		cases[p.indice] = Vector2i(m.colonne_bord(camp), l)
+	var gardees: Array[int] = []
+	for g: Dictionary in groupes:
+		var libres: Array[int] = []
+		for l: int in m.lignes:
+			libres.append(l)
+		var premier := gardees.is_empty()
+		var abritees := gardees.duplicate()
+		for i: int in mini(int(g["nombre"]), equipe.size()):
+			# le premier groupe prend les plus résistants, les suivants les plus fragiles d'abord
+			var p: PersoCombat = equipe.pop_front() if premier else equipe.pop_back()
+			var choix: Array[int] = libres.filter(func(l: int) -> bool: return l in abritees)
+			if choix.is_empty():
+				choix = libres
+			var ligne := choix[alea.randi_range(0, choix.size() - 1)]
+			libres.erase(ligne)
+			cases[p.indice] = Vector2i(m.colonne_depart(camp, int(g["colonne"])), ligne)
+			if premier:
+				gardees.append(ligne)
 	return cases
 
 
@@ -158,9 +196,14 @@ func _fragile_expose(m: MoteurCombat, camp: int) -> int:
 func _coups_possibles(e: PersoCombat) -> Array[VarianteAttaque]:
 	var r: Array[VarianteAttaque] = []
 	for v: VarianteAttaque in e.fiche.variantes:
-		if v.offensive() and v.cout <= e.nrj:
+		if v.offensive() and v.cout <= e.nrj and v.genre != "attente":
 			r.append(v)
 	return r
+
+
+## Dégâts bruts d'un coup ; une attaque différée compte moins, car on peut l'annuler.
+static func _force(e: PersoCombat, v: VarianteAttaque) -> float:
+	return v.degats * v.coups * e.puissance * (0.6 if v.genre == "differee" else 1.0)
 
 
 ## Pour chaque ennemi : {case: plus gros coup possible à son prochain tour}, trajectoires exactes.
@@ -177,7 +220,9 @@ func _carte_menace(m: MoteurCombat, p: PersoCombat) -> Array[Dictionary]:
 		var coups := _coups_possibles(e)
 		for pos: Vector2i in m.atteignables(e):
 			for v: VarianteAttaque in coups:
-				var f := v.degats * v.coups * e.puissance
+				if v.genre == "fil" and not p.indice in e.fils:
+					continue
+				var f := _force(e, v)
 				for c: Vector2i in _portee_exacte(m, e, pos, v):
 					if carte.get(c, 0.0) < f:
 						carte[c] = f
@@ -195,6 +240,10 @@ func zone_danger(m: MoteurCombat, e: PersoCombat) -> Array[Vector2i]:
 	var vues: Dictionary[Vector2i, bool] = {}
 	for pos: Vector2i in m.atteignables(e):
 		for v: VarianteAttaque in _coups_possibles(e):
+			if v.genre == "fil":
+				for i: int in m.visees_fil(e, pos):
+					vues[m.persos[i].pos] = true
+				continue
 			for c: Vector2i in _portee_exacte(m, e, pos, v):
 				if m.dans(c):
 					vues[c] = true
@@ -205,8 +254,20 @@ func zone_danger(m: MoteurCombat, e: PersoCombat) -> Array[Vector2i]:
 ## Cases que l'attaque v de e peut toucher depuis pos.
 func _portee_exacte(m: MoteurCombat, e: PersoCombat, pos: Vector2i, v: VarianteAttaque) -> Array[Vector2i]:
 	var r: Array[Vector2i] = []
+	if v.genre == "fil":
+		for l: int in m.lignes:
+			for x: int in m.colonnes:
+				r.append(Vector2i(x, l))
+		return r
 	match v.forme:
-		"ligne", "ligne-voisine":
+		"cloche":
+			for dl: int in range(-v.portee, v.portee + 1):
+				var reste := v.portee - absi(dl)
+				for dx: int in range(-reste, reste + 1):
+					var c := pos + Vector2i(dx, dl)
+					if absi(dx) + absi(dl) >= v.portee_min and m.dans(c):
+						r.append(c)
+		"ligne", "ligne-voisine", "charge":
 			var ecarts: Array[int] = [0]
 			if v.forme == "ligne-voisine":
 				ecarts = [-1, 1]
@@ -234,6 +295,7 @@ func _portee_exacte(m: MoteurCombat, e: PersoCombat, pos: Vector2i, v: VarianteA
 
 func _portee_ligne(m: MoteurCombat, e: PersoCombat, depart: Vector2i, s: int, v: VarianteAttaque,
 		r: Array[Vector2i]) -> void:
+	var charge := v.forme == "charge"
 	for i: int in range(1, (v.portee if v.portee > 0 else m.colonnes) + 1):
 		var c := Vector2i(depart.x + s * i, depart.y)
 		if not m.dans(c) or m.murs.has(c):
@@ -241,15 +303,19 @@ func _portee_ligne(m: MoteurCombat, e: PersoCombat, depart: Vector2i, s: int, v:
 		r.append(c)
 		var o := m.occupant(c)
 		if o == null or o == e:
+			if charge and not m.entrable(c, e.indice):
+				return
 			continue
 		if o.camp == e.camp:
+			if o.est_mur() or charge:
+				return
 			if v.direct and m.regles["allies_bloquent_tirs_directs"]:
 				return
 			continue
 		if v.explosion:
 			for d: Vector2i in MoteurCombat.ORTHO:
 				r.append(c + d)
-		if v.direct:
+		if v.direct or charge or o.est_mur():
 			return
 
 
@@ -263,9 +329,13 @@ func _menaces(m: MoteurCombat, camp: int) -> Array:
 		table.resize(m.lignes + m.colonnes)
 		for v: VarianteAttaque in _coups_possibles(e):
 			var portee := v.portee
-			if portee == 0:
+			if v.genre == "fil":
+				if e.fils.is_empty():
+					continue
+				portee = table.size()
+			elif portee == 0:
 				portee = m.colonnes if v.forme == "ligne" else v.distance + (1 if v.forme == "colonne" else 0)
-			var f := v.degats * v.coups * e.puissance
+			var f := _force(e, v)
 			for d: int in mini(table.size(), portee + m.budget(e) + v.elan + 1):
 				if f > table[d]:
 					table[d] = f
@@ -281,6 +351,9 @@ func _menace(menaces: Array, p: PersoCombat, pos: Vector2i) -> PackedFloat64Arra
 		var f: float = e[1][MoteurCombat.distance(e[0], pos)] / p.resistance
 		somme += f
 		maxi_coup = maxf(maxi_coup, f)
+	if p.forme != null:
+		somme *= 1.0 - p.forme.reduction
+		maxi_coup *= 1.0 - p.forme.reduction
 	return PackedFloat64Array([minf(somme, p.pv), minf(maxi_coup, p.pv)])
 
 
@@ -300,6 +373,9 @@ func _permises(p: PersoCombat) -> Array[VarianteAttaque]:
 
 ## Remplit `_propositions` et rend les cases atteignables.
 func _evaluer(m: MoteurCombat, p: PersoCombat) -> Dictionary[Vector2i, Array]:
+	if m.debout(1 - p.camp).is_empty():     # tous KO, leurs renforts entreront à leur tour
+		_propositions.append([0.0, p.pos, ActionCombat.preparer()])
+		return {p.pos: [0, []]}
 	var menaces := _menaces(m, p.camp)
 	# lassitude : plus il attend sans attaquer, moins la défense et le danger pèsent
 	var lasse := pow(_w("lassitude"), maxi(0, p.passif - 1))
@@ -319,7 +395,12 @@ func _evaluer(m: MoteurCombat, p: PersoCombat) -> Dictionary[Vector2i, Array]:
 	var att := m.atteignables(p, true)
 	var permises := _permises(p)
 	var portee := _portee_preferee(p)
-	var blesse := p.pv / float(p.pvmax) < 0.35
+	var ratio := p.pv / float(p.pvmax)
+	var blesse := ratio < 0.35
+	var banc := m.banc(p.camp)
+	# à bout de forces : il rejoint le bord pour laisser sa place à un équipier en meilleur état
+	var repli := ratio < _w("seuil_sortie") and banc.any(
+		func(b: PersoCombat) -> bool: return b.pv / float(b.pvmax) > ratio + 0.25)
 
 	var notes: Dictionary[Vector2i, float] = {}
 	var sommes: Dictionary[Vector2i, PackedFloat64Array] = {}
@@ -328,26 +409,32 @@ func _evaluer(m: MoteurCombat, p: PersoCombat) -> Dictionary[Vector2i, Array]:
 		var note := -_w("risque") * float(att[pos][0]) * par_pv
 		note -= w_danger * menace[0] * par_pv * (1.5 if blesse else 1.0)
 		note -= m.regle_effet(pos, "degats_fin_tour") * par_pv
+		var soin := m.regle_effet(pos, "soin_fin_tour")
+		if soin > 0 and m.effets[pos].camp == p.camp:
+			note += mini(soin, p.pvmax - p.pv) * par_pv
 		var proche := 99
 		for q: PersoCombat in ennemis:
 			proche = mini(proche, MoteurCombat.distance(pos, q.pos))
-		note -= _w("approche") * maxi(0, proche - portee)
-		if proche > portee + p.depl:
-			note -= _w("approche") * (proche - portee - p.depl) * 0.5
-		if w_recul != 0.0 and portee >= 2:
-			note += w_recul * mini(proche, portee)
-		if _cible >= 0:
-			note -= _w("approche_cible") * maxi(
-				0, MoteurCombat.distance(pos, m.persos[_cible].pos) - portee)
-		if not cartes.is_empty():
-			var expose := 0.0
-			for carte: Dictionary in cartes:
-				expose += carte.get(pos, 0.0)
-			note -= w_abri * minf(p.pv, expose / p.resistance) * par_pv
-		if fragile and w_derriere != 0.0 and _devant(m, p, pos):
-			note += w_derriere
-		if bloqueur and w_escorte != 0.0:
-			note += w_escorte * _escorte(m, p, pos, ennemis)
+		if repli:
+			note -= 2.0 * absi(pos.x - m.colonne_bord(p.camp))
+		else:
+			note -= _w("approche") * maxi(0, proche - portee)
+			if proche > portee + p.depl:
+				note -= _w("approche") * (proche - portee - p.depl) * 0.5
+			if w_recul != 0.0 and portee >= 2:
+				note += w_recul * mini(proche, portee)
+			if _cible >= 0:
+				note -= _w("approche_cible") * maxi(
+					0, MoteurCombat.distance(pos, m.persos[_cible].pos) - portee)
+			if not cartes.is_empty():
+				var expose := 0.0
+				for carte: Dictionary in cartes:
+					expose += carte.get(pos, 0.0)
+				note -= w_abri * minf(p.pv, expose / p.resistance) * par_pv
+			if fragile and w_derriere != 0.0 and _devant(m, p, pos):
+				note += w_derriere
+			if bloqueur and w_escorte != 0.0:
+				note += w_escorte * _escorte(m, p, pos, ennemis)
 		notes[pos] = note
 		sommes[pos] = menace
 
@@ -356,20 +443,39 @@ func _evaluer(m: MoteurCombat, p: PersoCombat) -> Dictionary[Vector2i, Array]:
 			if v.genre != "frappe":
 				continue
 			var cout := v.cout * _w("prix_energie")
-			for visee: Variant in (m.visees_elan(p, pos, v) if v.elan > 0 else m.visees(pos, v)):
+			for visee: Variant in (m.visees_elan(p, pos, v) if v.elan > 0 else m.visees(p, pos, v)):
 				var note := _noter_frappe(m, p, pos, v, visee)
 				if not is_nan(note):
 					_proposer(notes[pos] + note - cout, pos, ActionCombat.attaque(v, visee))
 		_actions_de_case(m, p, pos, notes[pos], sommes[pos], permises, menaces, w_defense)
+		var b := m.remplacant(p, pos)
+		if b != null:
+			_remplacement(m, p, b, pos, notes[pos], portee, ennemis)
 	_actions_libres(m, p, notes, permises, menaces, w_defense)
 	return att
+
+
+## Remplacement logique : à bout de forces, épuisé ou mal placé.
+func _remplacement(m: MoteurCombat, p: PersoCombat, b: PersoCombat, pos: Vector2i, base: float,
+		portee: int, ennemis: Array[PersoCombat]) -> void:
+	var proche := 99
+	for q: PersoCombat in ennemis:
+		proche = mini(proche, MoteurCombat.distance(pos, q.pos))
+	var ratio := p.pv / float(p.pvmax)
+	var ratio_b := b.pv / float(b.pvmax)
+	var epuise := p.nrj / float(p.nrjmax) < 0.15 and p.nrjmax >= 12
+	var mal_place := proche > portee + 2 * maxi(1, m.budget(p))
+	if not (ratio < _w("seuil_sortie") or (epuise and ratio < 0.6) or mal_place):
+		return
+	if ratio_b > ratio + 0.25 or (mal_place and b.depl > p.depl and ratio_b >= ratio):
+		_proposer(base + 14.0 + 20.0 * (ratio_b - ratio), pos, ActionCombat.sortir(b.indice))
 
 
 ## Plus longue portée offensive utilisable : sert à décider de s'approcher.
 func _portee_preferee(p: PersoCombat) -> int:
 	var r := 1
 	for v: VarianteAttaque in _permises(p):
-		if v.genre == "frappe":
+		if v.genre == "frappe" or v.genre == "differee":
 			if v.forme == "ligne" and v.portee == 0:
 				r = maxi(r, 4)
 			else:
@@ -416,19 +522,34 @@ func _noter_frappe(m: MoteurCombat, p: PersoCombat, depart: Vector2i, v: Variant
 		if ennemi and v.corps_a_corps and q.posture != null and q.posture.renvoi > 0.0:
 			var r := n * q.posture.renvoi
 			note -= minf(r, p.pv) * 60.0 / p.pvmax + (40.0 if r >= p.pv else 0.0)
+		if ennemi:
+			if q.differee != null:
+				note += 10.0
+			if p.fiche.laisse_un_fil and not q.indice in p.fils:
+				note += 2.0
 		if n >= q.pv:
 			continue
+		var ou := pos if cible == p else cible.pos
 		if v.poussee_cases > 0:
-			var c := (pos if cible == p else cible.pos) + d
+			var c := ou - d if v.poussee_sens == "attire" else ou + d
 			if c != pos and m.entrable(c):
 				var feu := m.regle_effet(c, "degats_entree") + m.regle_effet(c, "degats_fin_tour")
 				note += signe * (1.5 * v.poussee_cases + feu * 0.7 * 60.0 / q.pvmax)
+				if m.effets.has(ou) and q.indice in m.effets[ou].retenus:
+					note -= signe * 3.0
 		for e: Dictionary in v.effets:
 			if e["ou"] == "centre" and i > 0:
 				continue
 			var regle: Dictionary = m.donnees.effets[e["type"]]
 			note += signe * (float(regle.get("degats_fin_tour", 0)) * 1.3 * 60.0 / q.pvmax
+				+ (5.0 if regle.has("retient") and q.depl > 0 else 0.0)
 				+ (1.5 if regle.has("cout_entree") else 0.0))
+			if e["ou"] == "croix":
+				for voisin: Vector2i in MoteurCombat.ORTHO:
+					var o := m.occupant(ou + voisin)
+					if o != null and o != p:
+						var y := float(regle.get("degats_fin_tour", 0)) * 1.3 * 60.0 / o.pvmax
+						note += y if o.camp != p.camp else -y * _w("tir_ami")
 	return note if utile else NAN
 
 
@@ -438,9 +559,18 @@ func _actions_de_case(m: MoteurCombat, p: PersoCombat, pos: Vector2i, base: floa
 	var partage := menace[0] * _w("part_visee")      # dégâts attendus sur ce personnage
 	_proposer(base + partage * float(m.regles["preparer_reduction"]) * par_pv * w_defense, pos,
 		ActionCombat.preparer())
+	if p.forme != null:
+		var proche := 99
+		for q: PersoCombat in m.debout(1 - p.camp):
+			proche = mini(proche, MoteurCombat.distance(pos, q.pos))
+		_proposer(base + (4.0 if proche > 4 else -4.0), pos, ActionCombat.quitter_posture())
 	for v: VarianteAttaque in permises:
 		if v.genre == "posture":
+			if v.durable and p.forme != null:
+				continue
 			var note := minf(partage, menace[1]) if v.esquive else partage * (v.reduction + 0.3 * v.renvoi)
+			if v.durable:
+				note = partage * v.reduction * 1.8 + 0.5 * minf(8.0, partage)
 			var cout := v.cout * _w("prix_energie") * (0.6 if v.rembourse_si_non_cible else 1.0)
 			_proposer(base + note * par_pv * w_defense - cout, pos, ActionCombat.attaque(v))
 		elif v.genre == "couverture":
@@ -453,6 +583,8 @@ func _actions_de_case(m: MoteurCombat, p: PersoCombat, pos: Vector2i, base: floa
 						x *= 1.0 + _w("mur_fragile")
 					note += x - s * q.fiche.defense / p.fiche.defense * par_pv
 			_proposer(base + note * 0.7 * w_defense, pos, ActionCombat.attaque(v))
+		elif v.genre != "frappe":
+			_actions_speciales(m, p, v, pos, base - v.cout * _w("prix_energie"), menace, w_defense)
 	if m.objets[p.camp] <= 0:
 		return
 	for id: String in m.donnees.objets:
@@ -467,6 +599,45 @@ func _actions_de_case(m: MoteurCombat, p: PersoCombat, pos: Vector2i, base: floa
 				note += minf(float(o["energie"]), q.nrjmax - q.nrj) * 2.0
 			if note > 0.0:
 				_proposer(base + note, pos, ActionCombat.utiliser(id, q.indice))
+
+
+## Cercle de couteaux, Fil-éclair, Flèche médicinale et Tir de couverture. `base` : coût déjà retiré.
+func _actions_speciales(m: MoteurCombat, p: PersoCombat, v: VarianteAttaque, pos: Vector2i, base: float,
+		menace: PackedFloat64Array, w_defense: float) -> void:
+	var par_pv := 60.0 / p.pvmax
+	match v.genre:
+		"differee":
+			for q: PersoCombat in m.cibles_a_portee(p, pos, v):
+				var n := mini(q.pv, m.degats(p, q, v))
+				var note := n * 60.0 / q.pvmax * _insistance(q) + (_w("prime_ko") if n >= q.pv else 0.0)
+				_proposer(base + note * 0.6 - menace[0] * par_pv * 0.1, pos, ActionCombat.attaque(v, q.indice))
+		"fil":
+			for i: int in m.visees_fil(p, pos):
+				var q := m.cible_effective(p, m.persos[i])
+				var n := mini(q.pv, m.degats(p, q, v))
+				var note := n * 60.0 / q.pvmax * _insistance(q) + (_w("prime_ko") if n >= q.pv else 0.0)
+				if q.posture != null and q.posture.esquive:
+					note = 6.0
+				elif q.posture != null and q.posture.renvoi > 0.0:
+					note -= minf(p.pv, n * q.posture.renvoi) * par_pv
+				_proposer(base + note, pos, ActionCombat.attaque(v, i))
+		"case":
+			var soin := int(m.donnees.effets[v.effets[0]["type"]].get("soin_fin_tour", 0))
+			for q: PersoCombat in m.debout(p.camp):
+				var ou := pos if q == p else q.pos
+				if not MoteurCombat.a_portee(pos, ou, v) or q.pv >= q.pvmax \
+						or m.regle_effet(ou, "soin_fin_tour") > 0:
+					continue
+				var note := minf(q.pvmax - q.pv, soin * (0.8 if q.a_joue else 1.6)) * 60.0 / q.pvmax
+				_proposer(base + note * 0.8 * w_defense, pos, ActionCombat.attaque(v, ou))
+		"attente":
+			for l: int in m.lignes:
+				var note := 0.0
+				for q: PersoCombat in m.debout(1 - p.camp):
+					if q.fige == 0:
+						note = maxf(note, m.degats(p, q, v) * 60.0 / q.pvmax
+							* maxf(0.0, 0.6 - 0.2 * absi(q.pos.y - l)))
+				_proposer(base + note, pos, ActionCombat.attaque(v, l))
 
 
 ## Actions dont la valeur dépend peu de la case : murs, transports d'alliés.
@@ -517,6 +688,8 @@ func _transports(m: MoteurCombat, p: PersoCombat, v: VarianteAttaque, pos: Vecto
 					d0 = mini(d0, MoteurCombat.distance(ou, e.pos) - allonge)
 					d1 = mini(d1, MoteurCombat.distance(c, e.pos) - allonge)
 				note = 3.0 * (maxi(0, d0) - maxi(0, d1)) - 2.0
+			elif blesse and c.x == m.colonne_bord(p.camp) and c.x != ou.x and not m.banc(p.camp).is_empty():
+				note += 4.0     # au bord, il pourra sortir
 			for x: Vector2i in chemin:
 				note -= m.regle_effet(x, "degats_entree") * par_pv
 			_proposer(base + note, pos, ActionCombat.attaque(v, [q.indice, chemin]))
@@ -540,6 +713,13 @@ func _valeur_mur(m: MoteurCombat, p: PersoCombat, pos: Vector2i, c: Vector2i) ->
 				if _est(q, "fragiles"):
 					x *= 1.0 + _w("mur_fragile")
 				note += x
-				if ecart == 0 and _portee_preferee(q) > 1 and not q.a_joue:
+				if ecart == 0 and _portee_preferee(q) > 1 and not q.a_joue and not _tire_en_cloche(q):
 					note -= 2.0
 	return note
+
+
+static func _tire_en_cloche(p: PersoCombat) -> bool:
+	for v: VarianteAttaque in p.fiche.variantes:
+		if v.forme == "cloche":
+			return true
+	return false

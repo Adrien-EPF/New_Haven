@@ -9,6 +9,8 @@ var defense: int
 var pv: int
 var vitesse: int
 var energie: int
+## Ses attaques attachent un fil à ceux qu'elles touchent (Lily).
+var laisse_un_fil: bool
 var variantes: Array[VarianteAttaque] = []
 
 
@@ -16,6 +18,7 @@ static func depuis_json(d: Dictionary) -> FichePerso:
 	var f := FichePerso.new()
 	f.id = d["id"]
 	f.nom = d["nom"]
+	f.laisse_un_fil = d.get("laisse_un_fil", false)
 	var stats: Dictionary = d["stats"]
 	f.attaque = int(stats["attaque"])
 	f.defense = int(stats["defense"])

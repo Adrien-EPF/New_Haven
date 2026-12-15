@@ -7,6 +7,8 @@ const DOSSIER := "res://assets/"
 const COULEURS: Dictionary[String, Color] = {
 	"maewa": Color("3b5fa8"), "kaio": Color("00d99c"),
 	"sixtine": Color("e2793f"), "jordan": Color("6fb4dc"),
+	"tess": Color("4f9a4a"), "lily": Color("a98bd0"),
+	"ezra": Color("a98a63"), "mark": Color("d9b23c"),
 }
 
 

@@ -1,6 +1,7 @@
 {
-  "_lecture": "Formation de départ : colonnes comptées depuis le bord de chaque équipe (0 = bord, face au banc). Le joueur choisit qui va où. Validée en 4 contre 4 ; ◆ en duel et en 2 contre 2 (grille 3 × 5 choisie pour le premier jet du jeu, à revoir).",
-  "4-contre-4": {"lignes": 3, "colonnes": 8, "combattants": 4, "banc": true, "objets": 3, "formation": [{"colonne": 1, "nombre": 1}, {"colonne": 0, "nombre": 3}]},
+  "_lecture": "Formation de départ : colonnes comptées depuis le bord de chaque équipe (0 = bord, face au banc). Le joueur choisit qui va où. Validée en 4 contre 4 ; ◆ en duel et en 2 contre 2 (grille 3 × 5 choisie pour le premier jet du jeu, à revoir) ; 8 contre 8 : format de test demandé par l'auteur, 5 combattants et 3 remplaçants, un face à chaque ligne (banc_par_ligne : on ne sort que pour celui de sa ligne, validé) ; formation validée : 3 au bord, 2 devant. combattants_minimum : en dessous, un remplaçant entre au début du tour de son équipe, tant qu'il en reste (validé).",
+  "4-contre-4": {"lignes": 3, "colonnes": 8, "combattants": 4, "banc": true, "combattants_minimum": 3, "objets": 3, "formation": [{"colonne": 1, "nombre": 1}, {"colonne": 0, "nombre": 3}]},
   "duel": {"lignes": 3, "colonnes": 5, "combattants": 1, "banc": false, "objets": 3, "formation": [{"colonne": 0, "nombre": 1}]},
-  "2-contre-2": {"lignes": 3, "colonnes": 5, "combattants": 2, "banc": false, "objets": 3, "formation": [{"colonne": 0, "nombre": 2}]}
+  "2-contre-2": {"lignes": 3, "colonnes": 5, "combattants": 2, "banc": false, "objets": 3, "formation": [{"colonne": 0, "nombre": 2}]},
+  "8-contre-8": {"lignes": 3, "colonnes": 8, "combattants": 5, "banc": true, "banc_par_ligne": true, "combattants_minimum": 3, "objets": 3, "formation": [{"colonne": 1, "nombre": 2}, {"colonne": 0, "nombre": 3}]}
 }

@@ -610,25 +610,78 @@ class Combat:
                     res[c] = chemin
         return res
 
+    def remplacants(self, camp, ligne):
+        """Membres du banc qui peuvent entrer sur cette ligne."""
+        banc = self.bancs[camp]
+        if self.f.get("banc_par_ligne"):     # None : le remplaçant de cette ligne est déjà entré
+            return [p for p in banc[ligne:ligne + 1] if p]
+        return banc
+
+    def banc(self, camp):
+        return [p for p in self.bancs[camp] if p]
+
     def peut_sortir(self, p, pos):
-        return (pos[1] == self.colonne_banc(p.camp) and bool(self.bancs[p.camp])
+        return (pos[1] == self.colonne_banc(p.camp) and bool(self.remplacants(p.camp, pos[0]))
                 and not self.regle_effet(pos).get("interdit_entree"))
 
     def _sortir(self, p, remplacant):
         camp, c = p.camp, p.pos
-        if not self.peut_sortir(p, c) or remplacant not in self.bancs[camp]:
+        if not self.peut_sortir(p, c) or remplacant not in self.remplacants(camp, c[0]):
             raise ValueError("sortie impossible")
         del self.occ[c]
         p.pos = None
         p.posture = p.posture_v = p.forme = p.attente = None
         p.couvre = p.prepare = False
-        self.bancs[camp].remove(remplacant)
-        self.bancs[camp].append(p)
+        if self.f.get("banc_par_ligne"):     # il prend la place de son remplaçant
+            self.bancs[camp][c[0]] = p
+        else:
+            self.bancs[camp].remove(remplacant)
+            self.bancs[camp].append(p)
         self.terrain[camp][self.terrain[camp].index(p)] = remplacant
         remplacant.a_joue = True
         self.noter(camp, "_remplacement", "usages")
         self.log(f"  {p} sort, {remplacant} entre en {c}")
         self.arriver(remplacant, c)
+
+    # ------------------------------------------------------------ renforts
+    def doit_renforcer(self, camp):
+        """Trop peu de combattants debout, et encore quelqu'un au banc."""
+        return (not self.fini and len(self.persos(camp)) < self.f.get("combattants_minimum", 0)
+                and bool(self.banc(camp)))
+
+    def entrees(self, camp):
+        """(remplaçant, case) possibles : la case du bord de sa ligne, si elle est libre."""
+        return [(p, (l, self.colonne_banc(camp))) for l in range(self.lignes)
+                if self.entrable((l, self.colonne_banc(camp))) for p in self.remplacants(camp, l)]
+
+    def entrer(self, p, c):
+        """Renfort au début du tour de son camp : il peut jouer tout de suite."""
+        camp = p.camp
+        if (p, c) not in self.entrees(camp):
+            raise ValueError("entrée impossible")
+        if self.f.get("banc_par_ligne"):
+            self.bancs[camp][c[0]] = None
+        else:
+            self.bancs[camp].remove(p)
+        self.terrain[camp].append(p)
+        p.a_joue = False
+        self.noter(camp, "_renfort", "usages")
+        self.log(f"  {p} entre en renfort en {c}")
+        self.arriver(p, c)
+
+    def finir_renforts(self, camp):
+        """Personne debout et aucune entrée libre : le camp est battu."""
+        self.verifier_fin()
+        if not self.fini and not self.persos(camp):
+            self.fini, self.gagnant = True, 1 - camp
+
+    def renforcer(self, camp, ia):
+        while self.doit_renforcer(camp):
+            options = self.entrees(camp)
+            if not options:
+                break
+            self.entrer(*ia.choisir_entrant(self, options))
+        self.finir_renforts(camp)
 
     # ------------------------------------------------------------ tours
     def debut_camp(self, camp):
@@ -724,13 +777,15 @@ class Combat:
         self.verifier_fin()
 
     def verifier_fin(self):
-        restants = [bool(self.persos(c)) for c in (0, 1)]
+        renforts = self.f.get("combattants_minimum", 0) > 0
+        restants = [bool(self.persos(c) or (renforts and self.banc(c))) for c in (0, 1)]
         if not all(restants):
             self.fini = True
             self.gagnant = restants.index(True) if any(restants) else None
 
     def jouer_camp(self, camp, ia):
         self.debut_camp(camp)
+        self.renforcer(camp, ia)
         while not self.fini:
             attente = [p for p in self.persos(camp) if not p.a_joue]
             if not attente:

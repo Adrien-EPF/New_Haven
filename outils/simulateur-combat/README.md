@@ -108,7 +108,7 @@ Chaque ligne est un choix du simulateur là où les fiches sont muettes ou ambig
 6. ◆ « **Toute la ligne** » : de l'attaquant jusqu'au bord, dans un seul sens.
 7. ◆ « Les 3 cases de la **colonne** » : toute la colonne, même si l'attaquant est sur une ligne du bord.
 8. ◆ On **traverse ses alliés** sans pouvoir s'y arrêter. Une diagonale peut passer entre deux cases bloquées. Un KO n'occupe plus sa case.
-9. ◆ Un camp est battu quand ses personnages **sur le terrain** sont tous KO, même avec un banc plein.
+9. Un camp est battu quand tous ses personnages sur le terrain sont KO **et** que son banc est vide (validé ; sans banc, rien ne change). ◆ Il est aussi battu si plus personne n'est debout au début de son tour et qu'aucun remplaçant ne peut entrer, parce que les cases du bord sont bloquées.
 10. ◆ Les combats sans camp debout (renvoi mutuel) sont nuls. 200 tours = « bloqué », une protection et non une règle.
 
 ### Dégâts
@@ -173,7 +173,9 @@ Chaque ligne est un choix du simulateur là où les fiches sont muettes ou ambig
 
 ### Remplacement
 
-50. ◆ Le remplaçant garde PV, énergie et fils ; celui qui sort perd ses postures. Celui qui entre subit l'effet d'entrée de la case.
+50. Format « 8 contre 8 » (`banc_par_ligne`) : 5 combattants, 3 remplaçants, un face à chaque ligne. On ne peut sortir que pour celui qui est face à sa ligne, et il prend la place (validé). ◆ Le remplaçant garde PV, énergie et fils ; celui qui sort perd ses postures. Celui qui entre subit l'effet d'entrée de la case.
+
+    **Renforts** (`combattants_minimum` : 3, tous les formats avec banc, validé). Au début du tour d'une équipe qui a moins de 3 combattants debout, un remplaçant choisi entre par la case du bord de sa ligne (en 4 contre 4, le banc est libre : n'importe quelle ligne) et peut jouer dès ce tour. On recommence jusqu'à 3 combattants, ou jusqu'à un banc vide. ◆ Si sa case du bord est prise (personnage, mur, ronces), il ne peut pas entrer ; on réessaie au tour suivant. ◆ L'IA fait entrer le plus résistant (PV restants × Défense). ◆ Une IA sans ennemi debout se prépare sur place. Les campagnes et tests jusqu'au test 5 ont été joués **avant** cette règle.
 
 ### IA protectrices et placement (campagne 2)
 

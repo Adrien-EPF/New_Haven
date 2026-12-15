@@ -1,7 +1,7 @@
 class_name MoteurCombat
 extends RefCounted
 ## Règles du combat, sans aucun affichage. Portage de outils/simulateur-combat/simulateur/moteur.py,
-## limité aux mécaniques de Maewa, Kaïo, Sixtine et Jordan, sans banc.
+## sauf le banc libre du 4 contre 4 : ici, chaque remplaçant est face à une ligne.
 ##
 ## Cases : Vector2i(colonne, ligne). Le camp 0 part à gauche, le camp 1 à droite.
 ## Un tour de personnage = debuter(p), agir(p, chemin, action), finir(p).
@@ -15,6 +15,10 @@ var donnees: DonneesCombat
 var regles: Dictionary
 var lignes: int
 var colonnes: int
+## En dessous, un remplaçant entre au début du tour de son camp ; 0 : jamais.
+var combattants_minimum: int
+## Groupes de départ : {colonne comptée depuis le bord, nombre}.
+var formation: Array = []
 var persos: Array[PersoCombat] = []
 ## Case -> indice du personnage debout qui l'occupe.
 var occupants: Dictionary[Vector2i, int] = {}
@@ -35,15 +39,21 @@ func _init(des_donnees: DonneesCombat = null, format: String = "", equipe_0: Arr
 	donnees = des_donnees
 	regles = donnees.regles
 	var f: Dictionary = donnees.formats[format]
-	if f["banc"]:
-		push_error("Le banc n'est pas encore porté dans le jeu")
+	if f["banc"] and not f.get("banc_par_ligne", false):
+		push_error("Le banc libre n'est pas encore porté dans le jeu")
 	lignes = int(f["lignes"])
 	colonnes = int(f["colonnes"])
+	formation = f["formation"]
+	combattants_minimum = int(f.get("combattants_minimum", 0))
 	objets = [int(f["objets"]), int(f["objets"])]
-	for id: String in equipe_0:
-		persos.append(PersoCombat.new(donnees.fiches[id], persos.size(), 0, regles))
-	for id: String in equipe_1:
-		persos.append(PersoCombat.new(donnees.fiches[id], persos.size(), 1, regles))
+	var equipes: Array[Array] = [equipe_0, equipe_1]
+	for camp: int in 2:
+		for i: int in equipes[camp].size():
+			var p := PersoCombat.new(donnees.fiches[equipes[camp][i]], persos.size(), camp, regles)
+			persos.append(p)
+			if f["banc"] and i >= int(f["combattants"]):     # les derniers de la liste sont remplaçants
+				p.au_banc = true
+				p.pos = Vector2i(colonne_banc(camp), i - int(f["combattants"]))
 
 
 func cloner() -> MoteurCombat:
@@ -52,6 +62,8 @@ func cloner() -> MoteurCombat:
 	m.regles = regles
 	m.lignes = lignes
 	m.colonnes = colonnes
+	m.formation = formation
+	m.combattants_minimum = combattants_minimum
 	for p: PersoCombat in persos:
 		m.persos.append(p.cloner())
 	m.occupants = occupants.duplicate()
@@ -71,7 +83,8 @@ func cloner() -> MoteurCombat:
 func camp_le_plus_rapide() -> int:
 	var v: Array[int] = [0, 0]
 	for p: PersoCombat in persos:
-		v[p.camp] += p.fiche.vitesse
+		if not p.au_banc:
+			v[p.camp] += p.fiche.vitesse
 	if v[0] == v[1]:
 		return -1
 	return 1 if v[1] > v[0] else 0
@@ -84,8 +97,51 @@ func poser(p: PersoCombat, pos: Vector2i) -> void:
 	occupants[pos] = p.indice
 
 
+## Colonne hors de la grille où attendent les remplaçants.
+func colonne_banc(camp: int) -> int:
+	return -1 if camp == 0 else colonnes
+
+
+## Remplaçant qui attend sur cette case hors de la grille, ou null.
+func au_banc(c: Vector2i) -> PersoCombat:
+	for p: PersoCombat in persos:
+		if p.au_banc and p.pos == c:
+			return p
+	return null
+
+
+func banc(camp: int) -> Array[PersoCombat]:
+	var r: Array[PersoCombat] = []
+	for p: PersoCombat in persos:
+		if p.au_banc and p.camp == camp:
+			r.append(p)
+	return r
+
+
+## Celui qui remplacerait p s'il sortait depuis `pos`, ou null si la sortie est impossible.
+func remplacant(p: PersoCombat, pos: Vector2i) -> PersoCombat:
+	if pos.x != colonne_bord(p.camp) or regle_effet(pos, "interdit_entree") > 0:
+		return null
+	return au_banc(Vector2i(colonne_banc(p.camp), pos.y))
+
+
+## Placement de départ : pose un personnage sur une case ou au banc, ou le retire (case hors de la grille).
+func placer(p: PersoCombat, pos: Vector2i) -> void:
+	if occupants.get(p.pos, -1) == p.indice:
+		occupants.erase(p.pos)
+	p.pos = pos
+	p.au_banc = not dans(pos)
+	if not p.au_banc:
+		occupants[pos] = p.indice
+
+
 func colonne_bord(camp: int) -> int:
-	return 0 if camp == 0 else colonnes - 1
+	return colonne_depart(camp, 0)
+
+
+## Colonne d'un groupe de la formation, comptée depuis le bord de l'équipe.
+func colonne_depart(camp: int, profondeur: int) -> int:
+	return profondeur if camp == 0 else colonnes - 1 - profondeur
 
 
 # --------------------------------------------------------------- outils
@@ -115,15 +171,32 @@ func regle_effet(c: Vector2i, cle: String) -> int:
 	return int(donnees.effets[e.type].get(cle, 0))
 
 
-## Case où l'on peut s'arrêter : dans la grille et vide (ou occupée par `sauf`).
-func entrable(c: Vector2i, sauf: int = -1) -> bool:
+## Case sans personnage (sauf `sauf`) ni mur.
+func libre(c: Vector2i, sauf: int = -1) -> bool:
 	return dans(c) and not murs.has(c) and occupants.get(c, sauf) == sauf
+
+
+## Case où l'on peut s'arrêter : libre et sans ronces.
+func entrable(c: Vector2i, sauf: int = -1) -> bool:
+	return libre(c, sauf) and regle_effet(c, "interdit_entree") == 0
+
+
+## Pris dans des ronces : il ne peut pas en sortir pendant ce tour.
+func retenu(p: PersoCombat) -> bool:
+	var e: EffetCombat = effets.get(p.pos)
+	return e != null and p.indice in e.retenus
+
+
+func _liberer(p: PersoCombat) -> void:
+	var e: EffetCombat = effets.get(p.pos)
+	if e != null:
+		e.retenus.erase(p.indice)
 
 
 func debout(camp: int) -> Array[PersoCombat]:
 	var r: Array[PersoCombat] = []
 	for p: PersoCombat in persos:
-		if p.camp == camp and p.pv > 0:
+		if p.camp == camp and p.pv > 0 and not p.au_banc:
 			r.append(p)
 	return r
 
@@ -131,7 +204,7 @@ func debout(camp: int) -> Array[PersoCombat]:
 func a_jouer(camp: int) -> Array[PersoCombat]:
 	var r: Array[PersoCombat] = []
 	for p: PersoCombat in persos:
-		if p.camp == camp and p.pv > 0 and not p.a_joue:
+		if p.camp == camp and p.pv > 0 and not p.a_joue and not p.au_banc:
 			r.append(p)
 	return r
 
@@ -145,7 +218,11 @@ func _noter(type: String, details: Dictionary) -> void:
 # --------------------------------------------------------------- déplacement
 
 func budget(p: PersoCombat) -> int:
-	return 0 if p.fige > 0 else p.depl
+	if p.fige > 0 or retenu(p):
+		return 0
+	if p.forme != null and p.forme.deplacement_max >= 0:
+		return mini(p.depl, p.forme.deplacement_max)
+	return p.depl
 
 
 ## 1 tout droit, 2 en diagonale ; une case gelée coûte 1 de plus.
@@ -155,9 +232,15 @@ func cout_pas(de: Vector2i, vers: Vector2i) -> int:
 	return cout + (entree - 1 if entree > 0 else 0)
 
 
-## {case: [risque, chemin]}. Avec `prudent`, préfère le chemin qui évite les dégâts d'entrée.
+## {case: [risque, chemin]}. Avec `prudent`, préfère le chemin qui évite les dégâts d'entrée
+## et les lignes surveillées par un tir de couverture (compté à chaque case, donc surestimé).
 func atteignables(p: PersoCombat, prudent: bool = false) -> Dictionary[Vector2i, Array]:
 	var maximum := budget(p)
+	var tirs: Dictionary[int, int] = {}     # ligne surveillée -> dégâts
+	if prudent:
+		for e: PersoCombat in debout(1 - p.camp):
+			if e.attente != null:
+				tirs[e.attente_ligne] = degats(e, p, e.attente)
 	var vide: Array[Vector2i] = []
 	var etats: Dictionary[Vector2i, Dictionary] = {p.pos: {0: [0, vide]}}
 	var files: Array[Array] = []
@@ -175,7 +258,7 @@ func atteignables(p: PersoCombat, prudent: bool = false) -> Dictionary[Vector2i,
 				var nc := cout + cout_pas(c, n)
 				if nc > maximum:
 					continue
-				var r: int = etat[0] + (regle_effet(n, "degats_entree") if prudent else 0)
+				var r: int = etat[0] + (regle_effet(n, "degats_entree") + tirs.get(n.y, 0) if prudent else 0)
 				if not etats.has(n):
 					etats[n] = {}
 				var ens: Dictionary = etats[n]
@@ -204,9 +287,9 @@ func atteignables(p: PersoCombat, prudent: bool = false) -> Dictionary[Vector2i,
 	return resultat
 
 
-## On traverse ses alliés, jamais un ennemi ni un mur.
+## On traverse ses alliés, jamais un ennemi, un mur ou des ronces.
 func _traversable(p: PersoCombat, c: Vector2i) -> bool:
-	if not dans(c) or murs.has(c):
+	if not dans(c) or murs.has(c) or regle_effet(c, "interdit_entree") > 0:
 		return false
 	var o := occupant(c)
 	return o == null or o.camp == p.camp
@@ -226,6 +309,7 @@ func chemin_valide(p: PersoCombat, chemin: Array[Vector2i]) -> bool:
 ## Entrée sur une case, effets compris. Faux si le personnage tombe KO.
 func _arriver(p: PersoCombat, c: Vector2i, force: bool = false) -> bool:
 	if occupants.get(p.pos, -1) == p.indice:
+		_liberer(p)
 		occupants.erase(p.pos)
 	var depart := p.pos
 	p.pos = c
@@ -235,15 +319,50 @@ func _arriver(p: PersoCombat, c: Vector2i, force: bool = false) -> bool:
 	var degats_case := regle_effet(c, "degats_entree")
 	if degats_case > 0:
 		_blesser(p, degats_case, effets[c].type)
+	if p.vivant():
+		_tirs_en_attente(p)
 	return p.vivant()
+
+
+## Tirs de couverture déclenchés par l'entrée de p sur sa case. Le tir part de la colonne du tireur,
+## dans la ligne surveillée : un mur l'arrête, un ennemi sur le trajet le prend.
+func _tirs_en_attente(p: PersoCombat) -> void:
+	for tireur: PersoCombat in debout(1 - p.camp):
+		if not p.vivant() or tireur.attente == null or tireur.attente_ligne != p.pos.y:
+			continue
+		var v := tireur.attente
+		tireur.attente = null
+		tireur.attente_ligne = -1
+		_noter("declenche", {"perso": tireur.indice, "nom": v.nom, "case": p.pos})
+		var sens := 1 if p.pos.x >= tireur.pos.x else -1
+		var cible := p
+		var x := tireur.pos.x
+		while x != p.pos.x + sens:
+			var c := Vector2i(x, p.pos.y)
+			x += sens
+			if murs.has(c):
+				cible = null
+				_toucher_mur(tireur, murs[c], v)
+				break
+			var o := p if c == p.pos else occupant(c)
+			if o == null or o == tireur:
+				continue
+			if o.camp != tireur.camp:
+				cible = o
+				break
+			if o.est_mur():
+				cible = null
+				break
+		if cible != null:
+			_toucher(tireur, cible, v)
 
 
 # --------------------------------------------------------------- zones d'attaque
 
-## Toutes les visées possibles depuis `pos`, hors élan.
-func visees(pos: Vector2i, v: VarianteAttaque) -> Array:
+## Toutes les visées possibles de p depuis `pos`, hors élan.
+func visees(p: PersoCombat, pos: Vector2i, v: VarianteAttaque) -> Array:
 	match v.forme:
-		"ligne", "colonne", "avant-cotes":
+		"ligne", "colonne", "avant-cotes", "charge":
 			return SENS
 		"voisine":
 			return ORTHO
@@ -255,16 +374,77 @@ func visees(pos: Vector2i, v: VarianteAttaque) -> Array:
 						for pousse: int in SENS:
 							r.append([s, dl, pousse])
 			return r
+		"cloche":
+			var r := []
+			for q: PersoCombat in cibles_a_portee(p, pos, v):
+				r.append(q.pos)
+			return r
 	return [null]
+
+
+## Ennemis entre la portée minimale et la portée maximale, obstacles ignorés.
+func cibles_a_portee(p: PersoCombat, pos: Vector2i, v: VarianteAttaque) -> Array[PersoCombat]:
+	var r: Array[PersoCombat] = []
+	for q: PersoCombat in debout(1 - p.camp):
+		if a_portee(pos, q.pos, v):
+			r.append(q)
+	return r
+
+
+static func a_portee(de: Vector2i, vers: Vector2i, v: VarianteAttaque) -> bool:
+	var d := distance(de, vers)
+	return v.portee_min <= d and d <= v.portee
+
+
+## Cases visables par une attaque en cloche qui pose un effet (Flèche médicinale).
+func visees_case(pos: Vector2i, v: VarianteAttaque) -> Array:
+	var r := []
+	for l: int in lignes:
+		for x: int in colonnes:
+			var c := Vector2i(x, l)
+			if a_portee(pos, c, v) and not murs.has(c):
+				r.append(c)
+	return r
+
+
+## Ennemis liés par un fil que p peut rejoindre depuis `pos`.
+func visees_fil(p: PersoCombat, pos: Vector2i) -> Array:
+	var r := []
+	for i: int in p.fils:
+		var q := persos[i]
+		if not q.vivant() or q.au_banc:
+			continue
+		for d: Vector2i in ORTHO:
+			if q.pos + d == pos or entrable(q.pos + d, p.indice):
+				r.append(i)
+				break
+	return r
+
+
+## Case voisine de la cible où Fil-éclair amène p, de préférence sans feu ; (-1, -1) si aucune.
+func case_fil(p: PersoCombat, cible: PersoCombat) -> Vector2i:
+	var mieux := Vector2i(-1, -1)
+	var minimum := Vector3i.ZERO
+	for d: Vector2i in ORTHO:
+		var c := cible.pos + d
+		if c == p.pos:
+			return c
+		if entrable(c):
+			var rang := Vector3i(regle_effet(c, "degats_entree"), c.y, c.x)
+			if mieux.x < 0 or rang < minimum:
+				mieux = c
+				minimum = rang
+	return mieux
 
 
 ## Visées d'une attaque avec élan : [case d'arrivée, direction] vers chaque ennemi ou mur adverse.
 func visees_elan(p: PersoCombat, pos: Vector2i, v: VarianteAttaque) -> Array:
 	var departs: Array[Vector2i] = [pos]
-	for d: Vector2i in ORTHO:
-		var c := pos + d
-		if cout_pas(pos, c) <= v.elan and entrable(c, p.indice):
-			departs.append(c)
+	if not retenu(p):
+		for d: Vector2i in ORTHO:
+			var c := pos + d
+			if cout_pas(pos, c) <= v.elan and entrable(c, p.indice):
+				departs.append(c)
 	var cases: Array[Vector2i] = []
 	for q: PersoCombat in debout(1 - p.camp):
 		cases.append(q.pos)
@@ -308,8 +488,12 @@ func impacts(p: PersoCombat, pos: Vector2i, v: VarianteAttaque, visee: Variant) 
 			for l: int in lignes:
 				var c := Vector2i(pos.x + int(visee) * v.distance, l)
 				_ajouter(sortie, p, pos, v, c, Vector2i(visee, 0))
-		"ligne", "ligne-voisine":
+		"ligne", "ligne-voisine", "charge":
 			_tirer(sortie, p, pos, v, visee)
+		"cloche":
+			var x := _lire(p, pos, visee) as PersoCombat
+			if x != null and x.camp != p.camp:
+				sortie.append([x, Vector2i(1 if visee.x > pos.x else -1, 0)])
 	return sortie
 
 
@@ -331,21 +515,25 @@ func _tirer(sortie: Array, p: PersoCombat, pos: Vector2i, v: VarianteAttaque, vi
 	else:
 		sens = visee
 		d = Vector2i(sens, 0)
+	var charge := v.forme == "charge"
 	for i: int in range(1, (v.portee if v.portee > 0 else colonnes) + 1):
 		var c := Vector2i(pos.x + sens * i, ligne)
 		if not dans(c):
 			break
 		var x := _lire(p, pos, c)
 		if x == null:
+			if charge and c != p.pos and not entrable(c):
+				break     # des ronces arrêtent la charge
 			continue
 		if x is MurCombat:
 			sortie.append([x, d])
 			break
-		if x.get("camp") != p.camp or v.touche_allies:
-			sortie.append([x, d])
-			if v.direct:
+		var q: PersoCombat = x
+		if q.camp != p.camp or v.touche_allies:
+			sortie.append([q, d])
+			if q.est_mur() or v.direct or charge:
 				break
-		elif v.direct and regles["allies_bloquent_tirs_directs"]:
+		elif q.est_mur() or charge or (v.direct and regles["allies_bloquent_tirs_directs"]):
 			break
 	if v.explosion and not sortie.is_empty() and sortie[0][0] is PersoCombat:
 		var centre: Vector2i = sortie[0][0].pos
@@ -371,7 +559,12 @@ func cases_frappe(p: PersoCombat, pos: Vector2i, v: VarianteAttaque, visee: Vari
 		"colonne":
 			for l: int in lignes:
 				r.append(Vector2i(pos.x + int(visee) * v.distance, l))
-		"ligne", "ligne-voisine":
+		"cloche":
+			r.append(visee)
+			if v.effets.any(func(e: Dictionary) -> bool: return e["ou"] == "croix"):
+				for d: Vector2i in ORTHO:
+					r.append(visee + d)
+		"ligne", "ligne-voisine", "charge":
 			var sens: int = visee[0] if visee is Array else visee
 			var ligne: int = pos.y + (int(visee[1]) if visee is Array else 0)
 			for i: int in range(1, (v.portee if v.portee > 0 else colonnes) + 1):
@@ -382,7 +575,12 @@ func cases_frappe(p: PersoCombat, pos: Vector2i, v: VarianteAttaque, visee: Vari
 				var x := _lire(p, pos, c)
 				if x is MurCombat:
 					break
-				if x != null and v.direct and (x.get("camp") != p.camp or v.touche_allies):
+				var q := x as PersoCombat
+				if q != null and (q.est_mur() or v.forme == "charge"):
+					break
+				if q == null and v.forme == "charge" and c != p.pos and not entrable(c):
+					break
+				if q != null and v.direct and (q.camp != p.camp or v.touche_allies):
 					if v.explosion:
 						for o: Vector2i in ORTHO:
 							if not r.has(c + o):
@@ -395,14 +593,22 @@ func cases_frappe(p: PersoCombat, pos: Vector2i, v: VarianteAttaque, visee: Vari
 func cases_action(p: PersoCombat, action: ActionCombat) -> Array[Vector2i]:
 	var r: Array[Vector2i] = []
 	var v := action.variante
-	if action.type == ActionCombat.Type.OBJET:
+	if action.type in [ActionCombat.Type.OBJET, ActionCombat.Type.SORTIR]:
 		r.append(persos[action.cible].pos)
-	elif action.type == ActionCombat.Type.PREPARER or v.genre in ["posture", "couverture"]:
+	elif action.type in [ActionCombat.Type.PREPARER, ActionCombat.Type.QUITTER] \
+			or v.genre in ["posture", "couverture"]:
 		r.append(p.pos)
 	elif v.genre == "murs":
 		r = cases_murs(v, action.visee)
 	elif v.genre == "deplacement":
 		r.assign(action.visee[1])
+	elif v.genre == "case":
+		r.append(action.visee)
+	elif v.genre in ["differee", "fil"]:
+		r.append(persos[action.visee].pos)
+	elif v.genre == "attente":
+		for x: int in colonnes:
+			r.append(Vector2i(x, action.visee))
 	elif v.elan > 0:
 		r.append(action.visee[0] + action.visee[1])
 	else:
@@ -425,6 +631,10 @@ func cible_effective(p: PersoCombat, cible: PersoCombat) -> PersoCombat:
 ## Dégâts d'un coup, défenses comprises (esquive exclue).
 func degats(p: PersoCombat, cible: PersoCombat, v: VarianteAttaque) -> int:
 	var x := v.degats * p.puissance / cible.resistance
+	if cible.forme != null:
+		x *= 1.0 - cible.forme.reduction
+		if cible.est_mur() and v.brise_mur:
+			x *= float(regles["mur_brise_multiplicateur"])
 	if cible.posture != null:
 		x *= 1.0 - cible.posture.reduction
 	if cible.prepare:
@@ -434,7 +644,10 @@ func degats(p: PersoCombat, cible: PersoCombat, v: VarianteAttaque) -> int:
 
 func degats_mur(p: PersoCombat, v: VarianteAttaque) -> int:
 	var solidite: float = float(regles["mur_defense"]) / float(regles["degats_reference"])
-	return maxi(int(regles["degats_minimum"]), arrondi(v.degats * p.puissance / solidite))
+	var x := v.degats * p.puissance / solidite
+	if v.brise_mur:
+		x *= float(regles["mur_brise_multiplicateur"])
+	return maxi(int(regles["degats_minimum"]), arrondi(x))
 
 
 func _toucher_mur(p: PersoCombat, mur: MurCombat, v: VarianteAttaque) -> void:
@@ -458,6 +671,13 @@ func _toucher(p: PersoCombat, visee: PersoCombat, v: VarianteAttaque) -> PersoCo
 		_noter("esquive", {"perso": cible.indice})
 		cible.posture = null
 		return null
+	if cible.camp != p.camp:
+		if cible.differee != null:
+			_noter("annule", {"perso": cible.indice, "nom": cible.differee.nom})
+			cible.differee = null
+			cible.differee_cible = -1
+		if p.fiche.laisse_un_fil and not cible.indice in p.fils:
+			p.fils.append(cible.indice)
 	for i: int in v.coups:
 		if not cible.vivant():
 			break
@@ -485,6 +705,12 @@ func _blesser(cible: PersoCombat, voulu: int, source: String) -> void:
 func _ko(p: PersoCombat) -> void:
 	if occupants.get(p.pos, -1) == p.indice:
 		occupants.erase(p.pos)
+	_liberer(p)
+	p.forme = null
+	p.attente = null
+	p.attente_ligne = -1
+	p.differee = null
+	p.differee_cible = -1
 	p.posture = null
 	p.posture_prise = null
 	p.fige = 0
@@ -497,12 +723,15 @@ func _ko(p: PersoCombat) -> void:
 
 func _poser_effet(c: Vector2i, effet: Dictionary, camp: int) -> void:
 	if dans(c):
-		effets[c] = EffetCombat.new(effet["type"], camp, int(effet["duree"]))
+		var e := EffetCombat.new(effet["type"], camp, int(effet["duree"]))
+		if donnees.effets[e.type].get("retient", false) and occupants.has(c):
+			e.retenus.append(occupants[c])
+		effets[c] = e
 		_noter("effet_pose", {"case": c, "effet": effet["type"]})
 
 
 ## Pousse p de n cases ; une case gelée traversée le fait glisser plus loin.
-func _pousser(p: PersoCombat, d: Vector2i, n: int) -> void:
+func _pousser(p: PersoCombat, d: Vector2i, n: int, glisse: bool = true) -> void:
 	var reste := n
 	while reste > 0 and p.vivant():
 		var c := p.pos + d
@@ -510,7 +739,8 @@ func _pousser(p: PersoCombat, d: Vector2i, n: int) -> void:
 			break
 		reste -= 1
 		_arriver(p, c, true)
-		reste += regle_effet(c, "glisse")
+		if glisse:
+			reste += regle_effet(c, "glisse")
 
 
 # --------------------------------------------------------------- actions
@@ -523,22 +753,51 @@ func _executer(p: PersoCombat, v: VarianteAttaque, visee: Variant) -> void:
 		"frappe":
 			_frapper(p, v, visee)
 		"posture":
-			p.posture = v
-			p.posture_prise = v
-			p.vise = false
+			if v.durable:
+				p.forme = v
+			else:
+				p.posture = v
+				p.posture_prise = v
+				p.vise = false
 			_noter("posture", {"perso": p.indice, "nom": v.nom})
 		"couverture":
 			p.couvre = true
 			_noter("posture", {"perso": p.indice, "nom": v.nom})
 		"murs":
 			for c: Vector2i in cases_murs(v, visee):
-				murs[c] = MurCombat.new(c, v.mur_pv, p.camp, v.mur_duree)
+				murs[c] = MurCombat.new(c, v.mur_pv, p.camp, v.mur_duree, p.indice)
 				_noter("mur_pose", {"case": c})
 		"deplacement":
 			var allie := persos[visee[0]]
 			for c: Vector2i in visee[1]:
 				if not _arriver(allie, c, true):
 					break
+		"case":
+			for e: Dictionary in v.effets:
+				_poser_effet(visee, e, p.camp)
+		"attente":
+			p.attente = v
+			p.attente_ligne = visee
+			_noter("posture", {"perso": p.indice, "nom": v.nom})
+		"differee":
+			p.differee = v
+			p.differee_cible = visee
+			_noter("posture", {"perso": p.indice, "nom": v.nom})
+		"fil":
+			_suivre_le_fil(p, v, persos[visee])
+
+
+## Fil-éclair : rejoint un ennemi lié, le frappe, puis revient.
+func _suivre_le_fil(p: PersoCombat, v: VarianteAttaque, cible: PersoCombat) -> void:
+	var depart := p.pos
+	var arrivee := case_fil(p, cible)
+	assert(cible.indice in p.fils and arrivee.x >= 0, "fil impossible")
+	if arrivee == depart:
+		_toucher(p, cible, v)
+	elif _arriver(p, arrivee):
+		_toucher(p, cible, v)
+		if p.vivant() and not occupants.has(depart):
+			_arriver(p, depart)
 
 
 func _frapper(p: PersoCombat, v: VarianteAttaque, visee_complete: Variant) -> void:
@@ -551,6 +810,11 @@ func _frapper(p: PersoCombat, v: VarianteAttaque, visee_complete: Variant) -> vo
 	var touches := []
 	var zones := []
 	var liste := impacts(p, p.pos, v, visee)
+	if v.forme == "charge" and not liste.is_empty():
+		var d: Vector2i = liste[0][1]
+		while p.pos + d != liste[0][0].pos:
+			if not _arriver(p, p.pos + d):
+				return
 	for i: int in liste.size():
 		if liste[i][0] is MurCombat:
 			_toucher_mur(p, liste[i][0], v)
@@ -558,11 +822,14 @@ func _frapper(p: PersoCombat, v: VarianteAttaque, visee_complete: Variant) -> vo
 		var reel := _toucher(p, liste[i][0], v)
 		if reel != null:
 			zones.append([i, reel.pos])
-			_inserer_par_avancee(touches, reel, liste[i][1])
+			_inserer_par_avancee(touches, reel, -liste[i][1] if v.poussee_sens == "attire" else liste[i][1])
 	for e: Dictionary in v.effets:
 		for z: Array in zones:
 			if e["ou"] != "centre" or z[0] == 0:
 				_poser_effet(z[1], e, p.camp)
+				if e["ou"] == "croix":
+					for o: Vector2i in ORTHO:
+						_poser_effet(z[1] + o, e, p.camp)
 	if v.poussee_cases > 0:
 		var vus: Array[int] = []
 		for t: Array in touches:
@@ -570,6 +837,8 @@ func _frapper(p: PersoCombat, v: VarianteAttaque, visee_complete: Variant) -> vo
 			if q.vivant() and not vus.has(q.indice):
 				vus.append(q.indice)
 				_pousser(q, t[1], v.poussee_cases)
+	if v.repli > 0 and p.vivant() and not retenu(p):
+		_pousser(p, -visee, v.repli, false)     # recul volontaire : pas de glissade
 
 
 ## Tri stable : les plus avancés dans le sens de la poussée bougent d'abord.
@@ -591,7 +860,7 @@ func cases_murs(v: VarianteAttaque, visee: Variant) -> Array[Vector2i]:
 			voulues.append(Vector2i(visee, l))
 	var r: Array[Vector2i] = []
 	for c: Vector2i in voulues:
-		if entrable(c):
+		if libre(c):
 			r.append(c)
 	return r
 
@@ -603,7 +872,7 @@ func visees_murs(p: PersoCombat, pos: Vector2i, v: VarianteAttaque) -> Array:
 		for l: int in lignes:
 			for c: int in colonnes:
 				var x := Vector2i(c, l)
-				if x != pos and distance(pos, x) <= v.portee and entrable(x, p.indice):
+				if x != pos and distance(pos, x) <= v.portee and libre(x, p.indice):
 					r.append(x)
 	else:
 		for c: int in colonnes:
@@ -612,9 +881,17 @@ func visees_murs(p: PersoCombat, pos: Vector2i, v: VarianteAttaque) -> Array:
 	return r
 
 
-## {case d'arrivée: chemin} pour Vent porteur, l'allié partant de `depuis`.
+## {case d'arrivée: chemin} pour Vent porteur (en ligne) et Envol (vol), l'allié partant de `depuis`.
 func destinations(v: VarianteAttaque, depuis: Vector2i) -> Dictionary[Vector2i, Array]:
 	var r: Dictionary[Vector2i, Array] = {}
+	if v.vol:
+		for l: int in lignes:
+			for x: int in colonnes:
+				var c := Vector2i(x, l)
+				if distance(depuis, c) <= v.deplacement_cases and entrable(c):
+					var droit: Array[Vector2i] = [c]
+					r[c] = droit
+		return r
 	for d: Vector2i in ORTHO:
 		var chemin: Array[Vector2i] = []
 		for i: int in range(1, v.deplacement_cases + 1):
@@ -636,17 +913,38 @@ func debut_camp(camp: int) -> void:
 				effets.erase(c)
 				_noter("effet_fin", {"case": c})
 	for c: Vector2i in murs.keys():
-		if murs[c].camp == camp:
+		if murs[c].camp != camp:
+			continue
+		if murs[c].restant == MurCombat.JUSQU_AU_TOUR:
+			var i := murs[c].proprio
+			if i < 0 or not persos[i].vivant() or persos[i].au_banc:
+				_retirer_mur(c)
+		else:
 			murs[c].restant -= 1
 			if murs[c].restant <= 0:
-				murs.erase(c)
-				_noter("mur_fin", {"case": c})
+				_retirer_mur(c)
 	for p: PersoCombat in persos:
 		if p.camp == camp:
 			p.a_joue = false
 
 
-## Début du tour d'un personnage : ses défenses tombent, remboursées si personne ne l'a visé.
+func _retirer_mur(c: Vector2i) -> void:
+	murs.erase(c)
+	_noter("mur_fin", {"case": c})
+
+
+## Vrai si commencer son tour change la situation des autres : attaque différée, mur qui tombe.
+func debut_change_le_terrain(p: PersoCombat) -> bool:
+	if p.differee != null:
+		return true
+	for m: MurCombat in murs.values():
+		if m.proprio == p.indice and m.restant == MurCombat.JUSQU_AU_TOUR:
+			return true
+	return false
+
+
+## Début du tour d'un personnage : ses défenses tombent, remboursées si personne ne l'a visé, et son
+## attaque différée part. Peut finir le combat.
 func debuter(p: PersoCombat) -> void:
 	if p.posture_prise != null and p.posture_prise.rembourse_si_non_cible and not p.vise:
 		p.nrj = mini(p.nrjmax, p.nrj + p.posture_prise.cout)
@@ -656,7 +954,21 @@ func debuter(p: PersoCombat) -> void:
 	p.couvre = false
 	p.prepare = false
 	p.vise = false
+	p.attente = null
+	p.attente_ligne = -1
 	_noter("posture_fin", {"perso": p.indice})
+	for c: Vector2i in murs.keys():
+		if murs[c].proprio == p.indice and murs[c].restant == MurCombat.JUSQU_AU_TOUR:
+			_retirer_mur(c)
+	if p.differee != null:
+		var v := p.differee
+		var cible := persos[p.differee_cible]
+		p.differee = null
+		p.differee_cible = -1
+		if cible.vivant() and not cible.au_banc:
+			_noter("declenche", {"perso": p.indice, "nom": v.nom, "case": cible.pos})
+			_toucher(p, cible, v)
+	_verifier_fin()
 
 
 ## Déplacement puis action (null : aucune). À appeler après debuter(p).
@@ -678,6 +990,11 @@ func agir(p: PersoCombat, chemin: Array[Vector2i], action: ActionCombat) -> void
 		ActionCombat.Type.PREPARER:
 			p.prepare = true
 			_noter("posture", {"perso": p.indice, "nom": "Prêt"})
+		ActionCombat.Type.QUITTER:
+			p.forme = null
+			_noter("posture", {"perso": p.indice, "nom": "Posture quittée"})
+		ActionCombat.Type.SORTIR:
+			_sortir(p, persos[action.cible])
 		ActionCombat.Type.OBJET:
 			var cible := persos[action.cible]
 			assert(objets[p.camp] > 0 and distance(p.pos, cible.pos) <= 1, "objet impossible")
@@ -688,18 +1005,77 @@ func agir(p: PersoCombat, chemin: Array[Vector2i], action: ActionCombat) -> void
 			_noter("soin", {"perso": cible.indice, "pv": cible.pv, "nrj": cible.nrj, "objet": action.objet})
 
 
+## p prend la place de son remplaçant au banc, qui entre sur sa case et jouera au tour suivant.
+func _sortir(p: PersoCombat, q: PersoCombat) -> void:
+	assert(remplacant(p, p.pos) == q, "sortie impossible")
+	var c := p.pos
+	occupants.erase(c)
+	p.pos = q.pos
+	p.au_banc = true
+	p.posture = null
+	p.posture_prise = null
+	p.forme = null
+	p.attente = null
+	p.attente_ligne = -1
+	p.couvre = false
+	p.prepare = false
+	q.au_banc = false
+	q.a_joue = true
+	_noter("sort", {"perso": p.indice, "vers": p.pos})
+	_arriver(q, c)
+
+
 func finir(p: PersoCombat) -> void:
 	p.a_joue = true
-	if p.vivant():
+	if p.vivant() and not p.au_banc:
 		var degats_case := regle_effet(p.pos, "degats_fin_tour")
 		if degats_case > 0:
 			_blesser(p, degats_case, effets[p.pos].type)
+	if p.vivant() and not p.au_banc and effets.has(p.pos):
+		_liberer(p)     # les ronces ne retiennent qu'un tour
+		var soin := regle_effet(p.pos, "soin_fin_tour") if effets[p.pos].camp == p.camp else 0
+		soin = mini(soin, p.pvmax - p.pv)
+		if soin > 0:
+			p.pv += soin
+			_noter("soigne", {"perso": p.indice, "n": soin, "pv": p.pv})
 	_verifier_fin()
 
 
+## Trop peu de combattants debout, et encore quelqu'un au banc.
+func doit_renforcer(camp: int) -> bool:
+	return not fini and debout(camp).size() < combattants_minimum and not banc(camp).is_empty()
+
+
+## Case du bord par laquelle ce remplaçant entre.
+func case_entree(q: PersoCombat) -> Vector2i:
+	return Vector2i(colonne_bord(q.camp), q.pos.y)
+
+
+## Remplaçants dont la case d'entrée est libre.
+func entrants(camp: int) -> Array[PersoCombat]:
+	return banc(camp).filter(func(q: PersoCombat) -> bool: return entrable(case_entree(q)))
+
+
+## Renfort au début du tour de son camp : il peut jouer tout de suite.
+func entrer(q: PersoCombat) -> void:
+	assert(q.au_banc and entrable(case_entree(q)), "entrée impossible")
+	q.au_banc = false
+	q.a_joue = false
+	_arriver(q, case_entree(q))
+
+
+## Personne debout et aucune entrée libre : le camp est battu.
+func finir_renforts(camp: int) -> void:
+	_verifier_fin()
+	if not fini and debout(camp).is_empty():
+		fini = true
+		gagnant = 1 - camp
+
+
 func _verifier_fin() -> void:
-	var reste_0 := not debout(0).is_empty()
-	var reste_1 := not debout(1).is_empty()
+	var renforts := combattants_minimum > 0
+	var reste_0 := not debout(0).is_empty() or (renforts and not banc(0).is_empty())
+	var reste_1 := not debout(1).is_empty() or (renforts and not banc(1).is_empty())
 	if reste_0 and reste_1:
 		return
 	fini = true
@@ -718,6 +1094,8 @@ func passer_les_figes(camp: int) -> void:
 			return
 		debuter(fige)
 		fige.fige -= 1
+		if fini:
+			return
 		_noter("tour_perdu", {"perso": fige.indice, "reste": fige.fige})
 		finir(fige)
 
@@ -725,5 +1103,7 @@ func passer_les_figes(camp: int) -> void:
 ## Tour complet d'un personnage.
 func jouer(p: PersoCombat, chemin: Array[Vector2i], action: ActionCombat) -> void:
 	debuter(p)
+	if fini:
+		return
 	agir(p, chemin, action)
 	finir(p)
