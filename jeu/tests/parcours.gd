@@ -4,7 +4,8 @@ extends Node
 ## godot --path jeu res://tests/parcours.tscn -- <dossier de captures, hors du dépôt>
 ## Code de sortie 1 si le parcours se bloque ou constate un écart.
 
-const LIMITE_SECONDES := 420.0
+## Au-delà, le parcours est considéré comme bloqué.
+var _limite_secondes := 420.0
 
 var _dossier: String
 var _numero: int
@@ -19,7 +20,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Time.get_ticks_msec() - _debut > LIMITE_SECONDES * 1000.0:
+	if Time.get_ticks_msec() - _debut > _limite_secondes * 1000.0:
 		print("BLOQUE : limite de temps atteinte")
 		get_tree().quit(1)
 
@@ -208,7 +209,7 @@ func _fin_animation(ecran: EcranCombat) -> void:
 ## Amène le curseur sur une case avec les flèches.
 func _amener(ecran: EcranCombat, c: Vector2i) -> void:
 	var grille: VueGrille = ecran.get_node("%Grille")
-	for i: int in 12:
+	for i: int in 20:
 		var d := c - grille.curseur
 		if d == Vector2i.ZERO:
 			return
@@ -294,6 +295,9 @@ func _jouer_un_coup(ecran: EcranCombat, plan: IaCombat.Plan, n: int) -> void:
 	if plan.action.type == ActionCombat.Type.PREPARER:
 		await _appuyer("attendre")
 		return
+	if plan.action.type == ActionCombat.Type.QUITTER:
+		await _choisir_action(ecran, "Quitter la posture")
+		return
 	await _choisir_action(ecran, _nom(ecran, plan.action))
 	if ecran.phase != EcranCombat.Phase.VISEE:
 		print("BLOQUE : pas de visée pour ", _nom(ecran, plan.action))
@@ -333,6 +337,8 @@ func _nom(ecran: EcranCombat, a: ActionCombat) -> String:
 			return "Se préparer"
 		ActionCombat.Type.OBJET:
 			return ecran.combat.donnees.objets[a.objet]["nom"]
+		ActionCombat.Type.SORTIR:
+			return "Remplacer : " + ecran.combat.persos[a.cible].fiche.nom
 	return a.variante.nom
 
 

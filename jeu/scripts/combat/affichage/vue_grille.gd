@@ -11,6 +11,7 @@ extends Node2D
 @export_group("Couleurs")
 @export var couleur_gauche: Color = Color(0.36, 0.45, 0.62, 0.28)
 @export var couleur_droite: Color = Color(0.64, 0.42, 0.34, 0.28)
+@export var couleur_banc: Color = Color(0.05, 0.06, 0.1, 0.45)
 @export var couleur_trait: Color = Color(1, 1, 1, 0.3)
 @export var couleur_deplacement: Color = Color(0.35, 0.65, 1.0, 0.38)
 @export var couleur_cible_possible: Color = Color(1.0, 0.75, 0.3, 0.28)
@@ -21,6 +22,8 @@ extends Node2D
 @export var couleur_danger: Color = Color(1.0, 0.25, 0.2, 0.75)
 
 var dimensions: Vector2i = Vector2i(5, 3)
+## Places des remplaçants, juste hors de la grille.
+var cases_banc: Array[Vector2i] = []
 var curseur: Vector2i = Vector2i(-1, -1)
 var deplacements: Array[Vector2i] = []
 var cibles_possibles: Array[Vector2i] = []
@@ -44,7 +47,7 @@ func case_sous(point_global: Vector2) -> Vector2i:
 
 
 func contient(c: Vector2i) -> bool:
-	return Rect2i(Vector2i.ZERO, dimensions).has_point(c)
+	return Rect2i(Vector2i.ZERO, dimensions).has_point(c) or c in cases_banc
 
 
 ## Position des pieds d'un personnage sur la case, dans le repère du parent.
@@ -93,6 +96,14 @@ func effacer_surlignage() -> void:
 
 
 func _draw() -> void:
+	for c: Vector2i in cases_banc:
+		_remplir(c, couleur_banc, 3.0)
+		if c in deplacements:
+			_remplir(c, couleur_deplacement, 3.0)
+		if c == case_choisie:
+			_remplir(c, couleur_choisie, 3.0)
+		if c in cibles:
+			_remplir(c, couleur_cible_possible, 3.0)
 	for x: int in dimensions.x:
 		for y: int in dimensions.y:
 			var c := Vector2i(x, y)
@@ -133,8 +144,28 @@ func _dessiner_effet(c: Vector2i, type: String) -> void:
 	elif type == "gel":
 		_remplir(c, Color(0.6, 0.88, 1.0, 0.45), 3.0)
 		for i: int in 3:
-			var a := _incliner(coin + Vector2(16 + i * 24, 10 + (i % 2) * 14))
+			var a := _incliner(coin + Vector2((16 + i * 24) * taille_case.x / 96.0, 10 + (i % 2) * 14))
 			draw_line(a, a + Vector2(14, 12), Color(0.95, 1, 1, 0.9), 1.0)
+	elif type == "ronces":
+		_remplir(c, Color(0.2, 0.32, 0.12, 0.5), 3.0)
+		for i: int in 4:
+			var a := coin + Vector2((0.12 + i * 0.24) * taille_case.x, taille_case.y * 0.85)
+			var b := a + Vector2(taille_case.x * 0.1 * (1 - 2 * (i % 2)), -taille_case.y * 0.65)
+			draw_line(_incliner(a), _incliner(b), Color(0.45, 0.65, 0.25), 2.0)
+			for k: int in 3:
+				var epine := _incliner(a.lerp(b, 0.25 + k * 0.25))
+				draw_line(epine, epine + Vector2(4 - 8 * (k % 2), -3), Color(0.7, 0.85, 0.4), 1.0)
+	elif type == "poison":
+		_remplir(c, Color(0.5, 0.2, 0.6, 0.45), 3.0)
+		for i: int in 5:
+			draw_circle(_incliner(coin + Vector2((0.14 + i * 0.18) * taille_case.x, (0.3 + (i * 2 % 3) * 0.22) * taille_case.y)),
+				2.0 + i % 3, Color(0.78, 0.45, 0.95, 0.85))
+	elif type == "soin":
+		_remplir(c, Color(0.3, 0.8, 0.45, 0.4), 3.0)
+		for i: int in 3:
+			var m := _incliner(coin + Vector2((0.2 + i * 0.3) * taille_case.x, (0.35 + (i % 2) * 0.35) * taille_case.y))
+			draw_line(m - Vector2(4, 0), m + Vector2(4, 0), Color(0.85, 1, 0.85), 2.0)
+			draw_line(m - Vector2(0, 4), m + Vector2(0, 4), Color(0.85, 1, 0.85), 2.0)
 
 
 func _dessiner_fleche(a: Vector2, b: Vector2) -> void:

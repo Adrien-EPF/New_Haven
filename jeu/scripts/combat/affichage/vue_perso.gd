@@ -2,7 +2,7 @@ class_name VuePerso
 extends Node2D
 ## Un combattant à l'écran, les pieds sur l'origine du nœud. Ne connaît aucune règle.
 ## Une planche assets/combat/<id>/<attaque>.png est jouée si elle existe, sinon attaque.png, sinon rien :
-## Kaïo et Jordan n'ont qu'une image fixe pour l'instant.
+## plusieurs personnages n'ont qu'une image fixe pour l'instant. Avec `icone`, un simple pion.
 
 const COTE := 96
 
@@ -15,24 +15,31 @@ const COTE := 96
 var sens: int = 1
 
 var _ko: bool
+## Planche gardée au repos tant que dure une posture (Forme de pierre), vide sinon.
+var _pose: String
 var _trajet: Tween
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _silhouette: Silhouette = $Silhouette
+@onready var _icone: IconePerso = $Icone
 @onready var _barres: BarresPerso = $Barres
 @onready var _apercu: Label = $Apercu
 @onready var _etat: Label = $Etat
 
 
-func preparer(p: PersoCombat) -> void:
+func preparer(p: PersoCombat, icone: bool = false) -> void:
 	var noms: Array[String] = ["repos", "marche", "attaque", "coup_recu", "ko", "fixe"]
 	for v: VarianteAttaque in p.fiche.variantes:
 		noms.append(_nom_planche(v.id))
-	_sprite.sprite_frames = Planches.animations("combat/" + p.fiche.id, noms, COTE, images_par_seconde)
+	if not icone:
+		_sprite.sprite_frames = Planches.animations("combat/" + p.fiche.id, noms, COTE, images_par_seconde)
 	regarder(1 if p.camp == 0 else -1)
 	_sprite.visible = _sprite.sprite_frames != null
-	_silhouette.visible = not _sprite.visible
+	_silhouette.visible = not _sprite.visible and not icone
 	_silhouette.couleur = Planches.couleur(p.fiche.id)
+	_icone.visible = icone
+	_icone.id = p.fiche.id
+	_icone.couleur = Planches.couleur(p.fiche.id)
 	_barres.couleur = Color("6fb1ff") if p.camp == 0 else Color("ff8a6a")
 	_sprite.animation_finished.connect(_au_repos)
 	actualiser(p)
@@ -43,8 +50,17 @@ func preparer(p: PersoCombat) -> void:
 func actualiser(p: PersoCombat, attend: bool = false) -> void:
 	_barres.actualiser(p.pv, p.pvmax, p.nrj, p.nrjmax)
 	_etat.text = etat_de(p)
+	var nommer := _icone.visible and _etat.text == ""     # un pion sans état affiche son nom
+	if nommer:
+		_etat.text = p.fiche.nom
+	_etat.add_theme_color_override("font_color", Color("ffb59e") if nommer else Color(0.75, 1, 0.75))
 	_sprite.modulate.a = 0.6 if attend else 1.0
 	_silhouette.modulate.a = _sprite.modulate.a
+	_icone.modulate.a = _sprite.modulate.a
+	var pose := "" if p.forme == null else _nom_planche(p.forme.id)
+	if pose != _pose:
+		_pose = pose
+		_au_repos()
 
 
 static func etat_de(p: PersoCombat) -> String:
@@ -54,6 +70,12 @@ static func etat_de(p: PersoCombat) -> String:
 		return p.posture.nom
 	if p.couvre:
 		return "Couverture"
+	if p.attente != null:
+		return "Vise la ligne %d" % (p.attente_ligne + 1)
+	if p.differee != null:
+		return "Cercle lancé"
+	if p.forme != null:
+		return p.forme.nom
 	return "Prêt" if p.prepare else ""
 
 
@@ -66,6 +88,7 @@ func regarder(un_sens: int) -> void:
 	if un_sens != 0:
 		sens = un_sens
 		_sprite.flip_h = sens < 0
+		_icone.sens = sens
 
 
 func aller_a(destination: Vector2, marche: bool = true) -> void:
@@ -101,6 +124,7 @@ func encaisser() -> void:
 func _teinter(couleur: Color) -> void:
 	_sprite.self_modulate = couleur
 	_silhouette.self_modulate = couleur
+	_icone.self_modulate = couleur
 
 
 func tomber() -> void:
@@ -133,7 +157,9 @@ func flotter(texte: String, couleur: Color) -> void:
 
 
 func _au_repos() -> void:
-	if not _ko and not _jouer("repos"):
+	if _ko or (_pose != "" and (_sprite.animation == _pose or _jouer(_pose))):
+		return
+	if not _jouer("repos"):
 		_jouer("fixe")
 
 

@@ -26,7 +26,8 @@ Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses 
 - **Aucun chiffre d'équilibrage dans le code** : tout vient de `donnees/combat/*.json`, partagés avec le simulateur. Seules les valeurs validées vont là, pas celles des tests en cours (`donnees-test-N`).
 - Les interprétations ◆ du simulateur (`outils/simulateur-combat/README.md`) sont reprises telles quelles.
 - **Contradiction entre documents, données et simulateur, ou règle manquante : demander à l'auteur**, ne pas trancher.
-- Une attaque dont la mécanique n'est pas portée est refusée au chargement (`variante_attaque.gd`). Pas encore portés : le banc, les mécaniques propres à Tess, Lily, Ezra et Mark.
+- Une attaque dont la mécanique n'est pas portée est refusée au chargement (`variante_attaque.gd`). Pas encore porté : le banc libre du 4 contre 4.
+- `scenes/combat/combat_8_contre_8.tscn` (F6) : combat fictif, l'équipe d'élite contre elle-même, pour tester le système. Hérite de `combat.tscn` ; format « 8-contre-8 » de `formats.json` : grille 3 × 8, 5 combattants, 3 remplaçants face aux lignes (`banc_par_ligne`). Les adversaires sont des pions (`icone_perso.gd`).
 
 ## Sprites, sons, histoire
 
@@ -43,6 +44,7 @@ Depuis la racine du dépôt :
 godot --headless --path jeu --import                                    aucune erreur
 godot --headless --path jeu --script res://tests/lancer_tests.gd        règles, et parité avec le simulateur
 godot --path jeu res://tests/parcours.tscn -- <dossier de captures>     joue la scène dans une fenêtre
+godot --path jeu res://tests/parcours_8_contre_8.tscn -- <dossier>      joue le 8 contre 8 en entier (2 à 3 min)
 ```
 
 - Regarder les captures (dossier temporaire, jamais dans le dépôt).

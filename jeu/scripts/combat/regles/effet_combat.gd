@@ -6,6 +6,8 @@ var type: String
 var camp: int
 ## Tours d'équipe restants.
 var restant: int
+## Indices des personnages que la case retient (ronces).
+var retenus: Array[int] = []
 
 
 func _init(un_type: String, un_camp: int, duree: int) -> void:
@@ -15,4 +17,6 @@ func _init(un_type: String, un_camp: int, duree: int) -> void:
 
 
 func cloner() -> EffetCombat:
-	return EffetCombat.new(type, camp, restant)
+	var e := EffetCombat.new(type, camp, restant)
+	e.retenus = retenus.duplicate()
+	return e

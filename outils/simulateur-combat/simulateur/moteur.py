@@ -610,20 +610,28 @@ class Combat:
                     res[c] = chemin
         return res
 
+    def remplacants(self, camp, ligne):
+        """Membres du banc qui peuvent entrer sur cette ligne."""
+        banc = self.bancs[camp]
+        return banc[ligne:ligne + 1] if self.f.get("banc_par_ligne") else banc
+
     def peut_sortir(self, p, pos):
-        return (pos[1] == self.colonne_banc(p.camp) and bool(self.bancs[p.camp])
+        return (pos[1] == self.colonne_banc(p.camp) and bool(self.remplacants(p.camp, pos[0]))
                 and not self.regle_effet(pos).get("interdit_entree"))
 
     def _sortir(self, p, remplacant):
         camp, c = p.camp, p.pos
-        if not self.peut_sortir(p, c) or remplacant not in self.bancs[camp]:
+        if not self.peut_sortir(p, c) or remplacant not in self.remplacants(camp, c[0]):
             raise ValueError("sortie impossible")
         del self.occ[c]
         p.pos = None
         p.posture = p.posture_v = p.forme = p.attente = None
         p.couvre = p.prepare = False
-        self.bancs[camp].remove(remplacant)
-        self.bancs[camp].append(p)
+        if self.f.get("banc_par_ligne"):     # il prend la place de son remplaçant
+            self.bancs[camp][c[0]] = p
+        else:
+            self.bancs[camp].remove(remplacant)
+            self.bancs[camp].append(p)
         self.terrain[camp][self.terrain[camp].index(p)] = remplacant
         remplacant.a_joue = True
         self.noter(camp, "_remplacement", "usages")

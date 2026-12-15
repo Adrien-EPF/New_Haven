@@ -21,6 +21,9 @@ static func creer(essai: MoteurCombat, p: PersoCombat, une_action: ActionCombat)
 	x.cases = essai.cases_action(p, une_action)
 	if une_action.type == ActionCombat.Type.ATTAQUE and une_action.variante.genre == "deplacement":
 		x.clic.append(x.cases[-1])
+	elif une_action.type == ActionCombat.Type.ATTAQUE and une_action.variante.forme == "cloche" \
+			and une_action.visee is Vector2i:
+		x.clic.append(une_action.visee)
 	else:
 		x.clic = x.cases.duplicate()
 	if une_action.type == ActionCombat.Type.ATTAQUE and une_action.variante.genre == "frappe":
@@ -28,7 +31,9 @@ static func creer(essai: MoteurCombat, p: PersoCombat, une_action: ActionCombat)
 			x.clic.append(p.pos)     # autour de soi : rien à viser, on confirme depuis sa case
 		if une_action.variante.elan == 0:
 			x.touche = not essai.impacts(p, p.pos, une_action.variante, une_action.visee).is_empty()
-	x.sens = une_action.sens(p.pos)
+	if une_action.type == ActionCombat.Type.SORTIR:
+		x.clic.append(p.pos)     # rien à choisir, on confirme depuis sa case
+	x.sens = une_action.sens(p.pos, x.cases)
 	x.apres = essai.cloner()
 	var sur_place: Array[Vector2i] = []
 	x.apres.agir(x.apres.persos[p.indice], sur_place, une_action)
@@ -41,7 +46,7 @@ static func pour_attaque(essai: MoteurCombat, p: PersoCombat, v: VarianteAttaque
 	var visees := []
 	match v.genre:
 		"frappe":
-			visees = essai.visees_elan(p, p.pos, v) if v.elan > 0 else essai.visees(p.pos, v)
+			visees = essai.visees_elan(p, p.pos, v) if v.elan > 0 else essai.visees(p, p.pos, v)
 		"murs":
 			visees = essai.visees_murs(p, p.pos, v)
 		"deplacement":
@@ -49,6 +54,15 @@ static func pour_attaque(essai: MoteurCombat, p: PersoCombat, v: VarianteAttaque
 				var possibles := essai.destinations(v, q.pos)
 				for c: Vector2i in possibles:
 					visees.append([q.indice, possibles[c]])
+		"case":
+			visees = essai.visees_case(p.pos, v)
+		"attente":
+			visees = range(essai.lignes)
+		"differee":
+			for q: PersoCombat in essai.cibles_a_portee(p, p.pos, v):
+				visees.append(q.indice)
+		"fil":
+			visees = essai.visees_fil(p, p.pos)
 		_:
 			visees = [null]
 	var r: Array[ViseePossible] = []
@@ -56,6 +70,14 @@ static func pour_attaque(essai: MoteurCombat, p: PersoCombat, v: VarianteAttaque
 		var x := creer(essai, p, ActionCombat.attaque(v, visee))
 		if not x.cases.is_empty():
 			r.append(x)
+	return r
+
+
+static func pour_sortie(essai: MoteurCombat, p: PersoCombat) -> Array[ViseePossible]:
+	var r: Array[ViseePossible] = []
+	var q := essai.remplacant(p, p.pos)
+	if q != null:
+		r.append(creer(essai, p, ActionCombat.sortir(q.indice)))
 	return r
 
 

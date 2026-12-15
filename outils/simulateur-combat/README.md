@@ -173,7 +173,7 @@ Chaque ligne est un choix du simulateur là où les fiches sont muettes ou ambig
 
 ### Remplacement
 
-50. ◆ Le remplaçant garde PV, énergie et fils ; celui qui sort perd ses postures. Celui qui entre subit l'effet d'entrée de la case.
+50. Format « 8 contre 8 » (`banc_par_ligne`) : 5 combattants, 3 remplaçants, un face à chaque ligne. ◆ On ne peut sortir que pour celui qui est face à sa ligne, et on prend sa place. ◆ Le remplaçant garde PV, énergie et fils ; celui qui sort perd ses postures. Celui qui entre subit l'effet d'entrée de la case.
 
 ### IA protectrices et placement (campagne 2)
 

@@ -19,9 +19,10 @@ class Choix:
 const TOUCHES: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0,
 	KEY_MINUS, KEY_EQUAL]
 const FORMES: Dictionary[String, String] = {
-	"voisine": "case voisine", "croix": "les 4 cases autour", "colonne": "les 3 cases de la colonne",
+	"voisine": "case voisine", "croix": "les 4 cases autour", "colonne": "toute la colonne",
 	"avant-arriere": "devant et derrière", "avant-cotes": "devant, au-dessus et en dessous",
-	"ligne-voisine": "ligne voisine", "ligne": "en ligne"}
+	"ligne-voisine": "ligne voisine", "ligne": "en ligne",
+	"charge": "fonce en ligne jusqu'au premier ennemi", "cloche": "en cloche"}
 
 ## Vrai quand les flèches parcourent le menu ; faux pendant la visée, où elles déplacent le curseur.
 var actif: bool:
@@ -46,10 +47,18 @@ func _ready() -> void:
 func montrer(m: MoteurCombat, p: PersoCombat) -> void:
 	_choix.clear()
 	for v: VarianteAttaque in p.fiche.variantes:
-		var x := _ajouter(ActionCombat.Type.ATTAQUE, v.nom, _decrire(m, v), v.cout <= p.nrj)
+		var x := _ajouter(ActionCombat.Type.ATTAQUE, v.nom, _decrire(m, v),
+			v.cout <= p.nrj and not (v.durable and p.forme != null))
 		x.variante = v
 	_ajouter(ActionCombat.Type.PREPARER, "Attendre (se préparer)",
 		"R : finit le tour tout de suite. Réduit un peu les dégâts reçus jusqu'à son prochain tour.", true)
+	if p.forme != null:
+		_ajouter(ActionCombat.Type.QUITTER, "Quitter la posture",
+			"Finit le tour et met fin à : %s." % p.forme.nom, true)
+	var q := m.remplacant(p, p.pos)
+	if q != null:
+		_ajouter(ActionCombat.Type.SORTIR, "Remplacer : " + q.fiche.nom,
+			"%s (%d PV, %d énergie) entre ici et jouera au tour suivant." % [q.fiche.nom, q.pv, q.nrj], true)
 	for id: String in m.donnees.objets:
 		var o: Dictionary = m.donnees.objets[id]
 		var effet := "+%d PV" % int(o["pv"]) if o.has("pv") else "+%d énergie" % int(o["energie"])
@@ -128,15 +137,26 @@ func _decrire(m: MoteurCombat, v: VarianteAttaque) -> String:
 				forme += ", s'arrête au premier touché" if v.direct else ", traverse"
 			if v.elan > 0:
 				forme = "avance d'une case si besoin, puis " + forme
+			elif v.forme == "cloche":
+				forme += ", de %d à %d cases" % [v.portee_min, v.portee]
+			elif v.forme == "charge":
+				forme += ", %d cases au plus" % v.portee
+			if v.coups > 1:
+				forme += ", %d coups" % v.coups
 			parties.append("%d de base, %s" % [v.degats, forme])
 			if v.poussee_cases > 0:
-				parties.append("pousse de %d" % v.poussee_cases)
+				parties.append("%s de %d" % ["attire" if v.poussee_sens == "attire" else "pousse", v.poussee_cases])
+			if v.repli > 0:
+				parties.append("recule de %d" % v.repli)
+			if v.brise_mur:
+				parties.append("brise les murs")
 			if v.explosion:
 				parties.append("explose autour")
 			if v.fige > 0:
 				parties.append("fige")
 			for e: Dictionary in v.effets:
-				parties.append("laisse : " + str(m.donnees.effets[e["type"]]["nom"]).to_lower())
+				parties.append("laisse : " + str(m.donnees.effets[e["type"]]["nom"]).to_lower()
+					+ (", autour aussi" if e["ou"] == "croix" else ""))
 			if v.touche_allies:
 				parties.append("touche aussi les alliés")
 		"posture":
@@ -146,12 +166,32 @@ func _decrire(m: MoteurCombat, v: VarianteAttaque) -> String:
 				parties.append("−%d %% de dégâts reçus" % roundi(v.reduction * 100))
 			if v.renvoi > 0.0:
 				parties.append("renvoie %d %% au corps à corps" % roundi(v.renvoi * 100))
+			if v.durable:
+				parties.append("dure jusqu'à ce qu'on la quitte")
+			if v.fait_mur:
+				parties.append("arrête les tirs")
+			if v.deplacement_max >= 0:
+				parties.append("déplacement limité à %d" % v.deplacement_max)
 			if v.rembourse_si_non_cible:
 				parties.append("remboursé si personne ne le vise")
 		"couverture":
 			parties.append("prend les coups à la place de ses voisins")
 		"murs":
-			parties.append("bloc de %d PV pendant %d tours" % [v.mur_pv, v.mur_duree])
+			parties.append("mur de %d PV %s" % [v.mur_pv, "jusqu'à son prochain tour" \
+				if v.mur_duree == MurCombat.JUSQU_AU_TOUR else "pendant %d tours" % v.mur_duree])
 		"deplacement":
-			parties.append("déplace un allié ou soi-même de %d cases au plus" % v.deplacement_cases)
+			parties.append("%s un allié ou soi-même de %d cases au plus" % [
+				"transporte par les airs" if v.vol else "déplace", v.deplacement_cases])
+		"case":
+			for e: Dictionary in v.effets:
+				var regle: Dictionary = m.donnees.effets[e["type"]]
+				parties.append("%s sur une case, de %d à %d cases ; rend %d PV à l'allié qui y finit son tour" % [
+					str(regle["nom"]).to_lower(), v.portee_min, v.portee, int(regle.get("soin_fin_tour", 0))])
+		"attente":
+			parties.append("%d de base sur le premier ennemi qui entre dans la ligne choisie" % v.degats)
+		"differee":
+			parties.append("%d de base au début de son prochain tour, annulé si elle est touchée avant" % v.degats)
+			parties.append("de %d à %d cases" % [v.portee_min, v.portee])
+		"fil":
+			parties.append("%d de base, rejoint un ennemi déjà touché par elle, puis revient" % v.degats)
 	return "%s : %s." % [v.nom, " ; ".join(parties)]

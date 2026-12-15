@@ -1,7 +1,7 @@
 extends Suite
 ## Règles validées de histoire/systeme-combat/, sur de petites situations lisibles.
 
-const PORTES: Array[String] = ["maewa", "kaio", "sixtine", "jordan"]
+const PORTES: Array[String] = ["maewa", "kaio", "sixtine", "jordan", "tess", "lily", "ezra", "mark"]
 
 var donnees := DonneesCombat.new(PORTES)
 
@@ -110,6 +110,115 @@ func test_l_anticipation_rend_un_coup_valable() -> void:
 	verifier(m.persos[plan.perso].a_joue, "le coup est joué")
 
 
+## Deux contre deux au choix, aux cases données.
+func _duo(eq_0: Array[String], eq_1: Array[String], cases: Array[Vector2i]) -> MoteurCombat:
+	var m := MoteurCombat.new(donnees, "2-contre-2", eq_0, eq_1)
+	for i: int in 4:
+		m.poser(m.persos[i], cases[i])
+	return m
+
+
+func test_ezra_en_pierre_arrete_un_tir_percant() -> void:
+	var m := _duo(["maewa", "kaio"], ["ezra", "sixtine"],
+		[Vector2i(0, 1), Vector2i(0, 0), Vector2i(2, 1), Vector2i(3, 1)])
+	_attaquer(m, 2, "forme-de-pierre")
+	_attaquer(m, 0, "decharge", 1)
+	verifier(m.persos[2].pv < m.persos[2].pvmax, "Ezra encaisse")
+	egal(m.persos[3].pv, m.persos[3].pvmax, "Sixtine est protégée")
+	m.debuter(m.persos[2])
+	egal(m.budget(m.persos[2]), 1, "la pierre dure, et limite le déplacement à 1")
+
+
+func test_ronces_retiennent_un_tour_et_interdisent_la_case() -> void:
+	var m := _duo(["tess", "maewa"], ["kaio", "jordan"],
+		[Vector2i(0, 1), Vector2i(0, 0), Vector2i(3, 1), Vector2i(4, 2)])
+	_attaquer(m, 0, "fleche-de-ronces", Vector2i(3, 1))
+	egal(m.atteignables(m.persos[2]).size(), 1, "Kaïo ne peut pas sortir")
+	m.jouer(m.persos[2], [], ActionCombat.preparer())
+	verifier(m.atteignables(m.persos[2]).size() > 1, "il peut sortir au tour suivant")
+	verifier(not m.entrable(Vector2i(3, 1)), "personne ne peut y entrer")
+
+
+func test_cercle_de_couteaux_tombe_au_tour_suivant_ou_s_annule() -> void:
+	for touchee: bool in [false, true]:
+		var m := _duo(["lily", "maewa"], ["jordan", "mark"],
+			[Vector2i(0, 1), Vector2i(0, 0), Vector2i(3, 1), Vector2i(4, 1)])
+		_attaquer(m, 0, "cercle-de-couteaux", 2)
+		egal(m.persos[2].pv, m.persos[2].pvmax, "rien tout de suite")
+		if touchee:
+			_attaquer(m, 3, "tir-de-fusil", -1)
+		m.debuter(m.persos[0])
+		egal(m.persos[2].pv < m.persos[2].pvmax, not touchee, "annulé seulement si Lily est touchée")
+
+
+func test_tir_de_couverture() -> void:
+	var m := _duo(["mark", "maewa"], ["kaio", "jordan"],
+		[Vector2i(0, 1), Vector2i(0, 0), Vector2i(4, 0), Vector2i(4, 2)])
+	_attaquer(m, 0, "tir-de-couverture", 1)
+	m.jouer(m.persos[2], [Vector2i(4, 1)], ActionCombat.preparer())
+	verifier(m.persos[2].pv < m.persos[2].pvmax, "Kaïo est touché en entrant dans la ligne")
+	egal(m.persos[0].attente, null, "un seul tir")
+
+
+func test_fil_eclair_frappe_et_revient() -> void:
+	var m := _duo(["lily", "maewa"], ["jordan", "mark"],
+		[Vector2i(0, 1), Vector2i(0, 0), Vector2i(3, 1), Vector2i(4, 2)])
+	egal(m.visees_fil(m.persos[0], Vector2i(0, 1)), [], "pas de fil au départ")
+	_attaquer(m, 0, "fil-de-retour", 1)
+	var avant := m.persos[2].pv
+	_attaquer(m, 0, "fil-eclair", 2)
+	verifier(m.persos[2].pv < avant, "Jordan est frappé")
+	egal(m.persos[0].pos, Vector2i(0, 1), "Lily est revenue")
+
+
+func test_fleche_medicinale_ne_soigne_que_son_camp() -> void:
+	var m := _duo(["tess", "maewa"], ["kaio", "jordan"],
+		[Vector2i(0, 1), Vector2i(2, 1), Vector2i(4, 0), Vector2i(4, 2)])
+	m.persos[1].pv = 50
+	_attaquer(m, 0, "fleche-medicinale", Vector2i(2, 1))
+	m.jouer(m.persos[1], [], ActionCombat.preparer())
+	egal(m.persos[1].pv, 58, "8 PV en fin de tour")
+
+
+func test_ailes_protectrices_tombent_au_tour_de_mark() -> void:
+	var m := _duo(["mark", "maewa"], ["kaio", "jordan"],
+		[Vector2i(0, 1), Vector2i(0, 0), Vector2i(4, 0), Vector2i(4, 2)])
+	_attaquer(m, 0, "ailes-protectrices", Vector2i(2, 1))
+	m.debut_camp(0)
+	verifier(m.murs.has(Vector2i(2, 1)), "encore là au début du tour de l'équipe")
+	m.debuter(m.persos[0])
+	verifier(m.murs.is_empty(), "tombées au tour de Mark")
+
+
+func test_placement_8_contre_8() -> void:
+	var m := MoteurCombat.new(donnees, "8-contre-8", PORTES, PORTES)
+	for camp: int in 2:
+		var cases := IaCombat.new(donnees, 3).placer(m, camp)
+		egal(cases.size(), 5, "5 combattants placés")
+		egal(m.banc(camp).size(), 3, "3 remplaçants, un par ligne")
+		for i: int in cases:
+			verifier(m.entrable(cases[i]), "une case libre chacun")
+			m.poser(m.persos[i], cases[i])
+
+
+func test_remplacement_par_celui_de_sa_ligne() -> void:
+	var m := MoteurCombat.new(donnees, "8-contre-8", PORTES, PORTES)
+	for camp: int in 2:
+		var cases := IaCombat.new(donnees, 3).placer(m, camp)
+		for i: int in cases:
+			m.poser(m.persos[i], cases[i])
+	var p := m.occupant(Vector2i(0, 1))
+	var q := m.au_banc(Vector2i(-1, 1))
+	egal(m.remplacant(p, Vector2i(1, 1)), null, "il faut être au bord")
+	egal(m.remplacant(p, Vector2i(0, 1)), q, "celui qui est face à la ligne")
+	m.jouer(p, [], ActionCombat.sortir(q.indice))
+	egal(m.occupant(Vector2i(0, 1)), q, "le remplaçant entre par la même case")
+	egal(m.au_banc(Vector2i(-1, 1)), p, "l'autre prend sa place au banc")
+	verifier(not q in m.a_jouer(0), "il ne joue qu'au tour suivant")
+	m.debut_camp(0)
+	verifier(q in m.a_jouer(0) and not p in m.a_jouer(0), "puis il joue")
+
+
 func test_sens_d_une_action() -> void:
 	var m := _combat(Vector2i(2, 1), Vector2i(2, 0), Vector2i(1, 1), Vector2i(4, 1))
 	var lance := m.persos[0].fiche.variante("coup-de-lance")
@@ -134,7 +243,7 @@ func test_zone_danger_contient_tout_ce_qui_peut_etre_touche() -> void:
 			for v: VarianteAttaque in q.fiche.variantes:
 				if not v.offensive() or v.cout > q.nrj:
 					continue
-				for visee: Variant in essai.visees_elan(q, c, v) if v.elan > 0 else essai.visees(c, v):
+				for visee: Variant in essai.visees_elan(q, c, v) if v.elan > 0 else essai.visees(q, c, v):
 					var depart: Vector2i = visee[0] if v.elan > 0 else c
 					for x: Array in essai.impacts(q, depart, v, visee[1] if v.elan > 0 else visee):
 						verifier(x[0].pos in zone, "%s peut toucher %s hors de sa zone" % [v.id, x[0].pos])

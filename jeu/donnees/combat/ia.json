@@ -7,7 +7,7 @@
   "poids": {
     "risque": 1.0, "danger": 0.12, "approche": 2.0, "prix_energie": 1.2,
     "prime_ko": 25, "prime_fige": 15, "tir_ami": 1.1,
-    "part_visee": 0.45, "defense": 1.0, "lassitude": 0.75,
+    "part_visee": 0.45, "defense": 1.0, "lassitude": 0.75, "seuil_sortie": 0.3,
     "abri": 0.4, "derriere": 4, "escorte": 6, "mur_fragile": 1.0,
     "cible_fragile": 0.5, "approche_cible": 0.7, "recul": 2.0
   },

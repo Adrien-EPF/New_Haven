@@ -280,7 +280,7 @@ class IA:
         if p.forme:
             options.append(("quitter-posture",))
         if combat.peut_sortir(p, pos):
-            options.append(("sortir", self.alea.choice(combat.bancs[p.camp])))
+            options.append(("sortir", self.alea.choice(combat.remplacants(p.camp, pos[0]))))
         return chemin, self.alea.choice(options)
 
     def _visees_murs(self, combat, p, pos, v):
@@ -449,7 +449,7 @@ class IA:
             if combat.bancs[p.camp] and combat.peut_sortir(p, pos):
                 if self.profil == "change-trop":
                     if self.alea.random() < 0.4:
-                        proposer(1000, pos, ("sortir", self.alea.choice(combat.bancs[p.camp])))
+                        proposer(1000, pos, ("sortir", self.alea.choice(combat.remplacants(p.camp, pos[0]))))
                 elif banc:
                     self._remplacement(combat, p, pos, base, ratio, portee, proposer, ennemis)
         self._actions_libres(combat, p, positions, permises, menaces, proposer, w)
@@ -677,9 +677,10 @@ class IA:
         def ecart(b):
             s, t = p.fiche["stats"], b.fiche["stats"]
             return sum((s[k] - t[k]) ** 2 for k in s) ** 0.5
-        options = [b for b in combat.bancs[p.camp] if b.pv / b.pvmax > ratio + 0.25]
+        banc = combat.remplacants(p.camp, pos[0])
+        options = [b for b in banc if b.pv / b.pvmax > ratio + 0.25]
         if mal_place and not options:
-            options = [b for b in combat.bancs[p.camp] if b.depl > p.depl
+            options = [b for b in banc if b.depl > p.depl
                        and b.pv / b.pvmax >= ratio]
         if options:
             b = min(options, key=lambda b: ecart(b) - 6 * b.pv / b.pvmax)

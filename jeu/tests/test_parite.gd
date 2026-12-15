@@ -3,7 +3,7 @@ extends Suite
 ## et compare l'état complet après chaque coup, puis les notes de l'IA avant chaque coup.
 
 const FICHIER := "res://tests/donnees/parite.json"
-const PORTES: Array[String] = ["maewa", "kaio", "sixtine", "jordan"]
+const PORTES: Array[String] = ["maewa", "kaio", "sixtine", "jordan", "tess", "lily", "ezra", "mark"]
 
 
 func test_meme_reglages_d_ia_que_le_simulateur() -> void:
@@ -29,9 +29,12 @@ func _rejouer(avec_ia: bool) -> void:
 		var eq_1: Array[String] = []
 		eq_0.assign(combat["equipes"][0])
 		eq_1.assign(combat["equipes"][1])
-		var m := MoteurCombat.new(donnees, "2-contre-2", eq_0, eq_1)
+		var m := MoteurCombat.new(donnees, combat["format"], eq_0, eq_1)
 		for i: int in m.persos.size():
-			m.poser(m.persos[i], _case(combat["depart"][i]))
+			if m.persos[i].au_banc:
+				egal(m.persos[i].pos, _case(combat["depart"][i]), "place au banc")
+			else:
+				m.poser(m.persos[i], _case(combat["depart"][i]))
 		for e: Array in combat["effets"]:
 			m.effets[_case(e)] = EffetCombat.new(e[2], int(e[3]), int(e[4]))
 		if m.camp_le_plus_rapide() >= 0:
@@ -39,7 +42,7 @@ func _rejouer(avec_ia: bool) -> void:
 		var ou := ""
 		for n: int in combat["etapes"].size():
 			var e: Dictionary = combat["etapes"][n]
-			ou = "combat %d, étape %d" % [int(combat["graine"]), n]
+			ou = "%s %d, étape %d" % [combat["format"], int(combat["graine"]), n]
 			if avec_ia and e.has("notes"):
 				_comparer_notes(m, donnees, e["notes"], ou)
 			_appliquer(m, e)
@@ -66,7 +69,8 @@ func _appliquer(m: MoteurCombat, e: Dictionary) -> void:
 		var p := m.persos[int(e["fige"])]
 		m.debuter(p)
 		p.fige -= 1
-		m.finir(p)
+		if not m.fini:
+			m.finir(p)
 	else:
 		var p := m.persos[int(e["perso"])]
 		var chemin: Array[Vector2i] = []
@@ -79,6 +83,10 @@ func _action(p: PersoCombat, a: Dictionary) -> ActionCombat:
 	match a["type"]:
 		"preparer":
 			return ActionCombat.preparer()
+		"sortir":
+			return ActionCombat.sortir(int(a["cible"]))
+		"quitter-posture":
+			return ActionCombat.quitter_posture()
 		"objet":
 			return ActionCombat.utiliser(a["id"], int(a["cible"]))
 	var v := p.fiche.variante(a["id"])
@@ -112,7 +120,7 @@ func _comparer(m: MoteurCombat, etat: Dictionary, ou: String) -> bool:
 		var p := m.persos[i]
 		var obtenu: Array = [p.pv, p.nrj, p.pos.x, p.pos.y, p.fige, int(p.prepare), int(p.couvre),
 			"" if p.posture_prise == null else p.posture_prise.id, int(p.posture != null),
-			int(p.vise), p.passif]
+			int(p.vise), p.passif, int(p.forme != null), p.attente_ligne, p.differee_cible, _tries(p.fils)]
 		_egal_listes(obtenu, etat["persos"][i], "%s, %s" % [ou, p.fiche.id])
 	var murs := []
 	for c: Vector2i in m.murs:
@@ -121,11 +129,18 @@ func _comparer(m: MoteurCombat, etat: Dictionary, ou: String) -> bool:
 	_egal_listes(murs, etat["murs"], ou + ", murs")
 	var effets := []
 	for c: Vector2i in m.effets:
-		effets.append([c.x, c.y, m.effets[c].type, m.effets[c].camp, m.effets[c].restant])
+		effets.append([c.x, c.y, m.effets[c].type, m.effets[c].camp, m.effets[c].restant,
+			_tries(m.effets[c].retenus)])
 	effets.sort()
 	_egal_listes(effets, etat["effets"], ou + ", effets")
 	_egal_listes(m.objets, etat["objets"], ou + ", objets")
 	return echecs.size() == avant
+
+
+func _tries(indices: Array[int]) -> Array:
+	var r := Array(indices, TYPE_NIL, "", null)
+	r.sort()
+	return r
 
 
 ## Compare en ignorant la différence entier/flottant du JSON.

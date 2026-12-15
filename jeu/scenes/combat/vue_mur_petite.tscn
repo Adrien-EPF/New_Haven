@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/combat/vue_mur.tscn" id="1"]
+
+[node name="VueMurPetite" instance=ExtResource("1")]
+echelle = 0.58
+
+[node name="Apercu" parent="." index="0"]
+offset_top = -46.0
+offset_bottom = -30.0
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 10

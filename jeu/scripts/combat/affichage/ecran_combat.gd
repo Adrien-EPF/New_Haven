@@ -6,8 +6,6 @@ extends Node2D
 enum Phase { PLACEMENT, PERSO, DEPLACEMENT, ACTION, VISEE, ANIMATION, FIN }
 
 const SCENE_COUR := "res://scenes/cour/cour.tscn"
-const SCENE_PERSO := preload("res://scenes/combat/vue_perso.tscn")
-const SCENE_MUR := preload("res://scenes/combat/vue_mur.tscn")
 const NULLE_PART := Vector2i(-1, -1)
 const ROUGE := Color("ff6b5e")
 const VERT := Color("8be38b")
@@ -18,6 +16,17 @@ const DIRECTIONS: Dictionary[String, Vector2i] = {
 @export var format: String = "2-contre-2"
 @export var equipe_joueur: Array[String] = ["maewa", "kaio"]
 @export var equipe_adverse: Array[String] = ["sixtine", "jordan"]
+## L'IA adverse joue en pensée la suite du combat : trop long au-delà de 3 ou 4 personnages.
+@export var ia_anticipe: bool = true
+## Vrai si la cour doit commenter le résultat au retour.
+@export var compte_dans_l_histoire: bool = true
+@export_group("Affichage")
+## Une FicheCombattant par personnage, équipe du joueur d'abord.
+@export var _fiches: Container
+@export var scene_perso: PackedScene
+@export var scene_mur: PackedScene
+## Les adversaires sont des pions, pour un combat contre sa propre équipe.
+@export var icones_adverses: bool
 @export_group("Rythme (secondes)")
 @export var pause_avant_coup: float = 0.7
 @export var pause_coup: float = 0.45
@@ -52,7 +61,6 @@ var _reflexion: int = -1
 @onready var _grille: VueGrille = %Grille
 @onready var _acteurs: Node2D = %Acteurs
 @onready var _menu: MenuActions = %MenuActions
-@onready var _fiches: HBoxContainer = %Fiches
 @onready var _bandeau: Label = %Bandeau
 @onready var _aide: Label = %Aide
 @onready var _fin: Control = %Fin
@@ -83,16 +91,18 @@ func _installer() -> void:
 	var donnees := DonneesCombat.new(ids)
 	combat = MoteurCombat.new(donnees, format, equipe_joueur, equipe_adverse)
 	combat.enregistrer = true
-	_ia = IaAnticipation.new(donnees, randi())
+	_ia = IaAnticipation.new(donnees, randi()) if ia_anticipe else IaCombat.new(donnees, randi())
 	_grille.dimensions = Vector2i(combat.colonnes, combat.lignes)
 	for camp: int in 2:
+		for p: PersoCombat in combat.banc(camp):
+			_grille.cases_banc.append(p.pos)
 		var cases := _ia.placer(combat, camp)
 		for i: int in cases:
 			combat.poser(combat.persos[i], cases[i])
 	for p: PersoCombat in combat.persos:
-		var vue: VuePerso = SCENE_PERSO.instantiate()
+		var vue: VuePerso = scene_perso.instantiate()
 		_acteurs.add_child(vue)
-		vue.preparer(p)
+		vue.preparer(p, icones_adverses and p.camp == 1)
 		vue.position = _grille.point(p.pos)
 		_vues.append(vue)
 		(_fiches.get_child(p.indice) as FicheCombattant).preparer(p)
@@ -106,8 +116,14 @@ func _installer() -> void:
 
 func _rafraichir_placement() -> void:
 	_grille.effacer_surlignage()
-	for l: int in combat.lignes:
-		_grille.deplacements.append(Vector2i(combat.colonne_bord(0), l))
+	for g: Dictionary in combat.formation:
+		for l: int in combat.lignes:
+			var c := Vector2i(combat.colonne_depart(0, int(g["colonne"])), l)
+			# la formation est fixe : vers une case vide, on ne change que de ligne
+			if combat.occupant(c) != null or _choisi < 0 or combat.persos[_choisi].pos.x == c.x:
+				_grille.deplacements.append(c)
+	for p: PersoCombat in combat.banc(0):
+		_grille.deplacements.append(p.pos)
 	if _choisi >= 0:
 		_grille.case_choisie = combat.persos[_choisi].pos
 	_marquer_choisi()
@@ -115,21 +131,28 @@ func _rafraichir_placement() -> void:
 
 
 func _placer(c: Vector2i) -> void:
-	var occupant := combat.occupant(c)
+	var occupant := _perso_en(c)
 	if _choisi < 0:
 		if occupant != null and occupant.camp == 0:
 			_choisi = occupant.indice
 	elif c in _grille.deplacements:
 		var p := combat.persos[_choisi]
-		var ancienne := p.pos
-		combat.occupants.erase(ancienne)
-		if occupant != null and occupant != p:
-			combat.poser(occupant, ancienne)
-			_vues[occupant.indice].aller_a(_grille.point(ancienne))
-		combat.poser(p, c)
+		if occupant == null:
+			combat.poser(p, c)
+		elif occupant != p:
+			combat.echanger(p, occupant)
+			_vues[occupant.indice].aller_a(_grille.point(occupant.pos))
 		_vues[p.indice].aller_a(_grille.point(c))
+		for q: PersoCombat in combat.persos:
+			(_fiches.get_child(q.indice) as FicheCombattant).actualiser(q)
 		_choisi = -1
 	_rafraichir_placement()
+
+
+## Personnage sur cette case, banc compris.
+func _perso_en(c: Vector2i) -> PersoCombat:
+	var p := combat.occupant(c)
+	return p if p != null else combat.au_banc(c)
 
 
 func _commencer() -> void:
@@ -181,7 +204,7 @@ func _jouer_ia() -> void:
 	var copie := combat.cloner()
 	var resultat: Array[IaCombat.Plan] = []
 	_reflexion = WorkerThreadPool.add_task(
-		func() -> void: resultat.append(_ia.choisir(copie, 1)))
+		func() -> void: resultat.append(_ia.choisir_a_jour(copie, 1)))
 	while not WorkerThreadPool.is_task_completed(_reflexion):
 		await get_tree().process_frame
 		if not is_inside_tree():
@@ -209,7 +232,7 @@ func _exit_tree() -> void:
 func _terminer() -> void:
 	phase = Phase.FIN
 	var resultat := "nul" if combat.gagnant < 0 else ("victoire" if combat.gagnant == 0 else "defaite")
-	Partie.dernier_resultat = resultat
+	_retenir(resultat)
 	_titre_fin.text = {"nul": "Match nul", "victoire": "Victoire !", "defaite": "Défaite"}[resultat]
 	_bandeau.text = "Combat terminé"
 	_aide.text = ""
@@ -217,12 +240,17 @@ func _terminer() -> void:
 	(%Retour as Button).grab_focus()
 
 
+func _retenir(resultat: String) -> void:
+	if compte_dans_l_histoire:
+		Partie.dernier_resultat = resultat
+
+
 func _recommencer() -> void:
 	get_tree().reload_current_scene()
 
 
 func _quitter() -> void:
-	Partie.dernier_resultat = "abandon"
+	_retenir("abandon")
 	get_tree().change_scene_to_file(SCENE_COUR)
 
 
@@ -252,9 +280,19 @@ func _choisir_perso(i: int) -> void:
 	_base.debuter(p)
 	_accessibles = _base.atteignables(p, true)
 	for c: Vector2i in _accessibles.keys():
-		if int(_accessibles[c][0]) >= p.pv:
-			_accessibles.erase(c)     # le feu du trajet le mettrait KO
+		# pertes exactes du trajet : feu et tirs de couverture
+		var essai := _base.cloner()
+		essai.agir(essai.persos[i], _typer(_accessibles[c][1]), null)
+		_accessibles[c][0] = p.pv - essai.persos[i].pv
+		if not essai.persos[i].vivant():
+			_accessibles.erase(c)
 	_choisir_case()
+
+
+static func _typer(chemin: Array) -> Array[Vector2i]:
+	var r: Array[Vector2i] = []
+	r.assign(chemin)
+	return r
 
 
 ## Étape 1 : où aller. Sa propre case veut dire rester.
@@ -266,7 +304,7 @@ func _choisir_case() -> void:
 	_sens_essai = _sens_depart
 	_visees.clear()
 	_menu.hide()
-	_effacer_apercu()
+	_annoncer_pertes(_base)
 	_grille.effacer_surlignage()
 	_grille.deplacements.assign(_accessibles.keys())
 	_grille.case_choisie = p.pos
@@ -304,16 +342,17 @@ func _choisir_action() -> void:
 	_grille.case_choisie = _essai.persos[_choisi].pos
 	_grille.curseur = _grille.case_choisie
 	_vues[_choisi].regarder(_sens_essai)
-	_annoncer_trajet()
+	_annoncer_pertes(_essai)
 	_survoler()
 
 
-## PV que le trajet envisagé fera perdre.
-func _annoncer_trajet() -> void:
+## PV que le début du tour (Cercle de couteaux) et le trajet envisagé feront perdre.
+func _annoncer_pertes(m: MoteurCombat) -> void:
 	_effacer_apercu()
-	var perdu := _base.persos[_choisi].pv - _essai.persos[_choisi].pv
-	if perdu > 0:
-		_vues[_choisi].montrer_apercu("−%d" % perdu, ROUGE)
+	for p: PersoCombat in combat.persos:
+		var perdu := p.pv - m.persos[p.indice].pv
+		if perdu > 0:
+			_vues[p.indice].montrer_apercu("−%d" % perdu if m.persos[p.indice].vivant() else "KO !", ROUGE)
 
 
 ## Étape 3 : viser.
@@ -326,8 +365,13 @@ func _sur_action(choix: MenuActions.Choix) -> void:
 			_visees = ViseePossible.pour_attaque(_essai, p, choix.variante)
 		ActionCombat.Type.OBJET:
 			_visees = ViseePossible.pour_objet(_essai, p, choix.objet)
+		ActionCombat.Type.SORTIR:
+			_visees = ViseePossible.pour_sortie(_essai, p)
 		ActionCombat.Type.PREPARER:
 			_attendre()
+			return
+		ActionCombat.Type.QUITTER:
+			_jouer_action(ActionCombat.quitter_posture())
 			return
 	if _visees.is_empty():
 		_choisir_action()
@@ -366,7 +410,7 @@ func _montrer_visee(i: int) -> void:
 	_grille.fleches.clear()
 	_grille.queue_redraw()
 	_vues[_choisi].regarder(_sens_essai)
-	_annoncer_trajet()
+	_annoncer_pertes(_essai)
 	if i < 0:
 		_aide.text = "Choisis une case orange. Espace : revenir aux actions."
 		return
@@ -375,7 +419,7 @@ func _montrer_visee(i: int) -> void:
 	_grille.cibles.assign(x.cases)
 	for q: PersoCombat in x.apres.persos:
 		var avant := _essai.persos[q.indice]
-		var pv_avant := _base.persos[q.indice].pv     # les dégâts du trajet comptent aussi
+		var pv_avant := combat.persos[q.indice].pv     # les dégâts du trajet comptent aussi
 		var textes: Array[String] = []
 		var couleur := ROUGE
 		if q.pv < pv_avant:
@@ -435,8 +479,9 @@ func _jouer_action(action: ActionCombat) -> void:
 	_grille.effacer_surlignage()
 	_aide.text = ""
 	combat.debuter(p)
-	combat.agir(p, _chemin, action)
-	combat.finir(p)
+	if not combat.fini:
+		combat.agir(p, _chemin, action)
+		combat.finir(p)
 	# le personnage est déjà affiché au bout de son chemin
 	combat.evenements = _sans_premiers_pas(_chemin.size())
 	_choisi = -1
@@ -547,7 +592,9 @@ func _diriger(d: Vector2i) -> void:
 		_deplacer_curseur(NULLE_PART)
 		_bouton_commencer.grab_focus()
 	else:
-		_deplacer_curseur((_grille.curseur + d).clamp(Vector2i.ZERO, _grille.dimensions - Vector2i.ONE))
+		var c := _grille.curseur + d
+		if _grille.contient(c):
+			_deplacer_curseur(c)
 
 
 func _deplacer_curseur(c: Vector2i) -> void:
@@ -580,9 +627,7 @@ func _valider() -> void:
 		Phase.DEPLACEMENT:
 			var autre := combat.occupant(c)
 			if _accessibles.has(c):
-				var chemin: Array[Vector2i] = []
-				chemin.assign(_accessibles[c][1])
-				_envisager(chemin)
+				_envisager(_typer(_accessibles[c][1]))
 			elif autre != null and autre.camp == 0 and not autre.a_joue:
 				_synchroniser()
 				_choisir_perso(autre.indice)
@@ -602,7 +647,7 @@ func _valider() -> void:
 func _consigne() -> String:
 	match phase:
 		Phase.PLACEMENT:
-			return "Choisis un personnage, puis sa ligne de départ. Commencer : descends sous la grille." \
+			return "Choisis un personnage, puis sa case de départ. Commencer : descends sous la grille." \
 				if _choisi < 0 else "Où placer %s ?" % combat.persos[_choisi].fiche.nom
 		Phase.PERSO:
 			return "Choisis un personnage. Tab : le suivant."
@@ -624,13 +669,18 @@ func _survoler() -> void:
 	_aide.text = _consigne()
 	var c := _grille.curseur
 	if phase == Phase.DEPLACEMENT and _accessibles.has(c) and int(_accessibles[c][0]) > 0:
-		_aide.text = "Ce chemin traverse le feu : −%d PV." % int(_accessibles[c][0])
+		_aide.text = "Ce chemin est dangereux (feu ou tir de couverture) : −%d PV." % int(_accessibles[c][0])
+	var remplacant := combat.au_banc(c)
+	if remplacant != null and _choisi < 0:
+		_aide.text = "%s, sur le banc : %d PV, %d énergie. Entre si l'équipier au bord de cette ligne lui laisse sa place." % [
+			remplacant.fiche.nom, remplacant.pv, remplacant.nrj]
+		return
 	var m := _au_tour_adverse()
 	var survole := m.occupant(c)
 	if survole != null and survole.camp == 1:
 		_grille.zone_deplacement.assign(m.atteignables(survole).keys())
 		_grille.zone_danger = _ia.zone_danger(m, survole)
-		_aide.text = "%s perd son prochain tour." % survole.fiche.nom if survole.fige > 0 else \
+		_aide.text = "%s : perd son prochain tour." % survole.fiche.nom if survole.fige > 0 else \
 			"%s : en violet, ses déplacements possibles ; hachurées, les cases à sa portée." % survole.fiche.nom
 	elif _danger_affiche:
 		for e: PersoCombat in m.debout(1):
@@ -708,6 +758,22 @@ func _montrer_un(e: Dictionary) -> void:
 			await _pause(pause_coup)
 		"fige":
 			vue.flotter("Figé", BLEU)
+		"sort":
+			await vue.aller_a(_grille.point(e["vers"]))
+		"soigne":
+			vue.changer_pv(e["pv"])
+			vue.flotter("+%d PV" % e["n"], VERT)
+			await _pause(pause_coup)
+		"annule":
+			vue.flotter("%s annulé" % e["nom"], BLEU)
+			await _pause(pause_coup)
+		"declenche":
+			_aide.text = "%s : %s" % [combat.persos[e["perso"]].fiche.nom, e["nom"]]
+			vue.flotter(e["nom"], BLEU)
+			_grille.cibles = _typer([e["case"]])
+			_grille.queue_redraw()
+			await _pause(pause_avant_coup)
+			_grille.effacer_surlignage()
 		"tour_perdu":
 			vue.flotter("Figé : tour perdu", BLEU)
 			await _pause(pause_avant_coup)
@@ -723,6 +789,8 @@ func _montrer_un(e: Dictionary) -> void:
 		"mur_pose":
 			_poser_mur(e["case"])
 			await _pause(0.15)
+		"mur_fin":
+			_retirer_mur(e["case"])
 		"mur_degats":
 			_vues_murs[e["case"]].encaisser(e["n"], e["pv"])
 			await _pause(pause_coup)
@@ -731,7 +799,9 @@ func _montrer_un(e: Dictionary) -> void:
 func _montrer_action(vue: VuePerso, e: Dictionary) -> void:
 	var action: ActionCombat = e["action"]
 	var p := combat.persos[e["perso"]]
-	var nom := "Se préparer"
+	var nom := "Se préparer" if action.type == ActionCombat.Type.PREPARER else "Quitter la posture"
+	if action.type == ActionCombat.Type.SORTIR:
+		nom = "laisse sa place à %s" % combat.persos[action.cible].fiche.nom
 	if action.type == ActionCombat.Type.ATTAQUE:
 		nom = action.variante.nom
 	elif action.type == ActionCombat.Type.OBJET:
@@ -739,7 +809,7 @@ func _montrer_action(vue: VuePerso, e: Dictionary) -> void:
 	_aide.text = "%s : %s" % [p.fiche.nom, nom]
 	_grille.cibles = e["cases"]
 	_grille.queue_redraw()
-	vue.regarder(action.sens(e["de"]))
+	vue.regarder(action.sens(e["de"], e["cases"]))
 	if p.camp == 1:
 		await _pause(pause_avant_coup)
 	if action.type == ActionCombat.Type.ATTAQUE:
@@ -750,25 +820,32 @@ func _montrer_action(vue: VuePerso, e: Dictionary) -> void:
 func _poser_mur(c: Vector2i) -> void:
 	if _vues_murs.has(c):
 		return
-	var mur: VueMur = SCENE_MUR.instantiate()
+	var mur: VueMur = scene_mur.instantiate()
 	mur.position = _grille.point(c)
 	_acteurs.add_child(mur)
 	_vues_murs[c] = mur
+	if combat.murs.has(c):
+		mur.actualiser(combat.murs[c])
+
+
+func _retirer_mur(c: Vector2i) -> void:
+	if _vues_murs.has(c):
+		_vues_murs[c].queue_free()
+		_vues_murs.erase(c)
 
 
 func _synchroniser() -> void:
 	for p: PersoCombat in combat.persos:
 		if p.vivant():
 			_vues[p.indice].position = _grille.point(p.pos)
-			_vues[p.indice].actualiser(p, p.a_joue and p.camp == _camp)
+			_vues[p.indice].actualiser(p, p.a_joue and p.camp == _camp and not p.au_banc)
 		(_fiches.get_child(p.indice) as FicheCombattant).actualiser(p)
 	_grille.effets.clear()
 	for c: Vector2i in combat.effets:
 		_grille.effets[c] = combat.effets[c].type
 	for c: Vector2i in _vues_murs.keys():
 		if not combat.murs.has(c):
-			_vues_murs[c].queue_free()
-			_vues_murs.erase(c)
+			_retirer_mur(c)
 	for c: Vector2i in combat.murs:
 		_poser_mur(c)
 		_vues_murs[c].actualiser(combat.murs[c])

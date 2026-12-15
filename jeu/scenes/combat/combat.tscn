@@ -5,9 +5,14 @@
 [ext_resource type="Script" path="res://scripts/combat/affichage/menu_actions.gd" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/combat/fiche_combattant.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/combat/menu_pause.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/combat/vue_perso.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/combat/vue_mur.tscn" id="7"]
 
-[node name="Combat" type="Node2D"]
+[node name="Combat" type="Node2D" node_paths=PackedStringArray("_fiches")]
 script = ExtResource("1")
+_fiches = NodePath("Interface/Fiches")
+scene_perso = ExtResource("6")
+scene_mur = ExtResource("7")
 
 [node name="Decor" type="Node2D" parent="."]
 
