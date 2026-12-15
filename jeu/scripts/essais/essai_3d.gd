@@ -37,6 +37,9 @@ extends Node3D
 const TOUCHE_GAUCHE := KEY_C
 const TOUCHE_DROITE := KEY_V
 const PAS := PI / 4.0
+## Murs et charpentes à cacher quand ils passent entre la caméra et Maewa.
+## Leur axe Z doit pointer vers l'intérieur du lieu.
+const GROUPE_CLOISONS := "essai_cloison"
 
 var _lacet_voulu: float
 var _lacet: float
@@ -80,6 +83,7 @@ func _physics_process(delta: float) -> void:
 	_cible = _cible.lerp(_maewa.global_position, 1.0 - exp(-vitesse_suivi * delta))
 	_placer_camera()
 	_regler_rendu()
+	_cacher_cloisons()
 
 
 ## Tourne la caméra d'un nombre de pas de 45°.
@@ -102,6 +106,13 @@ func _placer_camera() -> void:
 	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL if orthogonale else Camera3D.PROJECTION_PERSPECTIVE
 	_camera.fov = champ_de_vision
 	_camera.size = hauteur_orthogonale
+
+
+func _cacher_cloisons() -> void:
+	var vers_camera := Vector3.BACK.rotated(Vector3.UP, _lacet)
+	for noeud: Node in get_tree().get_nodes_in_group(GROUPE_CLOISONS):
+		var cloison := noeud as Node3D
+		cloison.visible = cloison.global_basis.z.normalized().dot(vers_camera) > -0.3
 
 
 func _regler_rendu() -> void:
@@ -144,7 +155,10 @@ func _filtrer(net: bool) -> void:
 
 ## Toutes les dalles de terre partagent la même matière : il suffit de changer la première.
 func _teinter_terre(teinte: Color) -> void:
-	for noeud: Node in $Decor/Sol/Terre.find_children("*", "MeshInstance3D", true, false):
+	var dalle := get_node_or_null("Decor/Sol/Terre")
+	if dalle == null:
+		return
+	for noeud: Node in dalle.find_children("*", "MeshInstance3D", true, false):
 		var matiere := (noeud as MeshInstance3D).get_active_material(0) as BaseMaterial3D
 		if matiere != null:
 			matiere.albedo_color = teinte

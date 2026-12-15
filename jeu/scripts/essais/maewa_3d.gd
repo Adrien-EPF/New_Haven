@@ -13,6 +13,9 @@ extends CharacterBody3D
 const LIGNES: Dictionary[Vector2i, int] = {
 	Vector2i.DOWN: 0, Vector2i.LEFT: 1, Vector2i.RIGHT: 2, Vector2i.UP: 3}
 
+## Couche de collision des sols en relief (escaliers, terrasses). Ailleurs, la hauteur ne change pas.
+const COUCHE_SOL := 2
+
 var active: bool = true
 var _regard: Vector3 = Vector3.BACK
 var _temps: float
@@ -39,6 +42,7 @@ func _physics_process(delta: float) -> void:
 	var marche := Vector3(voulu.x, 0.0, voulu.y).rotated(Vector3.UP, lacet)
 	velocity = marche * vitesse
 	move_and_slide()
+	_suivre_le_sol()
 	if voulu == Vector2.ZERO:
 		_temps = 0.0
 	else:
@@ -49,6 +53,15 @@ func _physics_process(delta: float) -> void:
 
 func regarder_vers(point: Vector3) -> void:
 	_regard = (point - global_position).slide(Vector3.UP).normalized()
+
+
+## Pose les pieds sur le sol en relief, s'il y en a un sous Maewa.
+func _suivre_le_sol() -> void:
+	var depart := global_position + Vector3.UP * 0.5
+	var rayon := PhysicsRayQueryParameters3D.create(depart, depart + Vector3.DOWN * 1.5, COUCHE_SOL)
+	var touche := get_world_3d().direct_space_state.intersect_ray(rayon)
+	if not touche.is_empty():
+		global_position.y = (touche["position"] as Vector3).y
 
 
 func _afficher(camera: Camera3D, lacet: float) -> void:
