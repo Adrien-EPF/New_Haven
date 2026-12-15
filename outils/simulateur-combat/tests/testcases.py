@@ -1,4 +1,6 @@
 """Déplacements, poussées, glissades, effets de case, remplacement."""
+from simulateur.ia import IA
+
 from .base import Base
 
 
@@ -225,8 +227,32 @@ class Remplacement(Base):
         with self.assertRaises(ValueError):
             c.agir(c.terrain[0][0], (), ("sortir", c.bancs[0][0]))
 
-    def test_tous_ko_egale_defaite_malgre_le_banc(self):
+    def test_defaite_quand_le_banc_est_vide_aussi(self):
         c = self.combat({"lily": (1, 2)}, {"ezra": (1, 7)}, bancs=(["tess"], []))
         c.blesser(c.terrain[0][0], 99, 1, "test")
         c.verifier_fin()
-        self.assertEqual(c.gagnant, 1)
+        self.assertFalse(c.fini, "Tess peut encore entrer")
+        c.debut_camp(0)
+        c.renforcer(0, IA())
+        t = c.persos(0)[0]
+        self.assertEqual((t.id, t.pos[1], t.a_joue, c.banc(0)), ("tess", 0, False, []))
+        c.blesser(t, 99, 1, "test")
+        c.verifier_fin()
+        self.assertEqual((c.fini, c.gagnant), (True, 1))
+
+    def test_renfort_sous_3_combattants_seulement(self):
+        depart = {"lily": (1, 2), "jordan": (0, 2), "kaio": (2, 2), "maewa": (1, 1)}
+        c = self.combat(depart, {"ezra": (1, 7)}, bancs=(["tess", "sixtine"], []))
+        for ko, debout, banc in ((1, 3, 2), (2, 3, 1)):
+            c.blesser(c.terrain[0][ko - 1], 99, 1, "test")
+            c.renforcer(0, IA())
+            self.assertEqual((len(c.persos(0)), len(c.banc(0))), (debout, banc))
+
+    def test_bord_occupe_personne_n_entre(self):
+        c = self.combat({"lily": (1, 2)}, {"ezra": (0, 0), "jordan": (1, 0), "kaio": (2, 0)},
+                        bancs=(["tess"], []))
+        c.renforcer(0, IA())
+        self.assertEqual((len(c.persos(0)), c.fini), (1, False))
+        c.blesser(c.terrain[0][0], 99, 1, "test")
+        c.renforcer(0, IA())
+        self.assertEqual((c.fini, c.gagnant), (True, 1))

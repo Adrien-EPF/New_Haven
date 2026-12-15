@@ -48,6 +48,8 @@ func _rejouer(avec_ia: bool) -> void:
 			_appliquer(m, e)
 			if not avec_ia and not _comparer(m, e["etat"], ou):
 				break     # la suite du combat serait faussée
+		if not m.fini and combat["fini"]:     # battu faute d'entrée libre au début de son tour
+			m.finir_renforts(1 - int(combat["gagnant"]))
 		if not avec_ia:
 			egal(m.fini, combat["fini"], ou + " fini")
 
@@ -64,6 +66,8 @@ func _comparer_notes(m: MoteurCombat, donnees: DonneesCombat, notes: Dictionary,
 func _appliquer(m: MoteurCombat, e: Dictionary) -> void:
 	if e.has("debut"):
 		m.debut_camp(int(e["debut"]))
+	elif e.has("entre"):
+		m.entrer(m.persos[int(e["entre"])])
 	elif e.has("fige"):
 		# un seul personnage figé à la fois, comme dans le fichier
 		var p := m.persos[int(e["fige"])]

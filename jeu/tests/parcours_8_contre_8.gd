@@ -28,6 +28,7 @@ func _jouer() -> void:
 	var guide := IaCombat.new(m.donnees, 7)
 	var coups := 0
 	var sorties := 0
+	var renforts := 0
 	var reflexion := 0
 	var attente := Time.get_ticks_msec()
 	_touche("accelerer", true)
@@ -36,6 +37,15 @@ func _jouer() -> void:
 		if ecran._reflexion < 0:
 			attente = Time.get_ticks_msec()
 		reflexion = maxi(reflexion, Time.get_ticks_msec() - attente)
+		if ecran.phase == EcranCombat.Phase.RENFORT:
+			await _capture("renfort")
+			var debout := m.debout(0).size()
+			await _appuyer("bas")
+			var q := m.au_banc((ecran.get_node("%Grille") as VueGrille).curseur)
+			await _appuyer("valider")
+			_verifier(q != null and not q.au_banc and m.debout(0).size() <= debout + 1, "renfort choisi au clavier")
+			renforts += 1
+			continue
 		if ecran.phase != EcranCombat.Phase.PERSO and ecran.phase != EcranCombat.Phase.DEPLACEMENT:
 			continue
 		coups += 1
@@ -73,7 +83,8 @@ func _jouer() -> void:
 	await _capture("fin")
 	print("Combat fini en %d coups du joueur, gagnant : %d, réflexion la plus longue : %d ms" % [
 		coups, m.gagnant, reflexion])
-	print("%d remplacements du joueur" % sorties)
+	print("%d remplacements et %d renforts choisis par le joueur, banc final : %d contre %d" % [
+		sorties, renforts, m.banc(0).size(), m.banc(1).size()])
 	print("PARCOURS TERMINE, %d écarts" % _ecarts)
 	get_tree().quit(1 if _ecarts > 0 else 0)
 

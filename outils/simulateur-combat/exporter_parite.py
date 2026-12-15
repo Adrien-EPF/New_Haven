@@ -16,7 +16,7 @@ from simulateur.moteur import Combat, Effet, distance
 
 PORTES = ["maewa", "kaio", "sixtine", "jordan", "tess", "lily", "ezra", "mark"]
 # (format, nombre de combats, tours au plus)  ; en 8 contre 8 : 5 sur le terrain, 3 sur le banc
-SERIES = [("2-contre-2", 100, 25), ("8-contre-8", 12, 14)]
+SERIES = [("2-contre-2", 100, 25), ("8-contre-8", 12, 30)]
 PROFIL = "protectrice-mixte"
 SORTIE = RACINE / "jeu" / "tests" / "donnees" / "parite.json"
 
@@ -117,6 +117,11 @@ class Exporteur:
                     break
                 c.debut_camp(qui)
                 etapes.append({"debut": qui, "etat": self.etat(c, tous)})
+                while c.doit_renforcer(qui) and c.entrees(qui):
+                    p, ou = alea.choice(c.entrees(qui))
+                    c.entrer(p, ou)
+                    etapes.append({"entre": tous.index(p), "etat": self.etat(c, tous)})
+                c.finir_renforts(qui)
                 self.jouer_camp(c, qui, tous, alea, hasard, etapes)
         return {"graine": graine, "format": format_, "equipes": list(equipes), "depart": depart,
                 "effets": initial,

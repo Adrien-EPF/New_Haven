@@ -15,6 +15,8 @@ var donnees: DonneesCombat
 var regles: Dictionary
 var lignes: int
 var colonnes: int
+## En dessous, un remplaçant entre au début du tour de son camp ; 0 : jamais.
+var combattants_minimum: int
 ## Groupes de départ : {colonne comptée depuis le bord, nombre}.
 var formation: Array = []
 var persos: Array[PersoCombat] = []
@@ -42,6 +44,7 @@ func _init(des_donnees: DonneesCombat = null, format: String = "", equipe_0: Arr
 	lignes = int(f["lignes"])
 	colonnes = int(f["colonnes"])
 	formation = f["formation"]
+	combattants_minimum = int(f.get("combattants_minimum", 0))
 	objets = [int(f["objets"]), int(f["objets"])]
 	var equipes: Array[Array] = [equipe_0, equipe_1]
 	for camp: int in 2:
@@ -60,6 +63,7 @@ func cloner() -> MoteurCombat:
 	m.lignes = lignes
 	m.colonnes = colonnes
 	m.formation = formation
+	m.combattants_minimum = combattants_minimum
 	for p: PersoCombat in persos:
 		m.persos.append(p.cloner())
 	m.occupants = occupants.duplicate()
@@ -1037,9 +1041,41 @@ func finir(p: PersoCombat) -> void:
 	_verifier_fin()
 
 
+## Trop peu de combattants debout, et encore quelqu'un au banc.
+func doit_renforcer(camp: int) -> bool:
+	return not fini and debout(camp).size() < combattants_minimum and not banc(camp).is_empty()
+
+
+## Case du bord par laquelle ce remplaçant entre.
+func case_entree(q: PersoCombat) -> Vector2i:
+	return Vector2i(colonne_bord(q.camp), q.pos.y)
+
+
+## Remplaçants dont la case d'entrée est libre.
+func entrants(camp: int) -> Array[PersoCombat]:
+	return banc(camp).filter(func(q: PersoCombat) -> bool: return entrable(case_entree(q)))
+
+
+## Renfort au début du tour de son camp : il peut jouer tout de suite.
+func entrer(q: PersoCombat) -> void:
+	assert(q.au_banc and entrable(case_entree(q)), "entrée impossible")
+	q.au_banc = false
+	q.a_joue = false
+	_arriver(q, case_entree(q))
+
+
+## Personne debout et aucune entrée libre : le camp est battu.
+func finir_renforts(camp: int) -> void:
+	_verifier_fin()
+	if not fini and debout(camp).is_empty():
+		fini = true
+		gagnant = 1 - camp
+
+
 func _verifier_fin() -> void:
-	var reste_0 := not debout(0).is_empty()
-	var reste_1 := not debout(1).is_empty()
+	var renforts := combattants_minimum > 0
+	var reste_0 := not debout(0).is_empty() or (renforts and not banc(0).is_empty())
+	var reste_1 := not debout(1).is_empty() or (renforts and not banc(1).is_empty())
 	if reste_0 and reste_1:
 		return
 	fini = true

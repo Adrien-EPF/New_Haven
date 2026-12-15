@@ -78,6 +78,15 @@ func choisir_a_jour(m: MoteurCombat, camp: int) -> Plan:
 	return plan if suite.fini else meilleurs_plans(suite, suite.persos[plan.perso], 1)[0]
 
 
+## Renfort : le plus résistant dans son état actuel.
+func choisir_entrant(options: Array[PersoCombat]) -> PersoCombat:
+	var choix := options[0]
+	for q: PersoCombat in options:
+		if q.pv * q.fiche.defense > choix.pv * choix.fiche.defense:
+			choix = q
+	return choix
+
+
 ## Placement de départ : {indice: case} dans la formation du format. Les plus résistants devant, les
 ## plus fragiles derrière eux, lignes au hasard.
 func placer(m: MoteurCombat, camp: int) -> Dictionary[int, Vector2i]:
@@ -364,6 +373,9 @@ func _permises(p: PersoCombat) -> Array[VarianteAttaque]:
 
 ## Remplit `_propositions` et rend les cases atteignables.
 func _evaluer(m: MoteurCombat, p: PersoCombat) -> Dictionary[Vector2i, Array]:
+	if m.debout(1 - p.camp).is_empty():     # tous KO, leurs renforts entreront à leur tour
+		_propositions.append([0.0, p.pos, ActionCombat.preparer()])
+		return {p.pos: [0, []]}
 	var menaces := _menaces(m, p.camp)
 	# lassitude : plus il attend sans attaquer, moins la défense et le danger pèsent
 	var lasse := pow(_w("lassitude"), maxi(0, p.passif - 1))

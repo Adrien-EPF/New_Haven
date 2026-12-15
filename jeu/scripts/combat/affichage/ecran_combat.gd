@@ -3,7 +3,9 @@ extends Node2D
 ## Fait jouer un combat : le joueur tient le camp 0, l'IA le camp 1.
 ## Les règles sont dans MoteurCombat ; ici, on choisit, on prévoit sur une copie, puis on montre.
 
-enum Phase { PLACEMENT, PERSO, DEPLACEMENT, ACTION, VISEE, ANIMATION, FIN }
+enum Phase { PLACEMENT, RENFORT, PERSO, DEPLACEMENT, ACTION, VISEE, ANIMATION, FIN }
+
+signal _entrant_choisi(q: PersoCombat)
 
 const SCENE_COUR := "res://scenes/cour/cour.tscn"
 const NULLE_PART := Vector2i(-1, -1)
@@ -313,8 +315,48 @@ func _tour_de(camp: int) -> void:
 	combat.debut_camp(camp)
 	_synchroniser()
 	await _montrer()
+	await _faire_entrer_renforts(camp)
 	await _pause(pause_coup)
 	_continuer(camp)
+
+
+## Équipe trop réduite : des remplaçants entrent, choisis par le joueur ou par l'IA.
+func _faire_entrer_renforts(camp: int) -> void:
+	while combat.doit_renforcer(camp):
+		var options := combat.entrants(camp)
+		if options.is_empty():
+			break
+		var q := options[0]
+		if camp == 1:
+			q = _ia.choisir_entrant(options)
+		elif options.size() > 1:
+			_attendre_entrant(options)
+			q = await _entrant_choisi
+			phase = Phase.ANIMATION
+			_grille.effacer_surlignage()
+			_aide.text = ""
+		_bandeau.text = "%s entre en renfort" % q.fiche.nom
+		combat.entrer(q)
+		await _montrer()
+		await _pause(pause_avant_coup)
+	combat.finir_renforts(camp)
+	_bandeau.text = "À toi de jouer" if camp == 0 else "Tour adverse"
+
+
+func _attendre_entrant(options: Array[PersoCombat]) -> void:
+	phase = Phase.RENFORT
+	_bandeau.text = "Choisis un renfort"
+	_grille.effacer_surlignage()
+	for q: PersoCombat in options:
+		_grille.deplacements.append(q.pos)
+	_grille.curseur = options[0].pos
+	_survoler()
+
+
+## Passe au remplaçant suivant (1) ou précédent (-1) parmi ceux qui peuvent entrer.
+func _renfort_suivant(pas: int) -> void:
+	var cases := _grille.deplacements
+	_deplacer_curseur(cases[posmod(cases.find(_grille.curseur) + pas, cases.size())])
 
 
 ## Après chaque coup : fin du combat, personnage suivant, ou changement de camp.
@@ -660,6 +702,9 @@ func _annuler() -> void:
 
 ## Tab : saute au prochain personnage du joueur qui n'a pas joué, ou pas encore placé.
 func _perso_suivant() -> void:
+	if phase == Phase.RENFORT:
+		_renfort_suivant(1)
+		return
 	if phase == Phase.PLACEMENT:
 		var restants := _a_placer()
 		if _choisi >= 0 and not restants.is_empty():
@@ -736,6 +781,9 @@ func _diriger(d: Vector2i) -> void:
 		elif d == Vector2i.RIGHT and _bouton_commencer.visible:
 			_bouton_commencer.grab_focus()
 		return
+	if phase == Phase.RENFORT:
+		_renfort_suivant(1 if d == Vector2i.DOWN or d == Vector2i.RIGHT else -1)
+		return
 	if not _grille.contient(_grille.curseur):
 		# la souris est sortie de la grille : on repart du personnage
 		if phase == Phase.PLACEMENT:
@@ -770,6 +818,9 @@ func _valider() -> void:
 	match phase:
 		Phase.PLACEMENT:
 			_placer(c)
+		Phase.RENFORT:
+			if c in _grille.deplacements:
+				_entrant_choisi.emit(combat.au_banc(c))
 		Phase.PERSO:
 			var p := combat.occupant(c)
 			if p != null and p.camp == 0 and not p.a_joue:
@@ -804,6 +855,8 @@ func _consigne() -> String:
 				return "Équipe placée. Commence, ou choisis un personnage à déplacer."
 			return "Choisis un personnage à placer (encore %d). Espace : annuler le dernier placement." \
 				% _a_placer().size()
+		Phase.RENFORT:
+			return "Moins de %d combattants : choisis le remplaçant qui entre." % combat.combattants_minimum
 		Phase.PERSO:
 			return "Choisis un personnage. Tab : le suivant."
 		Phase.DEPLACEMENT:
@@ -828,6 +881,10 @@ func _survoler() -> void:
 	if phase == Phase.DEPLACEMENT and _accessibles.has(c) and int(_accessibles[c][0]) > 0:
 		_aide.text = "Ce chemin est dangereux (feu ou tir de couverture) : −%d PV." % int(_accessibles[c][0])
 	var remplacant := combat.au_banc(c)
+	if phase == Phase.RENFORT and c in _grille.deplacements:
+		_aide.text = "Moins de %d combattants : faire entrer %s (%d PV, %d énergie) sur cette ligne ?" % [
+			combat.combattants_minimum, remplacant.fiche.nom, remplacant.pv, remplacant.nrj]
+		return
 	if remplacant != null and _choisi < 0:
 		_aide.text = "%s, sur le banc : %d PV, %d énergie. Entre si l'équipier au bord de cette ligne lui laisse sa place." % [
 			remplacant.fiche.nom, remplacant.pv, remplacant.nrj]

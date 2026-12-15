@@ -233,6 +233,36 @@ func test_remplacement_par_celui_de_sa_ligne() -> void:
 	verifier(q in m.a_jouer(0) and not p in m.a_jouer(0), "puis il joue")
 
 
+func test_renforts_sous_3_combattants() -> void:
+	var m := MoteurCombat.new(donnees, "8-contre-8", PORTES, PORTES)
+	for camp: int in 2:
+		var cases := IaCombat.new(donnees, 3).placer(m, camp)
+		for i: int in cases:
+			m.poser(m.persos[i], cases[i])
+	var equipe := m.debout(0)
+	for i: int in 2:
+		m._blesser(equipe[i], 999, "test")
+	verifier(not m.doit_renforcer(0), "à 3 combattants, personne n'entre")
+	for i: int in [2, 3, 4]:
+		m._blesser(equipe[i], 999, "test")
+	m._verifier_fin()
+	verifier(not m.fini, "tous KO, mais le banc est plein")
+	egal(IaCombat.new(donnees).choisir(m, 1).action.type, ActionCombat.Type.PREPARER, "l'IA attend les renforts")
+	m.debut_camp(0)
+	for n: int in 3:
+		verifier(m.doit_renforcer(0), "il en manque encore")
+		var q := m.entrants(0)[0]
+		var ligne := q.pos.y
+		m.entrer(q)
+		egal(q.pos, Vector2i(0, ligne), "au bord, face à sa ligne")
+		verifier(q in m.a_jouer(0), "il joue dès ce tour")
+	verifier(not m.doit_renforcer(0) and m.banc(0).is_empty(), "banc vide")
+	for q: PersoCombat in m.debout(0):
+		m._blesser(q, 999, "test")
+	m._verifier_fin()
+	verifier(m.fini and m.gagnant == 1, "banc vide et tous KO : battu")
+
+
 func test_sens_d_une_action() -> void:
 	var m := _combat(Vector2i(2, 1), Vector2i(2, 0), Vector2i(1, 1), Vector2i(4, 1))
 	var lance := m.persos[0].fiche.variante("coup-de-lance")

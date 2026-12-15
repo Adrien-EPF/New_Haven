@@ -128,7 +128,8 @@ Un déplacement, puis une action (le déplacement vient toujours avant). Un pas 
 - Le remplaçant entre par la case où l'autre est sorti, et ne joue qu'au tour suivant.
 - Changer de personnage coûte donc un tour complet.
 - Le banc ne rend ni PV ni énergie : changer de personnage sert à protéger un combattant ou à adapter l'équipe, pas à se soigner.
-- Un personnage KO ne peut pas être remplacé.
+- Un personnage KO ne revient pas. Il n'est remplacé que si son équipe a moins de 3 combattants debout : au début du tour de l'équipe, un remplaçant choisi entre par la case du bord face à sa ligne, et peut jouer dès ce tour. Cela se répète jusqu'à 3 combattants, tant qu'il reste des remplaçants (validé).
+- Une équipe est battue quand tous ses combattants sont KO et que son banc est vide (validé).
 
 ## 7. Récupération
 

@@ -45,6 +45,17 @@ class IA:
                 meilleur = (note, p, plan)
         return meilleur[1], meilleur[2]
 
+    def choisir_entrant(self, combat, options):
+        """Renfort : le plus résistant dans son état actuel, loin des ennemis à égalité."""
+        if self.profil == "hasard":
+            return self.alea.choice(options)
+
+        def valeur(o):
+            p, c = o
+            loin = min((distance(c, e.pos) for e in combat.persos(1 - p.camp)), default=0)
+            return p.pv * p.defense, loin, p.id
+        return max(options, key=valeur)
+
     def placer(self, combat, camp):
         """Placement de départ : {perso: case}, dans la formation du format.
 
@@ -359,6 +370,8 @@ class IA:
 
     # ------------------------------------------------------------ évaluation
     def evaluer(self, combat, p):
+        if not combat.persos(1 - p.camp):     # tous KO, leurs renforts entreront à leur tour
+            return 0.0, ((), ("preparer",))
         w = dict(self.w)
         menaces = self._menaces(combat, p.camp)
         self._rayons_p, self._chemins = None, {}
@@ -388,7 +401,7 @@ class IA:
         offensives = [v for v in permises if v["genre"] == "frappe"]
         portee = self._portee_preferee(combat, p)
         ratio = p.pv / p.pvmax
-        banc = combat.bancs[p.camp] if not w.get("sans_remplacement") else []
+        banc = combat.banc(p.camp) if not w.get("sans_remplacement") else []
         repli = bool(banc) and ratio < w["seuil_sortie"] and any(
             b.pv / b.pvmax > ratio + 0.25 for b in banc)
         col_banc = combat.colonne_banc(p.camp)
@@ -446,7 +459,7 @@ class IA:
             self._actions_de_case(combat, p, pos, base, somme, maxi, permises, proposer, par_pv,
                                   ennemis, menaces, w)
             # remplacement
-            if combat.bancs[p.camp] and combat.peut_sortir(p, pos):
+            if combat.banc(p.camp) and combat.peut_sortir(p, pos):
                 if self.profil == "change-trop":
                     if self.alea.random() < 0.4:
                         proposer(1000, pos, ("sortir", self.alea.choice(combat.remplacants(p.camp, pos[0]))))
@@ -696,7 +709,7 @@ class IA:
                 pos = meilleures[0]
                 base = positions[pos][0]
                 ens = combat.persos(1 - p.camp)
-                banc = combat.bancs[p.camp] and not w.get("sans_remplacement")
+                banc = combat.banc(p.camp) and not w.get("sans_remplacement")
                 for q in combat.persos(p.camp):
                     ou = pos if q is p else q.pos
                     avant = self._menace(menaces, q, ou)[0]
