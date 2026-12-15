@@ -121,17 +121,14 @@ func remplacant(p: PersoCombat, pos: Vector2i) -> PersoCombat:
 	return au_banc(Vector2i(colonne_banc(p.camp), pos.y))
 
 
-## Placement de départ : échange deux équipiers, sur le terrain ou au banc.
-func echanger(a: PersoCombat, b: PersoCombat) -> void:
-	var pos_a := a.pos
-	var banc_a := a.au_banc
-	a.pos = b.pos
-	a.au_banc = b.au_banc
-	b.pos = pos_a
-	b.au_banc = banc_a
-	for p: PersoCombat in [a, b]:
-		if not p.au_banc:
-			occupants[p.pos] = p.indice
+## Placement de départ : pose un personnage sur une case ou au banc, ou le retire (case hors de la grille).
+func placer(p: PersoCombat, pos: Vector2i) -> void:
+	if occupants.get(p.pos, -1) == p.indice:
+		occupants.erase(p.pos)
+	p.pos = pos
+	p.au_banc = not dans(pos)
+	if not p.au_banc:
+		occupants[pos] = p.indice
 
 
 func colonne_bord(camp: int) -> int:

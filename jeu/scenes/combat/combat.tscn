@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/combat/menu_pause.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/combat/vue_perso.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/combat/vue_mur.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/combat/affichage/liste_placement.gd" id="8"]
 
 [node name="Combat" type="Node2D" node_paths=PackedStringArray("_fiches")]
 script = ExtResource("1")
@@ -108,14 +109,57 @@ theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 4
 
+[node name="ListePlacement" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 2.0
+offset_top = 286.0
+offset_right = 508.0
+offset_bottom = 358.0
+script = ExtResource("8")
+
+[node name="GrillePlacement" type="GridContainer" parent="Interface/ListePlacement"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 4
+
 [node name="Commencer" type="Button" parent="Interface"]
 unique_name_in_owner = true
-offset_left = 260.0
+offset_left = 516.0
 offset_top = 304.0
-offset_right = 380.0
+offset_right = 636.0
 offset_bottom = 328.0
 theme_override_font_sizes/font_size = 12
 text = "Commencer"
+
+[node name="Proposition" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+offset_left = 200.0
+offset_top = 130.0
+offset_right = 440.0
+offset_bottom = 220.0
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/Proposition"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Question" type="Label" parent="Interface/Proposition/Colonne"]
+layout_mode = 2
+text = "Garder la formation précédente ?"
+horizontal_alignment = 1
+
+[node name="Garder" type="Button" parent="Interface/Proposition/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Garder"
+
+[node name="Replacer" type="Button" parent="Interface/Proposition/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tout replacer"
 
 [node name="Fin" type="PanelContainer" parent="Interface"]
 unique_name_in_owner = true

@@ -11,6 +11,11 @@ func _jouer() -> void:
 	var ecran := get_tree().current_scene as EcranCombat
 	var m := ecran.combat
 	_verifier(m.persos.size() == 16, "16 personnages")
+	await _placer_equipe(ecran)
+	(ecran.get_node("%Commencer") as Button).pressed.emit()
+	while m.debout(1).size() + m.banc(1).filter(
+			func(p: PersoCombat) -> bool: return p.pos != EcranCombat.NULLE_PART).size() < 8:
+		await _attendre(0.05)
 	var places: Dictionary[Vector2i, bool] = {}
 	for p: PersoCombat in m.persos:
 		places[p.pos] = true
@@ -19,18 +24,7 @@ func _jouer() -> void:
 	_verifier(m.lignes == 3 and m.colonnes == 8, "grille 3 × 8")
 	for camp: int in 2:
 		_verifier(m.debout(camp).size() == 5 and m.banc(camp).size() == 3, "5 combattants et 3 remplaçants")
-	await _capture("placement")
-	# au placement, un remplaçant s'échange avec un combattant
-	var a := m.au_banc(Vector2i(-1, 1))
-	var b := m.occupant(Vector2i(0, 1))
-	await _amener(ecran, b.pos)
-	await _appuyer("valider")
-	await _amener(ecran, a.pos)
-	await _appuyer("valider")
-	await _attendre(0.3)
-	_verifier(m.occupant(Vector2i(0, 1)) == a and b.au_banc, "échange avec le banc")
-	await _capture("placement_echange")
-	(ecran.get_node("%Commencer") as Button).pressed.emit()
+	await _capture("equipes_placees")
 	var guide := IaCombat.new(m.donnees, 7)
 	var coups := 0
 	var sorties := 0
@@ -82,3 +76,28 @@ func _jouer() -> void:
 	print("%d remplacements du joueur" % sorties)
 	print("PARCOURS TERMINE, %d écarts" % _ecarts)
 	get_tree().quit(1 if _ecarts > 0 else 0)
+
+
+## Pose les 8 équipiers depuis une grille vide : 3 au bord, 2 devant, 3 au banc.
+func _placer_equipe(ecran: EcranCombat) -> void:
+	var m := ecran.combat
+	var bouton: Button = ecran.get_node("%Commencer")
+	await _capture("placement_vide")
+	var cases: Array[Vector2i] = [Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2),
+		Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(-1, 2)]
+	for i: int in 8:
+		_verifier(not bouton.visible, "Commencer attend toute l'équipe")
+		await _poser_perso(ecran, i, cases[i])
+		if i == 1:
+			_verifier(not Vector2i(1, 2) in ecran._cases_de_depart(), "pas plus de 2 devant")
+			await _capture("placement_en_cours")
+	_verifier(bouton.visible, "équipe placée : Commencer apparaît")
+	await _appuyer("gauche")
+	_verifier(not bouton.has_focus(), "gauche : de Commencer à la liste")
+	for i: int in 4:
+		await _appuyer("droite")
+	_verifier(bouton.has_focus(), "droite : de la liste à Commencer")
+	# un combattant s'échange avec un remplaçant
+	await _poser_perso(ecran, 3, Vector2i(-1, 1))
+	_verifier(m.occupant(Vector2i(0, 1)) == m.persos[6] and m.persos[3].au_banc, "échange avec le banc")
+	await _capture("placement")

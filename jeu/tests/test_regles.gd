@@ -201,6 +201,20 @@ func test_placement_8_contre_8() -> void:
 			m.poser(m.persos[i], cases[i])
 
 
+func test_placer_et_retirer() -> void:
+	var m := MoteurCombat.new(donnees, "8-contre-8", PORTES, PORTES)
+	var p := m.persos[0]
+	m.placer(p, Vector2i(1, 2))
+	egal(m.occupant(Vector2i(1, 2)), p, "posé sur le terrain")
+	verifier(not p.au_banc, "il combat")
+	m.placer(p, Vector2i(-1, -1))
+	egal(m.occupant(Vector2i(1, 2)), null, "retiré, sa case se libère")
+	m.placer(m.persos[5], Vector2i(-1, -1))
+	m.placer(p, Vector2i(-1, 0))
+	egal(m.au_banc(Vector2i(-1, 0)), p, "posé au banc")
+	verifier(not p in m.debout(0), "il attend")
+
+
 func test_remplacement_par_celui_de_sa_ligne() -> void:
 	var m := MoteurCombat.new(donnees, "8-contre-8", PORTES, PORTES)
 	for camp: int in 2:

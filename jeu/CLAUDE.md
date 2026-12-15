@@ -26,6 +26,7 @@ Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses 
 - **Aucun chiffre d'équilibrage dans le code** : tout vient de `donnees/combat/*.json`, partagés avec le simulateur. Seules les valeurs validées vont là, pas celles des tests en cours (`donnees-test-N`).
 - Les interprétations ◆ du simulateur (`outils/simulateur-combat/README.md`) sont reprises telles quelles.
 - **Contradiction entre documents, données et simulateur, ou règle manquante : demander à l'auteur**, ne pas trancher.
+- Placement, dans tous les formats : le joueur choisit chaque personnage dans la liste et le pose, puis l'adversaire pose les siens (sans tenir compte du placement du joueur), puis le combat commence. « Recommencer » propose de garder la formation précédente.
 - Une attaque dont la mécanique n'est pas portée est refusée au chargement (`variante_attaque.gd`). Pas encore porté : le banc libre du 4 contre 4.
 - `scenes/combat/combat_8_contre_8.tscn` (F6) : combat fictif, l'équipe d'élite contre elle-même, pour tester le système. Hérite de `combat.tscn` ; format « 8-contre-8 » de `formats.json` : grille 3 × 8, 5 combattants, 3 remplaçants face aux lignes (`banc_par_ligne`). Les adversaires sont des pions (`icone_perso.gd`).
 

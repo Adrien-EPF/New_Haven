@@ -28,10 +28,16 @@ const DIRECTIONS: Dictionary[String, Vector2i] = {
 ## Les adversaires sont des pions, pour un combat contre sa propre équipe.
 @export var icones_adverses: bool
 @export_group("Rythme (secondes)")
+## Entre deux personnages que l'adversaire pose.
+@export var pause_placement: float = 0.25
 @export var pause_avant_coup: float = 0.7
 @export var pause_coup: float = 0.45
 ## Vitesse des animations tant que la touche « accelerer » est enfoncée.
 @export var acceleration: float = 3.0
+
+## Placement du joueur au dernier combat lancé, proposé s'il recommence : {indice: case}.
+static var _formation_gardee: Dictionary[int, Vector2i] = {}
+static var _recommence: bool
 
 var combat: MoteurCombat
 var phase: Phase = Phase.ANIMATION
@@ -43,6 +49,10 @@ var _vues: Array[VuePerso] = []
 var _vues_murs: Dictionary[Vector2i, VueMur] = {}
 ## Personnage en train de jouer, -1 si aucun.
 var _choisi: int = -1
+## Placements précédents du joueur {indice: case}, pour revenir d'une étape.
+var _retours: Array[Dictionary] = []
+## Placement de l'adversaire, montré quand le joueur a fini le sien.
+var _cases_adverses: Dictionary[int, Vector2i] = {}
 ## Copies du combat : au début du tour du personnage, puis après le déplacement envisagé.
 var _base: MoteurCombat
 var _essai: MoteurCombat
@@ -66,6 +76,8 @@ var _reflexion: int = -1
 @onready var _fin: Control = %Fin
 @onready var _titre_fin: Label = %TitreFin
 @onready var _bouton_commencer: Button = %Commencer
+@onready var _liste: ListePlacement = %ListePlacement
+@onready var _proposition: Control = %Proposition
 @onready var _pause_combat: MenuPause = %MenuPause
 
 
@@ -73,6 +85,9 @@ func _ready() -> void:
 	_menu.action_choisie.connect(_sur_action)
 	_menu.action_survolee.connect(_decrire)
 	_bouton_commencer.pressed.connect(_commencer)
+	_liste.perso_choisi.connect(_choisir_a_placer)
+	(%Garder as Button).pressed.connect(_ouvrir_placement.bind(true))
+	(%Replacer as Button).pressed.connect(_ouvrir_placement.bind(false))
 	(%Recommencer as Button).pressed.connect(_recommencer)
 	(%Retour as Button).pressed.connect(
 		func() -> void: get_tree().change_scene_to_file(SCENE_COUR))
@@ -96,57 +111,165 @@ func _installer() -> void:
 	for camp: int in 2:
 		for p: PersoCombat in combat.banc(camp):
 			_grille.cases_banc.append(p.pos)
-		var cases := _ia.placer(combat, camp)
-		for i: int in cases:
-			combat.poser(combat.persos[i], cases[i])
+	_cases_adverses = _ia.placer(combat, 1)
+	for p: PersoCombat in combat.banc(1):
+		_cases_adverses[p.indice] = p.pos
 	for p: PersoCombat in combat.persos:
+		combat.placer(p, NULLE_PART)
 		var vue: VuePerso = scene_perso.instantiate()
 		_acteurs.add_child(vue)
 		vue.preparer(p, icones_adverses and p.camp == 1)
-		vue.position = _grille.point(p.pos)
+		vue.hide()
 		_vues.append(vue)
 		(_fiches.get_child(p.indice) as FicheCombattant).preparer(p)
-	phase = Phase.PLACEMENT
+	_liste.preparer(_equipe())
+	_bouton_commencer.hide()
 	_bandeau.text = "Placement"
-	_grille.curseur = combat.persos[0].pos
-	_rafraichir_placement()
+	if not _recommence:
+		_formation_gardee = {}
+	_recommence = false
+	if _formation_gardee.is_empty():
+		_ouvrir_placement(false)
+	else:
+		_proposition.show()
+		(%Garder as Button).grab_focus()
 
 
 # --------------------------------------------------------------- placement
 
-func _rafraichir_placement() -> void:
+## Le joueur pose son équipe un par un, à partir d'une grille vide ou de sa formation précédente.
+func _ouvrir_placement(garder: bool) -> void:
+	_proposition.hide()
+	if garder:
+		_reprendre_cases(_formation_gardee)
+	phase = Phase.PLACEMENT
+	_liste.show()
+	_rafraichir_placement()
+
+
+func _equipe() -> Array[PersoCombat]:
+	return combat.persos.filter(func(p: PersoCombat) -> bool: return p.camp == 0)
+
+
+## Indices des équipiers du joueur qui n'ont pas encore de case.
+func _a_placer() -> Array[int]:
+	var r: Array[int] = []
+	for p: PersoCombat in _equipe():
+		if p.pos == NULLE_PART:
+			r.append(p.indice)
+	return r
+
+
+func _cases_du_joueur() -> Dictionary[int, Vector2i]:
+	var r: Dictionary[int, Vector2i] = {}
+	for p: PersoCombat in _equipe():
+		r[p.indice] = p.pos
+	return r
+
+
+func _reprendre_cases(cases: Dictionary[int, Vector2i]) -> void:
+	for i: int in cases:
+		combat.placer(combat.persos[i], NULLE_PART)
+	for i: int in cases:
+		combat.placer(combat.persos[i], cases[i])
+
+
+## Personne en main : la liste a la main, sur `sur` ou sur le prochain à placer.
+func _rafraichir_placement(sur: int = -1) -> void:
+	var attente := _a_placer()
 	_grille.effacer_surlignage()
-	for g: Dictionary in combat.formation:
-		for l: int in combat.lignes:
-			var c := Vector2i(combat.colonne_depart(0, int(g["colonne"])), l)
-			# la formation est fixe : vers une case vide, on ne change que de ligne
-			if combat.occupant(c) != null or _choisi < 0 or combat.persos[_choisi].pos.x == c.x:
-				_grille.deplacements.append(c)
-	for p: PersoCombat in combat.banc(0):
-		_grille.deplacements.append(p.pos)
+	_grille.deplacements = _cases_de_depart()
 	if _choisi >= 0:
 		_grille.case_choisie = combat.persos[_choisi].pos
+	for p: PersoCombat in _equipe():
+		(_fiches.get_child(p.indice) as FicheCombattant).actualiser(p)
 	_marquer_choisi()
+	_liste.actualiser(_equipe(), attente)
+	_liste.actif = _choisi < 0
+	_bouton_commencer.visible = _choisi < 0 and attente.is_empty()
+	if _choisi < 0:
+		if sur >= 0:
+			_liste.reprendre(sur)
+		elif attente.is_empty():
+			_bouton_commencer.grab_focus()
+		else:
+			_liste.reprendre(attente[0])
 	_survoler()
 
 
+## Cases de la formation où celui qu'on place peut aller, et le banc. Une colonne complète n'accepte
+## que des échanges.
+func _cases_de_depart() -> Array[Vector2i]:
+	var r: Array[Vector2i] = []
+	for g: Dictionary in combat.formation:
+		var vides: Array[Vector2i] = []
+		var pris := 0
+		for l: int in combat.lignes:
+			var c := Vector2i(combat.colonne_depart(0, int(g["colonne"])), l)
+			var occupant := combat.occupant(c)
+			if occupant == null:
+				vides.append(c)
+			else:
+				r.append(c)
+				if occupant.indice != _choisi:
+					pris += 1
+		if pris < int(g["nombre"]):
+			r.append_array(vides)
+	for c: Vector2i in _grille.cases_banc:
+		if c.x == combat.colonne_banc(0):
+			r.append(c)
+	return r
+
+
+func _choisir_a_placer(i: int) -> void:
+	_choisi = i
+	_rafraichir_placement()
+	_deplacer_curseur(_premiere_case())
+
+
+## Case du personnage en main, sinon la première case libre qui l'accepte.
+func _premiere_case() -> Vector2i:
+	var p := combat.persos[_choisi]
+	if p.pos != NULLE_PART:
+		return p.pos
+	for c: Vector2i in _grille.deplacements:
+		if _perso_en(c) == null:
+			return c
+	return Vector2i(combat.colonne_bord(0), 0)
+
+
+## Pose le personnage en main. L'occupant de la case prend son ancienne place, ou retourne dans la liste.
 func _placer(c: Vector2i) -> void:
 	var occupant := _perso_en(c)
 	if _choisi < 0:
 		if occupant != null and occupant.camp == 0:
-			_choisi = occupant.indice
-	elif c in _grille.deplacements:
-		var p := combat.persos[_choisi]
-		if occupant == null:
-			combat.poser(p, c)
-		elif occupant != p:
-			combat.echanger(p, occupant)
-			_vues[occupant.indice].aller_a(_grille.point(occupant.pos))
-		_vues[p.indice].aller_a(_grille.point(c))
-		for q: PersoCombat in combat.persos:
-			(_fiches.get_child(q.indice) as FicheCombattant).actualiser(q)
-		_choisi = -1
+			_choisir_a_placer(occupant.indice)
+		return
+	if not c in _grille.deplacements:
+		_aide.text = "Impossible ici : choisis une case bleue."
+		return
+	var p := combat.persos[_choisi]
+	if occupant != p:
+		_retours.append(_cases_du_joueur())
+		var ancienne := p.pos
+		combat.placer(p, NULLE_PART)
+		if occupant != null:
+			combat.placer(occupant, ancienne)
+		combat.placer(p, c)
+	_choisi = -1
 	_rafraichir_placement()
+
+
+## Cache les équipiers sans case ; celui en main apparaît en transparence sur la case visée.
+func _montrer_places() -> void:
+	var c := _grille.curseur
+	var vise := c in _grille.deplacements and _perso_en(c) == null
+	for p: PersoCombat in _equipe():
+		var vue := _vues[p.indice]
+		var en_main := p.indice == _choisi and vise
+		vue.visible = en_main or p.pos != NULLE_PART
+		vue.modulate.a = 0.5 if en_main else 1.0
+		vue.position = _grille.point(c if en_main else p.pos)
 
 
 ## Personnage sur cette case, banc compris.
@@ -156,17 +279,28 @@ func _perso_en(c: Vector2i) -> PersoCombat:
 
 
 func _commencer() -> void:
-	if phase != Phase.PLACEMENT:
+	if phase != Phase.PLACEMENT or _choisi >= 0 or not _a_placer().is_empty():
 		return
+	phase = Phase.ANIMATION
+	_formation_gardee = _cases_du_joueur()
 	_bouton_commencer.hide()
-	_choisi = -1
+	_liste.hide()
 	_grille.effacer_surlignage()
-	_marquer_choisi()
 	_aide.text = ""
+	_bandeau.text = "L'adversaire se place"
+	for i: int in _cases_adverses:
+		await _pause(pause_placement)
+		if not is_inside_tree():
+			return
+		var p := combat.persos[i]
+		combat.placer(p, _cases_adverses[i])
+		_vues[i].position = _grille.point(p.pos)
+		_vues[i].show()
+		(_fiches.get_child(i) as FicheCombattant).actualiser(p)
+	await _pause(pause_coup)
 	var camp := combat.camp_le_plus_rapide()
 	if camp < 0:
 		camp = randi_range(0, 1)
-	phase = Phase.ANIMATION
 	_tour_de(camp)
 
 
@@ -246,6 +380,7 @@ func _retenir(resultat: String) -> void:
 
 
 func _recommencer() -> void:
+	_recommence = true
 	get_tree().reload_current_scene()
 
 
@@ -505,8 +640,13 @@ func _sans_premiers_pas(nombre: int) -> Array[Dictionary]:
 func _annuler() -> void:
 	match phase:
 		Phase.PLACEMENT:
-			_choisi = -1
-			_rafraichir_placement()
+			if _choisi >= 0:
+				var lache := _choisi
+				_choisi = -1
+				_rafraichir_placement(lache)
+			elif not _retours.is_empty():
+				_reprendre_cases(_retours.pop_back())
+				_rafraichir_placement()
 		Phase.VISEE:
 			_choisir_action()
 			_menu.actif = true
@@ -518,8 +658,13 @@ func _annuler() -> void:
 				_attendre_joueur(_choisi)
 
 
-## Tab : saute au prochain personnage du joueur qui n'a pas joué.
+## Tab : saute au prochain personnage du joueur qui n'a pas joué, ou pas encore placé.
 func _perso_suivant() -> void:
+	if phase == Phase.PLACEMENT:
+		var restants := _a_placer()
+		if _choisi >= 0 and not restants.is_empty():
+			_choisir_a_placer(restants[(restants.find(_choisi) + 1) % restants.size()])
+		return
 	var attente := combat.a_jouer(0)
 	var actuel := combat.persos[_choisi] if phase == Phase.DEPLACEMENT else combat.occupant(_grille.curseur)
 	var suivant := attente[(attente.find(actuel) + 1) % attente.size()]
@@ -555,7 +700,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_WHEEL_UP when phase == Phase.VISEE:
 				_visee_suivante(-1)
 	elif event.is_action_pressed("valider"):
-		_valider()
+		# dans la liste de placement, Entrée est pour le bouton sélectionné
+		if phase != Phase.PLACEMENT or _choisi >= 0:
+			_valider()
 	elif event.is_action_pressed("annuler"):
 		_annuler()
 	elif event.is_action_pressed("autre_visee"):
@@ -581,16 +728,20 @@ func _diriger(d: Vector2i) -> void:
 		if get_viewport().gui_get_focus_owner() == null:
 			_menu.reprendre()
 		return
-	if _bouton_commencer.has_focus():
-		if d == Vector2i.UP:
-			_deplacer_curseur(Vector2i(combat.colonne_bord(0), combat.lignes - 1))
+	if phase == Phase.PLACEMENT and _choisi < 0:
+		# Godot ne trouve pas seul le chemin entre la liste et Commencer
+		var ici := get_viewport().gui_get_focus_owner()
+		if ici == null or (ici == _bouton_commencer and d == Vector2i.LEFT):
+			_liste.reprendre()
+		elif d == Vector2i.RIGHT and _bouton_commencer.visible:
+			_bouton_commencer.grab_focus()
 		return
 	if not _grille.contient(_grille.curseur):
 		# la souris est sortie de la grille : on repart du personnage
-		_deplacer_curseur(combat.a_jouer(0)[0].pos if _choisi < 0 else _grille.case_choisie)
-	elif phase == Phase.PLACEMENT and d == Vector2i.DOWN and _grille.curseur.y == combat.lignes - 1:
-		_deplacer_curseur(NULLE_PART)
-		_bouton_commencer.grab_focus()
+		if phase == Phase.PLACEMENT:
+			_deplacer_curseur(_premiere_case())
+		else:
+			_deplacer_curseur(combat.a_jouer(0)[0].pos if _choisi < 0 else _grille.case_choisie)
 	else:
 		var c := _grille.curseur + d
 		if _grille.contient(c):
@@ -601,7 +752,6 @@ func _deplacer_curseur(c: Vector2i) -> void:
 	if c == _grille.curseur:
 		return
 	_grille.curseur = c
-	_bouton_commencer.release_focus()
 	_grille.queue_redraw()
 	if phase == Phase.VISEE:
 		_viser_sous_curseur()
@@ -647,8 +797,13 @@ func _valider() -> void:
 func _consigne() -> String:
 	match phase:
 		Phase.PLACEMENT:
-			return "Choisis un personnage, puis sa case de départ. Commencer : descends sous la grille." \
-				if _choisi < 0 else "Où placer %s ?" % combat.persos[_choisi].fiche.nom
+			if _choisi >= 0:
+				return "Où placer %s ? Choisis une case bleue. Espace : revenir à la liste." \
+					% combat.persos[_choisi].fiche.nom
+			if _a_placer().is_empty():
+				return "Équipe placée. Commence, ou choisis un personnage à déplacer."
+			return "Choisis un personnage à placer (encore %d). Espace : annuler le dernier placement." \
+				% _a_placer().size()
 		Phase.PERSO:
 			return "Choisis un personnage. Tab : le suivant."
 		Phase.DEPLACEMENT:
@@ -666,6 +821,8 @@ func _survoler() -> void:
 	_grille.queue_redraw()
 	if phase == Phase.VISEE:
 		return     # l'aperçu de l'attaque prend toute la place
+	if phase == Phase.PLACEMENT:
+		_montrer_places()
 	_aide.text = _consigne()
 	var c := _grille.curseur
 	if phase == Phase.DEPLACEMENT and _accessibles.has(c) and int(_accessibles[c][0]) > 0:

@@ -10,6 +10,7 @@ format = "8-contre-8"
 equipe_joueur = Array[String](["maewa", "sixtine", "jordan", "ezra", "tess", "kaio", "lily", "mark"])
 equipe_adverse = Array[String](["maewa", "sixtine", "jordan", "ezra", "tess", "kaio", "lily", "mark"])
 ia_anticipe = false
+pause_placement = 0.15
 compte_dans_l_histoire = false
 _fiches = NodePath("Interface/FichesCompactes")
 scene_perso = ExtResource("2")

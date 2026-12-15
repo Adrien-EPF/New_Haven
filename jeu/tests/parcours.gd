@@ -72,9 +72,10 @@ func _vitrine() -> void:
 	var kaio := m.persos[1]
 	var cases: Array[Vector2i] = [Vector2i(2, 1), Vector2i(0, 2), Vector2i(1, 1), Vector2i(4, 2)]
 	for p: PersoCombat in m.persos:
-		m.occupants.erase(p.pos)
-	for p: PersoCombat in m.persos:
-		m.poser(p, cases[p.indice])
+		if p.camp == 0:
+			m.placer(p, cases[p.indice])
+		else:
+			ecran._cases_adverses[p.indice] = cases[p.indice]
 	m.effets[Vector2i(1, 2)] = EffetCombat.new("brulure", 0, 9)
 	m.effets[Vector2i(4, 1)] = EffetCombat.new("gel", 0, 9)
 	m.murs[Vector2i(2, 0)] = MurCombat.new(Vector2i(2, 0), 30, 1, 9)
@@ -244,26 +245,58 @@ func _choisir_action(ecran: EcranCombat, nom: String) -> void:
 	_verifier(false, "action introuvable aux flèches : " + nom)
 
 
+## Choisit un équipier dans la liste aux flèches, puis le pose sur la case.
+func _poser_perso(ecran: EcranCombat, i: int, c: Vector2i) -> void:
+	var liste: GridContainer = ecran.get_node("%GrillePlacement")
+	for essai: int in 12:
+		var ici := get_viewport().gui_get_focus_owner()
+		if ici == null or ici.get_parent() != liste:
+			await _appuyer("gauche")     # depuis Commencer
+			continue
+		var d := Vector2i(i % liste.columns, i / liste.columns) \
+			- Vector2i(ici.get_index() % liste.columns, ici.get_index() / liste.columns)
+		if d == Vector2i.ZERO:
+			break
+		if d.x != 0:
+			await _appuyer("droite" if d.x > 0 else "gauche")
+		else:
+			await _appuyer("bas" if d.y > 0 else "haut")
+	await _appuyer("valider")
+	_verifier(ecran._choisi == i, "personnage %d choisi dans la liste" % i)
+	await _amener(ecran, c)
+	await _appuyer("valider")
+
+
 func _combattre(ecran: EcranCombat) -> void:
 	await _attendre(0.5)
 	await _capture("placement")
-	# échange de place : Maewa va sur la ligne de Kaïo
-	var place := ecran.combat.persos[1].pos
-	await _amener(ecran, ecran.combat.persos[0].pos)
-	await _appuyer("valider")
-	await _amener(ecran, place)
-	await _appuyer("valider")
-	_verifier(ecran.combat.persos[0].pos == place, "placement au clavier")
-	await _attendre(0.4)
-	for i: int in 3:
-		await _appuyer("bas")
-	_verifier((ecran.get_node("%Commencer") as Button).has_focus(), "descendre sous la grille sélectionne Commencer")
-	await _capture("commencer")
-	await _appuyer("haut")
-	_verifier(not (ecran.get_node("%Commencer") as Button).has_focus(), "remonter revient sur la grille")
-	await _appuyer("bas")
+	var bouton: Button = ecran.get_node("%Commencer")
+	_verifier(not bouton.visible and ecran.combat.debout(0).is_empty(), "le joueur part d'une grille vide")
+	_verifier(not ecran._vues[2].visible, "l'adversaire n'est pas encore placé")
+	await _poser_perso(ecran, 1, Vector2i(0, 0))
+	await _appuyer("annuler")
+	_verifier(ecran.combat.debout(0).is_empty(), "Espace annule le dernier placement")
+	await _poser_perso(ecran, 0, Vector2i(0, 0))
+	_verifier(not bouton.visible, "Commencer attend toute l'équipe")
+	await _poser_perso(ecran, 1, Vector2i(0, 2))
+	_verifier(bouton.has_focus(), "équipe placée : Commencer est sélectionné")
+	await _capture("equipe_placee")
 	await _appuyer("valider")
 	_verifier(ecran.phase != EcranCombat.Phase.PLACEMENT, "Entrée lance le combat")
+	while ecran.phase == EcranCombat.Phase.ANIMATION:
+		await _attendre(0.05)
+	for p: PersoCombat in ecran.combat.persos:
+		_verifier(p.pos != EcranCombat.NULLE_PART and ecran._vues[p.indice].visible, p.fiche.nom + " est placé")
+	ecran._recommencer()
+	await _attendre(0.5)
+	ecran = get_tree().current_scene as EcranCombat
+	_verifier((ecran.get_node("%Proposition") as Control).visible, "recommencer propose la formation précédente")
+	await _capture("garder_formation")
+	await _appuyer("valider")
+	_verifier(ecran.combat.persos[0].pos == Vector2i(0, 0) and ecran.combat.persos[1].pos == Vector2i(0, 2),
+		"formation gardée")
+	await _appuyer("valider")
+	_verifier(ecran.phase != EcranCombat.Phase.PLACEMENT, "le combat repart")
 	var guide := IaCombat.new(ecran.combat.donnees, 7)
 	var coups := 0
 	while ecran.phase != EcranCombat.Phase.FIN:
