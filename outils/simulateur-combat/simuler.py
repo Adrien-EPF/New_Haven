@@ -47,16 +47,18 @@ def main():
                    help="refait seulement resultats/comparaison.csv")
     a.add_argument("--processus", type=int)
     a.add_argument("--ia-reference", default="glouton",
-                   help="IA des séries de base (equipes, profils, duels) et des comparaisons")
+                   help="IA des séries de base (equipes, profils, duels) et des comparaisons ; "
+                   "plusieurs, séparées par des virgules : chaque camp en tire une à chaque combat")
     o = a.parse_args()
     if o.comparer:
         print(f"Comparaison : {comparaison.ecrire(RESULTATS)}")
         return
     with open(ICI / "reglages.json", encoding="utf8") as f:
         reglages = json.load(f)
-    if o.ia_reference not in reglages["profils"]:
-        sys.exit(f"IA inconnue : {o.ia_reference} (voir reglages.json, profils)")
-    reglages["ia_reference"] = ref = o.ia_reference
+    refs = o.ia_reference.split(",")
+    if inconnues := [x for x in refs if x not in reglages["profils"]]:
+        sys.exit(f"IA inconnue : {', '.join(inconnues)} (voir reglages.json, profils)")
+    reglages["ia_reference"] = ref = refs if len(refs) > 1 else refs[0]
     d = Donnees(o.donnees, o.debut)
     sortie = dossier_sortie(o)
     sortie.mkdir(parents=True, exist_ok=True)
@@ -78,11 +80,14 @@ def main():
         "attaques_duels": analyse.tableau_attaques(d, s["duels"]),
         "duels": analyse.tableau_duels(d, s["duels"]),
         "matrice": analyse.matrice_duels(s["duels"]),
-        "profils": analyse.tableau_profils(s["profils"], ref),
-        "profils_duels": analyse.tableau_profils(s["duels-profils"], ref),
+        "profils": analyse.tableau_profils(s["profils"]),
+        "profils_duels": analyse.tableau_profils(s["duels-profils"]),
         "spam": analyse.tableau_spam(d, s["duels-spam"], s["duels"]),
     }
     t["personnages_bis"] = analyse.tableau_personnages(d, s["equipes-bis"])
+    if len(refs) > 1:
+        t["personnages_par_ia"] = analyse.tableau_par_ia(d, s["equipes"])
+        t["personnages_par_ia_duels"] = analyse.tableau_par_ia(d, s["duels"])
     t["initiative"] = analyse.initiative(s["initiative-miroir"] + s["initiative-divers"])
     t["tournoi_ia_paires"], t["tournoi_ia"] = analyse.tournoi_ia(s["tournoi-ia"])
     t["tournoi_placements_paires"], t["tournoi_placements"] = analyse.tournoi_placements(
@@ -98,11 +103,13 @@ def main():
          "profil_1": r["profils"][1], "equipe_0": " ".join(r["equipes"][0]),
          "equipe_1": " ".join(r["equipes"][1]), "premier": r["premier"], "gagnant": r["gagnant"],
          "placement_0": r["placements"][0], "placement_1": r["placements"][1],
-         "tours": r["tours"], "bloque": r["bloque"]} for r in res])
+         "tours": r["tours"], "bloque": r["bloque"],
+         "camp_teste": r["teste"]} for r in res])
     rapport.ecrire_html(sortie / "rapport.html", d, t,
                         f"Graine {o.graine} · {len(res)} combats · attaques "
                         f"{'de début de jeu' if o.debut else 'toutes débloquées'} · IA de référence : "
-                        f"{rapport.nom_ia(ref)}.", ref)
+                        f"{', '.join(map(rapport.nom_ia, refs))}"
+                        f"{' (chaque camp en tire une à chaque combat)' if len(refs) > 1 else ''}.", ref)
     # quelques journaux lisibles : 3 combats de chaque format, plus les premiers bloqués
     bloques = {r["graine"] for r in res if r["bloque"]}
     choisis = [z for z in liste if z["graine"] in bloques][:5]

@@ -6,6 +6,7 @@ Action = None ou tuple :
   ("attaque", variante, visee)  ("preparer",)  ("sortir", remplacant)
   ("objet", id_objet, cible)    ("quitter-posture",)
 """
+import math
 import random
 from collections import Counter
 
@@ -31,9 +32,11 @@ class Perso:
         ref = regles["degats_reference"]
         self.puissance = (regles["degats_coefficient"]
                           * (s["attaque"] / ref) ** regles["degats_exposant_attaque"])
-        self.resistance = s["defense"] / ref
+        self.resistance = (s["defense"] / ref) ** regles.get("degats_exposant_defense", 1)
         self.pvmax = self.pv = regles["pv_base"] + s["pv"] * regles["pv_par_point"]
-        self.nrjmax = self.nrj = s["energie"] * regles["energie_par_point"]
+        nrj = s["energie"] * regles["energie_par_point"]
+        sens = {"haut": math.ceil, "bas": math.floor}.get(regles.get("energie_arrondi"))
+        self.nrjmax = self.nrj = sens(nrj) if sens else nrj
         self.depl = -(-s["vitesse"] // regles["deplacement_diviseur"])
         self.variantes = fiche["variantes"]
         self.pos = None
@@ -365,7 +368,8 @@ class Combat:
         """Dégâts d'un coup, défenses comprises (esquive exclue)."""
         x = v["degats"] * p.puissance
         if isinstance(cible, Mur):
-            x /= self.regles["mur_defense"] / self.regles["degats_reference"]
+            x /= ((self.regles["mur_defense"] / self.regles["degats_reference"])
+                  ** self.regles.get("degats_exposant_defense", 1))
             if v.get("brise_mur"):
                 x *= self.regles["mur_brise_multiplicateur"]
         else:
