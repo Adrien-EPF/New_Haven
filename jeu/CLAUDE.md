@@ -30,6 +30,11 @@ Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses 
 - Une attaque dont la mécanique n'est pas portée est refusée au chargement (`variante_attaque.gd`). Pas encore porté : le banc libre du 4 contre 4.
 - `scenes/combat/combat_8_contre_8.tscn` (F6) : combat fictif, l'équipe d'élite contre elle-même, pour tester le système. Hérite de `combat.tscn` ; format « 8-contre-8 » de `formats.json` : grille 3 × 8, 5 combattants, 3 remplaçants face aux lignes (`banc_par_ligne`). Les adversaires sont des pions (`icone_perso.gd`).
 
+## Cartes
+
+- Direction retenue pour le moment (15 décembre 2026) : décor 3D basse résolution, personnages en sprites 2D, caméra plongeante, façon Inazuma Eleven DS. Base graphique : pack Kenney `retro-textures-fantasy` (CC0).
+- Les essais sont dans `scenes/essais/` (à lancer avec F6). Ils dépendent de `assets/essai_3d/`, non publié, et ne sont reliés à aucune scène du jeu. Touches de caméra C et V : provisoires.
+
 ## Sprites, sons, histoire
 
 - Copier les sprites validés de `conception/` vers `assets/`, sans jamais modifier l'original. Combat : `assets/combat/<id>/<attaque>.png`, en bande de frames 96 × 96 tournées vers la droite ; `fixe.png` s'il n'y a pas d'animation.
