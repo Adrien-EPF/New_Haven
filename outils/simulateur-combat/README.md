@@ -15,6 +15,7 @@ python simuler.py --comparer             refait seulement resultats/comparaison.
 python simuler.py --debut                attaques de départ seulement
 python simuler.py --donnees DOSSIER --sortie DOSSIER   tester une copie modifiée des données
 python simuler.py --ia-reference tacticienne           autre IA pour les séries de base (défaut : glouton)
+python simuler.py --ia-reference prudent,abri,recul    plusieurs : chaque camp en tire une à chaque combat
 python -m unittest discover -s tests -t . -p "test*.py"   tests des règles
 python exporter_parite.py                combats de référence pour les tests du jeu Godot (jeu/tests/)
 ```
@@ -32,7 +33,8 @@ Une campagne existante n'est jamais remplacée sans `--ecraser`. Chaque dossier 
 | Quoi | Où |
 |---|---|
 | Stats, attaques, dégâts, portées, durées | `jeu/donnees/combat/personnages/*.json` |
-| PV (`pv_base`, `pv_par_point`) et dégâts (`degats_coefficient`, `degats_reference`, `degats_exposant_attaque`) | `jeu/donnees/combat/regles.json` |
+| PV (`pv_base`, `pv_par_point`) et dégâts (`degats_coefficient`, `degats_reference`, `degats_exposant_attaque`, `degats_exposant_defense` : 1 si absent) | `jeu/donnees/combat/regles.json` |
+| Réserve d'énergie (`energie_par_point` ; `energie_arrondi` : `"haut"`, `"bas"`, ou absent) | `jeu/donnees/combat/regles.json` |
 | Effets de case, objets, formation de départ, autres règles | `jeu/donnees/combat/*.json` |
 | Placements, rôles (bloqueurs, fragiles), poids de chaque IA | `reglages.json` |
 | Taille des campagnes, arrêt de sécurité, seuils d'alerte | `reglages.json` |
@@ -73,6 +75,8 @@ La gloutonne avec des défenses notées sur ce qu'elles arrêtent vraiment (`"ta
 - **Forme de pierre** : sa réduction et le mur qu'Ezra fait contre les tirs perçants, × `duree_forme` ; il n'en sort qu'après 2 tours sans menace sur lui ni sur un allié derrière lui.
 - **Couverture** : menace maximale sur le voisin le plus menacé, moins les dégâts que Jordan prendrait.
 - Pas de lassitude sur la défense quand un fragile est menacé (`lassitude_defense`).
+
+Avec plusieurs IA de référence, le tirage vient de la graine du combat (reproductible, mêmes équipes qu'avec une seule IA), `personnages-par-ia.csv` et `personnages-par-ia-duels.csv` donnent les victoires selon l'IA du camp, et la colonne `camp_teste` de `combats.csv` dit quel camp joue le profil scripté ou le spammeur.
 
 `--ia-reference` remplace la gloutonne dans les séries `equipes`, `profils`, `duels`, `duels-profils` et `duels-spam` (les profils scriptés partent toujours de la gloutonne), et l'IA choisie est écrite dans le `reglages.json` de la campagne. Elle défend nettement plus, mais perd environ 60 % de ses combats contre la gloutonne (essai de 400 combats, données du test 3) : défendre coûte un tour qu'une IA sans anticipation ne regagne pas.
 

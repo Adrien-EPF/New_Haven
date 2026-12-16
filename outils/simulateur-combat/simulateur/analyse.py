@@ -90,6 +90,20 @@ def tableau_personnages(d, combats):
     return sorted(res, key=lambda x: -(x["victoires"] or 0))
 
 
+def tableau_par_ia(d, combats):
+    """Victoires de chaque personnage selon l'IA de son camp, face à une équipe sans lui."""
+    t = defaultdict(Taux)
+    for r in combats:
+        a, b = map(set, r["equipes"])
+        for camp, moi in enumerate((a - b, b - a)):
+            for i in moi:
+                t[i, r["profils"][camp]].ajouter(points(r, camp))
+    ias = sorted({ia for _, ia in t})
+    return [{"personnage": d.personnages[i]["nom"], "ia": ia, "victoires": t[i, ia].t,
+             "marge": t[i, ia].marge, "combats": t[i, ia].n}
+            for i in d.personnages for ia in ias if (i, ia) in t]
+
+
 def tableau_duos(d, combats):
     """Victoires d'un duo, face à une équipe qui n'a pas ce duo complet."""
     t = defaultdict(Taux)
@@ -142,10 +156,11 @@ def tableau_duels(d, combats):
     return sorted(res, key=lambda x: -x["victoires"])
 
 
-def tableau_profils(combats, ref="glouton"):
+def tableau_profils(combats):
+    """Le camp du profil scripté est « teste » : son IA peut aussi être une IA de référence."""
     t, tours, bloques = defaultdict(Taux), defaultdict(list), Counter()
     for r in combats:
-        camp = 0 if r["profils"][0] != ref else 1
+        camp = r["teste"]
         p = r["profils"][camp]
         t[p].ajouter(points(r, camp))
         tours[p].append(r["tours"])

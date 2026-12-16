@@ -116,8 +116,33 @@ def _matrice_ia(paires, noms):
             f'{"".join(lignes)}</table></div>')
 
 
+def _par_ia(lignes):
+    """Personnages en lignes, IA de leur camp en colonnes."""
+    m = {(x["personnage"], x["ia"]): x for x in lignes}
+    ias = list(dict.fromkeys(x["ia"] for x in lignes))
+    corps = ""
+    for nom in dict.fromkeys(x["personnage"] for x in lignes):
+        cases = ""
+        for ia in ias:
+            x = m.get((nom, ia))
+            if x is None:
+                cases += "<td>·</td>"
+                continue
+            v = x["victoires"]
+            bulle = f"{nom}, {ia} : {pct(v)} ± {pct(x['marge'])}, {x['combats']} combats"
+            cases += (f'<td title="{bulle}" style="background:color-mix(in srgb,'
+                      f'var(--{"haut" if v >= .5 else "bas"}) {abs(v - .5) * 110:.0f}%,'
+                      f'var(--neutre))">{v * 100:.0f}</td>')
+        corps += f"<tr><th>{nom}</th>{cases}</tr>"
+    entete = "".join(f"<th>{ia}</th>" for ia in ias)
+    return (f'<div class="cadre"><table class="matrice"><tr><th></th>{entete}</tr>'
+            f"{corps}</table></div>")
+
+
 def ecrire_html(chemin, d, t, infos, ref="glouton"):
     ia = f"IA {nom_ia(ref)}"
+    tirage = ("" if isinstance(ref, str) else
+              " L'IA de l'adversaire est tirée au hasard à chaque combat parmi les IA de référence.")
     vict = [p("Victoires", "victoires"), ("", lambda l: barre50(l["victoires"]), ""),
             p("± 95 %", "marge"), n("Combats", "combats", 0)]
     s = []
@@ -179,6 +204,12 @@ def ecrire_html(chemin, d, t, infos, ref="glouton"):
                 "Mêmes équipes, jouées des deux côtés par l'IA bis (reglages.json).",
                 table([txt("Personnage", "personnage")] + vict
                       + [p("Part des dégâts", "part_degats")], t["personnages_bis"]))
+    for cle, titre in (("personnages_par_ia", "4 contre 4"), ("personnages_par_ia_duels", "Duels")):
+        if t.get(cle):
+            section(f"{titre} : personnages selon l'IA de leur camp",
+                    "% de victoires quand le camp du personnage a tiré cette IA ; l'adversaire "
+                    "tire la sienne à part. Peu de combats par case : la marge est dans la bulle.",
+                    _par_ia(t[cle]))
     section("4 contre 4 : duos", "Face à des équipes qui n'ont pas ce duo complet.",
             table([txt("Duo", "duo")] + vict, t["duos"]))
     comps = t["compositions"]
@@ -204,15 +235,15 @@ def ecrire_html(chemin, d, t, infos, ref="glouton"):
             "rouge : défavori.", _matrice(d, t["matrice"]))
     cols = [txt("Profil", "profil")] + vict + [n("Tours (médiane)", "tours_medians"),
                                                n("Bloqués", "bloques", 0)]
-    section(f"Profils contre l'{ia}, 4 contre 4", "Équipes tirées au hasard.",
+    section(f"Profils contre l'{ia}, 4 contre 4", "Équipes tirées au hasard." + tirage,
             table(cols, t["profils"]))
     section(f"Profils contre l'{ia}, duels", "Toutes les paires de personnages. Sans banc, "
             "« ne-change-jamais » et « change-trop » équivalent à la gloutonne. Les profils "
-            "scriptés partent tous de la gloutonne.",
+            "scriptés partent tous de la gloutonne." + tirage,
             table(cols, t["profils_duels"]))
     section("Spammer une seule attaque (duels)", f"Écart avec l'{ia} jouant le même personnage "
             "contre les mêmes adversaires. Faute d'énergie, le spammeur se rabat sur ses classiques. "
-            f"Un écart positif signale une attaque trop forte, ou une {nom_ia(ref)} qui joue mal.",
+            f"Un écart positif signale une attaque trop forte, ou une {ia} qui joue mal." + tirage,
             table([txt("Personnage", "personnage"), txt("Attaque", "attaque"),
                    p("Écart", "ecart", True), p("Victoires", "victoires"), p("± 95 %", "marge"),
                    p("Référence", "reference"), n("Combats", "combats", 0)], t["spam"]))

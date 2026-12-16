@@ -43,6 +43,7 @@ def jouer_un(tache, journal=False):
     c.jouer(ias)
     res = {k: tache[k] for k in ("serie", "format", "profils", "equipes", "graine")}
     res["spam"] = tache.get("spam")
+    res["teste"] = tache.get("teste")
     res["placements"] = tache.get("placements") or [r["placement_defaut"]] * 2
     res.update(premier=c.premier, gagnant=c.gagnant, bloque=c.bloque, tours=c.tour,
                stats=[dict(s) for s in c.stats] if tache["serie"] in SERIES_DETAILLEES
@@ -56,17 +57,26 @@ def taches(d, reglages, graine, echelle=1.0):
     """Liste de tous les combats de la campagne."""
     k = {n: max(1, round(v * echelle)) for n, v in reglages["campagne"].items()}
     multiplicateur = reglages["miroirs_multiplicateur"]
-    ref = reglages.get("ia_reference", "glouton")   # IA de référence des séries de base
+    # IA de référence des séries de base ; une liste : chaque camp tire la sienne à chaque combat
+    refs = reglages.get("ia_reference", "glouton")
+    refs = [refs] if isinstance(refs, str) else list(refs)
+    ref = None                  # remplacé dans ajouter()
     tous = list(d.personnages)
     alea = random.Random(graine)
     liste = []
 
     def ajouter(serie, format_, equipes, profils, spam=None, placements=None,
-                premier=None):
+                premier=None, teste=None):
+        """teste : camp du profil scripté, face à l'IA de référence."""
+        g = f"{graine}-{len(liste)}"
+        tirage = random.Random(f"{g}-ia")    # à part : les équipes ne dépendent pas de la liste
+        profils = [tirage.choice(refs) if x is ref else x for x in profils]
         bancs = [[x for x in tous if x not in e] for e in equipes] \
             if d.formats[format_]["banc"] else [[], []]
         t = dict(serie=serie, format=format_, equipes=[list(e) for e in equipes], bancs=bancs,
-                 profils=list(profils), graine=f"{graine}-{len(liste)}")
+                 profils=profils, graine=g)
+        if teste is not None:
+            t["teste"] = teste
         if spam:
             t["spam"] = spam
         if placements:
@@ -84,7 +94,8 @@ def taches(d, reglages, graine, echelle=1.0):
     for p in autres:
         for i in range(k["profils_combats"]):
             e = [alea.sample(tous, n) for _ in (0, 1)]
-            ajouter("profils", "4-contre-4", e, (p, ref) if i % 2 else (ref, p))
+            ajouter("profils", "4-contre-4", e, (p, ref) if i % 2 else (ref, p),
+                    teste=0 if i % 2 else 1)
     # duels
     for a, b in combinations_with_replacement(tous, 2):
         for i in range(k["duels_repetitions"]):
@@ -93,14 +104,14 @@ def taches(d, reglages, graine, echelle=1.0):
         for a in tous:
             for b in tous:
                 for _ in range(k["duels_profils_repetitions"]):
-                    ajouter("duels-profils", "duel", ([a], [b]), (p, ref))
+                    ajouter("duels-profils", "duel", ([a], [b]), (p, ref), teste=0)
     for v in d.variantes.values():
         if v["genre"] in OFFENSIFS:
             a = v["personnage"]
             for b in tous:
                 for _ in range(k["duels_spam_repetitions"]):
                     ajouter("duels-spam", "duel", ([a], [b]), ("spammeur", ref),
-                            ({a: v["id"]}, {}))
+                            ({a: v["id"]}, {}), teste=0)
 
     # 4 contre 4 : mêmes équipes qu'en série « equipes », avec une autre IA des deux côtés
     ia = reglages["ia_equipes_bis"]

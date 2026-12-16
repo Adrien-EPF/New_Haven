@@ -13,6 +13,8 @@ OFFENSIFS = ("frappe", "differee", "fil")
 
 def nom_ia(profil):
     """Nom d'une IA dans les textes du rapport : « IA gloutonne », « IA tacticienne »."""
+    if not isinstance(profil, str):      # plusieurs IA de référence
+        return "de référence (tirée au hasard)"
     return {"glouton": "gloutonne"}.get(profil, profil)
 
 
@@ -368,6 +370,11 @@ class IA:
             somme, maxi = somme * r, maxi * r
         return min(somme, p.pv), min(maxi, p.pv)
 
+    @staticmethod
+    def _transfert(combat, q, p):
+        """Facteur sur les dégâts prévus pour q quand p les prend à sa place."""
+        return (q.defense / p.defense) ** combat.regles.get("degats_exposant_defense", 1)
+
     # ------------------------------------------------------------ évaluation
     def evaluer(self, combat, p):
         if not combat.persos(1 - p.camp):     # tous KO, leurs renforts entreront à leur tour
@@ -613,7 +620,7 @@ class IA:
                             best = (x, m, q)
                 if best:
                     x, m, q = best
-                    pris = min(p.pv, m * q.defense / p.defense)
+                    pris = min(p.pv, m * self._transfert(combat, q, p))
                     proposer(base + (x - pris * par_pv) * w["defense"], pos,
                              ("attaque", v, None))
             elif g == "couverture":
@@ -625,7 +632,7 @@ class IA:
                         x = s * 60 / q.pvmax
                         if self._est(q, "fragiles"):
                             x *= 1 + w.get("mur_fragile", 0)
-                        note += x - s * q.defense / p.defense * par_pv
+                        note += x - s * self._transfert(combat, q, p) * par_pv
                 proposer(base + note * 0.7 * w["defense"], pos, ("attaque", v, None))
             elif g == "differee":
                 for q in self._cibles_differee(combat, p, pos, v):
