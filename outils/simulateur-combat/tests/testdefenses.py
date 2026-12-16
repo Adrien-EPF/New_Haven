@@ -65,7 +65,7 @@ class Defenses(Base):
         p = c.terrain[0][0]
         c.debuter(p)
         c.agir(p, (), ("preparer",))
-        self.attaque(c, c.terrain[1][0], "poings-ardents", (0, -1))
+        self.attaque(c, c.terrain[1][0], "fire-kick", (0, -1))
         self.assertEqual(p.pv, 72 - 37)                       # 25 × 1,62 × 0,925
         c.debuter(p)
         self.assertFalse(p.prepare)

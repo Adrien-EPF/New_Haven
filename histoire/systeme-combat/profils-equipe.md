@@ -102,7 +102,7 @@ Au départ du jeu : Frappe et Boule de feu. Les autres se débloquent au fil de 
 | Élan | Classique | Avance d'1 case de plus, puis frappe la case voisine | 10 | 0 | 12 ◆ |
 | Garde | Classique défensive | Elle-même, jusqu'à son prochain tour | −50 % de dégâts reçus | 0 | 12,5 |
 | Boule de feu | Magique | Part en ligne jusqu'à 3 cases, direct ; explose sur la première personne touchée et les 4 cases autour, alliés compris ; brûle la case du centre 2 tours | 10 | 3 | 27,6 |
-| Poings ardents | Magique | Case voisine ; brûle la case de la cible 2 tours | 25 | 3 | 31 |
+| Fire Kick | Magique | Case voisine ; brûle la case de la cible 2 tours | 25 | 3 | 31 |
 | Fournaise | Magique | Toute la ligne, perçant, alliés compris ; brûle toutes les cases touchées 2 tours | 16 | 8 | 52,6 |
 | Bouclier de flammes | Magique défensive | Elle-même, jusqu'à son prochain tour | −40 % de dégâts reçus, renvoie 50 % des dégâts au corps à corps | 1, rien si elle n'est pas ciblée | 15 |
 
@@ -110,11 +110,11 @@ Notes :
 
 - Brûlure : une case brûlée inflige 4 dégâts fixes (sans Attaque ni Défense) à quiconque y entre et à quiconque y finit son tour, alliés compris. Valeur : 3 points par case et par tour de brûlure.
 - Élan : le déplacement en plus est compté comme la poussée, 2 points par case ◆. Il compense ses 3 cases de déplacement.
-- Frappe et Poings ardents ne se remplacent pas : la Frappe est gratuite, les Poings frappent presque deux fois plus fort et laissent la case en feu.
+- Frappe et Fire Kick ne se remplacent pas : la Frappe est gratuite, le Fire Kick frappe presque deux fois plus fort et laisse la case en feu.
 - Boule de feu : 10 × 1,35 × 2 (5 cases) × 0,8 (tir ami) + 6 de brûlure = 27,6, soit un coût de 3.
 - Fournaise : 16 × 1,8 × 1,5 (3 cibles en moyenne) × 0,8 (tir ami) + 18 de brûlure (3 cases, 2 tours) = 52,6, soit un coût de 8. L'auteur a baissé les dégâts de 18 à 16 pour éviter un coût de 9.
 - Bouclier de flammes : la formule donne un coût de 0 ; l'auteur a fixé 1, avec le remboursement si elle n'est pas ciblée.
-- Réserve de 18 : deux Fournaises (16) ne laissent qu'un Bouclier (1). Ou six Boules de feu ou Poings ardents. Elle est la seule à pouvoir enchaîner les magies, mais avec sa Défense de 2 elle doit rester derrière Jordan ou un bloqueur.
+- Réserve de 18 : deux Fournaises (16) ne laissent qu'un Bouclier (1). Ou six Boules de feu ou Fire Kick. Elle est la seule à pouvoir enchaîner les magies, mais avec sa Défense de 2 elle doit rester derrière Jordan ou un bloqueur.
 - Combo : Kaïo la pousse dans le feu. Avec la brûlure à l'entrée, une Rastelha ou une Rafale vers une case brûlée fait 4 dégâts de plus.
 
 ## Jordan (attaques validées)
