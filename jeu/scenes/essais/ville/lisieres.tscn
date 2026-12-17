@@ -1,0 +1,687 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_sol.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_batiment.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s5"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s6"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_zone.gd" id="s7"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_limites.gd" id="s8"]
+
+[node name="Lisieres" instance=ExtResource("1")]
+nom_lieu = "Les Lisières"
+plongee = 38
+distance = 10
+
+[node name="Sols" type="Node3D" parent="."]
+
+[node name="Batiments" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Vegetation" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Terre" type="Node3D" parent="Sols"]
+script = ExtResource("s2")
+contour = PackedVector2Array(-40, -20, 40, -20, 40, 30, -40, 30)
+texture = "floor_ground_dirt"
+porteur = true
+couleur_plan = Color(0.4784, 0.3922, 0.3137, 1)
+
+[node name="GrandeAllee" type="Node3D" parent="Sols"]
+position = Vector3(0, 0.012, 0)
+script = ExtResource("s2")
+contour = PackedVector2Array(-2, -12, 2, -12, 2, 14, -2, 14)
+texture = "floor_ground_sand"
+couleur_plan = Color(0.7255, 0.651, 0.4863, 1)
+teinte = Color(0.8471, 0.8, 0.7059, 1)
+
+[node name="Allee" type="Node3D" parent="Sols"]
+position = Vector3(0, 0.01, 0)
+script = ExtResource("s2")
+contour = PackedVector2Array(-17, -2.4, 17, -2.4, 17, 0.6, -17, 0.6)
+texture = "floor_ground_sand"
+couleur_plan = Color(0.7255, 0.651, 0.4863, 1)
+teinte = Color(0.8471, 0.8, 0.7059, 1)
+
+[node name="Mare" type="Node3D" parent="Sols"]
+position = Vector3(0, 0.02, 0)
+script = ExtResource("s2")
+contour = PackedVector2Array(8.6, 5.6, 11, 4.9, 13.4, 5.8, 13.6, 8, 11, 9, 8.8, 8)
+texture = "floor_ground_water"
+eau = true
+bordure = 0.1
+infranchissable = true
+couleur_plan = Color(0.3098, 0.5255, 0.6902, 1)
+
+[node name="Muraille" type="Node3D" parent="Batiments"]
+position = Vector3(0, 0, -15)
+script = ExtResource("s3")
+taille = Vector2(64, 3)
+graine = 476
+etages = 5
+hauteur_etage = 1.5
+mur = "wall_stone"
+toit = "plat"
+aveugle = true
+cheminees = 0
+
+[node name="Baraque" type="Node3D" parent="Batiments"]
+position = Vector3(-14, 0, -6)
+script = ExtResource("s3")
+taille = Vector2(4, 4)
+graine = 64
+etages = 1
+mur = "wall_timber"
+toit = "deux_pans"
+tuiles = "roof_clay_red_center"
+fenetre = "window_square_divided"
+teinte = Color(0.8471, 0.7843, 0.6824, 1)
+
+[node name="Baraque2" type="Node3D" parent="Batiments"]
+position = Vector3(-9.4, 0, -6.2)
+script = ExtResource("s3")
+taille = Vector2(4, 4)
+graine = 480
+etages = 2
+mur = "wall_timber_structure_horizontal"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(1, 1, 1, 1)
+
+[node name="Baraque3" type="Node3D" parent="Batiments"]
+position = Vector3(-4.9, 0, -6)
+script = ExtResource("s3")
+taille = Vector2(3.6, 4)
+graine = 308
+etages = 1
+mur = "wall_timber"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(0.7882, 0.7098, 0.6118, 1)
+
+[node name="Baraque4" type="Node3D" parent="Batiments"]
+position = Vector3(4.9, 0, -6)
+script = ExtResource("s3")
+taille = Vector2(3.6, 4)
+graine = 30
+etages = 2
+mur = "wall_timber_structure_horizontal"
+toit = "deux_pans"
+tuiles = "roof_clay_red_center"
+fenetre = "window_square_divided"
+teinte = Color(0.8471, 0.7843, 0.6824, 1)
+
+[node name="Baraque5" type="Node3D" parent="Batiments"]
+position = Vector3(9.4, 0, -6.2)
+script = ExtResource("s3")
+taille = Vector2(4, 4)
+graine = 143
+etages = 1
+mur = "wall_timber"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(1, 1, 1, 1)
+
+[node name="Baraque6" type="Node3D" parent="Batiments"]
+position = Vector3(14, 0, -6)
+script = ExtResource("s3")
+taille = Vector2(4, 4)
+graine = 130
+etages = 2
+mur = "wall_timber_structure_horizontal"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(0.7882, 0.7098, 0.6118, 1)
+
+[node name="Baraque7" type="Node3D" parent="Batiments"]
+position = Vector3(-18, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+taille = Vector2(5, 4)
+graine = 914
+etages = 1
+mur = "wall_timber"
+toit = "deux_pans"
+tuiles = "roof_clay_red_center"
+fenetre = "window_square_divided"
+teinte = Color(0.8471, 0.7843, 0.6824, 1)
+
+[node name="Baraque8" type="Node3D" parent="Batiments"]
+position = Vector3(18, 0, 0)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+taille = Vector2(5, 4)
+graine = 174
+etages = 2
+mur = "wall_timber_structure_horizontal"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(1, 1, 1, 1)
+
+[node name="Baraque9" type="Node3D" parent="Batiments"]
+position = Vector3(-18, 0, 7)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+taille = Vector2(5, 4)
+graine = 217
+etages = 2
+mur = "wall_timber"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(0.7882, 0.7098, 0.6118, 1)
+
+[node name="Baraque10" type="Node3D" parent="Batiments"]
+position = Vector3(18, 0, 7)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+taille = Vector2(5, 4)
+graine = 944
+etages = 1
+mur = "wall_timber_structure_horizontal"
+toit = "deux_pans"
+tuiles = "roof_clay_red_center"
+fenetre = "window_square_divided"
+teinte = Color(0.8471, 0.7843, 0.6824, 1)
+
+[node name="Baraque11" type="Node3D" parent="Batiments"]
+position = Vector3(-12, 0, 14)
+rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("s3")
+taille = Vector2(5, 4)
+graine = 650
+etages = 1
+mur = "wall_timber"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(1, 1, 1, 1)
+
+[node name="Baraque12" type="Node3D" parent="Batiments"]
+position = Vector3(-6, 0, 14)
+rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("s3")
+taille = Vector2(4.6, 4)
+graine = 826
+etages = 2
+mur = "wall_timber_structure_horizontal"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(0.7882, 0.7098, 0.6118, 1)
+
+[node name="Baraque13" type="Node3D" parent="Batiments"]
+position = Vector3(7, 0, 14)
+rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("s3")
+taille = Vector2(4.6, 4)
+graine = 870
+etages = 1
+mur = "wall_timber"
+toit = "deux_pans"
+tuiles = "roof_clay_red_center"
+fenetre = "window_square_divided"
+teinte = Color(0.8471, 0.7843, 0.6824, 1)
+
+[node name="Baraque14" type="Node3D" parent="Batiments"]
+position = Vector3(13, 0, 14)
+rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("s3")
+taille = Vector2(5, 4)
+graine = 301
+etages = 1
+mur = "wall_timber_structure_horizontal"
+toit = "deux_pans"
+tuiles = "roof_thatch_center"
+fenetre = "window_square_divided"
+teinte = Color(1, 1, 1, 1)
+
+[node name="Puits" type="Node3D" parent="Objets"]
+position = Vector3(-5.6, 0, 4.6)
+script = ExtResource("s4")
+type = "puits"
+
+[node name="Tonneaux" type="Node3D" parent="Objets"]
+position = Vector3(-7.4, 0, -3.4)
+script = ExtResource("s4")
+type = "tonneaux"
+
+[node name="Caisses" type="Node3D" parent="Objets"]
+position = Vector3(6.8, 0, -3.4)
+script = ExtResource("s4")
+type = "caisses"
+
+[node name="Charrette" type="Node3D" parent="Objets"]
+position = Vector3(11.8, 0, -2.9)
+rotation = Vector3(0, 0.5236, 0)
+script = ExtResource("s4")
+type = "charrette"
+contenu = "charbon"
+
+[node name="Charrette2" type="Node3D" parent="Objets"]
+position = Vector3(-12, 0, 4.2)
+rotation = Vector3(0, -0.34907, 0)
+script = ExtResource("s4")
+type = "charrette"
+
+[node name="Etal" type="Node3D" parent="Objets"]
+position = Vector3(-10.4, 0, 1.8)
+script = ExtResource("s4")
+type = "etal"
+contenu = "tissus"
+longueur = 2.2
+couleur = Color(0.4784, 0.5412, 0.5804, 1)
+graine = 891
+
+[node name="Etal2" type="Node3D" parent="Objets"]
+position = Vector3(5.4, 0, 1.8)
+script = ExtResource("s4")
+type = "etal"
+contenu = ""
+longueur = 2.2
+couleur = Color(0.4784, 0.3529, 0.2275, 1)
+graine = 765
+
+[node name="Etal3" type="Node3D" parent="Objets"]
+position = Vector3(9.4, 0, 1.8)
+script = ExtResource("s4")
+type = "etal"
+contenu = "bibelots"
+longueur = 2
+couleur = Color(0.3529, 0.4784, 0.2902, 1)
+graine = 475
+
+[node name="Forge" type="Node3D" parent="Objets"]
+position = Vector3(15.4, 0, 3.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s4")
+type = "forge"
+
+[node name="Enclume" type="Node3D" parent="Objets"]
+position = Vector3(13.9, 0, 3.2)
+script = ExtResource("s4")
+type = "enclume"
+
+[node name="Banc" type="Node3D" parent="Objets"]
+position = Vector3(-3, 0, 6.8)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s4")
+type = "banc"
+
+[node name="Banc2" type="Node3D" parent="Objets"]
+position = Vector3(3, 0, 7.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s4")
+type = "banc"
+
+[node name="Poele" type="Node3D" parent="Objets"]
+position = Vector3(3.4, 0, 3.6)
+script = ExtResource("s4")
+type = "poele"
+
+[node name="Tonneau" type="Node3D" parent="Objets"]
+position = Vector3(-2.8, 0, -3.4)
+script = ExtResource("s4")
+type = "tonneau"
+
+[node name="Caisses2" type="Node3D" parent="Objets"]
+position = Vector3(-15, 0, 9.6)
+rotation = Vector3(0, 0.17453, 0)
+script = ExtResource("s4")
+type = "caisses"
+
+[node name="Tonneaux2" type="Node3D" parent="Objets"]
+position = Vector3(4.2, 0, 11)
+script = ExtResource("s4")
+type = "tonneaux"
+
+[node name="Lampadaire" type="Node3D" parent="Objets"]
+position = Vector3(-2.4, 0, 1.2)
+script = ExtResource("s4")
+type = "lampadaire"
+
+[node name="Lampadaire2" type="Node3D" parent="Objets"]
+position = Vector3(2.4, 0, -3.2)
+script = ExtResource("s4")
+type = "lampadaire"
+
+[node name="Lampadaire3" type="Node3D" parent="Objets"]
+position = Vector3(11.6, 0, 2.8)
+script = ExtResource("s4")
+type = "lampadaire"
+
+[node name="Lampadaire4" type="Node3D" parent="Objets"]
+position = Vector3(-13.6, 0, -3.2)
+script = ExtResource("s4")
+type = "lampadaire"
+
+[node name="Guirlande" type="Node3D" parent="Objets"]
+position = Vector3(-8, 0, -0.6)
+script = ExtResource("s4")
+type = "guirlande"
+longueur = 8
+
+[node name="Guirlande2" type="Node3D" parent="Objets"]
+position = Vector3(8, 0, -0.6)
+script = ExtResource("s4")
+type = "guirlande"
+longueur = 8
+
+[node name="Roseaux" type="Node3D" parent="Objets"]
+position = Vector3(8.9, 0, 8.2)
+script = ExtResource("s4")
+type = "roseaux"
+graine = 382
+
+[node name="Roseaux2" type="Node3D" parent="Objets"]
+position = Vector3(13.5, 0, 5.6)
+script = ExtResource("s4")
+type = "roseaux"
+graine = 224
+
+[node name="Portail" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 11.4)
+script = ExtResource("s4")
+type = "portail"
+longueur = 3
+contenu = "HIGHCROWN"
+
+[node name="Arbre" type="Node3D" parent="Vegetation"]
+position = Vector3(-15, 0, 3)
+script = ExtResource("s4")
+type = "arbre"
+longueur = 0.9
+graine = 638
+
+[node name="Arbre2" type="Node3D" parent="Vegetation"]
+position = Vector3(-9, 0, 8.4)
+script = ExtResource("s4")
+type = "arbre"
+longueur = 0.9
+graine = 280
+
+[node name="Arbre3" type="Node3D" parent="Vegetation"]
+position = Vector3(6.4, 0, 8.6)
+script = ExtResource("s4")
+type = "arbre"
+longueur = 0.9
+graine = 586
+
+[node name="Arbre4" type="Node3D" parent="Vegetation"]
+position = Vector3(15.6, 0, 10.4)
+script = ExtResource("s4")
+type = "arbre"
+longueur = 0.9
+graine = 484
+
+[node name="Arbre5" type="Node3D" parent="Vegetation"]
+position = Vector3(-3.6, 0, 9.6)
+script = ExtResource("s4")
+type = "arbre"
+longueur = 0.9
+graine = 75
+
+[node name="Lavandière" type="Node3D" parent="Habitants"]
+position = Vector3(10.6, 0, 4.5)
+script = ExtResource("s5")
+nom = "Lavandière"
+modele = "bourgeois"
+dialogue = "lisiere_01"
+graine = 391
+sprite = "lisiere_01_lavandiere"
+
+[node name="TrieurDePierre" type="Node3D" parent="Habitants"]
+position = Vector3(12.8, 0, -1.9)
+script = ExtResource("s5")
+nom = "Trieur de pierre"
+modele = "bourgeois"
+dialogue = "lisiere_02"
+regard = 1
+graine = 357
+sprite = "lisiere_02_trieur_pierre"
+
+[node name="Ancienne" type="Node3D" parent="Habitants"]
+position = Vector3(-3.6, 0, 6.8)
+script = ExtResource("s5")
+nom = "Ancienne"
+modele = "bourgeois"
+dialogue = "lisiere_03"
+regard = 2
+graine = 156
+sprite = "lisiere_03_ancienne"
+
+[node name="Chiffonnier" type="Node3D" parent="Habitants"]
+position = Vector3(-11, 0, 4.9)
+script = ExtResource("s5")
+nom = "Chiffonnier"
+modele = "bourgeois"
+dialogue = "lisiere_04"
+graine = 857
+sprite = "lisiere_04_chiffonnier"
+
+[node name="PetiteNoa" type="Node3D" parent="Habitants"]
+position = Vector3(1.2, 0, 6)
+script = ExtResource("s5")
+nom = "Petite Noa"
+modele = "bourgeois"
+dialogue = "lisiere_05"
+vitesse = 1.5
+pause = 0.3
+parcours = PackedVector2Array(-2.4, 1, -1, 3, 0, 0)
+graine = 741
+sprite = "lisiere_05_enfant_mixte"
+
+[node name="AgentDeLaConstabulary" type="Node3D" parent="Habitants"]
+position = Vector3(2.8, 0, 10.2)
+script = ExtResource("s5")
+nom = "Agent de la Constabulary"
+modele = "bourgeois"
+dialogue = "lisiere_06"
+regard = 1
+graine = 298
+sprite = "lisiere_06_constable"
+
+[node name="Chauffeuse" type="Node3D" parent="Habitants"]
+position = Vector3(3.4, 0, 4.4)
+script = ExtResource("s5")
+nom = "Chauffeuse"
+modele = "bourgeois"
+dialogue = "lisiere_07"
+graine = 595
+sprite = "lisiere_07_chauffeuse"
+
+[node name="AncienDanseur" type="Node3D" parent="Habitants"]
+position = Vector3(3.6, 0, 7.6)
+script = ExtResource("s5")
+nom = "Ancien danseur"
+modele = "bourgeois"
+dialogue = "lisiere_08"
+regard = 1
+graine = 897
+sprite = "lisiere_08_ancien_danseur"
+
+[node name="FilleDeLaForge" type="Node3D" parent="Habitants"]
+position = Vector3(14.2, 0, 4.2)
+script = ExtResource("s5")
+nom = "Fille de la forge"
+modele = "bourgeois"
+dialogue = "lisiere_09"
+regard = 2
+graine = 701
+sprite = "lisiere_09_fille_forge"
+
+[node name="Guérisseuse" type="Node3D" parent="Habitants"]
+position = Vector3(-8.6, 0, -3.4)
+script = ExtResource("s5")
+nom = "Guérisseuse"
+modele = "bourgeois"
+dialogue = "lisiere_10"
+graine = 945
+sprite = "lisiere_10_guerisseuse"
+
+[node name="Trappeur" type="Node3D" parent="Habitants"]
+position = Vector3(-15.4, 0, -1)
+script = ExtResource("s5")
+nom = "Trappeur"
+modele = "bourgeois"
+dialogue = "lisiere_11"
+regard = 2
+graine = 293
+sprite = "lisiere_11_trappeur"
+
+[node name="Cueilleuse" type="Node3D" parent="Habitants"]
+position = Vector3(5.4, 0, 1.1)
+script = ExtResource("s5")
+nom = "Cueilleuse"
+modele = "bourgeois"
+dialogue = "lisiere_12"
+graine = 876
+sprite = "lisiere_12_cueilleuse"
+
+[node name="GarçonAuxPièges" type="Node3D" parent="Habitants"]
+position = Vector3(-14.4, 0, 1.6)
+script = ExtResource("s5")
+nom = "Garçon aux pièges"
+modele = "bourgeois"
+dialogue = "lisiere_13"
+vitesse = 1.2
+parcours = PackedVector2Array(3, 0, 0, 0)
+graine = 760
+sprite = "lisiere_13_garcon_piege"
+
+[node name="Tisserande" type="Node3D" parent="Habitants"]
+position = Vector3(-10.4, 0, 1.1)
+script = ExtResource("s5")
+nom = "Tisserande"
+modele = "bourgeois"
+dialogue = "lisiere_14"
+graine = 80
+sprite = "lisiere_14_tisserande"
+
+[node name="Berger" type="Node3D" parent="Habitants"]
+position = Vector3(-13, 0, 7.4)
+script = ExtResource("s5")
+nom = "Berger"
+modele = "bourgeois"
+dialogue = "lisiere_15"
+graine = 290
+sprite = "lisiere_15_berger"
+
+[node name="Conteur" type="Node3D" parent="Habitants"]
+position = Vector3(-0.6, 0, 4)
+script = ExtResource("s5")
+nom = "Conteur"
+modele = "bourgeois"
+dialogue = "lisiere_16"
+graine = 222
+sprite = "lisiere_16_conteur"
+
+[node name="Écolière" type="Node3D" parent="Habitants"]
+position = Vector3(-1.5, 0, 4.6)
+script = ExtResource("s5")
+nom = "Écolière"
+modele = "bourgeois"
+dialogue = "lisiere_17"
+regard = 2
+graine = 85
+sprite = "lisiere_17_ecoliere"
+
+[node name="Batelier" type="Node3D" parent="Habitants"]
+position = Vector3(8, 0, 6.8)
+script = ExtResource("s5")
+nom = "Batelier"
+modele = "bourgeois"
+dialogue = "lisiere_18"
+regard = 2
+graine = 565
+sprite = "lisiere_18_batelier"
+
+[node name="Colporteuse" type="Node3D" parent="Habitants"]
+position = Vector3(9.4, 0, 1.1)
+script = ExtResource("s5")
+nom = "Colporteuse"
+modele = "bourgeois"
+dialogue = "lisiere_19"
+graine = 78
+sprite = "lisiere_19_colporteuse"
+
+[node name="CommisDuBureau" type="Node3D" parent="Habitants"]
+position = Vector3(-1.2, 0, -8.6)
+script = ExtResource("s5")
+nom = "Commis du Bureau"
+modele = "bourgeois"
+dialogue = "lisiere_20"
+graine = 783
+sprite = "lisiere_20_commis_bureau"
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 11.3)
+script = ExtResource("s6")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "lisieres"
+rayon = 0.9
+
+[node name="LaPorteDeLaMuraille" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, -13.4)
+script = ExtResource("s6")
+nom = "La porte de la Muraille"
+verbe = "Passer"
+scene = "res://scenes/essais/ville/hors_les_murs.tscn"
+arrivee = "Entree"
+rayon = 1
+
+[node name="LePuitsDesLisières" type="Node3D" parent="Interactions"]
+position = Vector3(-5.6, 0, 5.3)
+script = ExtResource("s6")
+nom = "Le puits des Lisières"
+verbe = "Regarder"
+dialogue = "puits_lisieres"
+rayon = 0.8
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 10)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Muraille" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, -11)
+
+[node name="LesLisières" type="Node3D" parent="Zones"]
+position = Vector3(0, 0, 3.5)
+script = ExtResource("s7")
+nom = "Les Lisières"
+taille = Vector2(40, 25)
+plongee = 38
+distance = 10
+
+[node name="LePiedDeLaMuraille" type="Node3D" parent="Zones"]
+position = Vector3(0, 0, -11.5)
+script = ExtResource("s7")
+nom = "Le pied de la Muraille"
+taille = Vector2(40, 5)
+plongee = 20
+distance = 11
+champ = 42
+priorite = 1
+
+[node name="Limites" type="Node3D" parent="Interactions"]
+script = ExtResource("s8")
+zone = Vector2(-19.5, -16)
+fin = Vector2(19.5, 12.4)
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 10)

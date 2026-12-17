@@ -1,0 +1,224 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="ÉgliseDeLaSainteLumière" instance=ExtResource("1")]
+nom_lieu = "Église de la Sainte Lumière"
+exterieur = false
+rotation_permise = false
+plongee = 40
+distance = 10.5
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(9, 12)
+mur = "wall_stone"
+sol = "floor_tiles_blue_large"
+hauteur = 3.2
+fenetres = 0
+couleur_lambris = Color(0.4902, 0.4784, 0.5333, 1)
+
+[node name="Autel" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, -4.6)
+script = ExtResource("s3")
+type = "autel"
+
+[node name="Vitrail" type="Node3D" parent="Objets"]
+position = Vector3(-3.2, 0.7, -5.9)
+script = ExtResource("s3")
+type = "vitrail"
+graine = 611
+
+[node name="Vitrail2" type="Node3D" parent="Objets"]
+position = Vector3(-1.6, 0.7, -5.9)
+script = ExtResource("s3")
+type = "vitrail"
+graine = 461
+
+[node name="Vitrail3" type="Node3D" parent="Objets"]
+position = Vector3(1.6, 0.7, -5.9)
+script = ExtResource("s3")
+type = "vitrail"
+graine = 491
+
+[node name="Vitrail4" type="Node3D" parent="Objets"]
+position = Vector3(3.2, 0.7, -5.9)
+script = ExtResource("s3")
+type = "vitrail"
+graine = 411
+
+[node name="Banc_Eglise" type="Node3D" parent="Objets"]
+position = Vector3(-2, 0, -1.8)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise2" type="Node3D" parent="Objets"]
+position = Vector3(2, 0, -1.8)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise3" type="Node3D" parent="Objets"]
+position = Vector3(-2, 0, -0.55)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise4" type="Node3D" parent="Objets"]
+position = Vector3(2, 0, -0.55)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise5" type="Node3D" parent="Objets"]
+position = Vector3(-2, 0, 0.7)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise6" type="Node3D" parent="Objets"]
+position = Vector3(2, 0, 0.7)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise7" type="Node3D" parent="Objets"]
+position = Vector3(-2, 0, 1.95)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise8" type="Node3D" parent="Objets"]
+position = Vector3(2, 0, 1.95)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise9" type="Node3D" parent="Objets"]
+position = Vector3(-2, 0, 3.2)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Banc_Eglise10" type="Node3D" parent="Objets"]
+position = Vector3(2, 0, 3.2)
+script = ExtResource("s3")
+type = "banc_eglise"
+longueur = 2.6
+
+[node name="Lampe" type="Node3D" parent="Objets"]
+position = Vector3(-4, 0, -3.4)
+script = ExtResource("s3")
+type = "lampe"
+
+[node name="Lampe2" type="Node3D" parent="Objets"]
+position = Vector3(-4, 0, 0.4)
+script = ExtResource("s3")
+type = "lampe"
+
+[node name="Lampe3" type="Node3D" parent="Objets"]
+position = Vector3(4, 0, -3.4)
+script = ExtResource("s3")
+type = "lampe"
+
+[node name="Lampe4" type="Node3D" parent="Objets"]
+position = Vector3(4, 0, 0.4)
+script = ExtResource("s3")
+type = "lampe"
+
+[node name="Tapis" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.8)
+script = ExtResource("s3")
+type = "tapis"
+longueur = 1.1
+contenu = "9"
+couleur = Color(0.1412, 0.2588, 0.4784, 1)
+
+[node name="Statue" type="Node3D" parent="Objets"]
+position = Vector3(-3.6, 0, -4.8)
+script = ExtResource("s3")
+type = "statue"
+contenu = "or"
+
+[node name="Statue2" type="Node3D" parent="Objets"]
+position = Vector3(3.6, 0, -4.8)
+script = ExtResource("s3")
+type = "statue"
+contenu = "or"
+
+[node name="MèreCélestine" type="Node3D" parent="Habitants"]
+position = Vector3(0.9, 0, -3.4)
+script = ExtResource("s4")
+nom = "Mère Célestine"
+modele = "pretre"
+dialogue = "mere_celestine"
+graine = 2
+sprite = "foyer_01_directrice"
+
+[node name="Fidèle" type="Node3D" parent="Habitants"]
+position = Vector3(-1.6, 0, -0.2)
+script = ExtResource("s4")
+nom = "Fidèle"
+modele = "ouvriere"
+dialogue = "fidele"
+regard = 3
+graine = 275
+sprite = "habitant_20_boulangere"
+
+[node name="Vétéran" type="Node3D" parent="Habitants"]
+position = Vector3(2.4, 0, 2.3)
+script = ExtResource("s4")
+nom = "Vétéran"
+modele = "soldat"
+dialogue = "veteran"
+regard = 3
+graine = 404
+sprite = "caserne_01_intendant"
+
+[node name="EnfantDeChœur" type="Node3D" parent="Habitants"]
+position = Vector3(-2.6, 0, -3.6)
+script = ExtResource("s4")
+nom = "Enfant de chœur"
+modele = "enfant"
+dialogue = "enfant_choeur"
+pause = 2.5
+parcours = PackedVector2Array(5, 0, 0, 0)
+graine = 395
+sprite = "foyer_04_orphelin"
+
+[node name="LÉclatDeLumérite" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, -3.5)
+script = ExtResource("s5")
+nom = "L'éclat de Lumérite"
+verbe = "Regarder"
+dialogue = "eclat_autel"
+rayon = 0.8
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 5.25)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 5.9)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "eglise"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 5.25)

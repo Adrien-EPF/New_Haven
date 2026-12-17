@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="MagasinGénéral" instance=ExtResource("1")]
+nom_lieu = "Magasin général"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(8, 6.4)
+mur = "wall_timber"
+fenetres = 2
+
+[node name="Comptoir" type="Node3D" parent="Objets"]
+position = Vector3(2, 0, -1.2)
+script = ExtResource("s3")
+type = "comptoir"
+longueur = 2.6
+contenu = "caisse"
+
+[node name="Etagere" type="Node3D" parent="Objets"]
+position = Vector3(-2.8, 0, -2.95)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2
+graine = 42
+
+[node name="Etagere2" type="Node3D" parent="Objets"]
+position = Vector3(-0.6, 0, -2.95)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2
+contenu = "bouteilles"
+graine = 327
+
+[node name="Etagere3" type="Node3D" parent="Objets"]
+position = Vector3(2.2, 0, -2.95)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2.4
+contenu = "colis"
+graine = 256
+
+[node name="Etagere4" type="Node3D" parent="Objets"]
+position = Vector3(-3.8, 0, -0.6)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2.2
+graine = 836
+
+[node name="Etagere5" type="Node3D" parent="Objets"]
+position = Vector3(-3.8, 0, 1.7)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.8
+contenu = "tissus"
+graine = 349
+
+[node name="Etal" type="Node3D" parent="Objets"]
+position = Vector3(-1, 0, 0.4)
+script = ExtResource("s3")
+type = "etal"
+longueur = 1.6
+contenu = ""
+couleur = Color(0.2471, 0.4784, 0.3608, 1)
+graine = 882
+
+[node name="Caisses" type="Node3D" parent="Objets"]
+position = Vector3(3.3, 0, 1.6)
+script = ExtResource("s3")
+type = "caisses"
+
+[node name="Tonneaux" type="Node3D" parent="Objets"]
+position = Vector3(3.3, 0, 2.5)
+script = ExtResource("s3")
+type = "tonneaux"
+
+[node name="Echelle" type="Node3D" parent="Objets"]
+position = Vector3(-1.7, 0, -2.75)
+script = ExtResource("s3")
+type = "echelle"
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Tapis" type="Node3D" parent="Objets"]
+position = Vector3(0.4, 0, 1.8)
+script = ExtResource("s3")
+type = "tapis"
+longueur = 2
+couleur = Color(0.2902, 0.4157, 0.3529, 1)
+
+[node name="Plante" type="Node3D" parent="Objets"]
+position = Vector3(-3.6, 0, 2.8)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="MrTuttle" type="Node3D" parent="Habitants"]
+position = Vector3(2, 0, -1.8)
+script = ExtResource("s4")
+nom = "Mr Tuttle"
+modele = "marchand"
+dialogue = "tuttle"
+graine = 3
+sprite = "habitant_52_epicier"
+
+[node name="Commis" type="Node3D" parent="Habitants"]
+position = Vector3(-2, 0, -2.3)
+script = ExtResource("s4")
+nom = "Commis"
+modele = "enfant"
+dialogue = "commis"
+pause = 2.2
+parcours = PackedVector2Array(1.8, 0, 0, 0)
+graine = 847
+sprite = "habitant_32_commis"
+
+[node name="ClientIndécis" type="Node3D" parent="Habitants"]
+position = Vector3(-2.9, 0, 0.2)
+script = ExtResource("s4")
+nom = "Client indécis"
+modele = "bourgeois"
+dialogue = "indecis"
+regard = 1
+graine = 414
+sprite = "habitant_04_juge_retraite"
+
+[node name="MrsPlum" type="Node3D" parent="Habitants"]
+position = Vector3(0.8, 0, 0.4)
+script = ExtResource("s4")
+nom = "Mrs Plum"
+modele = "bourgeoise"
+dialogue = "mrs_plum"
+graine = 480
+sprite = "habitant_33_vieille_habituee"
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 2.45)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 3.1)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "magasin"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 2.45)

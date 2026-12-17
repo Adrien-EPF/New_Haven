@@ -7,7 +7,6 @@ enum Phase { PLACEMENT, RENFORT, PERSO, DEPLACEMENT, ACTION, VISEE, ANIMATION, F
 
 signal _entrant_choisi(q: PersoCombat)
 
-const SCENE_COUR := "res://scenes/cour/cour.tscn"
 const NULLE_PART := Vector2i(-1, -1)
 const ROUGE := Color("ff6b5e")
 const VERT := Color("8be38b")
@@ -92,7 +91,9 @@ func _ready() -> void:
 	(%Replacer as Button).pressed.connect(_ouvrir_placement.bind(false))
 	(%Recommencer as Button).pressed.connect(_recommencer)
 	(%Retour as Button).pressed.connect(
-		func() -> void: get_tree().change_scene_to_file(SCENE_COUR))
+		func() -> void: get_tree().change_scene_to_file(Partie.scene_retour))
+	if Partie.scene_retour != Partie.COUR:
+		(%Retour as Button).text = "Quitter le combat"
 	_pause_combat.recommencer_demande.connect(_recommencer)
 	_pause_combat.quitter_demande.connect(_quitter)
 	_installer()
@@ -428,7 +429,7 @@ func _recommencer() -> void:
 
 func _quitter() -> void:
 	_retenir("abandon")
-	get_tree().change_scene_to_file(SCENE_COUR)
+	get_tree().change_scene_to_file(Partie.scene_retour)
 
 
 # --------------------------------------------------------------- tour du joueur
