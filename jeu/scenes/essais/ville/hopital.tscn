@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="Hôpital" instance=ExtResource("1")]
+nom_lieu = "Hôpital"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(9, 7)
+mur = "wall_timber"
+teinte_mur = Color(0.8745, 0.902, 0.902, 1)
+sol = "floor_tiles_sand_small"
+fenetres = 3
+couleur_lambris = Color(0.6235, 0.7059, 0.7059, 1)
+
+[node name="Lit" type="Node3D" parent="Objets"]
+position = Vector3(-3.6, 0, -2.5)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.8118, 0.8784, 0.902, 1)
+
+[node name="Lit2" type="Node3D" parent="Objets"]
+position = Vector3(-2.1, 0, -2.5)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.8118, 0.8784, 0.902, 1)
+
+[node name="Lit3" type="Node3D" parent="Objets"]
+position = Vector3(-0.6, 0, -2.5)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.8118, 0.8784, 0.902, 1)
+
+[node name="Lit4" type="Node3D" parent="Objets"]
+position = Vector3(0.9, 0, -2.5)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.8118, 0.8784, 0.902, 1)
+
+[node name="Paravent" type="Node3D" parent="Objets"]
+position = Vector3(2.6, 0, -1.8)
+script = ExtResource("s3")
+type = "paravent"
+couleur = Color(0.8118, 0.8784, 0.902, 1)
+
+[node name="Comptoir" type="Node3D" parent="Objets"]
+position = Vector3(2.4, 0, 1.2)
+script = ExtResource("s3")
+type = "comptoir"
+longueur = 2.2
+contenu = "caisse"
+
+[node name="Etagere" type="Node3D" parent="Objets"]
+position = Vector3(3.4, 0, -3.25)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.8
+contenu = "fioles"
+graine = 320
+
+[node name="Banc" type="Node3D" parent="Objets"]
+position = Vector3(-3.8, 0, 2)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "banc"
+
+[node name="Plante" type="Node3D" parent="Objets"]
+position = Vector3(-4, 0, 3)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Plante2" type="Node3D" parent="Objets"]
+position = Vector3(4, 0, 3)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Poele" type="Node3D" parent="Objets"]
+position = Vector3(4, 0, -0.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "poele"
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.4)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Chirurgien" type="Node3D" parent="Habitants"]
+position = Vector3(-1.3, 0, -0.9)
+script = ExtResource("s4")
+nom = "Chirurgien"
+modele = "bourgeois"
+dialogue = "hopital_01"
+graine = 786
+sprite = "hopital_01_chirurgien"
+
+[node name="Patiente" type="Node3D" parent="Habitants"]
+position = Vector3(-3, 0, 0.2)
+script = ExtResource("s4")
+nom = "Patiente"
+modele = "bourgeois"
+dialogue = "hopital_02"
+regard = 2
+graine = 72
+sprite = "hopital_02_patiente"
+
+[node name="Patient" type="Node3D" parent="Habitants"]
+position = Vector3(-2.8, 0, -1.2)
+script = ExtResource("s4")
+nom = "Patient"
+modele = "bourgeois"
+dialogue = "hopital_03"
+graine = 425
+sprite = "hopital_03_patient"
+
+[node name="Réceptionniste" type="Node3D" parent="Habitants"]
+position = Vector3(2.4, 0, 0.6)
+script = ExtResource("s4")
+nom = "Réceptionniste"
+modele = "bourgeois"
+dialogue = "hopital_04"
+graine = 248
+sprite = "hopital_04_receptionniste"
+
+[node name="Infirmière" type="Node3D" parent="Habitants"]
+position = Vector3(0.6, 0, -1.4)
+script = ExtResource("s4")
+nom = "Infirmière"
+modele = "bourgeois"
+dialogue = "habitant_28"
+pause = 2.4
+parcours = PackedVector2Array(0, 2, 0, 0)
+graine = 291
+sprite = "habitant_28_infirmiere"
+
+[node name="Docteure" type="Node3D" parent="Habitants"]
+position = Vector3(1.8, 0, -2.4)
+script = ExtResource("s4")
+nom = "Docteure"
+modele = "bourgeois"
+dialogue = "habitant_49"
+graine = 118
+sprite = "habitant_49_docteure"
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 2.75)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 3.4)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "hopital"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 2.75)

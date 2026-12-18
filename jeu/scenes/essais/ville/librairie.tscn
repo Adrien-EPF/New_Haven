@@ -1,0 +1,211 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="Librairie" instance=ExtResource("1")]
+nom_lieu = "Librairie"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(8, 6.6)
+mur = "wall_timber"
+teinte_mur = Color(0.851, 0.7961, 0.6902, 1)
+fenetres = 2
+fenetre = "window_tall_rounded"
+
+[node name="Etagere" type="Node3D" parent="Objets"]
+position = Vector3(-3, 0, -3.1)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.9
+contenu = "livres"
+graine = 972
+
+[node name="Etagere2" type="Node3D" parent="Objets"]
+position = Vector3(-1, 0, -3.1)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.9
+contenu = "livres"
+graine = 377
+
+[node name="Etagere3" type="Node3D" parent="Objets"]
+position = Vector3(1, 0, -3.1)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.9
+contenu = "livres"
+graine = 88
+
+[node name="Etagere4" type="Node3D" parent="Objets"]
+position = Vector3(3, 0, -3.1)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.9
+contenu = "livres"
+graine = 606
+
+[node name="Etagere5" type="Node3D" parent="Objets"]
+position = Vector3(-3.8, 0, -0.8)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2.2
+contenu = "livres"
+graine = 361
+
+[node name="Etagere6" type="Node3D" parent="Objets"]
+position = Vector3(3.8, 0, -0.8)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2.2
+contenu = "livres"
+graine = 572
+
+[node name="Etagere7" type="Node3D" parent="Objets"]
+position = Vector3(-1.6, 0, -0.6)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2.2
+contenu = "livres"
+graine = 746
+
+[node name="Etagere8" type="Node3D" parent="Objets"]
+position = Vector3(-1.6, 0, 1)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2.2
+contenu = "livres"
+graine = 55
+
+[node name="Bureau" type="Node3D" parent="Objets"]
+position = Vector3(1.9, 0, -1)
+script = ExtResource("s3")
+type = "bureau"
+
+[node name="Lampe" type="Node3D" parent="Objets"]
+position = Vector3(3.4, 0, 1.4)
+script = ExtResource("s3")
+type = "lampe"
+
+[node name="Table" type="Node3D" parent="Objets"]
+position = Vector3(2.2, 0, 1.6)
+script = ExtResource("s3")
+type = "table"
+contenu = "ronde"
+graine = 469
+
+[node name="Chaise" type="Node3D" parent="Objets"]
+position = Vector3(1.6, 0, 1.6)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "chaise"
+
+[node name="Tapis" type="Node3D" parent="Objets"]
+position = Vector3(1.9, 0, 1.2)
+script = ExtResource("s3")
+type = "tapis"
+longueur = 3
+contenu = "2.2"
+couleur = Color(0.2353, 0.3725, 0.4588, 1)
+
+[node name="Echelle" type="Node3D" parent="Objets"]
+position = Vector3(-2, 0, -2.95)
+script = ExtResource("s3")
+type = "echelle"
+
+[node name="Plante" type="Node3D" parent="Objets"]
+position = Vector3(-3.6, 0, 2.8)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.4)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Horloge" type="Node3D" parent="Objets"]
+position = Vector3(3.6, 0, 2.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "horloge"
+
+[node name="MrWickham" type="Node3D" parent="Habitants"]
+position = Vector3(1.9, 0, -1.6)
+script = ExtResource("s4")
+nom = "Mr Wickham"
+modele = "savant"
+dialogue = "wickham"
+graine = 2
+sprite = "habitant_07_precepteur"
+
+[node name="CenseurDesArchives" type="Node3D" parent="Habitants"]
+position = Vector3(0.2, 0, -2.4)
+script = ExtResource("s4")
+nom = "Censeur des Archives"
+modele = "bourgeois"
+dialogue = "censeur"
+graine = 31
+regard = 3
+sprite = "lisiere_20_commis_bureau"
+
+[node name="Lectrice" type="Node3D" parent="Habitants"]
+position = Vector3(1.5, 0, 1.5)
+script = ExtResource("s4")
+nom = "Lectrice"
+modele = "bourgeoise"
+dialogue = "lectrice"
+regard = 2
+graine = 411
+sprite = "habitant_51_secretaire"
+
+[node name="Étudiant" type="Node3D" parent="Habitants"]
+position = Vector3(-2.2, 0, 0.3)
+script = ExtResource("s4")
+nom = "Étudiant"
+modele = "enfant"
+dialogue = "ecolier"
+regard = 3
+graine = 465
+sprite = "habitant_29_etudiant"
+
+[node name="LaCarteMurale" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, -2.5)
+script = ExtResource("s5")
+nom = "La carte murale"
+verbe = "Regarder"
+dialogue = "carte_murale"
+rayon = 0.8
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 2.55)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 3.2)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "librairie"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 2.55)

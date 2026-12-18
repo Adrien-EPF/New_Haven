@@ -1,0 +1,276 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="OldPark,LeGrandHall" instance=ExtResource("1")]
+nom_lieu = "Old Park, le grand hall"
+exterieur = false
+rotation_permise = false
+plongee = 44
+distance = 10.5
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(15, 8)
+mur = "wall_brick_sand_center"
+sol = "floor_tiles_tan_large"
+hauteur = 3
+fenetres = 0
+couleur_lambris = Color(0.1843, 0.2667, 0.4078, 1)
+
+[node name="Guichet" type="Node3D" parent="Objets"]
+position = Vector3(-5, 0, -2.6)
+script = ExtResource("s3")
+type = "guichet"
+contenu = "PARIS"
+couleur = Color(0.4784, 0.2353, 0.2353, 1)
+
+[node name="Guichet2" type="Node3D" parent="Objets"]
+position = Vector3(-3.2, 0, -2.6)
+script = ExtResource("s3")
+type = "guichet"
+contenu = "BILLETS"
+couleur = Color(0.4784, 0.2353, 0.2353, 1)
+
+[node name="Tableau_Paris" type="Node3D" parent="Objets"]
+position = Vector3(-4.1, 0.35, -3.9)
+script = ExtResource("s3")
+type = "tableau_paris"
+longueur = 3.2
+contenu = "CE SOIR|Corbin (Acier)   2 contre 1|Sable-Vif (Laiton)   5 contre 1"
+
+[node name="Trophee" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.2)
+script = ExtResource("s3")
+type = "trophee"
+
+[node name="Vitrine" type="Node3D" parent="Objets"]
+position = Vector3(4.2, 0, -3.4)
+script = ExtResource("s3")
+type = "vitrine"
+longueur = 2.6
+contenu = "trophee"
+couleur = Color(0.1412, 0.2588, 0.4784, 1)
+
+[node name="Vitrine2" type="Node3D" parent="Objets"]
+position = Vector3(6.6, 0, 0)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "vitrine"
+longueur = 2.4
+contenu = "armes"
+couleur = Color(0.4784, 0.1843, 0.1725, 1)
+
+[node name="Tapis" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.4)
+script = ExtResource("s3")
+type = "tapis"
+longueur = 3.2
+contenu = "6.6"
+couleur = Color(0.5569, 0.1843, 0.1725, 1)
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(-4, 0, 0.6)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Lustre2" type="Node3D" parent="Objets"]
+position = Vector3(4, 0, 0.6)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Lustre3" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, -1.6)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Banc" type="Node3D" parent="Objets"]
+position = Vector3(-6.8, 0, 1)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "banc"
+
+[node name="Banc2" type="Node3D" parent="Objets"]
+position = Vector3(3, 0, 2.8)
+rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("s3")
+type = "banc"
+
+[node name="Plante" type="Node3D" parent="Objets"]
+position = Vector3(-7, 0, 3.4)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Plante2" type="Node3D" parent="Objets"]
+position = Vector3(7, 0, 3.4)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Plante3" type="Node3D" parent="Objets"]
+position = Vector3(-1.6, 0, -3.6)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Plante4" type="Node3D" parent="Objets"]
+position = Vector3(1.6, 0, -3.6)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Cadre" type="Node3D" parent="Objets"]
+position = Vector3(3, 0.5, -3.93)
+script = ExtResource("s3")
+type = "cadre"
+longueur = 1.1
+couleur = Color(0.6431, 0.2824, 0.1843, 1)
+
+[node name="Cadre2" type="Node3D" parent="Objets"]
+position = Vector3(5.4, 0.5, -3.93)
+script = ExtResource("s3")
+type = "cadre"
+longueur = 1.1
+couleur = Color(0.498, 0.5922, 0.7098, 1)
+
+[node name="Portail" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, -3.6)
+script = ExtResource("s3")
+type = "portail"
+longueur = 2.6
+contenu = "VERS L'ARÈNE"
+
+[node name="Statue" type="Node3D" parent="Objets"]
+position = Vector3(-2.4, 0, 2)
+script = ExtResource("s3")
+type = "statue"
+contenu = "or"
+
+[node name="Statue2" type="Node3D" parent="Objets"]
+position = Vector3(2.4, 0, 1.2)
+script = ExtResource("s3")
+type = "statue"
+contenu = "or"
+
+[node name="CaissierDesParis" type="Node3D" parent="Habitants"]
+position = Vector3(-5, 0, -3.2)
+script = ExtResource("s4")
+nom = "Caissier des paris"
+modele = "guilde"
+dialogue = "paris"
+graine = 2
+sprite = "colisee_01_guichetier"
+
+[node name="VendeurDeBillets" type="Node3D" parent="Habitants"]
+position = Vector3(-3.2, 0, -3.2)
+script = ExtResource("s4")
+nom = "Vendeur de billets"
+modele = "marchande"
+dialogue = "billets"
+graine = 396
+sprite = "habitant_37_vendeur"
+
+[node name="SergenteDeLice" type="Node3D" parent="Habitants"]
+position = Vector3(1.5, 0, -2.2)
+script = ExtResource("s4")
+nom = "Sergente de lice"
+modele = "guilde"
+dialogue = "maitre_lice"
+graine = 9
+sprite = "colisee_06_sergente"
+
+[node name="VieilleGloire" type="Node3D" parent="Habitants"]
+position = Vector3(5.4, 0, 0.6)
+script = ExtResource("s4")
+nom = "Vieille gloire"
+modele = "combattant"
+dialogue = "vieille_gloire"
+regard = 2
+graine = 700
+sprite = "foyer_02_ancien_foyer"
+
+[node name="Soigneuse" type="Node3D" parent="Habitants"]
+position = Vector3(5.4, 0, 2.4)
+script = ExtResource("s4")
+nom = "Soigneuse"
+modele = "pretre"
+dialogue = "soigneuse"
+regard = 1
+graine = 181
+sprite = "colisee_02_soigneuse"
+
+[node name="Spectateur" type="Node3D" parent="Habitants"]
+position = Vector3(-5.8, 0, 0.8)
+script = ExtResource("s4")
+nom = "Spectateur"
+modele = "bourgeois"
+dialogue = "spectateur"
+pause = 2.2
+parcours = PackedVector2Array(3, 0.4, 0, 0)
+graine = 748
+sprite = "habitant_29_etudiant"
+
+[node name="Spectatrice" type="Node3D" parent="Habitants"]
+position = Vector3(2.6, 0, 2.3)
+script = ExtResource("s4")
+nom = "Spectatrice"
+modele = "bourgeoise"
+dialogue = "spectatrice"
+graine = 791
+sprite = "habitant_03_debutante"
+
+[node name="Candidat" type="Node3D" parent="Habitants"]
+position = Vector3(-1.2, 0, -1.2)
+script = ExtResource("s4")
+nom = "Candidat"
+modele = "ouvrier"
+dialogue = "candidat"
+regard = 2
+graine = 108
+sprite = "habitant_10_mineur"
+
+[node name="OfficièreDeLArmée" type="Node3D" parent="Habitants"]
+position = Vector3(4.2, 0, -2.6)
+script = ExtResource("s4")
+nom = "Officière de l'armée"
+modele = "soldat"
+dialogue = "eclaireur"
+regard = 3
+graine = 189
+sprite = "habitant_05_officiere"
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 3.25)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 3.9)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "colisee_hall"
+rayon = 0.5
+
+[node name="Arene" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, -2.6)
+
+[node name="Arene" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, -3.5)
+script = ExtResource("s5")
+nom = "L'arène"
+scene = "res://scenes/essais/ville/arene.tscn"
+arrivee = "Entree"
+rayon = 0.9
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 3.25)

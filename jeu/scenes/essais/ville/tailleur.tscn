@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="Tailleur" instance=ExtResource("1")]
+nom_lieu = "Tailleur"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(7.6, 6.2)
+mur = "wall_timber"
+teinte_mur = Color(0.8784, 0.8118, 0.8235, 1)
+fenetres = 2
+
+[node name="Mannequin" type="Node3D" parent="Objets"]
+position = Vector3(-2.9, 0, -1.6)
+script = ExtResource("s3")
+type = "mannequin"
+couleur = Color(0.1922, 0.3333, 0.4863, 1)
+
+[node name="Mannequin2" type="Node3D" parent="Objets"]
+position = Vector3(-2.1, 0, -1.9)
+script = ExtResource("s3")
+type = "mannequin"
+couleur = Color(0.498, 0.6039, 0.5098, 1)
+
+[node name="Mannequin3" type="Node3D" parent="Objets"]
+position = Vector3(-2.9, 0, -0.4)
+script = ExtResource("s3")
+type = "mannequin"
+couleur = Color(0.6392, 0.3137, 0.3529, 1)
+
+[node name="Etagere" type="Node3D" parent="Objets"]
+position = Vector3(0.2, 0, -2.9)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2.2
+contenu = "tissus"
+graine = 991
+
+[node name="Etagere2" type="Node3D" parent="Objets"]
+position = Vector3(2.5, 0, -2.9)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 2
+contenu = "tissus"
+graine = 911
+
+[node name="Comptoir" type="Node3D" parent="Objets"]
+position = Vector3(1.5, 0, -1.2)
+script = ExtResource("s3")
+type = "comptoir"
+longueur = 2.4
+contenu = "caisse"
+
+[node name="Paravent" type="Node3D" parent="Objets"]
+position = Vector3(2.7, 0, 1.2)
+script = ExtResource("s3")
+type = "paravent"
+couleur = Color(0.3569, 0.2, 0.2784, 1)
+
+[node name="Tapis" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 1.2)
+script = ExtResource("s3")
+type = "tapis"
+longueur = 2.6
+couleur = Color(0.3569, 0.2, 0.2784, 1)
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.4)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Armoire" type="Node3D" parent="Objets"]
+position = Vector3(-3.1, 0, 1.6)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "armoire"
+
+[node name="Plante" type="Node3D" parent="Objets"]
+position = Vector3(3.3, 0, 2.6)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="MaîtreAmbrose" type="Node3D" parent="Habitants"]
+position = Vector3(1.5, 0, -1.8)
+script = ExtResource("s4")
+nom = "Maître Ambrose"
+modele = "marchand"
+dialogue = "ambrose"
+graine = 602
+sprite = "habitant_25_tailleur"
+
+[node name="Couturière" type="Node3D" parent="Habitants"]
+position = Vector3(-1.6, 0, -1)
+script = ExtResource("s4")
+nom = "Couturière"
+modele = "ouvriere"
+dialogue = "couturiere"
+regard = 1
+graine = 493
+sprite = "habitant_34_jeune_femme"
+
+[node name="JeuneMarié" type="Node3D" parent="Habitants"]
+position = Vector3(0, 0, 1)
+script = ExtResource("s4")
+nom = "Jeune marié"
+modele = "bourgeois"
+dialogue = "marie"
+graine = 723
+sprite = "habitant_32_commis"
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 2.35)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 3)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "tailleur"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 2.35)

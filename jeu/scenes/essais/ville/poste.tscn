@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="PostesRoyales" instance=ExtResource("1")]
+nom_lieu = "Postes royales"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(7.6, 6)
+mur = "wall_brick_small_sand"
+sol = "floor_tiles_sand_small"
+fenetres = 2
+couleur_lambris = Color(0.4784, 0.1843, 0.1725, 1)
+
+[node name="Guichet" type="Node3D" parent="Objets"]
+position = Vector3(-1.6, 0, -1.2)
+script = ExtResource("s3")
+type = "guichet"
+contenu = "LETTRES"
+couleur = Color(0.4784, 0.1843, 0.1725, 1)
+
+[node name="Guichet2" type="Node3D" parent="Objets"]
+position = Vector3(1.6, 0, -1.2)
+script = ExtResource("s3")
+type = "guichet"
+contenu = "TÉLÉGRAPHE"
+couleur = Color(0.4784, 0.1843, 0.1725, 1)
+
+[node name="Casiers" type="Node3D" parent="Objets"]
+position = Vector3(-2, 0, -2.85)
+script = ExtResource("s3")
+type = "casiers"
+longueur = 3
+graine = 587
+
+[node name="Casiers2" type="Node3D" parent="Objets"]
+position = Vector3(1.8, 0, -2.85)
+script = ExtResource("s3")
+type = "casiers"
+longueur = 3
+graine = 454
+
+[node name="Banc" type="Node3D" parent="Objets"]
+position = Vector3(-3.4, 0, 1.4)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "banc"
+
+[node name="Bureau" type="Node3D" parent="Objets"]
+position = Vector3(2.8, 0, 1.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "bureau"
+
+[node name="Caisses" type="Node3D" parent="Objets"]
+position = Vector3(3.1, 0, -2)
+script = ExtResource("s3")
+type = "caisses"
+
+[node name="Horloge" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, -2.8)
+script = ExtResource("s3")
+type = "horloge"
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.4)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Plante" type="Node3D" parent="Objets"]
+position = Vector3(-3.4, 0, 2.6)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Postière" type="Node3D" parent="Habitants"]
+position = Vector3(-1.6, 0, -1.8)
+script = ExtResource("s4")
+nom = "Postière"
+modele = "facteur"
+dialogue = "postiere"
+graine = 5
+sprite = "habitant_51_secretaire"
+
+[node name="Télégraphiste" type="Node3D" parent="Habitants"]
+position = Vector3(1.6, 0, -1.8)
+script = ExtResource("s4")
+nom = "Télégraphiste"
+modele = "savant"
+dialogue = "telegraphiste"
+bulle = "…— · — · bip."
+graine = 95
+sprite = "caserne_04_technicien_pierre"
+
+[node name="Soldat" type="Node3D" parent="Habitants"]
+position = Vector3(2.2, 0, 1.6)
+script = ExtResource("s4")
+nom = "Soldat"
+modele = "soldat"
+dialogue = "soldat_lettre"
+regard = 2
+graine = 973
+sprite = "habitant_38_soldat_permission"
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 2.25)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 2.9)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "poste"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 2.25)

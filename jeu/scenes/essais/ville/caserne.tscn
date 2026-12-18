@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="CaserneDeLÉquipeDÉlite" instance=ExtResource("1")]
+nom_lieu = "Caserne de l'équipe d'élite"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(11, 8)
+mur = "wall_stone"
+sol = "floor_stone_pattern_small"
+fenetres = 3
+couleur_lambris = Color(0.1412, 0.2118, 0.3608, 1)
+
+[node name="Ratelier" type="Node3D" parent="Objets"]
+position = Vector3(-3.8, 0, -3.8)
+script = ExtResource("s3")
+type = "ratelier"
+longueur = 2.4
+
+[node name="Ratelier2" type="Node3D" parent="Objets"]
+position = Vector3(-1, 0, -3.8)
+script = ExtResource("s3")
+type = "ratelier"
+longueur = 2.4
+
+[node name="Comptoir" type="Node3D" parent="Objets"]
+position = Vector3(3.2, 0, -2.2)
+script = ExtResource("s3")
+type = "comptoir"
+longueur = 3
+contenu = "pub"
+
+[node name="Poele" type="Node3D" parent="Objets"]
+position = Vector3(5, 0, -3.4)
+script = ExtResource("s3")
+type = "poele"
+
+[node name="Casiers" type="Node3D" parent="Objets"]
+position = Vector3(-5.3, 0, -0.8)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "casiers"
+longueur = 2.6
+graine = 185
+
+[node name="Mannequin" type="Node3D" parent="Objets"]
+position = Vector3(-3.2, 0, 1.6)
+script = ExtResource("s3")
+type = "mannequin"
+couleur = Color(0.5412, 0.5765, 0.6471, 1)
+
+[node name="Mannequin2" type="Node3D" parent="Objets"]
+position = Vector3(-1.8, 0, 2.2)
+script = ExtResource("s3")
+type = "mannequin"
+couleur = Color(0.5412, 0.5765, 0.6471, 1)
+
+[node name="Cible" type="Node3D" parent="Objets"]
+position = Vector3(-5.2, 0, 2)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "cible"
+
+[node name="Table" type="Node3D" parent="Objets"]
+position = Vector3(2.6, 0, 0.9)
+script = ExtResource("s3")
+type = "table"
+longueur = 2.4
+graine = 58
+
+[node name="Banc" type="Node3D" parent="Objets"]
+position = Vector3(2.6, 0, 0.2)
+script = ExtResource("s3")
+type = "banc"
+
+[node name="Banc2" type="Node3D" parent="Objets"]
+position = Vector3(2.6, 0, 1.7)
+rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("s3")
+type = "banc"
+
+[node name="Lit" type="Node3D" parent="Objets"]
+position = Vector3(4.9, 0, 2.4)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.2353, 0.3725, 0.5843, 1)
+
+[node name="Caisses" type="Node3D" parent="Objets"]
+position = Vector3(4.9, 0, -0.4)
+script = ExtResource("s3")
+type = "caisses"
+
+[node name="Enclume" type="Node3D" parent="Objets"]
+position = Vector3(-2.8, 0, -1.8)
+script = ExtResource("s3")
+type = "enclume"
+
+[node name="Drapeau" type="Node3D" parent="Objets"]
+position = Vector3(0.6, 0, -3.5)
+script = ExtResource("s3")
+type = "drapeau"
+couleur = Color(0.1412, 0.2588, 0.4784, 1)
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.4)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Intendant" type="Node3D" parent="Habitants"]
+position = Vector3(-4.4, 0, -0.6)
+script = ExtResource("s4")
+nom = "Intendant"
+modele = "bourgeois"
+dialogue = "caserne_01"
+regard = 2
+graine = 32
+sprite = "caserne_01_intendant"
+
+[node name="Cuisinière" type="Node3D" parent="Habitants"]
+position = Vector3(3.2, 0, -2.8)
+script = ExtResource("s4")
+nom = "Cuisinière"
+modele = "bourgeois"
+dialogue = "caserne_02"
+graine = 495
+sprite = "caserne_02_cuisiniere"
+
+[node name="Armurière" type="Node3D" parent="Habitants"]
+position = Vector3(-2, 0, -2.6)
+script = ExtResource("s4")
+nom = "Armurière"
+modele = "bourgeois"
+dialogue = "caserne_03"
+graine = 848
+sprite = "caserne_03_armuriere"
+
+[node name="TechnicienDeLaPierre" type="Node3D" parent="Habitants"]
+position = Vector3(1, 0, -1.2)
+script = ExtResource("s4")
+nom = "Technicien de la pierre"
+modele = "bourgeois"
+dialogue = "caserne_04"
+graine = 204
+sprite = "caserne_04_technicien_pierre"
+
+[node name="Médecin" type="Node3D" parent="Habitants"]
+position = Vector3(4.1, 0, 2.6)
+script = ExtResource("s4")
+nom = "Médecin"
+modele = "bourgeois"
+dialogue = "caserne_05"
+regard = 1
+graine = 429
+sprite = "caserne_05_medecin"
+
+[node name="Instructrice" type="Node3D" parent="Habitants"]
+position = Vector3(-2.5, 0, 1.1)
+script = ExtResource("s4")
+nom = "Instructrice"
+modele = "bourgeois"
+dialogue = "caserne_06"
+graine = 927
+sprite = "caserne_06_instructrice"
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 3.25)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 3.9)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "caserne"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 3.25)

@@ -4,6 +4,10 @@ extends Node
 ## "", "victoire", "defaite", "nul" ou "abandon".
 var dernier_resultat: String = ""
 
+const COUR := "res://scenes/cour/cour.tscn"
+## Où revenir après un combat. Celui qui la change la remet ensuite à COUR.
+var scene_retour: String = COUR
+
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var touche := event as InputEventKey

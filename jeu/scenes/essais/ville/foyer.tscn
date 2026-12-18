@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="LeFoyer" instance=ExtResource("1")]
+nom_lieu = "Le foyer"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(8.4, 6.6)
+mur = "wall_timber"
+teinte_mur = Color(0.8471, 0.8039, 0.7059, 1)
+fenetres = 2
+
+[node name="Lit" type="Node3D" parent="Objets"]
+position = Vector3(-3.6, 0, -2.3)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.4353, 0.5412, 0.6275, 1)
+
+[node name="Lit2" type="Node3D" parent="Objets"]
+position = Vector3(-2.55, 0, -2.3)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.7608, 0.3529, 0.2902, 1)
+
+[node name="Lit3" type="Node3D" parent="Objets"]
+position = Vector3(-1.5, 0, -2.3)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.498, 0.6039, 0.5098, 1)
+
+[node name="Lit4" type="Node3D" parent="Objets"]
+position = Vector3(-0.45, 0, -2.3)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.7804, 0.6039, 0.2941, 1)
+
+[node name="Table" type="Node3D" parent="Objets"]
+position = Vector3(1.4, 0, 0.2)
+script = ExtResource("s3")
+type = "table"
+longueur = 2.2
+graine = 819
+
+[node name="Chaise" type="Node3D" parent="Objets"]
+position = Vector3(0.8, 0, -0.5)
+script = ExtResource("s3")
+type = "chaise"
+
+[node name="Chaise2" type="Node3D" parent="Objets"]
+position = Vector3(2, 0, -0.5)
+script = ExtResource("s3")
+type = "chaise"
+
+[node name="Chaise3" type="Node3D" parent="Objets"]
+position = Vector3(0.8, 0, 0.9)
+rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("s3")
+type = "chaise"
+
+[node name="Chaise4" type="Node3D" parent="Objets"]
+position = Vector3(2, 0, 0.9)
+rotation = Vector3(0, 3.1416, 0)
+script = ExtResource("s3")
+type = "chaise"
+
+[node name="Cheminee" type="Node3D" parent="Objets"]
+position = Vector3(2.4, 0, -3.05)
+script = ExtResource("s3")
+type = "cheminee"
+
+[node name="Etagere" type="Node3D" parent="Objets"]
+position = Vector3(-3.95, 0, 0.6)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.8
+contenu = "livres"
+graine = 104
+
+[node name="Tapis" type="Node3D" parent="Objets"]
+position = Vector3(-1.6, 0, 1.4)
+script = ExtResource("s3")
+type = "tapis"
+longueur = 2.2
+couleur = Color(0.4784, 0.3529, 0.2275, 1)
+
+[node name="Coffre" type="Node3D" parent="Objets"]
+position = Vector3(3.6, 0, 2.2)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "coffre"
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, 0.4)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Plante" type="Node3D" parent="Objets"]
+position = Vector3(-3.8, 0, 2.8)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Directrice" type="Node3D" parent="Habitants"]
+position = Vector3(0.2, 0, -1.4)
+script = ExtResource("s4")
+nom = "Directrice"
+modele = "bourgeois"
+dialogue = "foyer_01"
+graine = 862
+sprite = "foyer_01_directrice"
+
+[node name="AncienDuFoyer" type="Node3D" parent="Habitants"]
+position = Vector3(3.1, 0, 0.2)
+script = ExtResource("s4")
+nom = "Ancien du foyer"
+modele = "bourgeois"
+dialogue = "foyer_02"
+regard = 1
+graine = 106
+sprite = "foyer_02_ancien_foyer"
+
+[node name="Orpheline" type="Node3D" parent="Habitants"]
+position = Vector3(-1.8, 0, 1.4)
+script = ExtResource("s4")
+nom = "Orpheline"
+modele = "bourgeois"
+dialogue = "foyer_03"
+regard = 2
+graine = 541
+sprite = "foyer_03_orpheline"
+
+[node name="Orphelin" type="Node3D" parent="Habitants"]
+position = Vector3(-1.1, 0, 1.5)
+script = ExtResource("s4")
+nom = "Orphelin"
+modele = "bourgeois"
+dialogue = "foyer_04"
+regard = 1
+graine = 84
+sprite = "foyer_04_orphelin"
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 2.55)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 3.2)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "foyer"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 2.55)

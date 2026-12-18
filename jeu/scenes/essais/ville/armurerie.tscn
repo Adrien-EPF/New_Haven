@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="Armurerie" instance=ExtResource("1")]
+nom_lieu = "Armurerie"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(8, 6.2)
+mur = "wall_stone"
+sol = "floor_stone_pattern_small"
+fenetres = 2
+fenetre = "window_square_metal"
+
+[node name="Forge" type="Node3D" parent="Objets"]
+position = Vector3(-2.4, 0, -2.5)
+script = ExtResource("s3")
+type = "forge"
+
+[node name="Enclume" type="Node3D" parent="Objets"]
+position = Vector3(-1, 0, -1)
+script = ExtResource("s3")
+type = "enclume"
+
+[node name="Ratelier" type="Node3D" parent="Objets"]
+position = Vector3(1.6, 0, -2.9)
+script = ExtResource("s3")
+type = "ratelier"
+longueur = 2.4
+
+[node name="Ratelier2" type="Node3D" parent="Objets"]
+position = Vector3(3.85, 0, -0.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "ratelier"
+longueur = 2.2
+
+[node name="Comptoir" type="Node3D" parent="Objets"]
+position = Vector3(1.6, 0, -0.6)
+script = ExtResource("s3")
+type = "comptoir"
+longueur = 2.4
+contenu = "caisse"
+
+[node name="Vitrine" type="Node3D" parent="Objets"]
+position = Vector3(-1.8, 0, 1.4)
+script = ExtResource("s3")
+type = "vitrine"
+longueur = 1.8
+contenu = "armes"
+couleur = Color(0.4784, 0.1843, 0.1725, 1)
+
+[node name="Coffre" type="Node3D" parent="Objets"]
+position = Vector3(3.3, 0, 2.4)
+script = ExtResource("s3")
+type = "coffre"
+
+[node name="Tonneau" type="Node3D" parent="Objets"]
+position = Vector3(-3.7, 0, -0.6)
+script = ExtResource("s3")
+type = "tonneau"
+
+[node name="Mannequin" type="Node3D" parent="Objets"]
+position = Vector3(-3.5, 0, 1)
+script = ExtResource("s3")
+type = "mannequin"
+couleur = Color(0.5412, 0.5765, 0.6471, 1)
+
+[node name="Cible" type="Node3D" parent="Objets"]
+position = Vector3(-3.8, 0, 2.4)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "cible"
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(1.6, 0, 0.8)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="Etagere" type="Node3D" parent="Objets"]
+position = Vector3(3.8, 0, 1.4)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.2
+contenu = "armes"
+graine = 653
+
+[node name="HildaMarsh" type="Node3D" parent="Habitants"]
+position = Vector3(-0.5, 0, -1.3)
+script = ExtResource("s4")
+nom = "Hilda Marsh"
+modele = "forgeron"
+dialogue = "hilda"
+graine = 6
+regard = 1
+sprite = "caserne_03_armuriere"
+
+[node name="Vendeur" type="Node3D" parent="Habitants"]
+position = Vector3(1.6, 0, -1.2)
+script = ExtResource("s4")
+nom = "Vendeur"
+modele = "marchand"
+dialogue = "vendeur_armes"
+graine = 367
+sprite = "habitant_37_vendeur"
+
+[node name="JeuneRecrue" type="Node3D" parent="Habitants"]
+position = Vector3(-1.8, 0, 0.6)
+script = ExtResource("s4")
+nom = "Jeune recrue"
+modele = "soldat"
+dialogue = "recrue"
+graine = 302
+sprite = "habitant_38_soldat_permission"
+
+[node name="CombattanteDeLaiton" type="Node3D" parent="Habitants"]
+position = Vector3(2.6, 0, 1.4)
+script = ExtResource("s4")
+nom = "Combattante de Laiton"
+modele = "combattant"
+dialogue = "combattant_laiton"
+regard = 1
+graine = 23
+sprite = "caserne_06_instructrice"
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 2.35)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 3)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "armurerie"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 2.35)

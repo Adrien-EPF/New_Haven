@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_arene.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_zone.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s5"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s6"]
+
+[node name="Arene" instance=ExtResource("1")]
+nom_lieu = "L'arène d'Old Park"
+exterieur = false
+rotation_permise = true
+plongee = 30
+distance = 11
+ambiance_interieure = Color(0.8745, 0.902, 0.949, 1)
+force_interieure = 0.85
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Gradins" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+
+[node name="Vue" type="Node3D" parent="Zones"]
+script = ExtResource("s3")
+nom = ""
+taille = Vector2(20, 20)
+plongee = 30
+distance = 11
+champ = 42
+
+[node name="Ratelier" type="Node3D" parent="Objets"]
+position = Vector3(-6.6, 0, -3.8)
+rotation = Vector3(0, 1.0472, 0)
+script = ExtResource("s4")
+type = "ratelier"
+longueur = 1.6
+
+[node name="Ratelier2" type="Node3D" parent="Objets"]
+position = Vector3(6.6, 0, -3.8)
+rotation = Vector3(0, -1.0472, 0)
+script = ExtResource("s4")
+type = "ratelier"
+longueur = 1.6
+
+[node name="Tonneau" type="Node3D" parent="Objets"]
+position = Vector3(-7, 0, 2.4)
+script = ExtResource("s4")
+type = "tonneau"
+
+[node name="Caisses" type="Node3D" parent="Objets"]
+position = Vector3(6.8, 0, 2.8)
+rotation = Vector3(0, -1.2217, 0)
+script = ExtResource("s4")
+type = "caisses"
+
+[node name="Annonceur" type="Node3D" parent="Habitants"]
+position = Vector3(0, 0, -3.6)
+script = ExtResource("s5")
+nom = "Annonceur"
+modele = "guilde"
+dialogue = "annonceur"
+bulle = "Highcrown, faites du bruit !"
+graine = 830
+sprite = "habitant_43_riche_excentrique"
+
+[node name="CorbinRangDAcier" type="Node3D" parent="Habitants"]
+position = Vector3(-3.8, 0, -1)
+script = ExtResource("s5")
+nom = "Corbin, rang d'Acier"
+modele = "combattant"
+dialogue = "corbin"
+graine = 11
+regard = 2
+sprite = "karrow_06_dresseur"
+
+[node name="SableVifRangDeLaiton" type="Node3D" parent="Habitants"]
+position = Vector3(3.8, 0, -1)
+script = ExtResource("s5")
+nom = "Sable-Vif, rang de Laiton"
+modele = "combattante"
+dialogue = "sable_vif"
+graine = 6
+regard = 1
+sprite = "caserne_06_instructrice"
+
+[node name="GarçonDePiste" type="Node3D" parent="Habitants"]
+position = Vector3(-5, 0, 3.6)
+script = ExtResource("s5")
+nom = "Garçon de piste"
+modele = "ouvrier"
+dialogue = "garcon_piste"
+vitesse = 0.6
+parcours = PackedVector2Array(3, 1.4, 0, 0)
+graine = 853
+sprite = "colisee_03_ratisseur"
+
+[node name="GardeDeLice" type="Node3D" parent="Habitants"]
+position = Vector3(1.6, 0, 7)
+script = ExtResource("s5")
+nom = "Garde de lice"
+modele = "bleu"
+dialogue = "garde_lice"
+regard = 3
+graine = 688
+sprite = "colisee_05_garde"
+
+[node name="LeGrandHall" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 7.9)
+script = ExtResource("s6")
+nom = "Le grand hall"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/colisee_hall.tscn"
+arrivee = "Arene"
+rayon = 0.8
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 7)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Centre" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 0.6)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 7)

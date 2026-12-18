@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_piece.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="s5"]
+
+[node name="MaisonDesHarrow" instance=ExtResource("1")]
+nom_lieu = "Maison des Harrow"
+exterieur = false
+rotation_permise = false
+plongee = 50
+distance = 8.6
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Piece" type="Node3D" parent="Decor"]
+script = ExtResource("s2")
+taille = Vector2(7, 5.8)
+mur = "wall_timber"
+teinte_mur = Color(0.902, 0.8392, 0.7373, 1)
+fenetres = 2
+
+[node name="Cheminee" type="Node3D" parent="Objets"]
+position = Vector3(0, 0, -2.65)
+script = ExtResource("s3")
+type = "cheminee"
+
+[node name="Table" type="Node3D" parent="Objets"]
+position = Vector3(0.4, 0, 0.2)
+script = ExtResource("s3")
+type = "table"
+longueur = 1.5
+graine = 529
+
+[node name="Chaise" type="Node3D" parent="Objets"]
+position = Vector3(0.4, 0, -0.4)
+script = ExtResource("s3")
+type = "chaise"
+
+[node name="Chaise2" type="Node3D" parent="Objets"]
+position = Vector3(-0.6, 0, 0.2)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "chaise"
+
+[node name="Chaise3" type="Node3D" parent="Objets"]
+position = Vector3(1.5, 0, 0.2)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "chaise"
+
+[node name="Lit" type="Node3D" parent="Objets"]
+position = Vector3(-2.9, 0, -1.9)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.4353, 0.5412, 0.6275, 1)
+
+[node name="Lit2" type="Node3D" parent="Objets"]
+position = Vector3(-2, 0, -1.9)
+script = ExtResource("s3")
+type = "lit"
+couleur = Color(0.7608, 0.3529, 0.2902, 1)
+
+[node name="Armoire" type="Node3D" parent="Objets"]
+position = Vector3(2.8, 0, -2.5)
+script = ExtResource("s3")
+type = "armoire"
+
+[node name="Poele" type="Node3D" parent="Objets"]
+position = Vector3(3.1, 0, -0.6)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "poele"
+
+[node name="Etagere" type="Node3D" parent="Objets"]
+position = Vector3(3.3, 0, 1)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("s3")
+type = "etagere"
+longueur = 1.4
+graine = 449
+
+[node name="Tapis" type="Node3D" parent="Objets"]
+position = Vector3(0.4, 0, 0.4)
+script = ExtResource("s3")
+type = "tapis"
+longueur = 2.8
+couleur = Color(0.4784, 0.3529, 0.2275, 1)
+
+[node name="Coffre" type="Node3D" parent="Objets"]
+position = Vector3(-3, 0, 1.6)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s3")
+type = "coffre"
+
+[node name="Plante" type="Node3D" parent="Objets"]
+position = Vector3(-3.1, 0, 2.5)
+script = ExtResource("s3")
+type = "plante"
+
+[node name="Cadre" type="Node3D" parent="Objets"]
+position = Vector3(-1.7, 0, -2.83)
+script = ExtResource("s3")
+type = "cadre"
+longueur = 0.6
+couleur = Color(0.498, 0.6039, 0.5098, 1)
+
+[node name="Lustre" type="Node3D" parent="Objets"]
+position = Vector3(0.4, 0, 0.2)
+script = ExtResource("s3")
+type = "lustre"
+
+[node name="MrsHarrow" type="Node3D" parent="Habitants"]
+position = Vector3(2.5, 0, -0.6)
+script = ExtResource("s4")
+nom = "Mrs Harrow"
+modele = "ouvriere"
+dialogue = "mrs_harrow"
+regard = 2
+graine = 270
+sprite = "habitant_39_mere_panier"
+
+[node name="GrandPèreHarrow" type="Node3D" parent="Habitants"]
+position = Vector3(-0.9, 0, -1.5)
+script = ExtResource("s4")
+nom = "Grand-père Harrow"
+modele = "mineur"
+dialogue = "grand_pere"
+graine = 17
+regard = 2
+sprite = "habitant_30_vieil_homme"
+
+[node name="LesPetitsLits" type="Node3D" parent="Interactions"]
+position = Vector3(-2.4, 0, -1)
+script = ExtResource("s5")
+nom = "Les petits lits"
+verbe = "Regarder"
+dialogue = "petits_lits"
+rayon = 0.8
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(0, 0, 2.15)
+rotation = Vector3(0, 3.1416, 0)
+
+[node name="Highcrown" type="Node3D" parent="Interactions"]
+position = Vector3(0, 0, 2.8)
+script = ExtResource("s5")
+nom = "Highcrown"
+verbe = "Sortir"
+scene = "res://scenes/essais/ville/ville.tscn"
+arrivee = "maison"
+rayon = 0.5
+
+[node name="Maewa" parent="."]
+position = Vector3(0, 0, 2.15)
