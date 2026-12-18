@@ -15,6 +15,14 @@ extends Node3D
 @export_group("Maewa")
 @export var marche: float = 1.9
 @export var course: float = 3.6
+## Images par seconde de l'animation, en marchant puis en courant.
+@export var images_marche: float = 7.0
+@export var images_course: float = 11.0
+@export_group("Transparence")
+## Rayon du trou tramé dans ce qui cache Maewa, mesuré à sa hauteur (0 : pas de trou).
+@export_range(0.0, 3.0, 0.05) var rayon_percee: float = 1.15
+## Demi-largeur de la bande, autour de Maewa, où un bâtiment qui gêne s'efface en entier (0 : jamais).
+@export_range(0.0, 8.0, 0.1) var largeur_effacement: float = 4.0
 @export_group("Rendu")
 ## Dessine la 3D en 640 × 360 puis l'agrandit, comme les autres essais.
 @export var gros_pixels: bool = false
@@ -63,6 +71,7 @@ func _ready() -> void:
 	_plongee = plongee
 	_distance = distance
 	_cible = maewa.global_position
+	VilleMatieres.regler_rayon(rayon_percee)
 	interface.agir = _agir
 	_regler_moment(false)
 	_regler_rendu()
@@ -118,7 +127,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	maewa.vitesse = course if Input.is_action_pressed("accelerer") else marche
-	maewa.images_par_seconde = 11.0 if Input.is_action_pressed("accelerer") else 7.0
+	maewa.images_par_seconde = images_course if Input.is_action_pressed("accelerer") else images_marche
 	var k := 1.0 - exp(-vitesse_suivi * delta)
 	_lacet = lerpf(_lacet, _lacet_voulu, 1.0 - exp(-8.0 * delta))
 	_cible = _cible.lerp(maewa.global_position, k)
@@ -147,9 +156,10 @@ func _degager_vue(delta: float) -> void:
 	for n: Node in get_tree().get_nodes_in_group("ville_batiment"):
 		var b := n as VilleBatiment
 		var cache := false
-		if b.global_position.distance_to(maewa.global_position) < 18.0:
-			for k: int in [-4, -2, 0, 2, 4]:
-				if b.cache(oeil + cote * k * 0.5, maewa.global_position + cote * k + Vector3.UP * 0.35):
+		if largeur_effacement > 0.0 and b.global_position.distance_to(maewa.global_position) < 18.0:
+			for k: float in [-1.0, -0.5, 0.0, 0.5, 1.0]:
+				var ecart := cote * k * largeur_effacement
+				if b.cache(oeil + ecart * 0.5, maewa.global_position + ecart + Vector3.UP * 0.35):
 					cache = true
 					break
 		b.fondre(1.0 if cache else 0.0, delta)

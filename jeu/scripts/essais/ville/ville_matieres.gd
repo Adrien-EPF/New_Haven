@@ -22,6 +22,7 @@ const SECOURS: Dictionary[String, Color] = {
 static var _toutes: Dictionary[String, ShaderMaterial] = {}
 static var _blanc: ImageTexture
 static var _nuit: float
+static var _rayon: float = RAYON_PERCEE
 
 
 ## Couleurs unies, données par les sommets.
@@ -38,6 +39,7 @@ static func lueur() -> ShaderMaterial:
 static func uni_sol() -> ShaderMaterial:
 	var m := _matiere("uni_sol", null, null, 0.0, 0.0)
 	m.set_shader_parameter("rayon_percee", 0.0)
+	m.set_meta("sans_percee", true)
 	return m
 
 
@@ -48,12 +50,14 @@ static func texture(nom: String) -> ShaderMaterial:
 static func sol(nom: String) -> ShaderMaterial:
 	var m := _matiere("sol:" + nom, _image(nom), null, 0.0, 0.0)
 	m.set_shader_parameter("rayon_percee", 0.0)
+	m.set_meta("sans_percee", true)
 	return m
 
 
 static func eau() -> ShaderMaterial:
 	var m := _matiere("eau", _image("floor_ground_water"), null, 0.12, 0.2)
 	m.set_shader_parameter("rayon_percee", 0.0)
+	m.set_meta("sans_percee", true)
 	m.set_shader_parameter("defilement", Vector2(0.035, 0.05))
 	return m
 
@@ -84,6 +88,14 @@ static func regler_nuit(valeur: float) -> void:
 		m.set_shader_parameter("nuit", valeur)
 
 
+## Taille du trou devant Maewa, propre à chaque lieu. Les sols, sans trou, restent sans trou.
+static func regler_rayon(valeur: float) -> void:
+	_rayon = valeur
+	for m: ShaderMaterial in _toutes.values():
+		if m.shader == DECOR and not m.has_meta("sans_percee"):
+			m.set_shader_parameter("rayon_percee", valeur)
+
+
 ## À appeler à chaque image : ce qui est entre « oeil » et « joueur » se troue.
 static func regler_percee(joueur: Vector3, oeil: Vector3) -> void:
 	for m: ShaderMaterial in _toutes.values():
@@ -102,7 +114,7 @@ static func _matiere(cle: String, image: Texture2D, image_nuit: Texture2D, jour:
 	m.set_shader_parameter("lueur_jour", jour)
 	m.set_shader_parameter("lueur_nuit", nuit)
 	m.set_shader_parameter("nuit", _nuit)
-	m.set_shader_parameter("rayon_percee", RAYON_PERCEE)
+	m.set_shader_parameter("rayon_percee", _rayon)
 	_toutes[cle] = m
 	return m
 
