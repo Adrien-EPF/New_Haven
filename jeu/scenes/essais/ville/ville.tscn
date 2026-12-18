@@ -4359,18 +4359,12 @@ position = Vector3(-16.2, 2, -26.6)
 script = ExtResource("s11")
 nom = "Place des Fondateurs"
 taille = Vector2(44.8, 26.8)
-plongee = 23
-distance = 12
-champ = 42
 
 [node name="PlaceDesFondateurs2" type="Node3D" parent="Zones"]
 position = Vector3(-16.2, 2, -32.75)
 script = ExtResource("s11")
 nom = "Place des Fondateurs"
 taille = Vector2(44.8, 14.5)
-plongee = 17
-distance = 11.5
-champ = 46
 priorite = 1
 
 [node name="GrandEscalier" type="Node3D" parent="Zones"]
@@ -4378,9 +4372,6 @@ position = Vector3(-21, 0, -7.2)
 script = ExtResource("s11")
 nom = "Grand Escalier"
 taille = Vector2(22, 12)
-plongee = 28
-distance = 12
-champ = 38
 priorite = 1
 
 [node name="ParcDeLaCouronne" type="Node3D" parent="Zones"]
@@ -4388,16 +4379,12 @@ position = Vector3(5.75, 0, -4.8)
 script = ExtResource("s11")
 nom = "Parc de la Couronne"
 taille = Vector2(49.5, 16.8)
-plongee = 36
-distance = 10.5
 
 [node name="ParcDeLaCouronne2" type="Node3D" parent="Zones"]
 position = Vector3(-13.05, 0, 8)
 script = ExtResource("s11")
 nom = "Parc de la Couronne"
 taille = Vector2(11.9, 16)
-plongee = 40
-distance = 10
 priorite = 1
 
 [node name="ParcDeLaCouronne3" type="Node3D" parent="Zones"]
@@ -4405,24 +4392,18 @@ position = Vector3(15.15, 0, -24.5)
 script = ExtResource("s11")
 nom = "Parc de la Couronne"
 taille = Vector2(17.7, 23)
-plongee = 34
-distance = 10.5
 
 [node name="AvenueDesLampes" type="Node3D" parent="Zones"]
 position = Vector3(-25.5, 0, 17.4)
 script = ExtResource("s11")
 nom = "Avenue des Lampes"
 taille = Vector2(13, 37.2)
-plongee = 36
-distance = 10.5
 
 [node name="RuelleDesChaudronniers" type="Node3D" parent="Zones"]
 position = Vector3(-44, 0, 12.5)
 script = ExtResource("s11")
 nom = "Ruelle des Chaudronniers"
 taille = Vector2(24, 5)
-plongee = 40
-distance = 8.8
 priorite = 2
 
 [node name="RueBasse" type="Node3D" parent="Zones"]
@@ -4430,16 +4411,12 @@ position = Vector3(-5.5, 0, 18.7)
 script = ExtResource("s11")
 nom = "Rue Basse"
 taille = Vector2(27, 5.4)
-plongee = 40
-distance = 9.5
 
 [node name="RueBasse2" type="Node3D" parent="Zones"]
 position = Vector3(0.5, 0, 7)
 script = ExtResource("s11")
 nom = "Rue Basse"
 taille = Vector2(15, 18)
-plongee = 40
-distance = 9.5
 priorite = 0
 
 [node name="RueDesMarchands" type="Node3D" parent="Zones"]
@@ -4447,8 +4424,6 @@ position = Vector3(21, 0, 4.7)
 script = ExtResource("s11")
 nom = "Rue des Marchands"
 taille = Vector2(26, 12.4)
-plongee = 36
-distance = 10
 priorite = 1
 
 [node name="LeMarché" type="Node3D" parent="Zones"]
@@ -4456,8 +4431,6 @@ position = Vector3(21, 0, 16.2)
 script = ExtResource("s11")
 nom = "Le marché"
 taille = Vector2(26, 10.6)
-plongee = 36
-distance = 10.5
 priorite = 1
 
 [node name="ParvisDOldPark" type="Node3D" parent="Zones"]
@@ -4465,9 +4438,6 @@ position = Vector3(41.4, 0, 4.25)
 script = ExtResource("s11")
 nom = "Parvis d'Old Park"
 taille = Vector2(15.2, 16.5)
-plongee = 13
-distance = 13
-champ = 50
 priorite = 2
 
 [node name="ParvisDOldPark2" type="Node3D" parent="Zones"]
@@ -4475,9 +4445,6 @@ position = Vector3(41.5, 0, 17)
 script = ExtResource("s11")
 nom = "Parvis d'Old Park"
 taille = Vector2(15, 9)
-plongee = 20
-distance = 12.5
-champ = 44
 priorite = 2
 
 [node name="PorteDuSud" type="Node3D" parent="Zones"]
@@ -4485,8 +4452,6 @@ position = Vector3(38.5, 0, 28.75)
 script = ExtResource("s11")
 nom = "Porte du Sud"
 taille = Vector2(9, 14.5)
-plongee = 38
-distance = 10
 
 [node name="Limites" type="Node3D" parent="Interactions"]
 script = ExtResource("s12")

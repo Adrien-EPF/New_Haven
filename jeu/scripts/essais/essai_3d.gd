@@ -4,8 +4,8 @@ extends Node3D
 ## Les réglages s'appliquent aussi dans l'éditeur. C et V tournent la caméra (touches provisoires).
 
 @export_group("Caméra")
-@export_range(20.0, 80.0, 1.0, "degrees") var plongee: float = 50.0
-@export_range(2.0, 20.0, 0.1) var distance: float = 7.7
+@export_range(20.0, 80.0, 1.0, "degrees") var plongee: float = 40.0
+@export_range(2.0, 20.0, 0.1) var distance: float = 6.0
 @export_range(10.0, 75.0, 1.0, "degrees") var champ_de_vision: float = 30.0
 @export var orthogonale: bool = false
 ## Hauteur visible en vue orthogonale, en unités.

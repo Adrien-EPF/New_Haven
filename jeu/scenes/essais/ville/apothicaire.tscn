@@ -9,9 +9,9 @@
 [node name="Apothicaire" instance=ExtResource("1")]
 nom_lieu = "Apothicaire"
 exterieur = false
+plongee = 50.0
+distance = 6.5
 rotation_permise = false
-plongee = 50
-distance = 8.6
 
 [node name="Decor" type="Node3D" parent="."]
 

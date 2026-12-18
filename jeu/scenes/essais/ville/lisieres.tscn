@@ -11,8 +11,6 @@
 
 [node name="Lisieres" instance=ExtResource("1")]
 nom_lieu = "Les Lisières"
-plongee = 38
-distance = 10
 
 [node name="Sols" type="Node3D" parent="."]
 
@@ -665,17 +663,12 @@ position = Vector3(0, 0, 3.5)
 script = ExtResource("s7")
 nom = "Les Lisières"
 taille = Vector2(40, 25)
-plongee = 38
-distance = 10
 
 [node name="LePiedDeLaMuraille" type="Node3D" parent="Zones"]
 position = Vector3(0, 0, -11.5)
 script = ExtResource("s7")
 nom = "Le pied de la Muraille"
 taille = Vector2(40, 5)
-plongee = 20
-distance = 11
-champ = 42
 priorite = 1
 
 [node name="Limites" type="Node3D" parent="Interactions"]

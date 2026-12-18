@@ -7,22 +7,23 @@ extends Node3D
 @export var nom_lieu: String = ""
 @export var exterieur: bool = true
 @export_group("Caméra")
-@export_range(15.0, 80.0, 1.0) var plongee: float = 42.0
-@export_range(3.0, 30.0, 0.1) var distance: float = 9.0
+## Valeurs de référence (petite ville, 18 décembre 2026) : 40 et 6 dehors, 50 et 6,5 à l'intérieur.
+@export_range(15.0, 80.0, 1.0) var plongee: float = 40.0
+@export_range(3.0, 30.0, 0.1) var distance: float = 6.0
 @export var hauteur_visee: float = 0.35
 @export var vitesse_suivi: float = 6.0
 @export var rotation_permise: bool = true
 @export_group("Maewa")
-@export var marche: float = 1.9
-@export var course: float = 3.6
+@export var marche: float = 2.3
+@export var course: float = 4.2
 ## Images par seconde de l'animation, en marchant puis en courant.
-@export var images_marche: float = 7.0
-@export var images_course: float = 11.0
+@export var images_marche: float = 8.5
+@export var images_course: float = 12.0
 @export_group("Transparence")
 ## Rayon du trou tramé dans ce qui cache Maewa, mesuré à sa hauteur (0 : pas de trou).
-@export_range(0.0, 3.0, 0.05) var rayon_percee: float = 1.15
+@export_range(0.0, 3.0, 0.05) var rayon_percee: float = 0.0
 ## Demi-largeur de la bande, autour de Maewa, où un bâtiment qui gêne s'efface en entier (0 : jamais).
-@export_range(0.0, 8.0, 0.1) var largeur_effacement: float = 4.0
+@export_range(0.0, 8.0, 0.1) var largeur_effacement: float = 0.0
 @export_group("Rendu")
 ## Dessine la 3D en 640 × 360 puis l'agrandit, comme les autres essais.
 @export var gros_pixels: bool = false

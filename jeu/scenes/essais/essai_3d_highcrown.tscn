@@ -711,8 +711,6 @@ adjustment_enabled = true
 
 [node name="Essai3DHighcrown" type="Node3D"]
 script = ExtResource("e47")
-plongee = 43.0
-distance = 9.0
 hauteur_orthogonale = 4.8
 saturation = 1.2
 luminosite = 1.02

@@ -10,9 +10,9 @@
 [node name="Arene" instance=ExtResource("1")]
 nom_lieu = "L'arène d'Old Park"
 exterieur = false
+plongee = 50.0
+distance = 6.5
 rotation_permise = true
-plongee = 30
-distance = 11
 ambiance_interieure = Color(0.8745, 0.902, 0.949, 1)
 force_interieure = 0.85
 
@@ -33,9 +33,6 @@ script = ExtResource("s2")
 script = ExtResource("s3")
 nom = ""
 taille = Vector2(20, 20)
-plongee = 30
-distance = 11
-champ = 42
 
 [node name="Ratelier" type="Node3D" parent="Objets"]
 position = Vector3(-6.6, 0, -3.8)

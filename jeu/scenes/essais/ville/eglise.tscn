@@ -9,9 +9,9 @@
 [node name="ÉgliseDeLaSainteLumière" instance=ExtResource("1")]
 nom_lieu = "Église de la Sainte Lumière"
 exterieur = false
+plongee = 50.0
+distance = 6.5
 rotation_permise = false
-plongee = 40
-distance = 10.5
 
 [node name="Decor" type="Node3D" parent="."]
 

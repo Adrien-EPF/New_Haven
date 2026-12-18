@@ -11,8 +11,6 @@
 
 [node name="HorsLesMurs" instance=ExtResource("1")]
 nom_lieu = "Au-delà de la Muraille"
-plongee = 36
-distance = 10.5
 
 [node name="Sols" type="Node3D" parent="."]
 
@@ -787,33 +785,24 @@ position = Vector3(0, 0, -6.7)
 script = ExtResource("s7")
 nom = "Au pied de la Muraille"
 taille = Vector2(60, 6.6)
-plongee = 26
-distance = 11.5
-champ = 40
 
 [node name="LeLacHautTorak" type="Node3D" parent="Zones"]
 position = Vector3(-19.5, 0, 7.3)
 script = ExtResource("s7")
 nom = "Le lac, Haut-Torak"
 taille = Vector2(21, 21.4)
-plongee = 38
-distance = 10.5
 
 [node name="LesPuitsDeSaléo" type="Node3D" parent="Zones"]
 position = Vector3(0.3, 0, 7.3)
 script = ExtResource("s7")
 nom = "Les puits de Saléo"
 taille = Vector2(18.6, 21.4)
-plongee = 38
-distance = 10
 
 [node name="KarrowSRest" type="Node3D" parent="Zones"]
 position = Vector3(19.8, 0, 7.3)
 script = ExtResource("s7")
 nom = "Karrow's Rest"
 taille = Vector2(20.4, 21.4)
-plongee = 38
-distance = 10
 
 [node name="Limites" type="Node3D" parent="Interactions"]
 script = ExtResource("s8")

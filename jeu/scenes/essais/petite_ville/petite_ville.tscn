@@ -11,14 +11,6 @@
 
 [node name="PetiteVille" instance=ExtResource("1")]
 nom_lieu = "Petite ville"
-plongee = 40.0
-distance = 6.0
-marche = 2.3
-course = 4.2
-images_marche = 8.5
-images_course = 12.0
-rayon_percee = 0.0
-largeur_effacement = 0.0
 
 [node name="Sols" type="Node3D" parent="."]
 
@@ -643,16 +635,12 @@ position = Vector3(0, 0, -0.6)
 script = ExtResource("s7")
 nom = "Grand-Rue"
 taille = Vector2(40, 4.4)
-plongee = 40
-distance = 6
 
 [node name="Parc" type="Node3D" parent="Zones"]
 position = Vector3(1, 0, 9.5)
 script = ExtResource("s7")
 nom = "Petit parc"
 taille = Vector2(24, 13.2)
-plongee = 40
-distance = 6
 priorite = 1
 
 [node name="Limites" type="Node3D" parent="Interactions"]

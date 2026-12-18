@@ -33,9 +33,10 @@ Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses 
 ## Cartes
 
 - Direction retenue pour le moment (15 décembre 2026) : décor 3D basse résolution, personnages en sprites 2D, caméra plongeante, façon Inazuma Eleven DS. Base graphique : pack Kenney `retro-textures-fantasy` (CC0).
+- Réglages de référence (validés le 18 décembre 2026 sur la petite ville), valeurs par défaut de `ville_lieu.gd` et `ville_zone.gd` : caméra plongée 40 et distance 6 dehors, 50 et 6,5 à l'intérieur ; marche 2,3, course 4,2. Pas de halo ni d'effacement des bâtiments : derrière le décor, Maewa apparaît en transparence (sprite `Fantome`). Une scène ou une zone ne s'en écarte que si l'auteur le demande.
 - Les essais sont dans `scenes/essais/` (à lancer avec F6). Ils dépendent de `assets/essai_3d/`, non publié, et ne sont reliés à aucune scène du jeu. Touches de caméra C et V : provisoires.
 - `scenes/essais/ville/ville.tscn` (F6) : essai de grande ville, hors histoire, d'après la carte provisoire de l'auteur : Highcrown, ses intérieurs, l'arène (lance le combat de base), les Lisières, hors les murs. Scripts dans `scripts/essais/ville/`, discussions et boutiques dans `donnees/dialogues/essai-ville.json`. Les PNJ viennent de `assets/carte/pnj/` (copie en minuscules de `conception/personnages/pnj/*/*_8dir.png`, 8 directions de 48 × 64, sans marche).
-- `scenes/essais/petite_ville/petite_ville.tscn` (F6) : petite ville de test (Grand-Rue, trois commerces avec intérieur, petit parc) pour régler la caméra rapprochée, le halo de transparence et la vitesse de Maewa. Réglages dans l'inspecteur de la racine (`distance`, `rayon_percee`, `largeur_effacement`, `marche`, `course`). Réutilise les scripts et discussions de l'essai de ville.
+- `scenes/essais/petite_ville/petite_ville.tscn` (F6) : petite ville de test (Grand-Rue, trois commerces avec intérieur, petit parc) où ont été choisis les réglages de référence. Réutilise les scripts et discussions de l'essai de ville.
 
 ## Sprites, sons, histoire
 
