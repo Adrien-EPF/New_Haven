@@ -37,7 +37,11 @@ class Perso:
         nrj = s["energie"] * regles["energie_par_point"]
         sens = {"haut": math.ceil, "bas": math.floor}.get(regles.get("energie_arrondi"))
         self.nrjmax = self.nrj = sens(nrj) if sens else nrj
-        self.depl = -(-s["vitesse"] // regles["deplacement_diviseur"])
+        diviseur = regles["deplacement_diviseur"]
+        self.depl = (s["vitesse"] // diviseur if regles.get("deplacement_arrondi") == "bas"
+                     else -(-s["vitesse"] // diviseur))
+        # chance de faire rater une attaque à cible unique (test 7) ; 0 sans la règle
+        self.esquive_base = regles.get("esquive_par_point_vitesse", 0) * s["vitesse"]
         self.variantes = fiche["variantes"]
         self.pos = None
         self.fige = 0            # nombre de tours encore perdus
@@ -61,6 +65,12 @@ class Perso:
     @property
     def est_mur(self):
         return bool(self.forme and self.forme.get("mur"))
+
+    def esquive(self, v):
+        """Chance d'esquiver un coup de v : jamais figé, ni en Forme de pierre."""
+        if not v.get("esquivable") or self.fige or self.est_mur:
+            return 0
+        return self.esquive_base
 
     def __repr__(self):
         return f"{self.id}/{self.camp}@{self.pos}"
@@ -392,9 +402,14 @@ class Combat:
         if mur.pv <= 0 and self.murs.get(mur.pos) is mur:
             del self.murs[mur.pos]
 
-    def toucher(self, p, cible, v):
-        """Applique une attaque. Rend le personnage réellement touché, ou None."""
+    def toucher(self, p, cible, v, bilan=None):
+        """Applique une attaque. Rend le personnage réellement touché, ou None.
+
+        bilan : Counter des coups « portes » et « esquives », pour le remboursement.
+        """
+        bilan = Counter() if bilan is None else bilan
         if isinstance(cible, Mur):
+            bilan["portes"] += 1
             self.degats_mur(p, cible, v)
             return None
         if not cible.vivant:
@@ -405,6 +420,13 @@ class Combat:
             self.noter(cible.camp, cible.posture_v["id"], "esquives")
             self.log(f"  {cible} esquive")
             cible.posture = None
+            bilan["portes"] += 1         # esquive de posture : pas de remboursement
+            return None
+        coups = v.get("coups", 1)
+        rates = self._esquiver(p, cible, v, coups)
+        bilan["esquives"] += rates
+        bilan["portes"] += coups - rates
+        if rates == coups:
             return None
         if cible.camp != p.camp:
             if cible.differee:
@@ -412,7 +434,7 @@ class Combat:
                 cible.differee = None
             if p.fiche.get("laisse_un_fil"):
                 p.fils.add(cible)
-        for _ in range(v.get("coups", 1)):
+        for _ in range(coups - rates):
             if not cible.vivant:
                 break
             inflige = min(cible.pv, self.degats(p, cible, v))
@@ -427,6 +449,34 @@ class Combat:
             # "fige": true vaut 1 tour, "fige": n vaut n tours
             cible.fige = max(int(cible.fige), int(v["fige"]))
         return cible
+
+    def _esquiver(self, p, cible, v, coups):
+        """Nombre de coups ratés grâce à la Vitesse de la cible."""
+        if not cible.esquive_base:
+            return 0
+        qui = "_esquive-" + cible.id
+        if not v.get("esquivable"):
+            self.noter(cible.camp, qui, "inesquivables", coups)
+            return 0
+        chance = cible.esquive(v)
+        rates = sum(self.alea.random() < chance for _ in range(coups)) if chance else 0
+        self.noter(cible.camp, qui, "esquivables", coups)
+        self.noter(p.camp, v["id"], "coups_esquivables", coups)
+        if rates:
+            self.noter(cible.camp, qui, "esquives", rates)
+            self.noter(p.camp, v["id"], "esquives_naturelles", rates)
+            self.log(f"  {cible} esquive {v['nom']}")
+        return rates
+
+    def _rembourser(self, p, v, bilan):
+        """Une magie dont tous les coups ont été esquivés ne coûte rien."""
+        if (not self.regles.get("esquive_rembourse_magie") or v["categorie"] != "magique"
+                or bilan["portes"] or not bilan["esquives"]):
+            return
+        n = min(v["cout"], p.nrjmax - p.nrj)
+        p.nrj += n
+        self.noter(p.camp, v["id"], "energie", -n)
+        self.noter(p.camp, v["id"], "energie_remboursee", n)
 
     def blesser(self, cible, n, camp, source):
         n = min(n, cible.pv)
@@ -521,10 +571,13 @@ class Combat:
         depart, arrivee = p.pos, self.case_fil(p, cible)
         if cible not in p.fils or arrivee is None:
             raise ValueError("Fil-éclair impossible")
+        bilan = Counter()
         if arrivee == depart:
-            self.toucher(p, cible, v)
+            self.toucher(p, cible, v, bilan)
+            self._rembourser(p, v, bilan)
         elif self.arriver(p, arrivee):
-            self.toucher(p, cible, v)
+            self.toucher(p, cible, v, bilan)
+            self._rembourser(p, v, bilan)
             if p.vivant and depart not in self.occ:
                 self.arriver(p, depart)
 
@@ -542,12 +595,13 @@ class Combat:
                     break
                 if not self.arriver(p, c):
                     return
-        touches, zones = [], []
+        touches, zones, bilan = [], [], Counter()
         for i, (cible, d) in enumerate(impacts):
-            reel = self.toucher(p, cible, v)
+            reel = self.toucher(p, cible, v, bilan)
             if reel:
                 zones.append((i, reel.pos))
                 touches.append((reel, d))
+        self._rembourser(p, v, bilan)
         for e in v.get("effets", []):
             for i, c in zones:
                 if e["ou"] == "centre" and i:
@@ -725,7 +779,9 @@ class Combat:
             p.differee = None
             if cible.vivant and cible.pos is not None:
                 self.noter(p.camp, v["id"], "declenchements")
-                self.toucher(p, cible, v)
+                bilan = Counter()
+                self.toucher(p, cible, v, bilan)
+                self._rembourser(p, v, bilan)
         self.verifier_fin()
 
     def agir(self, p, chemin, action):

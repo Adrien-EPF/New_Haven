@@ -88,6 +88,9 @@ def main():
     if len(refs) > 1:
         t["personnages_par_ia"] = analyse.tableau_par_ia(d, s["equipes"])
         t["personnages_par_ia_duels"] = analyse.tableau_par_ia(d, s["duels"])
+    if d.regles.get("esquive_par_point_vitesse"):
+        t["esquive"] = analyse.tableau_esquive(d, s["equipes"])
+        t["esquive_attaques"] = analyse.tableau_esquive_attaques(d, s["equipes"])
     t["initiative"] = analyse.initiative(s["initiative-miroir"] + s["initiative-divers"])
     t["tournoi_ia_paires"], t["tournoi_ia"] = analyse.tournoi_ia(s["tournoi-ia"])
     t["tournoi_placements_paires"], t["tournoi_placements"] = analyse.tournoi_placements(
