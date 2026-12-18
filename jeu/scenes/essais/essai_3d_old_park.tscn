@@ -254,8 +254,6 @@ adjustment_enabled = true
 
 [node name="Essai3DOldPark" type="Node3D"]
 script = ExtResource("e15")
-plongee = 40.0
-distance = 11.5
 hauteur_orthogonale = 6.2
 saturation = 1.25
 luminosite = 1.0

@@ -9,15 +9,9 @@
 [node name="SalonDeThé" instance=ExtResource("1")]
 nom_lieu = "Salon de thé"
 exterieur = false
-marche = 2.3
-course = 4.2
-images_marche = 8.5
-images_course = 12.0
-rayon_percee = 0.0
-largeur_effacement = 0.0
-rotation_permise = false
-plongee = 50
+plongee = 50.0
 distance = 6.5
+rotation_permise = false
 
 [node name="Decor" type="Node3D" parent="."]
 

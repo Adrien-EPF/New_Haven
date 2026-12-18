@@ -2,8 +2,8 @@ class_name Maewa3D
 extends CharacterBody3D
 ## Essai visuel : Maewa en sprite 2D dans un décor 3D. Marche relative à la caméra.
 
-@export var vitesse: float = 1.5
-@export var images_par_seconde: float = 7.0
+@export var vitesse: float = 2.3
+@export var images_par_seconde: float = 8.5
 ## Taille d'un pixel du sprite, en unités 3D (48 pixels de haut : 0,0115 donne 0,55 unité).
 @export var pixel_size: float = 0.0115
 ## Opacité de Maewa quand un mur la cache (0 : elle disparaît complètement).

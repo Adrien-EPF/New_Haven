@@ -501,8 +501,6 @@ adjustment_enabled = true
 
 [node name="Essai3DHautTorak" type="Node3D"]
 script = ExtResource("e27")
-plongee = 45.0
-distance = 10.0
 hauteur_orthogonale = 5.6
 saturation = 1.2
 luminosite = 1.02

@@ -6,7 +6,7 @@ extends RefCounted
 const DOSSIER := "essai_3d/retro_textures/"
 const DECOR: Shader = preload("res://scripts/essais/ville/decor.gdshader")
 const HALO: Shader = preload("res://scripts/essais/ville/halo.gdshader")
-const RAYON_PERCEE := 1.15
+const RAYON_PERCEE := 0.0
 
 ## Couleur de secours quand la texture manque.
 const SECOURS: Dictionary[String, Color] = {

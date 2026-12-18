@@ -5,8 +5,8 @@ extends Node3D
 
 @export var nom: String = ""
 @export var taille: Vector2 = Vector2(10, 10)
-@export var plongee: float = 42.0
-@export var distance: float = 9.0
+@export var plongee: float = 40.0
+@export var distance: float = 6.0
 @export var champ: float = 30.0
 ## Quand deux zones se chevauchent, la plus haute l'emporte.
 @export var priorite: int = 0
