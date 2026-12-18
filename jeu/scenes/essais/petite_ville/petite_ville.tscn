@@ -17,8 +17,8 @@ marche = 2.3
 course = 4.2
 images_marche = 8.5
 images_course = 12.0
-rayon_percee = 0.5
-largeur_effacement = 0.8
+rayon_percee = 0.0
+largeur_effacement = 0.0
 
 [node name="Sols" type="Node3D" parent="."]
 
