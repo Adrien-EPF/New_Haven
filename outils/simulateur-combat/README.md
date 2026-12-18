@@ -35,6 +35,8 @@ Une campagne existante n'est jamais remplacée sans `--ecraser`. Chaque dossier 
 | Stats, attaques, dégâts, portées, durées | `jeu/donnees/combat/personnages/*.json` |
 | PV (`pv_base`, `pv_par_point`) et dégâts (`degats_coefficient`, `degats_reference`, `degats_exposant_attaque`, `degats_exposant_defense` : 1 si absent) | `jeu/donnees/combat/regles.json` |
 | Réserve d'énergie (`energie_par_point` ; `energie_arrondi` : `"haut"`, `"bas"`, ou absent) | `jeu/donnees/combat/regles.json` |
+| Cases de déplacement (`deplacement_diviseur` ; `deplacement_arrondi` : `"bas"`, ou au-dessus si absent) | `jeu/donnees/combat/regles.json` |
+| Esquive (`esquive_par_point_vitesse`, `esquive_rembourse_magie` ; aucune si absents) ; champ `esquivable` d'une attaque pour forcer son classement | `regles.json`, `personnages/*.json` |
 | Effets de case, objets, formation de départ, autres règles | `jeu/donnees/combat/*.json` |
 | Placements, rôles (bloqueurs, fragiles), poids de chaque IA | `reglages.json` |
 | Taille des campagnes, arrêt de sécurité, seuils d'alerte | `reglages.json` |
@@ -121,6 +123,15 @@ Chaque ligne est un choix du simulateur là où les fiches sont muettes ou ambig
 12. ◆ **Se préparer** : −7,5 % (milieu de la fourchette 5 à 10 %). Réglable.
 13. ◆ Les **dégâts fixes** (feu, poison) ignorent toute défense. Ils ne comptent ni comme « viser » ni comme « toucher ».
 14. ◆ Les réductions se multiplient (Forme de pierre et Se préparer : 0,5 × 0,925).
+
+### Esquive (test 7, seulement avec ses clés dans `regles.json`)
+
+Règle et classement des attaques : `test-7.md`. Précisions validées par l'auteur le 17 décembre 2026 :
+
+- **Voile de vent** : une magie arrêtée par le Voile n'est pas remboursée, seule l'esquive naturelle rembourse.
+- **Couverture** : c'est le personnage qui couvre qui tente l'esquive, avec sa propre Vitesse.
+- Une esquive n'annule pas les mouvements de l'attaquant (élan, charge, repli, Fil-éclair), et la cible compte quand même comme visée (pas de remboursement de sa Parade chargée).
+- Le Cercle de couteaux n'est remboursé qu'au moment où les couteaux tombent.
 
 ### Trajectoires, tir ami, murs
 

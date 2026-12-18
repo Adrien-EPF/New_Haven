@@ -11,6 +11,25 @@ def _lire(chemin):
         return json.load(f)
 
 
+def esquivable(v):
+    """Une attaque qui vise une seule cible peut être esquivée, pas une ligne ni une zone.
+
+    Un champ "esquivable" dans les données l'emporte sur ce classement.
+    """
+    if "esquivable" in v:
+        return v["esquivable"]
+    if "degats" not in v:
+        return False
+    if v["genre"] in ("differee", "fil", "attente"):
+        return True
+    forme = v["zone"]["forme"]
+    if forme == "ligne":
+        return v.get("trajectoire") == "direct" and not v.get("explosion")
+    if forme == "cloche":
+        return not any(e["ou"] == "croix" for e in v.get("effets", []))
+    return forme in ("voisine", "charge")
+
+
 class Donnees:
     def __init__(self, dossier=DOSSIER, debut_de_jeu=False):
         dossier = Path(dossier)
@@ -42,5 +61,6 @@ class Donnees:
                 for e in v.get("effets", []):
                     if e["ou"] not in ("cible", "centre", "croix"):
                         raise ValueError(f"{v['id']} : effet mal placé {e}")
+                v["esquivable"] = esquivable(v)
                 resultat.append(v)
         return resultat

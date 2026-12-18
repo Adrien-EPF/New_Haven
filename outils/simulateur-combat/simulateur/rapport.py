@@ -210,6 +210,23 @@ def ecrire_html(chemin, d, t, infos, ref="glouton"):
                     "% de victoires quand le camp du personnage a tiré cette IA ; l'adversaire "
                     "tire la sienne à part. Peu de combats par case : la marge est dans la bulle.",
                     _par_ia(t[cle]))
+    if t.get("esquive"):
+        section("4 contre 4 : esquive naturelle",
+                "Chance de faire rater une attaque à cible unique, selon la Vitesse. Le taux réel est "
+                "plus bas que le taux théorique quand le personnage est figé ou en Forme de pierre. "
+                "« Tous coups » compte aussi les lignes et les zones, impossibles à esquiver.",
+                table([txt("Personnage", "personnage"), n("Vitesse", "vitesse", 0),
+                       p("Théorique", "theorique"), p("Réel", "taux"),
+                       n("Coups esquivables", "coups_esquivables", 0), n("Esquives", "esquives", 0),
+                       n("Coups inesquivables", "coups_inesquivables", 0),
+                       p("Tous coups", "taux_tous_coups")], t["esquive"]))
+        section("4 contre 4 : attaques esquivées",
+                "Classement de toutes les attaques à dégâts. Une magie entièrement esquivée est "
+                "remboursée.",
+                table([txt("Personnage", "personnage"), txt("Attaque", "attaque"),
+                       txt("Esquivable", "esquivable"), n("Usages", "usages", 0),
+                       n("Esquives", "esquives", 0), p("Taux", "taux"),
+                       n("Énergie remboursée", "energie_remboursee", 0)], t["esquive_attaques"]))
     section("4 contre 4 : duos", "Face à des équipes qui n'ont pas ce duo complet.",
             table([txt("Duo", "duo")] + vict, t["duos"]))
     comps = t["compositions"]

@@ -43,6 +43,12 @@ class AnciennesCampagnes(unittest.TestCase):
     def test_campagne_5(self):
         self.rejouer("campagne-5", "tacticienne", ICI / "donnees-test-4")
 
+    def test_campagne_7(self):
+        """Sans les clés d'esquive (test 7), les mêmes combats."""
+        self.rejouer("campagne-7", [
+            "protectrice-mixte", "protectrice-legere", "prudent", "abri", "recul",
+            "protectrice-recul", "protectrice-cible", "protectrice", "escorte"])
+
 
 class PlusieursReferences(unittest.TestCase):
     REFS = ["prudent", "abri", "recul"]

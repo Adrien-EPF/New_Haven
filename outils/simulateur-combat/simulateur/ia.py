@@ -31,6 +31,7 @@ class IA:
         # tacticienne : défenses notées sur les dégâts qu'elles arrêtent (test 4)
         self.tactique = bool(self.w.get("tactique"))
         self._rayons_p = None        # (perso, rayons) du personnage en cours d'évaluation
+        self._rate = 0               # chance que la dernière frappe notée soit remboursée
         self._chemins = {}
 
     # ------------------------------------------------------------ interface
@@ -144,7 +145,7 @@ class IA:
         menaces = self._menaces(combat, 1 - camp)
 
         def exposition(q):
-            brut = sum(t[distance(pos, q.pos)] for pos, t in menaces) / q.resistance
+            brut = sum(self._force(m, q, distance(m[0], q.pos)) for m in menaces) / q.resistance
             return brut / q.pv * (0.6 if self._devant(combat, q, q.pos) else 1)
         return max(cibles, key=lambda q: (exposition(q), q.id))
 
@@ -167,7 +168,7 @@ class IA:
             for v in e.variantes:
                 if "degats" not in v or v["cout"] > e.nrj or v["genre"] == "attente":
                     continue
-                f = v["degats"] * v.get("coups", 1) * e.puissance
+                f = v["degats"] * v.get("coups", 1) * e.puissance * (1 - p.esquive(v))
                 coups.append((f * (0.6 if v["genre"] == "differee" else 1), v))
             coups.sort(key=lambda x: -x[0])
             for pos in combat.atteignables(e):
@@ -332,12 +333,14 @@ class IA:
 
     # ------------------------------------------------------------ menaces
     def _menaces(self, combat, camp):
-        """Pour chaque ennemi : (pos, [meilleure base × attaque à distance d])."""
+        """Pour chaque ennemi : (pos, [meilleure base × attaque à distance d], [la même,
+        attaques impossibles à esquiver seulement])."""
         res = []
         for e in combat.persos(1 - camp):
             if e.fige:
                 continue
             table = [0.0] * (combat.lignes + combat.colonnes)
+            sure = [0.0] * len(table)
             bouge = combat.budget(e)
             for v in e.variantes:
                 if "degats" not in v or v["cout"] > e.nrj or v["genre"] == "attente":
@@ -353,15 +356,25 @@ class IA:
                 for d in range(min(len(table), portee + bouge + v.get("elan", 0) + 1)):
                     if f > table[d]:
                         table[d] = f
-            res.append((e.pos, table))
+                    if f > sure[d] and not v.get("esquivable"):
+                        sure[d] = f
+            res.append((e.pos, table, sure))
         return res
+
+    @staticmethod
+    def _force(menace, p, d):
+        """Plus gros coup d'un ennemi sur p à distance d, en tenant compte de son esquive."""
+        _, table, sure = menace
+        if p.fige or p.est_mur or not p.esquive_base:
+            return table[d]
+        return max(table[d] * (1 - p.esquive_base), sure[d])
 
     @staticmethod
     def _menace(menaces, p, pos):
         """(somme, maximum) des PV que l'ennemi pourrait enlever à p sur cette case."""
         somme = maxi = 0.0
-        for q, table in menaces:
-            f = table[abs(q[0] - pos[0]) + abs(q[1] - pos[1])] / p.resistance
+        for m in menaces:
+            f = IA._force(m, p, distance(m[0], pos)) / p.resistance
             somme += f
             if f > maxi:
                 maxi = f
@@ -396,7 +409,7 @@ class IA:
         carte = self._carte_menace(combat, p) if fragile and w["abri"] else None
         ennemis = combat.persos(1 - p.camp)
         par_pv = 60 / p.pvmax
-        couvertes = {e.attente[0]: combat.degats(e, p, e.attente[1])
+        couvertes = {e.attente[0]: combat.degats(e, p, e.attente[1]) * (1 - p.esquive(e.attente[1]))
                      for e in ennemis if e.attente}
 
         def risque(c):
@@ -462,7 +475,8 @@ class IA:
                 for visee in visees:
                     note = self.noter_frappe(combat, p, pos, v, visee)
                     if note is not None:
-                        proposer(base + note - cout, pos, ("attaque", v, visee))
+                        proposer(base + note - cout * (1 - self._rate), pos,
+                                 ("attaque", v, visee))
             self._actions_de_case(combat, p, pos, base, somme, maxi, permises, proposer, par_pv,
                                   ennemis, menaces, w)
             # remplacement
@@ -503,8 +517,11 @@ class IA:
         return res
 
     def noter_frappe(self, combat, p, pos, v, visee):
-        """Valeur estimée d'une frappe, ou None si elle ne touche rien d'utile."""
-        note, utile = 0.0, False
+        """Valeur estimée d'une frappe, ou None si elle ne touche rien d'utile.
+
+        Note aussi dans self._rate la chance qu'elle soit remboursée (tout esquivé).
+        """
+        note, utile, rate = 0.0, False, 1
         if v.get("elan"):
             avance, visee = visee
             if avance != pos:
@@ -520,6 +537,7 @@ class IA:
                     utile = True
                     n = min(cible.pv, combat.degats(p, cible, v) * v.get("coups", 1))
                     note += 0.12 * n
+                rate = 0
                 continue
             q = combat.cible_effective(p, cible)
             ennemi = q.camp != p.camp
@@ -527,7 +545,11 @@ class IA:
             utile = utile or ennemi
             if q.posture and q.posture.get("esquive"):
                 note += signe * 6
+                rate = 0
                 continue
+            # esquivée, l'attaque n'a aucun effet : toute sa valeur sur cette cible baisse
+            avant, esquive = note, q.esquive(v)
+            rate *= esquive ** v.get("coups", 1)
             n = min(q.pv, combat.degats(p, q, v) * v.get("coups", 1))
             x = n * 60 / q.pvmax * self._insistance(q)
             if n >= q.pv:
@@ -544,6 +566,8 @@ class IA:
                 if p.fiche.get("laisse_un_fil") and q not in p.fils:
                     note += 2
             if n >= q.pv:
+                if esquive:
+                    note = avant + (note - avant) * (1 - esquive)
                 continue
             ou = pos if cible is p else cible.pos
             pousse = v.get("poussee")
@@ -570,7 +594,15 @@ class IA:
                         if o and o is not p:
                             y = r.get("degats_fin_tour", 0) * 1.3 * 60 / o.pvmax
                             note += y if o.camp != p.camp else -y * self.w["tir_ami"]
+            if esquive:
+                note = avant + (note - avant) * (1 - esquive)
+        self._rate = self._remboursable(combat, v) * rate
         return note if utile else None
+
+    @staticmethod
+    def _remboursable(combat, v):
+        return int(bool(combat.regles.get("esquive_rembourse_magie"))
+                   and v["categorie"] == "magique")
 
     def _actions_de_case(self, combat, p, pos, base, somme, maxi, permises, proposer, par_pv,
                          ennemis, menaces, w):
@@ -638,19 +670,23 @@ class IA:
                 for q in self._cibles_differee(combat, p, pos, v):
                     n = min(q.pv, combat.degats(p, q, v))
                     note = (n * 60 / q.pvmax * self._insistance(q) + (w["prime_ko"] if n >= q.pv else 0)) * 0.6
+                    esquive = q.esquive(v)
+                    note *= 1 - esquive
                     note -= somme * par_pv * 0.1
-                    proposer(base + note - cout, pos, ("attaque", v, q))
+                    proposer(base + note - cout * (1 - esquive * self._remboursable(combat, v)), pos, ("attaque", v, q))
             elif g == "fil":
                 for q in sorted(p.fils, key=lambda x: x.id):
                     if q.vivant and q.pos and self._fil_possible(combat, p, pos, q):
                         q2 = combat.cible_effective(p, q)
                         n = min(q2.pv, combat.degats(p, q2, v))
                         note = n * 60 / q2.pvmax * self._insistance(q2) + (w["prime_ko"] if n >= q2.pv else 0)
+                        esquive = q2.esquive(v)
                         if q2.posture and q2.posture.get("esquive"):
-                            note = 6
+                            note, esquive = 6, 0
                         elif q2.posture and q2.posture.get("renvoi"):
                             note -= min(p.pv, n * q2.posture["renvoi"]) * par_pv
-                        proposer(base + note - cout, pos, ("attaque", v, q))
+                        note *= 1 - esquive
+                        proposer(base + note - cout * (1 - esquive * self._remboursable(combat, v)), pos, ("attaque", v, q))
             elif g == "case":
                 for q in combat.persos(p.camp):
                     ou = pos if q is p else q.pos
@@ -666,7 +702,7 @@ class IA:
                         proposer(base + note * 0.8 * w["defense"] - cout, pos, ("attaque", v, ou))
             elif g == "attente":
                 for l in range(combat.lignes):
-                    note = max((combat.degats(p, q, v) * 60 / q.pvmax *
+                    note = max((combat.degats(p, q, v) * (1 - q.esquive(v)) * 60 / q.pvmax *
                                 max(0, 0.6 - 0.2 * abs(q.pos[0] - l)) for q in ennemis
                                 if not q.fige), default=0)
                     proposer(base + note, pos, ("attaque", v, l))
@@ -826,7 +862,7 @@ class IA:
                         for q in e.fils:
                             if q.camp == p.camp and q is not p and q.vivant and q.pos:
                                 x = entree(e, q)
-                                x[1] = max(x[1], f)
+                                x[1] = max(x[1], f * (1 - q.esquive(v)))
                         continue
                     coups.append((f, v))
                 for pos in combat.atteignables(e):
@@ -834,14 +870,15 @@ class IA:
                         if v["zone"]["forme"] in ("ligne", "charge", "ligne-voisine"):
                             for q, cases, perce in self._rayon(combat, e, pos, v):
                                 x = entree(e, q)[0]
-                                if x.get((cases, perce), 0) < f:
-                                    x[(cases, perce)] = f
+                                g = f * (1 - q.esquive(v))
+                                if x.get((cases, perce), 0) < g:
+                                    x[(cases, perce)] = g
                         else:
                             for c in self._portee_exacte(combat, e, pos, v):
                                 q = combat.occ.get(c)
                                 if q is not None and q.camp == p.camp:
                                     x = entree(e, q)
-                                    x[1] = max(x[1], f)
+                                    x[1] = max(x[1], f * (1 - q.esquive(v)))
         finally:
             if present:
                 combat.occ[ou] = p

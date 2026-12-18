@@ -68,7 +68,8 @@ def tableau_attaques(d, combats):
             "n_avec": avec[i].n, "n_sans": sans[i].n,
             "divers": ", ".join(f"{k} {c[k]}" for k in (
                 "figes", "cases_poussees", "soins", "esquives", "rembourses", "annules",
-                "declenchements", "degats_murs", "ko_allies") if c[k]),
+                "declenchements", "degats_murs", "ko_allies", "esquives_naturelles",
+                "energie_remboursee") if c[k]),
         })
     return lignes
 
@@ -88,6 +89,43 @@ def tableau_personnages(d, combats):
     res = [{"personnage": d.personnages[i]["nom"], "victoires": t[i].t, "marge": t[i].marge,
             "combats": t[i].n, "part_degats": degats[i] / tot} for i in d.personnages]
     return sorted(res, key=lambda x: -(x["victoires"] or 0))
+
+
+def tableau_esquive(d, combats):
+    """Esquive naturelle par personnage (coups reçus, postures d'esquive exclues)."""
+    c = Counter()
+    for r in combats:
+        for s in r["stats"]:
+            c.update({k: n for k, n in s.items() if k[0].startswith("_esquive-")})
+    res = []
+    for i, fiche in d.personnages.items():
+        subis, esquives, autres = (c["_esquive-" + i, k] for k in (
+            "esquivables", "esquives", "inesquivables"))
+        res.append({"personnage": fiche["nom"], "vitesse": fiche["stats"]["vitesse"],
+                    "theorique": d.regles.get("esquive_par_point_vitesse", 0)
+                    * fiche["stats"]["vitesse"],
+                    "taux": esquives / subis if subis else None, "coups_esquivables": subis,
+                    "esquives": esquives, "coups_inesquivables": autres,
+                    "taux_tous_coups": esquives / (subis + autres) if subis + autres else None})
+    return sorted(res, key=lambda x: -x["theorique"])
+
+
+def tableau_esquive_attaques(d, combats):
+    """Toutes les attaques à dégâts : classement, coups esquivés, énergie remboursée."""
+    c = Counter()
+    for r in combats:
+        for s in r["stats"]:
+            c.update({k: n for k, n in s.items() if k[0] in d.variantes})
+    res = []
+    for i, v in d.variantes.items():
+        if "degats" in v:
+            n, e = c[i, "coups_esquivables"], c[i, "esquives_naturelles"]
+            res.append({"personnage": d.personnages[v["personnage"]]["nom"], "attaque": v["nom"],
+                        "esquivable": "oui" if v["esquivable"] else "non",
+                        "usages": c[i, "usages"], "coups_esquivables": n, "esquives": e,
+                        "taux": e / n if n else None,
+                        "energie_remboursee": c[i, "energie_remboursee"]})
+    return sorted(res, key=lambda x: (x["esquivable"] == "non", -x["esquives"]))
 
 
 def tableau_par_ia(d, combats):
