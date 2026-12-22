@@ -110,7 +110,7 @@ Notes :
 
 - Brûlure : une case brûlée inflige 4 dégâts fixes (sans Attaque ni Défense) à quiconque y entre et à quiconque y finit son tour, alliés compris. Valeur : 3 points par case et par tour de brûlure.
 - Élan : le déplacement en plus est compté comme la poussée, 2 points par case ◆. Il compense ses 3 cases de déplacement.
-- Frappe et Fire Kick ne se remplacent pas : la Frappe est gratuite, le Fire Kick frappe presque deux fois plus fort et laisse la case en feu.
+- Frappe et Fire Kick ne se remplacent pas : la Frappe est gratuite, le Fire Kick frappe presque deux fois plus fort et laisse la case en feu. (Renommée le 16/12 : s'appelait Poings ardents.)
 - Boule de feu : 10 × 1,35 × 2 (5 cases) × 0,8 (tir ami) + 6 de brûlure = 27,6, soit un coût de 3.
 - Fournaise : 16 × 1,8 × 1,5 (3 cibles en moyenne) × 0,8 (tir ami) + 18 de brûlure (3 cases, 2 tours) = 52,6, soit un coût de 8. L'auteur a baissé les dégâts de 18 à 16 pour éviter un coût de 9.
 - Bouclier de flammes : la formule donne un coût de 0 ; l'auteur a fixé 1, avec le remboursement si elle n'est pas ciblée.
@@ -119,11 +119,11 @@ Notes :
 
 ## Jordan (attaques validées)
 
-Au départ du jeu : Charge d'épaule et Mur de glace. Les autres se débloquent au fil de l'histoire. Un emplacement classique reste libre.
+Au départ du jeu : Front kick et Mur de glace. Les autres se débloquent au fil de l'histoire. Un emplacement classique reste libre.
 
 | Attaque | Type | Zone | Dégâts de base | Coût | Valeur (méthode A) |
 |---|---|---|---|---|---|
-| Charge d'épaule | Classique | Case voisine, pousse la cible d'1 case | 10 | 0 | 12 |
+| Front kick | Classique | Case voisine, pousse la cible d'1 case (coup de pied de face, jambe tendue) | 10 | 0 | 12 |
 | Plaquage | Classique | Avance d'1 case de plus, puis frappe la case voisine | 12 | 0 | 14 ◆ |
 | Couverture | Classique défensive | Jusqu'à son prochain tour, une attaque qui vise un allié voisin le touche lui à la place | Protège un allié | 0 | 12,5 ◆ |
 | Poing de glace | Magique | Case voisine ; la cible est figée 1 tour et sa case gèle 2 tours | 18 | 5 | 37 |
@@ -140,6 +140,7 @@ Notes :
 - Blizzard : 8 × 1,35 × 1,5 + 45 (3 ennemis figés) = 61,2, soit un coût de 9. Presque toute l'énergie, mais il peut figer trois ennemis d'un coup.
 - Rempart de glace : sur une grille de 3 lignes, il coupe le terrain en deux pendant 2 tours ; seuls les tirs en cloche passent.
 - Couverture : c'est une action choisie par le joueur, pas la couverture automatique liée aux relations qui a été écartée.
+- Front kick : remplace la Charge d'épaule le 16/12 (mêmes mécaniques), pour ne pas ressembler au plongeon du Plaquage. Dans les données du jeu, l'identifiant reste `charge-d-epaule`.
 - Réserve de 16 : un Blizzard (9) plus un Poing de glace (5) et un Mur (1), ou trois Poings, ou quatre Remparts. Son Attaque de 3 rend ses dégâts faibles : il gagne les combats en figeant et en bloquant, pas en frappant.
 - Combo : Kaïo pousse un ennemi sur une case gelée, il glisse d'une case de plus, par exemple dans le feu de Sixtine.
 

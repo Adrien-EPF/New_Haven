@@ -40,7 +40,7 @@ Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses 
 
 ## Sprites, sons, histoire
 
-- Copier les sprites validés de `conception/` vers `assets/`, sans jamais modifier l'original. Combat : `assets/combat/<id>/<attaque>.png`, en bande de frames 96 × 96 tournées vers la droite ; `fixe.png` s'il n'y a pas d'animation.
+- Copier les sprites validés de `conception/` vers `assets/`, sans jamais modifier l'original. Combat : `assets/combat/<id>/<attaque>.png`, en bande de frames 96 × 96 tournées vers la droite (une attaque qui déborde : frames carrées de la hauteur de la bande, par exemple 128 × 128, pieds à 16 px du bas, voir `Planches.animations`) ; `fixe.png` s'il n'y a pas d'animation.
 - Le jeu doit se lancer **sans** `assets/` : passer par `Planches`, jamais de lien direct vers `assets/` dans une scène.
 - Éléments manquants : formes simples dessinées par Godot. Ne rien générer ni télécharger sans demander.
 - Un dialogue écrit par Claude est provisoire (◆) jusqu'à validation de l'auteur.

@@ -162,6 +162,7 @@ Chaque format est un réglage du moteur : taille de la grille, nombre de combatt
 |---|---|
 | 4 contre 4 (expéditions, missions) | Grille 3 × 8, banc, objets |
 | Duel du colisée | Grille 3 × 5, pas de banc, objets autorisés ; le plus rapide joue en premier |
+| Équipes du colisée (21/12) | 3 contre 3, le format du premier combat de Maewa (chapitre 1). ◆ Grille 3 × 8, pas de banc, objets autorisés |
 | ◆ Mêlée du colisée | Grille 3 × 8, 6 combattants, chacun pour soi ; l'IA se bat aussi entre elle |
 | Chasse | Une créature qui occupe 2 × 2 cases, avec ses propres schémas d'attaque |
 | 1v3, 2v2… | Combinaisons libres du même moteur |
