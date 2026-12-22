@@ -29,6 +29,10 @@ extends Node3D
 @export var gros_pixels: bool = false
 @export var ambiance_interieure: Color = Color("f0d8b8")
 @export var force_interieure: float = 0.6
+@export_group("Plan et discussions")
+## Partie du monde (x, z) que montre le plan (touche M).
+@export var bornes_plan: Rect2 = Rect2(-50, -38, 104, 70)
+@export_file("*.json") var fichier_dialogues: String = DIALOGUES
 
 const DIALOGUES := "res://donnees/dialogues/essai-ville.json"
 const COMBAT := "res://scenes/combat/combat.tscn"
@@ -60,7 +64,7 @@ var _nuit: float
 
 
 func _ready() -> void:
-	_donnees = DonneesCombat.lire_json(DIALOGUES)
+	_donnees = DonneesCombat.lire_json(fichier_dialogues)
 	maewa.add_to_group("ville_joueur")
 	var repere := get_node_or_null("Arrivees/" + VilleEtat.arrivee) as Node3D if VilleEtat.arrivee != "" else null
 	if repere != null:

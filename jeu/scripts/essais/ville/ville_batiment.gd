@@ -11,7 +11,7 @@ extends Node3D
 	"wall_stone", "wall_timber_structure_cross", "wall_timber_structure_horizontal", "wall_timber") var mur: String = "wall_brick_small_sand": set = _set_mur
 @export var teinte: Color = Color.WHITE: set = _set_teinte
 @export_enum("mansarde", "deux_pans", "croupe", "plat") var toit: String = "mansarde": set = _set_toit
-@export_enum("roof_clay_grey_center", "roof_clay_red_center", "roof_thatch_center") var tuiles: String = "roof_clay_grey_center": set = _set_tuiles
+@export_enum("roof_clay_grey_center", "roof_clay_red_center", "roof_thatch_center", "roof_clay_blue_center", "roof_tole_center") var tuiles: String = "roof_clay_grey_center": set = _set_tuiles
 @export_enum("window_tall_divided", "window_tall_rounded", "window_square_divided", "window_tall_vertical", "window_square_vertical") var fenetre: String = "window_tall_divided"
 @export var graine: int = 1
 @export_range(0, 4) var cheminees: int = 1

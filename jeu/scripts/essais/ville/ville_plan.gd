@@ -17,7 +17,8 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if joueur == null:
 		return
-	var bornes := Rect2(-50, -38, 104, 70)
+	var lieu := joueur.owner as VilleLieu
+	var bornes := lieu.bornes_plan if lieu != null else Rect2(-50, -38, 104, 70)
 	var e := minf((size.x - marge * 2) / bornes.size.x, (size.y - marge * 2) / bornes.size.y)
 	var o := size / 2 - bornes.get_center() * e
 	draw_rect(Rect2(Vector2.ZERO, size), Color("2a2f36"))
@@ -44,6 +45,13 @@ func _draw() -> void:
 		draw_set_transform(Vector2(b.global_position.x, b.global_position.z) * e + o, -b.global_rotation.y)
 		draw_rect(Rect2(-t / 2, t), Color("17171d"))
 		draw_rect(Rect2(-t / 2, t), Color("6b6f7c"), false, 1.0)
+		draw_set_transform(Vector2.ZERO)
+	# cabanes et autres blocs qui ne sont pas des VilleBatiment
+	for n: Node in get_tree().get_nodes_in_group("ville_plan_bloc"):
+		var bloc := n as Node3D
+		var t: Vector2 = bloc.get("taille") * e
+		draw_set_transform(Vector2(bloc.global_position.x, bloc.global_position.z) * e + o, -bloc.global_rotation.y)
+		draw_rect(Rect2(-t / 2, t), Color("3a2c24"))
 		draw_set_transform(Vector2.ZERO)
 	var noms: Array[Rect2] = []
 	for n: Node in get_tree().get_nodes_in_group("ville_interactif"):

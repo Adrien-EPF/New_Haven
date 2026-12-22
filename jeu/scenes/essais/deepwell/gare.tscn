@@ -1,0 +1,349 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_sol.gd" id="sol"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_batiment.gd" id="bat"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="acc"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="int"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_limites.gd" id="lim"]
+[ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_cabane.gd" id="cab"]
+[ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_decor.gd" id="dec"]
+
+[node name="GareDeepwell" instance=ExtResource("1")]
+nom_lieu = "Gare de Deepwell"
+bornes_plan = Rect2(-14, -20, 28, 40)
+fichier_dialogues = "res://donnees/dialogues/deepwell.json"
+
+[node name="Sols" type="Node3D" parent="."]
+
+[node name="Batiments" type="Node3D" parent="."]
+
+[node name="Cabanes" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Vegetation" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Lointain" type="Node3D" parent="."]
+
+[node name="Ballast" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.02, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(-16, -26, 16, -26, 16, 20, -16, 20)
+texture = "floor_stone_sand_random"
+teinte = Color(0.541, 0.525, 0.51, 1.0)
+couleur_plan = Color(0.29, 0.282, 0.275, 1.0)
+
+[node name="Quai" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.0, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(-5.7, -17, 1.6, -17, 1.6, 17, -5.7, 17)
+texture = "floor_tiles_tan_large"
+teinte = Color(0.847, 0.816, 0.769, 1.0)
+couleur_plan = Color(0.69, 0.651, 0.565, 1.0)
+densite = 2.0
+
+[node name="QuaiMarchandises" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.0, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(6.4, -17, 8.6, -17, 8.6, 17, 6.4, 17)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.722, 0.698, 0.667, 1.0)
+couleur_plan = Color(0.541, 0.518, 0.478, 1.0)
+
+[node name="BatimentVoyageurs" type="Node3D" parent="Batiments"]
+position = Vector3(-8.2, 0.0, 0.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(22.0, 5.0)
+graine = 212
+etages = 2
+hauteur_etage = 1.3
+mur = "wall_brick_small_sand"
+toit = "mansarde"
+horloge = true
+enseigne = "GARE DE DEEPWELL"
+fenetre = "window_tall_rounded"
+cheminees = 2
+
+[node name="Marquise" type="Node3D" parent="Objets"]
+position = Vector3(-5.4, 0.0, 0.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "marquise"
+longueur = 21.0
+
+[node name="Sortie" type="Node3D" parent="Interactions"]
+position = Vector3(-5.25, 0.0, 0.0)
+script = ExtResource("int")
+nom = "Grand-Rue"
+verbe = "Sortir"
+scene = "res://scenes/essais/deepwell/rue_principale.tscn"
+arrivee = "Gare"
+rayon = 1.6
+
+[node name="Entree" type="Marker3D" parent="Arrivees"]
+position = Vector3(-3.4, 0.0, 0.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+
+[node name="BordQuai" type="Node3D" parent="Objets"]
+position = Vector3(1.72, 0.0, 0.0)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("dec")
+type = "bordure_quai"
+longueur = 34.0
+
+[node name="Voie1" type="Node3D" parent="Objets"]
+position = Vector3(2.8, 0.0, -3.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "rails"
+longueur = 46.0
+
+[node name="Voie2" type="Node3D" parent="Objets"]
+position = Vector3(5.1, 0.0, -3.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "rails"
+longueur = 46.0
+
+[node name="Train" type="Node3D" parent="Objets"]
+position = Vector3(2.8, 0.0, -11.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "train"
+longueur = 3
+contenu = "gris"
+
+[node name="Butoir" type="Node3D" parent="Objets"]
+position = Vector3(5.1, 0.0, 18.5)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "butoir"
+
+[node name="TasDePierres" type="Node3D" parent="Objets"]
+position = Vector3(7.5, 0.0, -12.0)
+script = ExtResource("dec")
+type = "tas_pierres"
+graine = 123
+longueur = 0.9
+solide = false
+
+[node name="TasDePierres2" type="Node3D" parent="Objets"]
+position = Vector3(7.5, 0.0, -8.0)
+script = ExtResource("dec")
+type = "tas_pierres"
+graine = 83
+longueur = 0.9
+solide = false
+
+[node name="TasDePierres3" type="Node3D" parent="Objets"]
+position = Vector3(7.5, 0.0, -2.0)
+script = ExtResource("dec")
+type = "tas_pierres"
+graine = 23
+longueur = 0.9
+solide = false
+
+[node name="TasDePierres4" type="Node3D" parent="Objets"]
+position = Vector3(7.5, 0.0, 4.0)
+script = ExtResource("dec")
+type = "tas_pierres"
+graine = 43
+longueur = 0.9
+solide = false
+
+[node name="TasDePierres5" type="Node3D" parent="Objets"]
+position = Vector3(7.5, 0.0, 9.5)
+script = ExtResource("dec")
+type = "tas_pierres"
+graine = 98
+longueur = 0.9
+solide = false
+
+[node name="Wagonnet" type="Node3D" parent="Objets"]
+position = Vector3(5.1, 0.0, -5.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "wagonnet"
+graine = 15
+solide = false
+
+[node name="Wagonnet2" type="Node3D" parent="Objets"]
+position = Vector3(5.1, 0.0, 1.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "wagonnet"
+graine = 57
+solide = false
+
+[node name="Wagonnet3" type="Node3D" parent="Objets"]
+position = Vector3(5.1, 0.0, 7.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "wagonnet"
+graine = 99
+solide = false
+
+[node name="Terril" type="Node3D" parent="Lointain"]
+position = Vector3(-6.0, 0.0, -33.0)
+script = ExtResource("dec")
+type = "terril"
+longueur = 1.5
+solide = false
+
+[node name="Terril2" type="Node3D" parent="Lointain"]
+position = Vector3(14.0, 0.0, -30.0)
+script = ExtResource("dec")
+type = "terril"
+longueur = 1.3
+solide = false
+
+[node name="Chevalement" type="Node3D" parent="Lointain"]
+position = Vector3(9.0, 0.0, -22.0)
+script = ExtResource("dec")
+type = "chevalement"
+solide = false
+
+[node name="Chevalement2" type="Node3D" parent="Lointain"]
+position = Vector3(-12.0, 0.0, -24.0)
+script = ExtResource("dec")
+type = "chevalement"
+longueur = 0.9
+solide = false
+
+[node name="PanneauDeepwell" type="Node3D" parent="Objets"]
+position = Vector3(-1.5, 0.0, -6.0)
+script = ExtResource("dec")
+type = "panneau_gare"
+contenu = "DEEPWELL"
+
+[node name="PanneauQuai" type="Node3D" parent="Objets"]
+position = Vector3(-1.5, 0.0, 6.0)
+script = ExtResource("dec")
+type = "panneau_gare"
+contenu = "QUAI 1 · HIGHCROWN"
+
+[node name="Banc" type="Node3D" parent="Objets"]
+position = Vector3(-3.2, 0.0, -12.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Banc2" type="Node3D" parent="Objets"]
+position = Vector3(-3.2, 0.0, -3.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Banc3" type="Node3D" parent="Objets"]
+position = Vector3(-3.2, 0.0, 3.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Banc4" type="Node3D" parent="Objets"]
+position = Vector3(-3.2, 0.0, 12.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Lampadaire" type="Node3D" parent="Objets"]
+position = Vector3(0.9, 0.0, -15.0)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire2" type="Node3D" parent="Objets"]
+position = Vector3(0.9, 0.0, -9.0)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire3" type="Node3D" parent="Objets"]
+position = Vector3(0.9, 0.0, -3.0)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire4" type="Node3D" parent="Objets"]
+position = Vector3(0.9, 0.0, 3.0)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire5" type="Node3D" parent="Objets"]
+position = Vector3(0.9, 0.0, 9.0)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire6" type="Node3D" parent="Objets"]
+position = Vector3(0.9, 0.0, 15.0)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Caisses" type="Node3D" parent="Objets"]
+position = Vector3(-4.6, 0.0, -15.5)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Tonneaux" type="Node3D" parent="Objets"]
+position = Vector3(-4.6, 0.0, 15.3)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="KiosqueJournaux" type="Node3D" parent="Objets"]
+position = Vector3(-4.5, 0.0, -8.5)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "kiosque_journaux"
+
+[node name="Charrette" type="Node3D" parent="Objets"]
+position = Vector3(-1.0, 0.0, 14.0)
+script = ExtResource("acc")
+type = "charrette"
+
+[node name="Caisses2" type="Node3D" parent="Objets"]
+position = Vector3(-0.4, 0.0, -10.5)
+rotation = Vector3(0.0, 0.3, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Tonneau" type="Node3D" parent="Objets"]
+position = Vector3(-0.4, 0.0, -0.8)
+rotation = Vector3(0.0, 0.3, 0.0)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Caisses3" type="Node3D" parent="Objets"]
+position = Vector3(-0.4, 0.0, 8.2)
+rotation = Vector3(0.0, 0.3, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Tonneaux2" type="Node3D" parent="Objets"]
+position = Vector3(-0.4, 0.0, 10.0)
+rotation = Vector3(0.0, 0.3, 0.0)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="GaredeDeepwell" type="Node3D" parent="Zones"]
+position = Vector3(-2.0, 0.0, 0.0)
+script = ExtResource("zone")
+nom = "Gare de Deepwell"
+taille = Vector2(8.0, 34.0)
+
+[node name="Limites" type="Node3D" parent="Interactions"]
+script = ExtResource("lim")
+zone = Vector2(-5.4, -16.4)
+fin = Vector2(1.45, 16.4)
+
+[node name="Maewa" parent="."]
+position = Vector3(-3.4, 0.0, 0.0)

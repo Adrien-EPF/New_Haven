@@ -17,6 +17,10 @@ const SECOURS: Dictionary[String, Color] = {
 	"wall_brick": Color("8089a0"), "wall_timber": Color("b3a08e"), "wall_stone": Color("7d8498"),
 	"roof_clay_grey": Color("6a7184"), "roof_clay_red": Color("8e4641"), "roof_thatch": Color("b59652"),
 	"window": Color("3a4358"), "door": Color("5d3c29"),
+	"wall_tole_rouille": Color("9a6248"), "wall_tole_verte": Color("7d9a72"), "wall_tole_bleue": Color("7088a0"),
+	"wall_planches_grises": Color("9a948a"), "wall_planches": Color("8a6448"),
+	"roof_tole_rouille": Color("6e4434"), "roof_tole": Color("858890"), "roof_clay_blue": Color("4a6a9a"),
+	"floor_terre_battue": Color("c2905a"), "floor_terre_sombre": Color("7a5a40"),
 }
 
 static var _toutes: Dictionary[String, ShaderMaterial] = {}
