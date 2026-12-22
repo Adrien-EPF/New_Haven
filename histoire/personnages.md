@@ -10,17 +10,17 @@ Tenues : tous les membres de l’équipe d’élite portent la même tenue, seul
 
 ## L’héroïne
 
-Nom : Maewa. À son arrivée au colisée, elle prend le nom de Mae pour plaire à la population et à l’armée.
+Nom : Maewa. À son arrivée au colisée, le speaker lui impose le nom de Mae, qui plaît mieux à la population et à l’armée.
 
 Âge : 18 ans au début de l’histoire
 
-Origine / ethnie : Ahuvéa, ethnie marginalisée, vit dans un bidonville. Sensible à la Lumérite, capable de sentir les morceaux de pierre proches.
+Origine / ethnie : Ahuvéa, ethnie marginalisée, vit au bidonville de Deepwell, la ville minière du Plateau de la Couronne (décidé le 21/12). Sensible à la Lumérite, capable de sentir les morceaux de pierre proches.
 
 Rôle dans l’équipe : Chercheuse de la pierre et combattante, aimée de tout le monde. Plus son intérêt pour la vérité augmentera, plus certaines tensions augmenterons.
 
 Capacité éveillée : Mettre de l’énergie dans un objet / une arme : sa lance. Sa spécificité : l’énergie pure de la pierre. Sa lance devient violette et envoie de grandes décharges.
 
-Apparence : Peau violette (proche du marron), yeux dorés. Cheveux bruns aux boucles serrées, longs, attachés haut en queue de cheval volumineuse ; taille et corpulence moyenne. Expression réservée et gentille. Elle se bat avec une lance traditionelle maori (bois et pierre taillée) moderne. Traits de visage maori marqués. Petit marévo noir, discret, sur la joue. Tenue : la tenue commune de l’équipe d’élite, avec manches.
+Apparence : Peau violette (proche du marron), yeux dorés. Cheveux bruns aux boucles serrées, longs, attachés haut en queue de cheval volumineuse ; taille et corpulence moyenne. Expression réservée et gentille. Elle se bat avec une lance traditionelle maori (bois et pierre taillée) moderne. Traits de visage maori marqués. Petit marévo noir, discret, sur la joue. Tenue : la tenue commune de l’équipe d’élite, avec manches. Au chapitre 1, avant le colisée, une tunique ocre délavée du bidonville. Au colisée, la tenue traditionnelle ahuvéa (décidé le 19/12, à la place du costume kitsch) : courte cape de fibres de lin et de plumes sur un bandeau de tissu, jupe aux genoux en lanières de lin roulées, motifs noirs géométriques peints sur les bras, sandales en fibre tressée ; ocre, noir, blanc et brun, jamais de violet.
 
 Personnalité : Gentille et courageuse, sa personnalité sera construite en partie par le joueur
 
@@ -56,9 +56,9 @@ Nom : Hiréa.
 
 Âge : Vers 45 ans, l’âge de la reine.
 
-Origine / ethnie : Ahuvéa, comme sa fille. A vécu au bidonville avant d’emménager au centre-ville.
+Origine / ethnie : Ahuvéa, comme sa fille. A vécu au bidonville de Deepwell avant d’emménager au centre de Deepwell.
 
-Rôle dans l’équipe : Ne fait pas partie de l’équipe. Ancienne trieuse de pierre à Deepwell, devenue lavandière pour les familles les plus riches du pays après la promotion de sa fille.
+Rôle dans l’équipe : Ne fait pas partie de l’équipe. Trieuse de pierre à Deepwell, elle devient lavandière pour les familles aisées de la ville après la promotion de sa fille.
 
 Capacité éveillée : Pas nécessaire pour le moment.
 
@@ -70,19 +70,19 @@ Motivation : Protéger Maewa et lui offrir une vie digne, celle qu’elle n’a
 
 Défaut / faille : Pas de défaut particulier, personnage non central.
 
-Relation avec l’héroïne : Seule membre de sa famille encore en vie. Emménage dans le centre-ville après le recrutement de l’héroïne.
+Relation avec l’héroïne : Seule membre de sa famille encore en vie. Emménage dans le centre de Deepwell, hors du bidonville, après le recrutement de l’héroïne.
 
-Position face à la vérité : L’ignore.
+Position face à la vérité : L’ignore.
 
 Camp à la fin : Suit sa fille. Si Maewa trahit la reine, elle est mise en danger.  
 Fins possibles (temporaire) : otage (échec de la route 1, routes 3 et 4) ; elle meurt dans les fins chaotiques où personne ne la protège.
 
 Arc du personnage : Pas d’arc, personnage non central.
 
-Notes : Possède un brassard qui justifie sa présence au centre-ville. Connaît à peine le Dr Marrow, qu’elle salue comme tout le monde.  
+Notes : Possède un brassard qui justifie sa présence au centre-ville. Patiente du Dr Marrow (décidé le 21/12) : il soigne la toux qu’elle doit à la poussière de la pierre triée, et elle lui fait confiance sans rien savoir de lui.  
 Chapitre 9 : la veille de l’attaque finale, elle refuse de partir, quoi que dise Maewa.
 
-## Capoeiriste aux cheveux bleu-vert
+## Capoeiriste aux cheveux bleu ciel
 
 Nom : Kaïo, son vrai nom. Nom d’espion à New Haven : Finn Barlow.
 
@@ -94,7 +94,7 @@ Rôle dans l’équipe : Membre de l’équipe d’élite, en réalité espion 
 
 Capacité éveillée : Éveiller un pouvoir : le vent.
 
-Apparence : Cheveux bleu-vert vif (#00ffbd, entre le bleu ciel et le vert d’eau), la teinte des marées de Solmara, que le royaume prend pour une excentricité : mi-longs, en pagaille, attachés en queue de cheval haute avec des mèches rebelles et effilées qui s’échappent de partout. Pas de frange : son visage et ses deux yeux restent dégagés. Visage fin et juvénile, aux traits doux, presque enfantins, qui le font paraître plus jeune que son âge : ovale, menton fin, petit nez discret, petite bouche. Grands yeux ronds, très « anime », couleur ambre orangé (brun chaud) : large pupille sombre, un reflet blanc bien visible, un trait de cils épais et sombre au-dessus. Regard vif, ouvert et expressif. Peau claire, qui lui permet de se fondre dans la population de New Haven. Taille moyenne, corps fin et athlétique de capoeiriste. Tenue : la tenue commune de l’équipe d’élite, sans manches. Combat à mains nues.
+Apparence : cheveux bleu ciel délavé (#8bc6c4), la teinte des marées de Solmara, que le royaume prend pour une excentricité : mi-longs, en pagaille, mèches ébouriffées en pointes, attachés en une courte queue de cheval qui se dresse à l’arrière de la tête ; une frange en désordre lui tombe sur l’œil droit. Bandeau de tissu bleu marine noué sur le front, avec une plaque de métal gris. Visage doux et juvénile, qui le fait paraître plus jeune que son âge. Grands yeux ambre orangé, regard doux et bienveillant. Peau claire, qui lui permet de se fondre dans la population de New Haven. Taille moyenne, corps fin et athlétique de capoeiriste. Tenue : la tenue commune de l’équipe d’élite, sans manches, les avant-bras bandés de tissu beige. Combat à mains nues.
 
 Personnalité : Soutien de l’équipe, personne de confiance, proche de tout le monde.
 
@@ -106,13 +106,14 @@ Relation avec l’héroïne : Meilleur ami, amitié pure sans romance. Ils se r
 
 Position face à la vérité : Connaît la vérité, vient de l’extérieur.
 
-Camp à la fin : Camp de Vasqueira : retrouvailles. Camp de la Reine : combat à mort.
+Camp à la fin : Camp de Vasqueira : retrouvailles. Camp de la Reine : l’affrontement avec lui a toujours lieu ; sa mort dépend de la route et de la relation (voir ses fins ci-dessous).
 
 Arc du personnage : Pas encore décidé, dépendra en partie des choix de l’héroïne.  
 Fins (27 novembre) : route 4 pacifique, il prend la tête de la coalition quand Aurélio abdique et doit tenir ses promesses ; c’est la seule fin où il raconte ce qui l’a blessé personnellement. Route 4 chaotique : il ne raconte jamais son passé. Route 1 chaotique : il meurt, et sa chanson, A Canção do Largo, n’est connue que de Maewa.  
 Route 3 pacifique (temporaire) : héros embarrassant, adoré du peuple, dont Aurélio se méfie et qu’il éloigne du pouvoir. Il découvre par l’aveu d’Aurélio que sa place dans l’équipe a coûté la vie de Hugo Pell et de Mirabel Voss, ce qui crée la distance entre eux.
 
-Notes : Sa culture transparaît par des indices : combat déguisé en danse inspiré de la capoeira, jurons dans une autre langue, chanson qu’il fredonne quand il se croit seul.  
+Notes : Sa culture transparaît par des indices : combat déguisé en danse inspiré de la capoeira, jurons dans une autre langue (« Sal e cinza ! », sel et cendre), chanson qu’il fredonne quand il se croit seul (A Canção do Largo).  
+Éveil : il a pu s’entraîner à son pouvoir pendant sa formation d’espion, car il reste quelques fragments de pierre à Solmara. Il arrive donc déjà éveillé à New Haven. Sans pierre, il ne peut pas s’en servir : avant le colisée, il n’a rien à cacher. Au rituel d’éveil du colisée, il fait comme s’il découvrait son pouvoir.  
 Chapitre 4 : quand on parle d’Aurélio devant lui, il a une réaction à peine trop neutre (un léger temps d’arrêt, une phrase un peu trop prudente). Le joueur doit pouvoir s’en douter très légèrement.  
 Chapitre 5 : pendant l’attaque du colisée, il se bat avec Maewa mais sabote discrètement. Dans la route de Lily et des jumeaux, il est anormalement lent et/ou perd un combat « facile », ce qui laisse Aurélio s’échapper. Il fait la même chose dans l’autre route, dans un autre contexte.  
 Chapitre 6 : Margot lit son mensonge pendant les négociations et lance une phrase pour semer le trouble dans l’équipe. Chapitre 7 : Tess le dénonce en public après le guet-apens raté de Tavé-Lua. Un flashback montre qu’elle lui avait laissé une chance en privé, et qu’il avait fait semblant de ne pas comprendre. Il s’enfuit : le joueur n’influence que la relation avec lui et la coalition (le laisser partir est positif, et inversement). Si Maewa tente de l’arrêter, il fuit grâce à son vent.  
@@ -131,7 +132,7 @@ Rôle dans l’équipe : [À écrire]
 
 Capacité éveillée : Éveiller un pouvoir : le feu. Des jumeaux aux pouvoirs opposés, c’est rare, ils sont célèbres dans le royaume.
 
-Apparence : Blonde, cheveux mi-longs aux épaules avec une frange courte au-dessus des sourcils. Yeux verts, peau claire. Grande et imposante, bras musclés et dessinés, traits similaires à son frère. Air solaire, grand sourire. Tenue : l’uniforme de l’équipe d’élite sans manches, exactement le même que son frère.
+Apparence : Blonde, cheveux mi-longs aux épaules avec une frange courte au-dessus des sourcils. Yeux verts, peau claire. Grande et imposante, bras musclés et dessinés, traits similaires à son frère. Air solaire, grand sourire. Tenue : l’uniforme de l’équipe d’élite sans manches, exactement le même que son frère. En combat (décidé le 19/12) : ses avant-bras deviennent de la roche volcanique entourée de flammes, en permanence, même pour les coups classiques ; son pouvoir reste le feu. Elle l’active en entrant dans l’arène : hors combat, ses bras sont normaux.
 
 Personnalité : Solaire, bienveillante et drôle.
 
@@ -143,13 +144,13 @@ Relation avec l’héroïne : L’accueille bien tout de suite. Avec son frère
 
 Position face à la vérité : Faux aveugle : veut rejoindre l’héroïne dans la révolte mais est trop attachée à son monde. Pas bête, elle voit ce qui cloche. Reste par peur du chaos, par méfiance envers Vasqueira et parce qu’elle aime sa vie et le confort qui va avec.
 
-Camp à la fin : Camp de la Reine. Choisir Vasqueira signifie l’affronter à mort.  
+Camp à la fin : Camp de la Reine. Choisir Vasqueira signifie toujours l’affronter ; sa mort dépend de la route et de la relation (voir les fins ci-dessous).  
 Route 2 pacifique : quand la reine abdique, les jumeaux accompagnent Tess à la tête de la Couronne.  
 Fins possibles des jumeaux (temporaire) : l’un meurt et l’autre reste brisé (routes 2, 3 et 4 chaotiques, ou combat à mort si la relation est faible) ; « Jumeaux du peuple », le visage du nouveau New Haven (route 2 pacifique avec Tess, route 5 pacifique) ; ils franchissent le mur et partent voir l’extérieur (route 4 pacifique ; route 3 pacifique, s’ils font partie des vaincus que Maewa sauve).
 
-Arc du personnage : Pas encore décidé, arc garanti en fonction du choix de l’héroïne à la fin.
+Arc du personnage : Pas encore décidé, arc garanti en fonction du choix de l’héroïne à la fin.
 
-Notes : Personnalité différente de son frère, mais ils se protègent l’un l’autre quoi qu’il arrive.
+Notes : Personnalité différente de son frère, mais ils se protègent l’un l’autre quoi qu’il arrive.
 
 ## Frère de glace (jumeau)
 
@@ -163,7 +164,7 @@ Rôle dans l’équipe : [À écrire]
 
 Capacité éveillée : Éveiller un pouvoir : la glace. Des jumeaux aux pouvoirs opposés, c’est rare, ils sont célèbres dans le royaume.
 
-Apparence : Blond, cheveux courts en bataille, jamais vraiment coiffés : des mèches ébouriffées qui partent dans tous les sens et retombent sur le front, comme s’il sortait du lit. Yeux verts, peau claire. Mâchoire marquée mais douce. Carrure de rugbyman : grand et massif, un peu plus que sa sœur, cou épais, épaules larges, bras et cuisses puissants, traits similaires. Air détendu, un peu rêveur. Tenue : l’uniforme de l’équipe d’élite sans manches, exactement le même que sa sœur, blason au milieu de la poitrine.
+Apparence : Blond, cheveux courts en bataille, jamais vraiment coiffés : des mèches ébouriffées qui partent dans tous les sens et retombent sur le front, comme s’il sortait du lit. Yeux verts, peau claire. Mâchoire marquée mais douce. Carrure de rugbyman : grand et massif, un peu plus que sa sœur, cou épais, épaules larges, bras et cuisses puissants, traits similaires. Air détendu, un peu rêveur. Tenue : l’uniforme de l’équipe d’élite sans manches, exactement le même que sa sœur, blason au milieu de la poitrine. En combat (décidé le 19/12) : ses avant-bras restent couverts de glace en permanence, même pour les coups classiques. Il l’active en entrant dans l’arène : hors combat, ses bras sont normaux.
 
 Personnalité : Tête en l’air et intelligent. Bienveillant et gentil, comme sa sœur.
 
@@ -175,13 +176,13 @@ Relation avec l’héroïne : L’accueille bien tout de suite. Avec sa sœur e
 
 Position face à la vérité : Faux aveugle : veut rejoindre l’héroïne dans la révolte mais est trop attaché à son monde. Pas bête, il voit ce qui cloche. Reste par peur du chaos, par méfiance envers Vasqueira et parce qu’il aime sa vie et le confort qui va avec.
 
-Camp à la fin : Camp de la Reine. Choisir Vasqueira signifie l’affronter à mort.  
+Camp à la fin : Camp de la Reine. Choisir Vasqueira signifie toujours l’affronter ; sa mort dépend de la route et de la relation (voir les fins ci-dessous).  
 Route 2 pacifique : quand la reine abdique, les jumeaux accompagnent Tess à la tête de la Couronne.  
 Fins possibles des jumeaux (temporaire) : l’un meurt et l’autre reste brisé (routes 2, 3 et 4 chaotiques, ou combat à mort si la relation est faible) ; « Jumeaux du peuple », le visage du nouveau New Haven (route 2 pacifique avec Tess, route 5 pacifique) ; ils franchissent le mur et partent voir l’extérieur (route 4 pacifique ; route 3 pacifique, s’ils font partie des vaincus que Maewa sauve).
 
-Arc du personnage : Pas encore décidé, arc garanti en fonction du choix de l’héroïne à la fin.
+Arc du personnage : Pas encore décidé, arc garanti en fonction du choix de l’héroïne à la fin.
 
-Notes : Personnalité différente de sa sœur, mais ils se protègent l’un l’autre quoi qu’il arrive.
+Notes : Personnalité différente de sa sœur, mais ils se protègent l’un l’autre quoi qu’il arrive.
 
 ## L’archère
 
@@ -205,10 +206,10 @@ Défaut / faille : Obéissance aveugle.
 
 Relation avec l’héroïne : Distante, n’a pas grand-chose à lui dire. Méprise ce que Maewa représente et la surveille pour le compte de la reine.
 
-Position face à la vérité : Son mépris vient de son éducation, de la propagande et de ce qu’elle a vu en mission à l’extérieur. Il lui sert d’armure, mais elle commence à douter en secret.
+Position face à la vérité : Connaît la vérité, comme toute l’équipe. Son mépris vient de son éducation, de la propagande et de ce qu’elle a vu en mission à l’extérieur. Il lui sert d’armure, mais elle commence à douter en secret.
 
 Camp à la fin : Route 2 pacifique : quand la reine abdique, elle prend la tête de la Couronne, accompagnée des jumeaux. Exclusivité de cette fin : une scène chez son père, à la ferme. Reste à voir pour les autres routes.  
-Autres fins possibles (temporaire) : elle désobéit enfin et refuse un ordre pour Maewa (route 2 chaotique, routes 4 et 5) ; elle quitte l’armée et rentre à la ferme de son père (routes 3 et 4, où la Couronne tombe sans elle).
+Autres fins possibles (temporaire) : elle désobéit enfin et refuse un ordre pour Maewa (route 2 chaotique, routes 4 et 5) ; elle quitte l’armée et rentre à la ferme de son père (routes 3 et 4, où la Couronne tombe sans elle). Dans la route 4, les deux se suivent : elle désobéit pour Maewa, puis rentre à la ferme.
 
 Arc du personnage : [À écrire]
 
@@ -222,21 +223,21 @@ Nom : Lily Crane.
 
 Âge : 21 ans.
 
-Origine / ethnie : New Haven. Orpheline, elle a grandi en foyer, dans la violence. L’armée a été l’occasion de s’en sortir grâce à la seule chose qu’elle sait faire.
+Origine / ethnie : New Haven. Orpheline, elle a grandi dans un foyer de pupilles de la Couronne, élevée par la famille d’accueil installée au foyer, qui s’occupe de nombreux enfants. Le foyer prépare ses enfants pour l’armée et les met sans cesse en compétition pour une place dans l’équipe d’élite (décidé le 19/12) : un milieu violent, où le harcèlement est la règle. C’est Lily qui a gagné la place.
 
 Rôle dans l’équipe : Spécialiste des couteaux, efficace à moyenne portée. Une tueuse qui prend plaisir à commettre des bavures pendant les missions.
 
 Capacité éveillée : Éveiller un pouvoir : le fil. Elle porte une ceinture remplie de couteaux en forme de pétale qu’elle lance sur ses adversaires. Le fil les lie à elle à distance : elle les rappelle, dirige leur trajectoire et les dispose en cercles de couteaux et autres formations.
 
-Apparence : Peau blanche et pâle, yeux noirs. Fine et souple. Cheveux noirs en une longue tresse. Cicatrices visibles, traces de son enfance au foyer. Fait sans cesse tourner un couteau entre ses doigts. Tenue : la tenue commune de l’équipe d’élite, avec une seule manche, qui dégage son bras de lancer.
+Apparence : Peau claire, taches de rousseur, yeux brun foncé. Visage d’apparence innocente, mais regard de tueuse. Grande, fine et souple. Cheveux châtain foncé, raie au milieu, deux tresses plaquées sur les côtés qui se rejoignent en une longue tresse. Cicatrices visibles, traces de son enfance au foyer. Fait sans cesse tourner un couteau entre ses doigts. Tenue : la tenue commune de l’équipe d’élite, avec une seule manche, qui dégage son bras de lancer.
 
 Personnalité : Cruelle, harceleuse.
 
-Motivation : S’en sortir grâce à la seule chose qu’elle sait faire. Les bavures, c’est comme ça qu’elle a grandi : la violence est sa normalité.
+Motivation : Garder sa place, la seule chose qu’elle ait gagnée, et l’amour de sa famille d’accueil, le seul qu’elle ait connu. Les bavures, c’est comme ça qu’elle a grandi : la violence est sa normalité.
 
-Défaut / faille : Peur d’être abandonnée : le foyer l’a marquée, l’équipe est sa seule famille. Impulsive : ne sait pas s’arrêter et met l’équipe en danger.
+Défaut / faille : Peur d’être abandonnée : le foyer l’a marquée, l’équipe est sa seule famille. Toujours sous l’emprise de sa famille d’accueil. Impulsive : ne sait pas s’arrêter et met l’équipe en danger.
 
-Relation avec l’héroïne : Harceleuse : elle voit en Maewa une proie facile et s’acharne sur elle pour oublier ses propres traumatismes.
+Relation avec l’héroïne : Harceleuse : elle voit en Maewa une proie facile et s’acharne sur elle pour oublier ses propres traumatismes. Elle s’est battue des années contre les autres enfants du foyer pour une seule place ; Maewa est entrée dans l’équipe en quelques combats.
 
 Position face à la vérité : Connaît la vérité et s’en fiche.
 
@@ -244,9 +245,11 @@ Camp à la fin : Fins possibles (temporaire) : abandonnée, sa plus grande peur 
 
 Arc du personnage : [À écrire]
 
-Notes : Les jumeaux essaient de lui apprendre à faire autrement.  
-Sa cruauté envers Maewa est de la haine d’elle-même, qui vient de trois choses : la violence du foyer, qu’elle reproduit sur la plus faible ; ses propres bavures en mission, qu’elle n’arrive plus à regarder en face ; et la jalousie envers Maewa, qui a une mère qui l’aime, alors qu’elle n’a jamais eu personne.  
-Chapitre 5 : Maewa la voit « abusée » moralement par les gens du foyer. Si elle intervient, le joueur comprend mieux Lily, sinon la relation baisse énormément.
+Notes : Armes (décidé le 17/12) : un couteau droit ordinaire pour les attaques de base (Lame, Coup et repli, Éventail) ; les couteaux-pétales de sa ceinture pour les attaques magiques, liées au fil.  
+Les jumeaux essaient de lui apprendre à faire autrement.  
+Sa cruauté envers Maewa est de la haine d’elle-même, qui vient de trois choses : la violence du foyer, où les enfants étaient dressés les uns contre les autres, qu’elle reproduit sur la plus faible ; ses propres bavures en mission, qu’elle n’arrive plus à regarder en face ; et la jalousie envers Maewa, qui a une mère qui l’aime sans rien lui demander, alors que l’amour de sa famille d’accueil a toujours eu un prix.  
+L’emprise (décidé le 19/12) : sa famille d’accueil lui fait du chantage affectif (« après tout ce qu’on a fait pour toi », reproches, affection retirée dès qu’elle résiste) pour qu’elle leur envoie de l’argent. Une grande partie de sa solde part au foyer : elle est dans l’équipe d’élite, mais toujours sans le sou. Les autres enfants du foyer la détestent parce qu’elle a réussi.  
+Chapitre 5 : Maewa la voit « abusée » moralement par les gens du foyer : sa famille d’accueil lui réclame de l’argent, sous les regards hostiles des enfants qu’elle a battus pour sa place. Si Maewa intervient, le joueur comprend mieux Lily, sinon la relation baisse énormément.
 
 ## Le poids lourd
 
@@ -254,30 +257,33 @@ Nom : Ezra Stoneley.
 
 Âge : 23 ans.
 
-Origine / ethnie : New Haven, 100 % havenais. Métis de peau : un parent blanc et un parent noir.
+Origine / ethnie : New Haven, 100 % havenais. Métis de peau : un parent blanc et un parent noir. Ancien champion poids lourd du Carré, la boxe havenaise (décidé le 19/12).
 
 Rôle dans l’équipe : Poids lourd : il encaisse les coups et frappe fort, au détriment de sa vitesse.
 
-Capacité éveillée : Éveiller un pouvoir : la pierre. Il peut transformer son corps en pierre temporairement : une roche gris foncé parcourue de craquelures. Il se bat à mains nues.
+Capacité éveillée : Éveiller un pouvoir : la pierre. Il peut transformer son corps en pierre temporairement : une roche gris foncé parcourue de craquelures. Il se bat à mains nues. Il n’a été éveillé qu’en entrant dans l’équipe : le Carré se pratique sans Lumérite.
 
-Apparence : Colosse. Cheveux frisés mi-longs, très volumineux, attachés derrière la tête. Tenue : la tenue commune de l’équipe d’élite, sans manches.
+Apparence : Colosse. Locs épaisses brun foncé, nouées en un lourd faisceau derrière la tête. Sourire assuré de combattant, regard vif : l’air d’un vétéran qui sait exactement ce qu’il fait. Mains bandées de boxeur, des phalanges aux poignets. Tenue : la tenue commune de l’équipe d’élite, sans manches.
 
-Personnalité : Joyeux et bruyant, il rit fort et aime le combat comme un jeu. Il aime tout le monde, mais ce n’est pas réciproque.
+Personnalité : Très gentil, joyeux et bruyant, il rit fort. Il aime la bagarre, un peu trop : le combat le rend vivant, et ce goût peut devenir malsain. Il aime tout le monde, mais ce n’est pas réciproque.  
+Différence avec Lily : Ezra aime le combat, un adversaire qui rend les coups ; il ne cherche pas à faire mal. Lily aime la proie, quelqu’un qui ne peut pas se défendre. Lui veut un adversaire debout, elle quelqu’un à terre.
 
-Motivation : Protéger les autres, être le mur entre ses amis et le danger.
+Motivation : Protéger les autres, être le mur entre ses amis et le danger. Rendre à Mark la chance qu’il lui a donnée.
 
-Défaut / faille : Fuit les conflits.
+Défaut / faille : Une fois la bagarre lancée, il ne sait pas s’arrêter, surtout quand il n’y a pas de cloche. Paradoxe : il cherche la bagarre, mais fuit les vraies disputes. Il règle tout avec ses poings ou en riant, jamais en parlant.
 
 Relation avec l’héroïne : Relativement neutre, un peu méfiant au début.
 
-Position face à la vérité : Pressent la vérité mais refuse d’y penser.
+Position face à la vérité : Connaît la vérité, comme toute l’équipe, mais refuse d’y penser.
 
 Camp à la fin : Peut rejoindre Maewa si le joueur a gagné sa confiance (à confirmer plus tard).  
 Fins possibles (temporaire) : il se sacrifie et devient le mur dans le bain de sang (fins chaotiques, relation très bonne) ; il quitte l’armée, parce qu’il ne comprend plus ce qu’il protège (route 1 chaotique et route 3) ; sinon, il survit, simplement.
 
-Arc du personnage : Pistes à explorer : apprendre à dire non et finir par affronter un conflit, peut-être avec Lily ; son rire qui se fissure quand la vérité le rattrape, comme sa pierre ; peut-être se sacrifier pour protéger l’équipe.
+Arc du personnage : Pistes à explorer : apprendre à dire non et finir par affronter un conflit avec des mots, peut-être avec Lily, qui le prend pour cible et qu’il ne doit surtout pas frapper ; apprendre à s’arrêter sans cloche ; son rire qui se fissure quand la vérité le rattrape, comme sa pierre ; peut-être se sacrifier pour protéger l’équipe. ◆ Piste de fin : il retourne au Carré, ou comprend qu’il n’y a plus sa place.
 
-Notes : Reconnu par Mark pour la qualité de son travail. Vu comme un fayot par certains, dont Lily, qui le prend souvent pour cible.  
+Notes : Le Carré : la boxe havenaise (◆ nom provisoire), sur un ring carré, quand l’arène d’Old Park est ronde. Gants, rounds, arbitre, sans Lumérite ni pouvoirs, et l’on n’y meurt pas. Le sport est réservé aux Havenais ; les tribus vont au colisée, trop dangereux pour un Havenais qui tient à sa vie. Ses mains bandées viennent de là.  
+Sa chute : champion des poids lourds du Carré jusqu’à une bagarre dans un pub. ◆ Il défendait quelqu’un, mais n’a pas su s’arrêter : au Carré, on s’arrête à la cloche ; au pub, il n’y en avait pas. La Commission du Carré lui a retiré sa licence, et il s’est retrouvé plus ou moins sans emploi. C’est là que Mark l’a repéré et l’a fait entrer dans l’équipe. Mark, qui boit, s’est reconnu dans cet homme tombé à cause d’une soirée au pub.  
+Reconnu par Mark pour la qualité de son travail. Il lui doit tout, et ça se voit : certains, dont Lily, qui le prend souvent pour cible, le voient comme un fayot.  
 Chapitre 4 : si le joueur ne repère pas Rékaï, les mercenaires de Karrow attaquent. Si la relation avec Ezra est très bonne, il se sacrifie pour Maewa et se fait capturer, sinon il se fait toucher en fuyant. Dans les deux cas, il est indisponible au chapitre suivant.  
 Chapitre 5 : capturé, il est libéré en échange du silence de l’équipe sur les mines de Saléo. Blessé, Maewa peut lui rendre visite à l’hôpital pour se racheter. Il ne participe à l’attaque du colisée que si le joueur a bien joué au chapitre 4.
 
@@ -287,11 +293,11 @@ Nom : Mark Sanchez.
 
 Âge : 40 ans, toujours en forme.
 
-Origine / ethnie : New Haven. Ancien de la Garnison de la Muraille, il a combattu dehors pendant des années.
+Origine / ethnie : New Haven. Ancien de la Garnison de la Muraille, passé ensuite au Corps expéditionnaire, avec lequel il a combattu dehors pendant des années.
 
 Rôle dans l’équipe : Capitaine de l’équipe d’élite.
 
-Capacité éveillée : Invoquer : un grand griffon de lumière dorée, le temps d’une attaque. C’est le seul invocateur de l’équipe.
+Capacité éveillée : Invoquer : un grand griffon de lumière dorée, le temps d’une attaque. C’est le seul invocateur de l’équipe. Arme : un fusil à pierre de la Garnison, avec baïonnette.
 
 Apparence : Assez grand et sportif. Traits d’Asie du Sud-Est (type philippin). Cheveux bruns courts, barbe brune complète. Tenue : la tenue commune de l’équipe d’élite, version classique, avec un brassard de capitaine.
 
@@ -309,7 +315,7 @@ Camp à la fin : Fins possibles (temporaire) : la retraite, sobre (fins pacifiqu
 
 Arc du personnage : Il travaille sur chacune de ses failles au fil de l’histoire.
 
-Notes : Correspond à l’ami du camp de la reine qui déteste Vasqueira pour des raisons personnelles (RPG.docx).  
+Notes : Correspond à l’ami du camp de la reine qui déteste Vasqueira pour des raisons personnelles (rpg.md).  
 Ses camarades sont morts en représailles d’un acte que Mark a lui-même commis à l’extérieur. Sa haine de Vasqueira lui évite d’affronter sa propre culpabilité, en miroir de la reine.  
 Chapitre 6 : Walter Briggs fait une allusion à son acte (« Tu leur as dit ce que tu as fait là-bas ? »), Mark se ferme. Chapitre 7 : confronté par les jumeaux sur son comportement, il se confie à l’équipe et raconte toute l’histoire. La confession a toujours lieu, mais il en dit plus si sa relation avec Maewa est bonne.  
 Chapitre 7 : si l’équipe a couvert Karrow sur Saléo, la reine lui retire son grade de capitaine lors de l’entretien avec Maewa, et Tess prend la tête de l’équipe.
@@ -321,7 +327,8 @@ Chapitre 7 : si l’équipe a couvert Karrow sur Saléo, la reine lui retire so
 | Mark et les jumeaux | Ses meilleurs éléments : il leur fait confiance et les voit comme ses successeurs. Il refuse de s’attacher, mais tient à eux, paternel malgré lui. |
 | Mark et Tess | Deux vétérans, un respect silencieux, une vraie proximité. Mark ne sait pas que Tess surveille Maewa pour la reine. Quand il le découvre, il le vit comme une trahison de sa propre chaîne de commandement. |
 | Mark et Kaïo | Mark l’apprécie. Le reveal le détruit : encore un camarade « perdu » à cause de Vasqueira. |
-| Mark et Ezra | Mark le reconnaît pour la qualité de son travail, et Ezra l’admire. Certains, dont Lily, voient Ezra comme un fayot. |
+| Mark et Ezra | Mark l’a recruté après la perte de sa licence et s’est reconnu en lui. Il le reconnaît pour la qualité de son travail ; Ezra l’admire et lui doit tout. Certains, dont Lily, voient Ezra comme un fayot. |
+| Ezra et Lily | Lily le prend pour cible ; lui, qui aime la bagarre, ne doit surtout pas lui répondre avec ses poings. |
 | Mark et Lily | Il couvre ses bavures parce qu’elle est une bonne tueuse, et s’en veut. Il la sanctionne, en vain. Et il laisse faire les jumeaux, qui ont plus d’emprise sur elle que lui. |
 | Sixtine et Jordan | Inséparables, ils se protègent l’un l’autre quoi qu’il arrive. |
 | Sixtine et Lily | Sixtine l’a prise sous son aile comme une grande sœur. Lily lui obéit presque comme une enfant. |
@@ -343,7 +350,7 @@ Les éléments du tableau sont des exemples de ce qui fait bouger chaque jauge, 
 | Mark | Hostile par principe | – Lui tenir tête (au camp, pas sur le terrain) <br> – Sauver un coéquipier <br> – Respecter les ordres en mission <br> – Le protéger de lui-même (remarquer qu’il boit) | – Défendre Vasqueira <br> – Mettre l’équipe en danger <br> – Lui mentir |
 | Tess | Distante, surveillante | – Garder son sang-froid face à Lily <br> – Être honnête avec elle <br> – La compétence | – L’émotion en mission <br> – Les secrets |
 | Lily | Harceleuse | – Découvrir son passé au foyer <br> – Ne pas plier | – La dénoncer <br> – Montrer sa peur <br> – Lui montrer qu’on ne la respecte pas |
-| Ezra | Neutre, un peu méfiant | – Rire avec lui <br> – Le défendre face à Lily <br> – Se laisser protéger en combat | – Le traiter de fayot <br> – Critiquer Mark <br> – Lui parler de la vérité |
+| Ezra | Neutre, un peu méfiant | – Rire avec lui <br> – Le défendre face à Lily <br> – Se laisser protéger en combat <br> – ◆ L’arrêter quand il va trop loin | – Le traiter de fayot <br> – Critiquer Mark <br> – Lui parler de la vérité |
 | Sixtine | Bienveillante | – L’encourager <br> – Prendre soin de Lily <br> – Protéger Jordan | – S’en prendre à Lily <br> – Mettre Jordan en danger <br> – Se moquer du royaume |
 | Jordan | Bienveillant | – Les preuves <br> – Les discussions calmes <br> – Être gentille avec Tess <br> – Protéger Sixtine | – Les accusations sans preuve <br> – Blesser Sixtine <br> – Exposer Tess |
 | Kaïo | Meilleur ami. Très proches quoi qu’il arrive : il faudrait une route extrême pour qu’ils ne le soient pas. Au reveal, la dispute a toujours lieu. | – Défendre les opprimés <br> – S’intéresser à la vérité <br> – Remarquer ses indices (la chanson, les jurons) sans le dénoncer | – Se ranger derrière la reine <br> – Fermer les yeux |
@@ -390,7 +397,7 @@ Rôle dans l’équipe : représente les pays alliés (l’Aliança das Marés)
 
 Capacité éveillée : mettre de l’énergie dans un objet / une arme, comme Maewa : son sabre. Sa spécificité : la marée. Chaque coup de sabre entraîne une vague d’énergie bleu océan et écume qui repousse et submerge l’adversaire.
 
-Apparence : grand et sec. Peau claire hâlée, yeux noisette, comme Kaïo : un air de famille discret entre le maître et l’élève. Barbe courte. Cheveux courts et nets, d’un bleu-vert déteint presque gris : le bleu-vert des marées des jeunes patriotes de Solmara, passé avec l’âge. À New Haven, on n’y voit qu’une vieille excentricité ou des cheveux qui blanchissent. Tenue à New Haven (Dr Thomas Marrow) : tenue de médecin édouardien respectable, en décalage avec le bidonville : longue redingote gris anthracite, gilet gris foncé avec une fine chaîne de montre en laiton, chemise blanche, cravate sombre, chapeau melon noir qui cache presque entièrement ses cheveux, petites lunettes rondes de médecin et sacoche de cuir brun. Tenue dehors (Aurélio Vasqueira) : tenue de commandant solmarien aux couleurs des marées : long manteau ouvert bleu océan brodé de vagues bleu ciel et blanc écume, chemise de lin blanc, ceinture-écharpe en dégradé de bleus, pantalon marine et hautes bottes de cuir brun. Sans lunettes et cheveux visibles, il ne ressemble au médecin qu’en y regardant de près. Arme : un sabre solmarien à la garde en forme de vague, dans lequel il canalise son énergie, et qu’il ne sort jamais à New Haven.
+Apparence : grand et sec. Peau claire hâlée, yeux noisette. Barbe courte. Cheveux courts et nets, d’un bleu déteint presque gris : le bleu des marées des jeunes patriotes de Solmara, passé avec l’âge. À New Haven, on n’y voit qu’une vieille excentricité ou des cheveux qui blanchissent. Tenue à New Haven (Dr Thomas Marrow) : tenue de médecin édouardien respectable, en décalage avec le bidonville : longue redingote gris anthracite, gilet gris foncé avec une fine chaîne de montre en laiton, chemise blanche, cravate sombre, chapeau melon noir qui cache presque entièrement ses cheveux, petites lunettes rondes de médecin et sacoche de cuir brun. Tenue dehors (Aurélio Vasqueira) : tenue de commandant solmarien aux couleurs des marées : long manteau ouvert bleu océan brodé de vagues bleu ciel et blanc écume, chemise de lin blanc, ceinture-écharpe en dégradé de bleus, pantalon marine et hautes bottes de cuir brun. Sans lunettes et cheveux visibles, il ne ressemble au médecin qu’en y regardant de près. Arme : un sabre solmarien à la garde en forme de vague, dans lequel il canalise son énergie, et qu’il ne sort jamais à New Haven.
 
 Personnalité : à l’écoute et désarmant en tête-à-tête, il pose des questions plus qu’il ne donne d’ordres ; chaleureux et tribun devant une foule.
 
@@ -398,7 +405,7 @@ Motivation : se vend comme le sauveur des peuples du monde extérieur ; le joue
 
 Défaut / faille : la fin justifie tout. Il sacrifie des gens sans ciller ; c’est lui qui a transmis cette conviction à Kaïo.
 
-Relation avec l’héroïne : il la veut pour sa sensibilité à la pierre et comme symbole, une Ahuvéa de l’équipe d’élite qui change de camp. C’est exactement ce que veut la reine. Maewa croise régulièrement le Dr Marrow au bidonville, dans de nombreuses scènes anodines que le joueur peut en grande partie rater. Il connaît à peine sa mère, qui le salue comme tout le monde.
+Relation avec l’héroïne : il la veut pour sa sensibilité à la pierre et comme symbole, une Ahuvéa de l’équipe d’élite qui change de camp. C’est exactement ce que veut la reine. Maewa croise régulièrement le Dr Marrow au bidonville, dans de nombreuses scènes anodines que le joueur peut en grande partie rater. Il soigne la toux de sa mère, Hiréa, qui lui fait confiance : c’est une raison de plus de croiser Maewa.
 
 Position face à la vérité : la connaît et la simplifie. Il la dit, mais en fait une arme sans nuance, où tout New Haven devient coupable.
 
@@ -407,7 +414,7 @@ Route 3 pacifique (temporaire) : sincère mais implacable, il fait passer Solmar
 
 Arc du personnage : [À écrire]
 
-Notes : Présence : allers-retours. Il passe la Muraille par les tunnels de la Maison Karrow. Ses absences, « pour soigner à Deepwell » ou ailleurs, tombent toujours avec des événements dehors. Jusqu’au chapitre 5, c’est par ce détail, et par lui seul, que le joueur peut faire le lien entre le médecin et le chef de la coalition ; personne ne le lui dit. Relation avec Kaïo : son mentor, qui l’a formé comme espion. Lien avec les mystères : la mort de Hugo Pell et de Mirabel Voss, juste avant l’arrivée de Maewa et Kaïo. Lui ou la Couronne ? Les deux lectures restent possibles pour le joueur. Réponse (seulement dans la route 3, temporaire) : c’est Aurélio, pour libérer des places et faire entrer Kaïo dans l’équipe ; les « accidents » ont été arrangés avec les prédateurs domptés de Karrow, par l’intermédiaire de Felix. Ironie : la deuxième place a ouvert la porte à Maewa.  
+Notes : Présence : allers-retours. Il passe la Muraille par les tunnels de la Maison Karrow. Ses absences, « pour descendre soigner les mineurs » dans les galeries ou au bagne de Deepwell, tombent toujours avec des événements dehors. Jusqu’au chapitre 5, c’est par ce détail, et par lui seul, que le joueur peut faire le lien entre le médecin et le chef de la coalition ; personne ne le lui dit. Relation avec Kaïo : son mentor, qui l’a formé comme espion. Lien avec les mystères : la mort de Hugo Pell et de Mirabel Voss, juste avant l’arrivée de Maewa et Kaïo. Lui ou la Couronne ? Les deux lectures restent possibles pour le joueur. Réponse (seulement dans la route 3, temporaire) : c’est Aurélio, pour libérer des places et faire entrer Kaïo dans l’équipe ; les « accidents » ont été arrangés avec les prédateurs domptés de Karrow, par l’intermédiaire de Felix. Ironie : la deuxième place a ouvert la porte à Maewa.  
 Chapitre 5 : son plan étant en marche, il n’a plus besoin de cette identité. Il fait son discours au colisée à visage découvert (le joueur peut le reconnaître, sans que ce soit annoncé), puis le Dr Marrow disparaît du bidonville.  
 Chapitre 8 : il fait enlever Maewa par des contrebandiers navaru et la reçoit à Solmara avec le chef d’Hestmark. Il lui fait visiter la ville pour qu’elle voie la « vraie vie », puis la laisse repartir, persuadé qu’elle reviendra d’elle-même. Si Maewa lui révèle sa découverte sur la pierre, elle choisit indirectement la coalition.  
 Chapitre 9 : si Maewa choisit la coalition, elle lui livre les plans de New Haven, et découvre que son plan accepte de sacrifier le bidonville (la preuve qui ouvre la route 4).
@@ -470,7 +477,7 @@ Relation avec l’héroïne : Ennemi récurrent : Maewa est sa cible. Lors d’u
 Position face à la vérité : [À écrire] ◆ Piste : il ignore le secret honteux des Navaru. L’apprendre pourrait faire vaciller sa jalousie.
 
 Camp à la fin : Aucun des deux camps. Pas fondamentalement mauvais : fin pas encore décidée.  
-Fin (temporaire) : il reste un saboteur dans toutes les fins. ◆ Clin d’œil : un de ses doubles est caché dans la foule de chaque épilogue, pour les joueurs attentifs.
+Fin (temporaire) : s’il a été épargné au chapitre 6, il reste un saboteur dans toutes les fins. ◆ Clin d’œil : un de ses doubles est caché dans la foule de chaque épilogue, pour les joueurs attentifs. S’il a été achevé, il n’apparaît dans aucune fin.
 
 Arc du personnage : [À écrire]
 
@@ -480,7 +487,7 @@ Apparitions : Les trois à la fois : la mêlée générale est jouée au chapitr
 Chapitre 4, mines de Saléo : il prend la forme de membres de l’équipe, dont Sixtine, pour réclamer à Maewa un gros morceau de pierre et la faire passer pour une menteuse au rapport. Ne connaissant pas vraiment l’équipe, ses doubles répondent parfois à côté et se trompent sur des souvenirs. Si Maewa le recale au moins 2 fois, elle peut le confronter.  
 Chapitre 6 : il se déguise en Maewa pour un travail où il fait exprès de ne pas être discret, et la fait rechercher par la police. Après les négociations, il refuse la trêve : ultime confrontation, ses doubles de toute l’équipe se mêlent aux vrais. Le joueur décide de l’achever ou de l’épargner.
 
-Relations avec l’équipe d’élite : Kaïo : il le méprise moins, c’est Maewa qu’il vise. Lily : ils se reconnaissent, deux enfants de la violence ; il essaie de la recruter pour Karrow, et Sixtine est le fil qui la retient. Ezra : sa proie idéale, parce qu’Ezra fuit les conflits. Il évite les jumeaux et Tess.
+Relations avec l’équipe d’élite : Kaïo : il le méprise moins, c’est Maewa qu’il vise. Lily : ils se reconnaissent, deux enfants de la violence ; il essaie de la recruter pour Karrow, et Sixtine est le fil qui la retient. Ezra : sa proie idéale, parce qu’il suffit de le provoquer pour qu’il se batte. Il évite les jumeaux et Tess.
 
 Famille : [À définir plus tard]
 
@@ -522,7 +529,7 @@ Arc du personnage : Son sort dépend des choix du joueur (temporaire, à creuser
 
 Notes : ◆ Elle a pu assister à la mêlée générale d’Old Park, où Rékaï a perdu, et le recruter juste après. Elle a recruté Tanéhu à Old Park il y a 8 ans.  
 Chapitre 5 : introduite, avec son pouvoir, lors de la négociation pour Ezra (si Ezra a été capturé).  
-Chapitre 6 : elle sentait venir l’attaque de l’équipe et l’attend avec ses deux généraux et l’ancien champion. Sans vainqueur, elle propose des négociations avec ses frères. Elle sait que Kaïo ment et s’en sert pour semer le trouble : « Vous feriez mieux d’être vigilants, votre ennemi est sûrement plus proche que vous ne l’imaginez. » Karrow ferme ses tunnels jusqu’à la fin du conflit et reste neutre.
+Chapitre 6 : elle sentait venir l’attaque de l’équipe et l’attend avec deux de ses lieutenants, Walter Briggs et Tanéhu, et l’ancien champion. Sans vainqueur, elle propose des négociations avec ses frères. Elle sait que Kaïo ment et s’en sert pour semer le trouble : « Vous feriez mieux d’être vigilants, votre ennemi est sûrement plus proche que vous ne l’imaginez. » Karrow ferme ses tunnels jusqu’à la fin du conflit et reste neutre.
 
 ## Barnaby Karrow (Maison Karrow, le patriarche)
 
@@ -565,7 +572,7 @@ Révélé dans la route 3 (temporaire) : c’est par lui qu’Aurélio a utilis�
 
 Ensemble : Trois lieutenants qui ne sont pas d’accord sur Vasqueira et la Couronne. Tous se méfient de Rékaï, dont la fidélité va au patriarche et dont les doubles inquiètent ; seule Margot lui fait confiance.
 
-Walter Briggs, le vétéran pro-Couronne : Ancien de la Garnison de la Muraille, où il a servi avec Mark Sanchez. Retraité devenu pauvre à cause de ses addictions, la Maison Karrow l’a sauvé. Garde un reste de loyauté au royaume. Capacité : éveiller un pouvoir, une force et une résistance hors du commun. Avec Mark : il est le miroir de ce que Mark deviendra s’il continue de boire ; Mark le croyait disparu ; Briggs lui reproche de ne pas l’avoir aidé quand il tombait. Une rencontre en mission peut faire bouger la jauge de Mark.  
+Walter Briggs, le vétéran pro-Couronne : Ancien de la Garnison de la Muraille puis du Corps expéditionnaire, où il a servi avec Mark Sanchez. Retraité devenu pauvre à cause de ses addictions, la Maison Karrow l’a sauvé. Garde un reste de loyauté au royaume. Capacité : éveiller un pouvoir, une force et une résistance hors du commun. Avec Mark : il est le miroir de ce que Mark deviendra s’il continue de boire ; Mark le croyait disparu ; Briggs lui reproche de ne pas l’avoir aidé quand il tombait. Une rencontre en mission peut faire bouger la jauge de Mark.  
 Chapitre 6 : pendant le combat, il fait une allusion à l’acte de Mark (« Tu leur as dit ce que tu as fait là-bas ? »). Mark l’explique à l’équipe au chapitre 7.
 
 Tanéhu, le révolutionnaire manéva : 30 ans. Recruté par Margot à Old Park, il a passé 8 ans comme simple mercenaire avant de devenir lieutenant. Il croit aux chants de la vraie conquête et voit en Vasqueira leur accomplissement. Capacité : mettre de l’énergie dans une arme, la hache longue manéva ; chaque coup libère des spores qui endorment.

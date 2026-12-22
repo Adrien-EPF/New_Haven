@@ -2,17 +2,17 @@
 
 ## Mode d’emploi
 
-Cette bible décrit le monde, pas l’intrigue : l’histoire, les personnages non définis et les fins n’apparaissent qu’en squelette (section 11).
+Cette bible décrit le monde, pas l’intrigue : les personnages, l’histoire et les fins sont dans `personnages.md` et `rpg.md` ; la section 11 n’en garde qu’un repère.
 
-- Le repère ◆ signale ce que j’ai inventé et que vous n’avez pas encore validé. Placé devant un titre, un paragraphe, une puce ou une ligne de tableau, il vaut pour tout l’élément. Ce qui n’a pas de ◆ vient de vos documents ou a été validé par vous (troisième relecture du 17 novembre 2026).
+- Le repère ◆ signale ce que j’ai inventé et que vous n’avez pas encore validé. Placé devant un titre, un paragraphe, une puce ou une ligne de tableau, il vaut pour tout l’élément. Ce qui n’a pas de ◆ vient de vos documents ou a été validé par vous (relectures du 17 novembre et du 21 décembre 2026).
 
-- RPG.docx reste la référence : cette bible ne prime pas sur lui, elle approfondit seulement l’histoire. En cas d’écart, c’est RPG.docx qui a raison.
+- `rpg.md` (l’histoire) et `personnages.md` (les fiches) restent la référence : cette bible ne prime pas sur eux, elle approfondit seulement le monde. En cas d’écart, ce sont eux qui ont raison. Les .docx de `conception/archives-docx/` ne sont plus que des archives.
 
 - Le calendrier compte en années de la Fondation (A.F.). L’histoire commence en 212 A.F., le jour des 18 ans de Maewa.
 
-- Le champion tel que vous l’avez décrit est en 11.7 bis. Toutes mes pistes pour les cases vides (personnages, suite de l’histoire) sont regroupées à part, en section 12 : rien n’y est décidé.
+- Les pistes encore ouvertes pour les personnages sont regroupées à part, en section 12 : rien n’y est décidé.
 
-- Les visuels que j’ai consultés (Maewa, Kaïo, Sixtine, Jordan, uniformes d’élite, la magicienne en bleu, la carte peinte) m’ont servi de repère ; je n’en ai rien déduit qui contredise vos textes. Les sprites de Maewa et de Kaïo et la magicienne ne suivent pas encore les tenues décrites dans RPG.docx.
+- Les visuels que j’ai consultés (Maewa, Kaïo, Sixtine, Jordan, uniformes d’élite, la magicienne en bleu, la carte peinte) m’ont servi de repère ; je n’en ai rien déduit qui contredise vos textes.
 
 ## 1. Vue d’ensemble
 
@@ -34,7 +34,7 @@ Et la pierre s’épuise.
 
 - La ressource et la mémoire. Pour New Haven, la Lumérite est un combustible. Pour les Ahuvéa, c’est un ancêtre qu’on brûle.
 
-- Aucun camp pur. La reine protège un mensonge paisible, [ANTAGONISTE] promet une libération dont on ne connaît pas le prix.
+- Aucun camp pur. La reine protège un mensonge paisible, Vasqueira promet une libération dont on ne connaît pas le prix.
 
 ### Les grands piliers
 
@@ -81,14 +81,14 @@ New Haven compte cinq régions, chacune avec sa capitale. Deepwell et les Mines 
 | Ville | Rôle | Ce qu’on y voit |
 |---|---|---|
 | Highcrown | Capitale du royaume et du Plateau de la Couronne, 600 000 habitants | Palais, Conseil, colisée, grandes usines, tramways. Bâtie sur le cœur du gisement ahuvéa, que les anciens appelaient Véa-Roha |
-| Deepwell | Ville minière (nord-ouest, « Mines du Nord-Ouest »), rattachée au Plateau de la Couronne | Chevalements, terrils gris de pierre épuisée, mineurs en masques et gants plombés |
+| Deepwell | Ville minière (nord-ouest, « Mines du Nord-Ouest »), rattachée au Plateau de la Couronne | Chevalements, terrils gris de pierre épuisée, mineurs en masques et gants plombés. Son bidonville est celui où Maewa a grandi |
 | Saltmouth | Port (nord), capitale de la Côte du Sel | Docks, conserveries, les postes de garde du rivage, le quartier navaru sur pilotis (modeste, mais pas un bidonville) |
 | Fort Greywatch | Ville de garnison (sud) | La Porte des Fondateurs, casernes du Corps expéditionnaire, point de sortie des expéditions |
 | Emberfall | Ville des forges (sud-est), capitale des Terres Fumantes | Hauts fourneaux chauffés par les sources, bains publics, grand quartier pouha |
 | Fernhollow | Bourg forestier (est), capitale du Bois-Noir | Scieries, dernier arrêt du train avant le Bois-Noir, guérisseurs manéva |
 | Whitecap | Station d’altitude (sud-ouest), capitale du mont Sovereign | Sanatorium de la bourgeoisie, observatoire, le quartier blanc des Pikéa en contrebas |
 
-Chaque ville a son bidonville, officiellement « Quartier des Étrangers ». Celui de Highcrown, le plus grand (90 000 habitants), s’appelle les Lisières. C’est là que Maewa a grandi. Les Navaru font exception : leurs quartiers, modestes, sont hors des bidonvilles (3.5).
+Chaque ville a son bidonville, officiellement « Quartier des Étrangers ». Celui de Highcrown, le plus grand (90 000 habitants), s’appelle les Lisières. Maewa a grandi dans celui de Deepwell, au pied des terrils (◆ nom à trouver). Les Navaru font exception : leurs quartiers, modestes, sont hors des bidonvilles (3.5).
 
 ### 2.3 La Muraille
 
@@ -160,11 +160,11 @@ Aucune tribu n’a de siège avec droit de vote. Les Pouha disposent d’un « d
 | ◆ Banque royale et Monnaie | Redingote noire | Frappe la couronne, prête aux Industriels |
 | ◆ Brigade du feu | Casque de laiton, veste de cuir | Pompiers des villes, pompes à pierre |
 
-**L’équipe d’élite, un cercle fermé.** On n’y entre pas par mérite seul : il faut y être pistonné, nommé par le chef des armées, ou nommé par la reine elle-même. ◆ Les jumeaux O’Connor ont été nommés par le chef des armées en 210. Maewa et Kaïo, repérés au colisée, ont été nommés par la reine en 212 : Kaïo était surqualifié pour l’armée.
+**L’équipe d’élite, un cercle fermé.** On n’y entre pas par mérite seul : il faut y être pistonné, nommé par le chef des armées, ou nommé par la reine elle-même. ◆ Les jumeaux O’Connor ont été nommés par le chef des armées en 210. Maewa, repérée au colisée, a été nommée par la reine en 212. Peu après, Kaïo bat le champion du colisée : ses capacités justifient qu’il soit nommé à son tour.
 
 Les morts y sont nombreuses : embuscades, créatures extérieures, naufrages. C’est ainsi que des places se libèrent.
 
-**◆ Les quatre derniers morts.** Ada Rourke, tuée dans une embuscade des Terres Brûlées (209) ; Corwin Dale, disparu dans le naufrage d’un chenillard-barge au large de Navaréo (210) : leurs places reviennent aux jumeaux. Hugo Pell, tué par une meute de rôdeurs de cendre (211) ; Mirabel Voss, attirée hors du camp par un siffleur en Hokoané et retrouvée trois jours plus tard (212) : leurs places reviennent à Kaïo et Maewa. En accueillant les deux nouveaux, les jumeaux leur parlent de Hugo et de Mirabel pour leur dire d’être vigilants.
+**◆ Les quatre derniers morts.** Ada Rourke, tuée dans une embuscade des Terres Brûlées (209) ; Corwin Dale, disparu dans le naufrage d’un chenillard-barge au large de Navaréo (210) : leurs places reviennent aux jumeaux. Hugo Pell, tué par une meute de rôdeurs de cendre (211) ; Mirabel Voss, attirée hors du camp par un siffleur en Hokoané et retrouvée trois jours plus tard (212) : leurs places reviennent à Maewa, puis à Kaïo. En accueillant les deux nouveaux, les jumeaux leur parlent de Hugo et de Mirabel pour leur dire d’être vigilants.
 
 ### 2.7 La vie quotidienne
 
@@ -208,9 +208,9 @@ Les règles.
 
 5. Tout combattant passe le rituel d’éveil à son inscription. Les combats se font ensuite en lice lumineuse : la pierre est distribuée pour le spectacle, attachée au combattant, puis reprise à la sortie de l’arène. Sans elle, plus de pouvoir, sauf pour les Ahuvéa (5.5).
 
-6. Les combattants des tribus portent le costume imposé de « sauvage » (plumes teintes, peintures de fantaisie) et jouent l’extérieur menaçant.
+6. Les combattants des tribus combattent dans la tenue de leur peuple, que le spectacle présente comme celle de l’extérieur menaçant : le speaker les annonce en « sauvages », et ils jouent le rôle. (Décidé le 21/12 : l’ancien costume imposé, plumes teintes et peintures de fantaisie, est abandonné.)
 
-Les formats. Le duel ; la mêlée (six combattants, un seul debout) ; la Chasse (contre une créature ramenée par les expéditions) ; le Siège (reconstitution à grand spectacle de la défense des Fondateurs, où les « sauvages » doivent perdre).
+Les formats. Le duel ; les équipes (3 contre 3 : c’est le format du premier combat de Maewa) ; la mêlée (six combattants, un seul debout) ; la Chasse (contre une créature ramenée par les expéditions) ; le Siège (reconstitution à grand spectacle de la défense des Fondateurs, où les « sauvages » doivent perdre).
 
 Rangs et titres.
 
@@ -228,7 +228,9 @@ Il peut choisir de porter les couleurs royales pour de bon, en rejoignant la pol
 
 **Les bourses.** Une victoire en Sciure rapporte un demi-mois de salaire ouvrier (80 c. par mois). Une seule victoire de Couronné vaut plus de cinq ans de salaire.
 
-**La ferveur des régions.** Chaque combattant représente sa région de naissance, dont il porte les couleurs (2.1). Le public vient voir le champion de sa région gagner : chants, drapeaux, bagarres dans les tribunes. Maewa, née aux Lisières de Highcrown, représente le Plateau de la Couronne, terre d’origine des Ahuvéa : la bourgeoisie du Plateau acclame une Ahuvéa sans voir ce que cela signifie.
+**La ferveur des régions.** Chaque combattant représente sa région de naissance, dont il porte les couleurs (2.1). Le public vient voir le champion de sa région gagner : chants, drapeaux, bagarres dans les tribunes. Maewa, née au bidonville de Deepwell, représente le Plateau de la Couronne, terre d’origine des Ahuvéa : la bourgeoisie du Plateau acclame une Ahuvéa sans voir ce que cela signifie.
+
+◆ Le Carré, la boxe havenaise (19/12). Le sport des Havenais qui tiennent à leur vie : ring carré, gants, rounds, arbitre, sans Lumérite ni pouvoirs, et l’on n’y meurt pas. Réservé aux Havenais ; les tribus vont au colisée. Licences et titres donnés par la Commission du Carré. Ezra Stoneley en a été le champion des poids lourds.
 
 Sa place dans la société. Old Park remplit quatre fonctions. Il distrait. Il rejoue chaque semaine le mythe du Siège. Il sert de vivier à l’armée, qui y repère ses recrues (c’est par là que passent Kaïo et Maewa, avant que la reine ne les nomme dans l’équipe d’élite). Enfin, il a remplacé les exécutions publiques des premières générations : un condamné peut « choisir le sable ». La bourgeoisie parie, le peuple rêve, le bidonville espère et enterre.
 
@@ -240,7 +242,7 @@ Pour New Haven, les tribus sont des étrangers venus de l’extérieur. En véri
 
 Des humains de toutes origines, fiers de leur progrès et unis par le mythe des Fondateurs assiégés derrière la Muraille. Style édouardien industriel : laine, cuir, laiton, acier et éclats de Lumérite lumineux. Le colisée est le sport national.
 
-- Croyance. Environ 80 % des habitants hors bidonville sont croyants et pratiquants. ◆ L’Église de la Sainte Lumière, venue d’Aldermere avec les colons, vénère un dieu unique.
+- Croyance. Environ 80 % des habitants hors bidonville sont croyants et pratiquants. ◆ L’Église de la Sainte Lumière vénère un dieu unique. Officiellement, elle est née sur la Colline avec les Fondateurs ; en réalité, elle est venue d’Aldermere avec les colons, ce que seuls la Couronne, les Industriels et la Chambre des Archives savent (décidé le 21/12).
 
 - ◆ Le dieu et l’Église. On l’appelle le Seigneur de Lumière. Son Église rappelle l’Église catholique : un clergé hiérarchisé (prêtres, évêques, et à sa tête l’Archevêque de Highcrown), des sacrements, des saints, des cathédrales. Les saints sont les martyrs du Siège, et le premier d’entre eux, saint Edmund, est le Fondateur lui-même.
 
@@ -280,13 +282,13 @@ Le peuple qui vivait au cœur du gisement, là où se dresse aujourd’hui la ca
 
 - Tenue : capes de fibre tressée ou couvertures de laine, bandeau tissé, tons ocre, noir et blanc. La cape de cérémonie reproduit les veines de la pierre : une carte des anciens gisements que plus personne ne sait lire.
 
-- Marévo : les anciens portent un marévo doré au pigment de pierre. Maewa n’en a pas.
+- Marévo : les anciens portent un marévo doré au pigment de pierre. Maewa porte seulement un petit marévo noir, discret, sur la joue, malgré l’interdit.
 
 - Armes : bâton long servant de lance, massue taillée dans la pierre (cachée, puisque posséder de la pierre est interdit).
 
 - Signature : pendentif d’éclat de pierre épuisée, transmis de mère en fille.
 
-- Au colisée : Maewa subit le costume de « sauvage » imposé, mais au début le bidonville est fier de voir l’une des siens gagner.
+- Au colisée : Maewa combat dans la tenue traditionnelle ahuvéa (cape de fibres et de plumes, jupe en lanières de lin, motifs noirs peints sur les bras), que le speaker présente comme celle d’une « sauvage ». Au début, le bidonville est fier de voir l’une des siens gagner.
 
 - Don : sensibles à la pierre, ils sentent les morceaux proches. Ils sont naturellement éveillés par leur lien ancestral.
 
@@ -380,7 +382,7 @@ Un peuple des pentes d’un volcan enneigé qui a choisi la résistance sans arm
 
 - Signature : la plume blanche, interdite en ville et cachée sous le col.
 
-- Au bidonville : bergers de chèvres-nuage, tisserands, carriers sur les pentes du volcan, petit personnel du sanatorium de Whitecap. La nuit, instituteurs clandestins, conteurs, médiateurs. Ils désapprouvent que Maewa combatte au colisée et incarnent la fin « Révéler la vérité au peuple ».
+- Au bidonville : bergers de chèvres-nuage, tisserands, carriers sur les pentes du volcan, petit personnel du sanatorium de Whitecap. La nuit, instituteurs clandestins, conteurs, médiateurs. Ils désapprouvent que Maewa combatte au colisée et incarnent l’ancienne fin « Révéler la vérité au peuple », reprise dans la route 5.
 
 - Inspiration : Parihaka, village de résistance non violente envahi en 1881.
 
@@ -414,7 +416,7 @@ En bref :
 
 ## 4. Le monde extérieur
 
-Dehors vivent les cousins des tribus, descendants de ceux qui ont fui la conquête, aux cultures restées intactes. Ils sont divisés : certains suivent [ANTAGONISTE], d’autres s’en méfient. On y trouve aussi des ruines d’ethnies disparues pendant la conquête, quelques morceaux de Lumérite autour desquels de petites civilisations se sont créées, bien moins modernes que New Haven, et, au-delà des mers, des nations comme Solmara. Toute cette section suit la carte peinte (section 10).
+Dehors vivent les cousins des tribus, descendants de ceux qui ont fui la conquête, aux cultures restées intactes. Ils sont divisés : certains suivent Vasqueira, d’autres s’en méfient. On y trouve aussi des ruines d’ethnies disparues pendant la conquête, quelques morceaux de Lumérite autour desquels de petites civilisations se sont créées, bien moins modernes que New Haven, et, au-delà des mers, des nations comme Solmara. Toute cette section suit la carte peinte (section 10).
 
 ### 4.1 Les régions du continent
 
@@ -437,7 +439,7 @@ Ceux de dehors se nomment eux-mêmes les Partis. Ils portent le marévo ouvertem
 
 - Navaru du large. Marins et contrebandiers, descendants de ceux qui ont refusé le pacte. Ils sont en contact discret avec les dockers de Saltmouth. Leurs anciens, eux, n’ont pas caché la trahison contre les Ahuvéa : dehors, on la connaît.
 
-- Manéva libres. Jamais soumis. Ils ne commercent avec personne et se méfient de [ANTAGONISTE] autant que du royaume.
+- Manéva libres. Jamais soumis. Ils ne commercent avec personne et se méfient de Vasqueira autant que du royaume.
 
 - Pikéa de Haut-Torak. Ils ont gardé la règle sans armes, ce qui les oppose à la coalition.
 
@@ -449,7 +451,7 @@ Tous regardent les tribus du bidonville avec un mélange de pitié et de reproch
 |---|---|---|---|
 | La Cité-Puits de Saléo | Exilés de toutes tribus et déserteurs du royaume | La pierre sert à pomper l’eau, rien d’autre | Neutre en façade, commerce avec tous. En réalité complice de la Maison Karrow, qui exploite ses mines « abandonnées » en échange de fragments de pierre, vitaux pour son eau (4.3 bis) |
 | Tavé-Lua (Lac d’Altitude, Haut-Torak) | Ahuvéa du Lac | Veine vivante, sacrée, jamais extraite | Méfiante ; sanctuaire convoité par les deux camps |
-| Les Foyers de Sové (Haut-Torak) | Pouha exilés | Forges à petite échelle | Favorable à [ANTAGONISTE] |
+| Les Foyers de Sové (Haut-Torak) | Pouha exilés | Forges à petite échelle | Favorable à Vasqueira |
 | Karrow’s Rest (Terres Brûlées) | Gens de New Haven en rupture | Troc d’éclats, marché noir | Vend à qui paie, y compris aux Industriels. Tunnels fermés à la coalition jusqu’à la fin du conflit, neutralité maintenue (chapitre 6) |
 
 ### 4.3 bis Les mines de Saléo (chapitre 4)
@@ -494,9 +496,9 @@ C’est à Haut-Torak que Maewa sort pour la première fois. La mission officiel
 
 ### 4.5 Les nations d’outre-mer et la coalition
 
-Solmara est un pays lointain d’humains, inspiré du Brésil, membre de la coalition qui veut reprendre le contrôle de la Lumérite. Certains pays se sont alliés pour renverser New Haven ; leurs forces grandissent au point de représenter un vrai danger pour le royaume. Ils sont représentés par [ANTAGONISTE].
+Solmara est un pays lointain d’humains, inspiré du Brésil, membre de la coalition qui veut reprendre le contrôle de la Lumérite. Certains pays se sont alliés pour renverser New Haven ; leurs forces grandissent au point de représenter un vrai danger pour le royaume. Ils sont représentés par Aurélio Vasqueira.
 
-D’où viennent les conquérants. Les ancêtres de la reine venaient d’un pays lointain, un peu à l’image de l’Angleterre pour les États-Unis. Ce pays est aujourd’hui prospère et en bons termes avec New Haven. Sur la carte, c’est la grande île au nord-est (campagne et falaises, villes industrielles). Je l’appelle Aldermere. Proposition : il doit sa prospérité à un accès privilégié à la pierre, par des livraisons discrètes via l’Écluse de Saltmouth, ce qui expliquerait sa bienveillance et la colère des nations exclues. Le peuple de New Haven n’en saurait rien : pour lui, les Fondateurs ont toujours vécu ici.
+D’où viennent les conquérants. Les ancêtres de la reine venaient d’un pays lointain, un peu à l’image de l’Angleterre pour les États-Unis. Ce pays est aujourd’hui prospère et en bons termes avec New Haven. Sur la carte, c’est la grande île au nord-est (campagne et falaises, villes industrielles). Je l’appelle Aldermere. Il doit sa prospérité à un accès privilégié à la pierre, par des livraisons discrètes via l’Écluse de Saltmouth, ce qui explique sa bienveillance et la colère des nations exclues (confirmé au chapitre 6 : Aldermere reçoit de la pierre en secret). Le peuple de New Haven ignore jusqu’à son existence (décidé le 21/12) : pour lui, les Fondateurs ont toujours vécu ici, et son Église est née sur la Colline (3.1).
 
 L’Aliança das Marés (l’Alliance des Marées), fondée en 190 A.F., réunit :
 
@@ -509,9 +511,9 @@ L’Aliança das Marés (l’Alliance des Marées), fondée en 190 A.F., réunit
 
 En quoi Solmara est opprimée. Le pays n’a plus accès à la pierre et se trouve réduit à la pauvreté. Il lui reste quelques fragments, sur lesquels ses agents s’entraînent. Détails proposés : ports au ralenti, phares éteints, jeunesse qui s’exile.
 
-La culture de Solmara se voit peu dans le jeu, puisque Kaïo est un espion. Indices : un style de combat déguisé en danse, les cheveux teints au bleu-vert des marées (signe d’engagement des jeunes patriotes), des jurons (« *Sal e cinza !* », sel et cendre), une chanson, *A Canção do Largo*, qu’il fredonne quand il se croit seul.
+La culture de Solmara se voit peu dans le jeu, puisque Kaïo est un espion. Indices : un style de combat déguisé en danse, les cheveux teints au bleu des marées (signe d’engagement des jeunes patriotes), des jurons (« *Sal e cinza !* », sel et cendre), une chanson, *A Canção do Largo*, qu’il fredonne quand il se croit seul.
 
-La coalition n’est pas un bloc. Solmara veut la justice, Hestmark veut le marché, Qadira veut la vérité. Les Partis du continent n’ont signé aucun traité, pas même les Manéva libres de la forêt de Verdamar, dont seuls les îlots ont rejoint l’Aliança : [ANTAGONISTE] parle en leur nom, ce que beaucoup contestent. C’est là que le doute du joueur peut s’installer. Chefs rencontrés au chapitre 8 : Torvald Halsen (Hestmark), armateur jovial dont l’honneur nordique a été blessé par la privatisation de la pierre, qui veut les routes à tout prix et voir tomber New Haven ; Samira Al-Nour (Qadira), ancienne savante pragmatique et sérieuse, qui connaît déjà en grande partie la vérité et se méfie d’Aurélio. Les deux se méprisent poliment.
+La coalition n’est pas un bloc. Solmara veut la justice, Hestmark veut le marché, Qadira veut la vérité. Les Partis du continent n’ont signé aucun traité, pas même les Manéva libres de la forêt de Verdamar, dont seuls les îlots ont rejoint l’Aliança : Vasqueira parle en leur nom, ce que beaucoup contestent. C’est là que le doute du joueur peut s’installer. Chefs rencontrés au chapitre 8 : Torvald Halsen (Hestmark), armateur jovial dont l’honneur nordique a été blessé par la privatisation de la pierre, qui veut les routes à tout prix et voir tomber New Haven ; Samira Al-Nour (Qadira), ancienne savante pragmatique et sérieuse, qui connaît déjà en grande partie la vérité et se méfie d’Aurélio. Les deux se méprisent poliment.
 
 ### ◆ 4.6 Régions et capitales, pays par pays
 
@@ -583,7 +585,7 @@ Chaque personne n’en possède qu’une seule.
 | Principe | Le porteur charge un objet de l’énergie de la pierre | Le porteur manipule un élément ou une force | Le porteur fait apparaître une créature pendant un très court instant, le temps d’une attaque |
 | Ce que l’on voit | La lame, la flèche ou le bâton se veine de violet et frappe plus fort, plus loin ou autrement | Feu, glace, vent… ou une force non élémentaire, qui part du corps du porteur | Un être entier surgit, agit une fois, se dissipe en lueurs |
 | Fréquence chez les éveillés | Environ 4 sur 10 | Environ 3 sur 10 | Environ 3 sur 10 |
-| Exemples | Maewa (bâton-lance) | Kaïo (vent), Sixtine (feu), Jordan (glace), la reine (à définir) | À définir |
+| Exemples | Maewa (bâton-lance), Tess (arc), Aurélio Vasqueira (sabre) | Kaïo (vent), Sixtine (feu), Jordan (glace), Lily (fil), Ezra (pierre), la reine (lumière) | Mark (griffon de lumière dorée) |
 | En combat (concept) | Combattants d’arme, réguliers, peu coûteux par coup | Attaques de zone, altérations, contrôle du terrain | Un coup rare, puissant, à placer au bon moment |
 
 Canalisation (objet ou arme). L’objet doit être tenu ou touché ; l’énergie ne reste pas quand la main le lâche, sauf pour un projectile, qui la garde le temps de son vol. Chaque Canaliseur a une « signature » : l’un alourdit ses coups, un autre fait vibrer la lame, un autre allonge sa portée d’un sillage de lumière. Les outils du royaume (lampes, moteurs) ne demandent aucun éveil : ils brûlent la pierre mécaniquement. Le Canaliseur, lui, obtient d’un objet ce qu’aucune machine n’en tire.
@@ -600,7 +602,7 @@ Invocation. Chaque invocateur possède une créature unique et innée, qui s’i
 
 - Exception : les Ahuvéa. Éveillés naturellement par leur lien ancestral avec la pierre, ils n’ont pas besoin de pierre pour utiliser leur pouvoir.
 
-- Limites absolues. Une seule capacité par personne. Unique exception : le champion du colisée, qui en a deux à force d’expériences (11.7 bis). Une capacité ne se transmet pas, ne se vole pas, ne se change pas. Aucune ne ramène les morts. Une invocation dure le temps d’une attaque, jamais plus.
+- Limites absolues. Une seule capacité par personne. Unique exception : le champion du colisée, qui en a deux à force d’expériences (11.2). Une capacité ne se transmet pas, ne se vole pas, ne se change pas. Aucune ne ramène les morts. Une invocation dure le temps d’une attaque, jamais plus.
 
 - L’armée et la pierre. L’armée consomme énormément de pierre. La peur de l’extérieur sert à justifier cette consommation auprès d’une population de moins en moins favorable à l’armée.
 
@@ -756,7 +758,7 @@ Les dates, les noms d’événements et le détail de la chronologie sont invent
 | 190 | « Recrudescence des monstres » aux frontières | Fondation de l’Aliança das Marés outre-mer. Premiers contacts avec les Partis |
 | 198 | Couronnement de la reine | Son père lui transmet, avec la couronne, la vérité |
 | 210 | Les Jumeaux de la Reine rejoignent l’équipe d’élite | ◆ Nommés par le chef des armées, après la mort d’Ada Rourke et de Corwin Dale |
-| 212 | – | Maewa a 18 ans et s’inscrit au colisée. Après la mort de Hugo Pell et de Mirabel Voss, la reine nomme Maewa et Kaïo dans l’équipe d’élite. Elle propose au Conseil un jour férié partagé avec les bidonvilles |
+| 212 | – | Maewa a 18 ans et s’inscrit au colisée. Après la mort de Hugo Pell et de Mirabel Voss, la reine nomme Maewa dans l’équipe d’élite ; Kaïo y entre peu après, une fois le champion battu. Elle propose au Conseil un jour férié partagé avec les bidonvilles |
 
 ### 8.2 La réécriture, en trois gestes
 
@@ -819,7 +821,7 @@ Vingt-trois faits, tous inventés, à semer dans les dialogues, les affiches, le
 
 15. Le scandale de la soupière. En 207, la fille d’un conseiller des Remparts a manifesté un pouvoir en plein dîner officiel : elle a gelé la soupière. Elle n’avait jamais servi. L’enquête a conclu à un « accident de cristallerie ».
 
-16. La Lampe d’Stanmere. La première lampe à pierre allumée par le Fondateur brûle encore au palais. On murmure qu’on remplace sa pierre en cachette deux fois l’an, et que le jour où l’on n’aura plus de quoi, on fermera la salle.
+16. La Lampe de Stanmere. La première lampe à pierre allumée par le Fondateur brûle encore au palais. On murmure qu’on remplace sa pierre en cachette deux fois l’an, et que le jour où l’on n’aura plus de quoi, on fermera la salle.
 
 ### Les tribus
 
@@ -837,7 +839,7 @@ Vingt-trois faits, tous inventés, à semer dans les dialogues, les affiches, le
 
 22. L’Expédition Whitlock. En 131, une colonne de 300 soldats n’est jamais revenue. Version officielle : dévorée. À la Cité-Puits de Saléo, une famille de puisatiers porte encore le nom de Whitlock.
 
-23. Le Phare de Maré Alta. À Solmara, un phare sans lumière domine la capitale depuis l’extinction des gisements. On y monte chaque année allumer une seule bougie. Le jour où il brillera de nouveau, dit le serment des cheveux bleu-vert, « la marée aura tourné ».
+23. Le Phare de Maré Alta. À Solmara, un phare sans lumière domine la capitale depuis l’extinction des gisements. On y monte chaque année allumer une seule bougie. Le jour où il brillera de nouveau, dit le serment des cheveux bleus, « la marée aura tourné ».
 
 ## 10. La carte
 
@@ -849,327 +851,85 @@ La carte du 18 novembre 2026 (carte-rpg-regions.png) est la référence pour tou
 
 - Outre-mer : Solmara (grande île à l’ouest, capitale Maré Alta), Hestmark (nord-ouest, capitale Skeldhavn), Qadira (nord, capitale Nour-Qadim), les îlots de Verdamar (Porto Norte et Abrigo) et Aldermere (nord-est, capitale Aldergate). Leurs régions sont détaillées en 4.6.
 
-## 11. Squelette (à compléter par vous)
+## 11. Personnages et histoire (renvoi)
 
-Les fiches reprennent vos textes tels quels. Les cases vides restent vides. Toutes mes pistes sont regroupées à part, en section 12.
+Les fiches complètes des personnages sont dans `personnages.md` ; le déroulé des chapitres, les choix et les dix fins sont dans `rpg.md`. Cette section n’en garde qu’un repère par personnage, pour pouvoir lire la bible seule. En cas d’écart, `personnages.md` et `rpg.md` ont raison.
 
-Capacité éveillée, règle mise à jour : chaque personne n’en a qu’une seule des trois : mettre de l’énergie dans un objet ou une arme, éveiller un pouvoir, invoquer.
+Règle des capacités : chaque personne n’en a qu’une seule des trois (canaliser l’énergie dans un objet ou une arme, éveiller un pouvoir, invoquer). Seule exception : le champion du colisée (5.5).
 
-### 11.1 Maewa, l’héroïne
+### 11.1 L’équipe d’élite (huit membres)
 
-Nom : Maewa. À son arrivée au colisée, elle prend le nom de Mae pour plaire à la population et à l’armée.
-
-Âge : 18 ans au début de l’histoire.
-
-Origine / ethnie : Ahuvéa, ethnie marginalisée, vit dans un bidonville. Sensible à la Lumérite, capable de sentir les morceaux de pierre proches.
-
-Rôle dans l’équipe : chercheuse de la pierre et combattante, aimée de tout le monde. Plus son intérêt pour la vérité augmentera, plus certaines tensions augmenteront.
-
-Capacité éveillée : mettre de l’énergie dans un objet / une arme. *(Inchangée dans le nouveau système. Comme Ahuvéa, elle est naturellement éveillée.)*
-
-Apparence : peau violette (proche du marron), yeux dorés. Cheveux bruns, bouclés, attachés ; taille et corpulence moyennes. Expression réservée et gentille. Elle se bat avec une lance traditionnelle (bois et pierre taillée) moderne. Tenue d’élite : manteau court asymétrique, col haut et gants longs qui cachent sa peau violette, armure légère à une épaule et aux tibias, bâton-lance en bois sculpté.
-
-Personnalité : gentille et courageuse ; sa personnalité sera construite en partie par le joueur.
-
-Motivation : aider sa mère au début, puis quête de vérité après avoir vu des choses suspectes.
-
-Défaut / faille : besoin d’être acceptée par New Haven, quitte à fermer les yeux sur ce qu’elle voit.
-
-Position face à la vérité : au joueur de déterminer.
-
-Notes : ne sait pas au début que la reine l’a recrutée pour sa sensibilité à la pierre, elle le découvre plus tard. Le reste de sa famille a disparu ; ce qui leur est arrivé reste un mystère. Son grand-père est mort au colisée, à Old Park ; Hiréa le rappelle à Maewa quand elle lui annonce son inscription (chapitre 1).
-
-### 11.2 La mère
-
-Relation avec l’héroïne : seule membre de sa famille encore en vie. Emménage dans le centre-ville après le recrutement de l’héroïne.
-
-Présence au centre-ville : elle possède un brassard qui la justifie.
-
-À écrire : nom, âge, origine / ethnie, rôle, capacité éveillée, apparence, personnalité, motivation, défaut / faille, position face à la vérité, camp à la fin, arc du personnage, notes.
-
-### 11.3 Kaïo, capoeiriste aux cheveux bleu-vert
-
-Nom : Kaïo, son vrai nom. Nom d’espion à New Haven : Finn Barlow.
-
-Âge : 20 ans.
-
-Origine / ethnie : humain de Solmara. Se fait passer pour un enfant d’ouvrier de New Haven.
-
-Rôle dans l’équipe : membre de l’équipe d’élite, en réalité espion de l’extérieur. Passe par le colisée pour entrer dans l’armée ; surqualifié, il est nommé dans l’équipe d’élite par la reine, en même temps que Maewa.
-
-Capacité éveillée : éveiller un pouvoir : le vent. *(Inchangée.)*
-
-Apparence : cheveux bleu-vert vif (#00ffbd, entre le bleu ciel et le vert d’eau), la teinte des marées de Solmara, que le royaume prend pour une excentricité : mi-longs, en pagaille, attachés en queue de cheval haute avec des mèches rebelles et effilées qui s’échappent de partout. Pas de frange : son visage et ses deux yeux restent dégagés. Visage fin et juvénile, aux traits doux, presque enfantins, qui le font paraître plus jeune que son âge : ovale, menton fin, petit nez discret, petite bouche. Grands yeux ronds, très « anime », couleur ambre orangé (brun chaud) : large pupille sombre, un reflet blanc bien visible, un trait de cils épais et sombre au-dessus. Regard vif, ouvert et expressif. Peau claire, qui lui permet de se fondre dans la population de New Haven. Taille moyenne, corps fin et athlétique de capoeiriste. Tenue : la tenue commune de l’équipe d’élite, sans manches, sans écharpe. Combat à mains nues.
-
-Personnalité : soutien de l’équipe, personne de confiance, proche de tout le monde.
-
-Motivation : patriotisme et haine de faire partie des opprimés.
-
-Défaut / faille : a menti à tout le monde, ses relations reposent sur un mensonge. Persuadé que la fin justifie les moyens. Sa haine des oppresseurs le rend aveugle aux défauts de [ANTAGONISTE].
-
-Relation avec l’héroïne : meilleur ami, amitié pure sans romance. Ils se rencontrent sur le chemin du colisée, le jour où Maewa va s’inscrire. Amitié sincère car il ne prévoyait pas qu’elle finirait dans la même équipe. La relation finit sur une dispute au moment du reveal. Au chapitre 4, quand on parle d’Aurélio devant lui, sa réaction est à peine trop neutre : le joueur doit pouvoir s’en douter très légèrement.
-
-Position face à la vérité : connaît la vérité, vient de l’extérieur.
-
-Camp à la fin : camp de [ANTAGONISTE] : retrouvailles. Camp de la Reine : combat à mort.
-
-Arc du personnage : pas encore décidé, dépendra en partie des choix de l’héroïne.
-
-Notes : sa culture transparaît par des indices : combat déguisé en danse inspiré de la capoeira, jurons dans une autre langue, chanson qu’il fredonne quand il se croit seul.
-
-Précision : il a pu s’entraîner à son pouvoir pendant sa formation d’espion, car il reste quelques fragments de pierre à Solmara. Il arrive donc déjà éveillé à New Haven. Sans pierre, il ne peut pas utiliser ses pouvoirs : avant le colisée, il n’a rien à cacher. Au rituel du colisée, un pouvoir se manifeste chez lui comme chez tout le monde : il agit simplement comme s’il le découvrait.
-
-### 11.4 Sixtine O’Connor, sœur de feu
-
-Nom : Sixtine O’Connor. Le peuple surnomme les jumeaux « les Jumeaux de la Reine ».
-
-Âge : 22 ans, recrutée 2 ans avant l’héroïne, ◆ nommés par le chef des armées.
-
-Origine / ethnie : New Haven, classe moyenne, enfant de soldats. A toujours baigné dans ce milieu.
-
-Capacité éveillée : éveiller un pouvoir : le feu. Des jumeaux aux pouvoirs opposés, c’est rare ; ils sont célèbres dans le royaume. *(Inchangée.)*
-
-Apparence : blonde, cheveux mi-longs aux épaules avec une frange courte au-dessus des sourcils. Yeux verts, peau claire. Grande et imposante, bras musclés et dessinés, traits similaires à son frère. Air solaire, grand sourire. Tenue : l’uniforme de l’équipe d’élite sans manches, exactement le même que son frère.
-
-Personnalité : solaire, bienveillante et drôle.
-
-Motivation : aime sincèrement son pays.
-
-Défaut / faille : manque de confiance en elle.
-
-Relation avec l’héroïne : l’accueille bien tout de suite. Avec son jumeau, parle à Maewa et Kaïo des deux membres morts juste avant leur arrivée, pour leur dire d’être vigilants. Avec son frère et le capoeiriste, une des seules de l’équipe à être gentille avec l’héroïne.
-
-Position face à la vérité : faux aveugle : veut rejoindre l’héroïne dans la révolte mais est trop attachée à son monde. Pas bête, elle voit ce qui cloche. Reste par peur du chaos, par méfiance envers [ANTAGONISTE] et parce qu’elle aime sa vie et le confort qui va avec.
-
-Camp à la fin : camp de la Reine. Choisir [ANTAGONISTE] signifie l’affronter à mort.
-
-Arc du personnage : pas encore décidé, arc garanti en fonction du choix de l’héroïne à la fin.
-
-Notes : personnalité différente de son frère, mais ils se protègent l’un l’autre quoi qu’il arrive.
-
-Rôle dans l’équipe : [À écrire]
-
-### 11.5 Jordan O’Connor, frère de glace
-
-Nom : Jordan O’Connor. Le peuple surnomme les jumeaux « les Jumeaux de la Reine ».
-
-Âge : 22 ans, recruté 2 ans avant l’héroïne, ◆ nommés par le chef des armées.
-
-Origine / ethnie : New Haven, classe moyenne, enfant de soldats. A toujours baigné dans ce milieu.
-
-Capacité éveillée : éveiller un pouvoir : la glace. Des jumeaux aux pouvoirs opposés, c’est rare ; ils sont célèbres dans le royaume. *(Inchangée.)*
-
-Apparence : blond, cheveux courts en bataille, jamais vraiment coiffés : des mèches ébouriffées qui partent dans tous les sens et retombent sur le front, comme s’il sortait du lit. Yeux verts, peau claire. Mâchoire marquée mais douce. Carrure de rugbyman : grand et massif, un peu plus que sa sœur, cou épais, épaules larges, bras et cuisses puissants, traits similaires. Air détendu, un peu rêveur. Tenue : l’uniforme de l’équipe d’élite sans manches, exactement le même que sa sœur, blason au milieu de la poitrine.
-
-Personnalité : tête en l’air et intelligent. Bienveillant et gentil, comme sa sœur.
-
-Motivation : aime sincèrement son pays.
-
-Défaut / faille : tête en l’air, et trop rationnel.
-
-Relation avec l’héroïne : l’accueille bien tout de suite. Avec sa jumelle, parle à Maewa et Kaïo des deux membres morts juste avant leur arrivée, pour leur dire d’être vigilants. Avec sa sœur et le capoeiriste, un des seuls de l’équipe à être gentil avec l’héroïne.
-
-Position face à la vérité : faux aveugle : veut rejoindre l’héroïne dans la révolte mais est trop attaché à son monde. Pas bête, il voit ce qui cloche. Reste par peur du chaos, par méfiance envers [ANTAGONISTE] et parce qu’il aime sa vie et le confort qui va avec.
-
-Camp à la fin : camp de la Reine. Choisir [ANTAGONISTE] signifie l’affronter à mort.
-
-Arc du personnage : pas encore décidé, arc garanti en fonction du choix de l’héroïne à la fin.
-
-Notes : personnalité différente de sa sœur, mais ils se protègent l’un l’autre quoi qu’il arrive.
-
-Rôle dans l’équipe : [À écrire]
-
-### 11.6 La Reine
-
-Âge : entre 40 et 50 ans.
-
-Origine / ethnie : famille royale de New Haven, descendante des conquérants. Reine régnante, a hérité du trône à la mort de son père.
-
-Capacité éveillée : éveiller un pouvoir, à définir.
-
-Apparence : élégante et imposante. Grande, port droit, cheveux relevés grisonnants, regard perçant. Uniforme de cour bleu de Prusse brodé d’or, couronne sertie de Lumérite. *(La bague tribale est retirée, selon votre décision.)*
-
-Personnalité : charismatique, aimée du peuple. Chaleureuse en public, implacable en coulisses.
-
-Motivation : protéger son peuple et éviter une guerre civile.
-
-Défaut / faille : manipulatrice.
-
-Relation avec l’héroïne : conflictuelle. Elle la manipule, mais s’intéresse aussi sincèrement à elle. À la fin, lien sincère ou ennemie selon le choix de l’héroïne.
-
-Position face à la vérité : connaît la vérité. A hérité du mensonge à la mort de son père et le défend pour protéger son peuple et éviter une guerre civile, sans être en accord avec les actes de ses ancêtres. Condamnable mais compréhensible.
-
-Notes : recrute l’héroïne pour sa sensibilité à la pierre, afin de récupérer des pierres lors des expéditions.
-
-Pendant le jeu, elle propose au Conseil des fêtes et un jour férié partagé pour rapprocher les bidonvilles du reste de la population : un signe de sa bonne foi.
-
-Ambivalence : pour le moment, elle se montre dans les quelques dialogues et actions de la reine.
-
-À écrire : nom, rôle, pouvoir éveillé précis, camp à la fin, arc du personnage.
-
-### 11.7 [ANTAGONISTE]
-
-Rôle : représente les pays alliés pour renverser New Haven.
-
-Motivation : se vend comme le sauveur des peuples du monde extérieur ; le joueur ne doit jamais être sûr de ses réelles intentions.
-
-À écrire : nom, âge, origine / ethnie, capacité éveillée, apparence, personnalité, défaut / faille, relation avec l’héroïne, position face à la vérité, camp à la fin, arc du personnage, notes.
-
-### 11.7 bis Le champion du colisée
-
-Rôle : champion du colisée.
-
-Ce qu’il est : un « rat de laboratoire » très puissant. Il y a eu tellement d’expériences faites sur lui que, pour la première fois, un utilisateur a deux pouvoirs.
-
-Capacités éveillées : éveiller un pouvoir : l’ombre. Invoquer : un chien.
-
-Apparence : ses deux pouvoirs se retranscrivent physiquement : la moitié de son corps est sombre.
-
-À écrire : nom, âge, origine / ethnie, qui a mené les expériences, personnalité, motivation, défaut / faille, relation avec l’héroïne, position face à la vérité, camp à la fin, arc du personnage, gameplay, notes.
-
-### 11.8 Les autres membres de l’équipe d’élite
-
-[A écrire]
-
-Fiches complètes dans Personnages.docx. Décisions du 24 novembre :
-
-Lily Crane, spécialiste des couteaux : orpheline, sans origine tribale. Sa cruauté envers Maewa est de la haine d’elle-même, qui vient de trois choses : la violence du foyer, qu’elle reproduit sur la plus faible ; ses propres bavures en mission, qu’elle n’arrive plus à regarder en face ; et la jalousie envers Maewa, qui a une mère qui l’aime, alors qu’elle n’a jamais eu personne.
-
-Mark Sanchez, capitaine : ses camarades sont morts en représailles d’un acte qu’il a lui-même commis à l’extérieur. Sa haine de Vasqueira lui évite d’affronter sa propre culpabilité, en miroir de la reine.
-
-### 11.9 Personnages secondaires
-
-La vieille prophétesse manéva : dit la vérité à l’héroïne dès le début, sans être crue.
-
-Autres personnages secondaires : [À écrire]
-
-### 11.10 Déroulé de l’histoire
-
-| Étape | Ce que vous avez écrit |
+| Membre | Repère |
 |---|---|
-| Début | L’histoire commence dans le bidonville où vit l’héroïne. Le jour de ses 18 ans, elle s’inscrit au colisée. Repérée par la reine après quelques combats remportés haut la main, elle intègre l’équipe d’élite et y rencontre ses premiers amis. Sa mère emménage dans le centre-ville. Tout semble enfin rentrer dans l’ordre. [À développer] |
-| Milieu : premières expéditions | [À écrire] |
-| Milieu : découverte de choses suspectes | [À écrire] |
-| Milieu : reveal du capoeiriste | [À écrire] |
-| Milieu : point de non-retour | [À écrire] |
-| Fin | Voir Choix et Potentielles fins |
+| Maewa (« Mae » au colisée) | L’héroïne, 18 ans, Ahuvéa du bidonville de Deepwell. Elle canalise l’énergie pure de la pierre dans sa lance, qui devient violette et envoie de grandes décharges. Nommée par la reine en 212 |
+| Kaïo (« Finn Barlow ») | 20 ans, espion de Solmara, meilleur ami de Maewa. Pouvoir du vent. Nommé peu après Maewa, une fois le champion du colisée battu |
+| Sixtine O’Connor | 22 ans, la sœur de feu, l’une des « Jumeaux de la Reine ». Dans l’équipe depuis 210 |
+| Jordan O’Connor | 22 ans, le frère de glace. Dans l’équipe depuis 210 |
+| Tess Ashgrove | 28 ans, archère et soigneuse : ses flèches font pousser ronces, poisons ou plantes médicinales. En secret, les yeux de la reine dans l’équipe |
+| Lily Crane | 21 ans, spécialiste des couteaux, pouvoir du fil. Pupille de la Couronne, élevée dans un foyer qui met ses enfants en compétition |
+| Ezra Stoneley | 23 ans, poids lourd, pouvoir de la pierre (son corps devient roche). Ancien champion du Carré (2.8) |
+| Mark Sanchez | 40 ans, le capitaine. Il invoque un griffon de lumière dorée. Ancien de la Garnison, puis du Corps expéditionnaire |
 
-### 11.11 Système de choix
+Dans l’équipe, tout le monde connaît la vérité (8.3) ; chacun la vit à sa façon.
 
-À l’extérieur, une révolte se prépare : certains pays se sont alliés pour renverser New Haven. La fin dépendra de certaines actions où le joueur a eu le choix, et de ses relations avec les personnages.
+### 11.2 Autour de Maewa et dans les deux camps
 
-Pour le moment, les choix ne sont pas écrits et n’exigent rien du tout. Un point est acquis : au colisée, le joueur pourra épargner son adversaire, et ce sera plus difficile.
+- Hiréa, la mère de Maewa : Ahuvéa, vers 45 ans, trieuse de pierre à Deepwell, puis lavandière au centre de Deepwell.
+- La reine Eleanor Stanmere : entre 40 et 50 ans, pouvoir de la lumière (elle crée des armes de lumière). Condamnable mais compréhensible.
+- Aurélio Vasqueira, chef de la coalition : Solmaran. À New Haven, il est le Dr Thomas Marrow, médecin du bidonville de Deepwell. Il canalise la marée dans son sabre. Mentor de Kaïo.
+- Le champion du colisée : Pouha, 27 ans. Il a deux capacités (l’ombre et un chien invoqué), à cause des expériences faites sur lui (5.5). Recruté par Margot Karrow après avoir perdu son titre contre Kaïo.
+- La Maison Karrow, la mafia dont les tunnels passent sous la Muraille (4.3) : le patriarche Barnaby, ses enfants Edmund (recel, pro-Couronne), Felix (tunnels, pro-Vasqueira) et Margot (mercenaires), et Rékaï « le Reflet », un Navaru qui crée des doubles.
+- La coalition : Torvald Halsen (Hestmark) et Samira Al-Nour (Qadira), voir 4.5.
+- La vieille prophétesse manéva : elle dit la vérité à Maewa dès le début, sans être crue.
 
-### 11.12 Les fins et leurs conditions [PROTOTYPE]
+### 11.3 Déroulé et fins
 
-Conditions : [À écrire] pour toutes les fins.
-
-**Mis à jour le 27 novembre :** les fins validées sont dans RPG.docx (partie « Choix ») : cinq routes, chacune en version pacifique et chaotique, soit dix fins, avec exclusivités et épilogue à la carte. Le tableau ci-dessous est l’ancien prototype, gardé pour mémoire.
-
-**Note : ces fins sont uniquement temporaires. Pour le moment, elles servent seulement à guider l’écriture des chapitres 9 et 10, et seront modifiées plus tard.**
-
-| Fin | Votre texte |
-|---|---|
-| Camp de la Reine | Si certaines conditions sont remplies, notre héroïne se rangera du côté de la reine pour ne pas créer de guerre civile, protéger sa mère et ne pas rentrer en conflit avec ses amis ; ce choix sera fait consciemment. Signifie un combat à mort avec le capoeiriste |
-| Camp de [ANTAGONISTE] | Si certaines conditions sont remplies, notre héroïne se rangera du côté de [ANTAGONISTE] pour libérer le monde de l’emprise de New Haven sur la Lumérite, trahissant certains amis et mettant en danger sa famille. Retrouvailles avec le capoeiriste ; signifie affronter les jumeaux à mort avec lui |
-| Révéler la vérité au peuple | L’héroïne ne choisit ni la reine ni [ANTAGONISTE] et révèle la vérité à tout le pays ; c’est le peuple qui décide. Révolution chaotique, mais honnête |
-| Détruire / rendre la pierre | L’héroïne retire l’enjeu aux deux camps. La guerre n’a plus de raison d’être, mais la technologie de New Haven s’effondre |
-| Troisième voie | Grâce à ses origines, l’héroïne sert de pont entre les deux camps. Fin la plus difficile à obtenir, nécessite d’avoir gardé le capoeiriste et les jumeaux en vie |
-| Mauvaise fin | L’héroïne hésite trop ou perd tous ses liens ; la guerre ravage tout |
-| Prise de pouvoir | L’héroïne utilise sa sensibilité à la pierre pour prendre le pouvoir. Fin sombre et ambiguë |
-
-Amis qui resteront camp de la reine (vos archétypes) : le faux aveugle (un ami sait que la reine ment, mais continue de la servir) ; le bien personnel avant tout (« Je te crois. Mais si cette vérité détruit ma ville et tue ma famille, je préfère encore le mensonge à ta révolution ») ; un personnage détestant [ANTAGONISTE] pour des raisons personnelles.
-
-Vous souhaitez que d’autres fins soient possibles : la structure ci-dessus laisse la place d’en ajouter.
+Le déroulé des chapitres 1 à 9 et les cinq routes (dix fins, chacune en version pacifique et chaotique) sont dans `rpg.md`. Ces fins sont temporaires : elles guident l’écriture des chapitres 9 et 10. Les anciennes fins, d’avant le 27 novembre, y sont archivées (« Potentielles fins »).
 
 ## 12. Suggestions (rien n’est décidé)
 
 ◆ Tout ce qui suit est de moi : pistes pour les cases vides, personnages proposés, suite possible de l’histoire. Rien de cette section ne fait partie de la bible tant que vous ne l’avez pas validé.
 
-### 12.1 Pistes pour Maewa
+### 12.1 Pistes pour Kaïo
 
 | Case ouverte | ◆ Pistes |
 |---|---|
-| Signature de sa canalisation | (a) La lance prolonge sa portée d’un sillage de veines. (b) Elle « réveille » brièvement la pierre grise de la pointe. (c) Son coup résonne dans toute pierre proche |
-| La disparition de sa famille | (a) Envoyés aux mines affermées des Terres Brûlées. (b) Partis dehors rejoindre les Ahuvéa du Lac. (c) Arrêtés pour possession de pierre |
-| Marévo | (a) Elle le reçoit dehors, moment de bascule. (b) Elle le refuse : choix du joueur. (c) Il apparaît seul dans une fin précise |
-
-### 12.2 Pistes pour la mère
-
-| Case vide | ◆ Pistes |
-|---|---|
-| Nom | (a) Tavéra. (b) Ahinéa. (c) Moéva |
-| Âge | (a) 41 ans, mère jeune. (b) 48 ans. (c) 55 ans, usée avant l’âge |
-| Origine / ethnie | (a) Ahuvéa, lignée ordinaire. (b) Ahuvéa, lignée royale cachée. (c) Ahuvéa par alliance, née Manéva (Maewa serait alors métisse : à concilier avec son apparence) |
-| Rôle | (a) Ancre affective et otage implicite de la Couronne. (b) Gardienne du chant-carte. (c) Voix de la prudence |
-| Capacité éveillée | (a) Naturellement éveillée, ne l’a jamais su. (b) Invocation d’une créature, qu’elle cache. (c) Canalisation, comme sa fille |
-| Apparence | (a) Mains abîmées par le tri des terrils, pendentif absent du cou (elle l’a donné). (b) Cheveux blanchis tôt. (c) Toujours un châle ocre, même en centre-ville |
-| Personnalité | (a) Douce et inflexible. (b) Rieuse, ne parle jamais du passé. (c) Inquiète, superstitieuse |
-| Motivation | (a) Que sa fille vive. (b) Retrouver les disparus. (c) Mourir dans une vraie maison |
-| Défaut / faille | (a) Se tait pour protéger. (b) S’attache au confort du centre-ville. (c) Malade, et le cache |
-| Position face à la vérité | (a) Sait une partie depuis toujours. (b) Ne veut pas savoir. (c) Connaît le sort de la famille |
-| Camp à la fin | (a) Celui de sa fille, quel qu’il soit. (b) Refuse de quitter le bidonville une seconde fois. (c) Son sort dépend d’un choix du joueur |
-| Arc | (a) Du silence à la parole. (b) Du bidonville au centre-ville et retour. (c) Transmet le chant avant de disparaître |
-| Notes | (a) Sa maison du centre-ville est surveillée. (b) Les voisins bourgeois comme miroir du racisme poli. (c) Liens avec la prophétesse manéva |
-
-### 12.3 Pistes pour Kaïo
-
-| Case ouverte | ◆ Pistes |
-|---|---|
-| Arc | (a) L’espion qui finit par douter de [ANTAGONISTE] grâce à Maewa. (b) Le fidèle jusqu’au bout, tragique. (c) Celui qui brûle sa couverture pour sauver l’équipe |
-| Comment un Solmaran a été éveillé | Décidé : déjà éveillé à Solmara. Au rituel du colisée, il joue la découverte. Plus de piste nécessaire |
+| Arc | (a) L’espion qui finit par douter de Vasqueira grâce à Maewa. (b) Le fidèle jusqu’au bout, tragique. (c) Celui qui brûle sa couverture pour sauver l’équipe |
 | Ce qui l’a personnellement blessé | (a) Un parent parti sous contrat dans les mines des Terres Brûlées. (b) Un navire familial coulé devant la Chaîne. (c) Rien de personnel : une colère héritée, ce qui le fragilise |
 
-### 12.4 Pistes pour Sixtine
+### 12.2 Pistes pour Sixtine
 
 | Case vide | ◆ Pistes |
 |---|---|
 | Rôle dans l’équipe | (a) Attaquante de première ligne et visage public de l’équipe. (b) Celle qui intègre les nouveaux. (c) Porte-parole auprès de la foule |
 | Arc | (a) Gagne confiance en elle au moment exact où elle doit choisir contre Maewa. (b) Rit de moins en moins au fil du jeu. (c) Seule à pouvoir faire changer son frère d’avis |
 
-### 12.5 Pistes pour Jordan
+### 12.3 Pistes pour Jordan
 
 | Case vide | ◆ Pistes |
 |---|---|
 | Rôle dans l’équipe | (a) Contrôle du terrain et stratège distrait. (b) Cartographe officieux des expéditions : c’est lui qui remarque que les cartes sont fausses. (c) Défenseur, celui qui couvre les retraites |
 | Arc | (a) Calcule froidement que le mensonge fait moins de morts, et s’y tient. (b) Accumule des preuves en secret sans jamais agir. (c) Sa rationalité cède le jour où sa sœur est en danger |
 
-### 12.6 Pistes pour la Reine
+### 12.4 Pistes pour la Reine
 
-| Case vide | ◆ Pistes |
+| Case ouverte | ◆ Pistes |
 |---|---|
-| Nom | (a) Honoria Stanmere. (b) Constance Stanmere. (c) Wilhelmina Stanmere |
-| Rôle | (a) Commanditaire directe de l’équipe d’élite. (b) Mentor ambiguë de Maewa. (c) Arbitre entre les factions du Conseil |
-| Pouvoir éveillé | (a) La lumière : elle intensifie ou éteint toute pierre proche, et sait donc ce que coûte chaque lampe. (b) Le poids : sa présence pèse littéralement sur une salle. (c) Le calme : elle apaise une foule, ce qui interroge sur la sincérité de l’amour du peuple |
-| Camp à la fin | (a) Le sien, jusqu’au bout. (b) Abdique dans la Troisième voie. (c) Se livre elle-même si la vérité est révélée |
 | Arc | (a) De la manipulation à l’aveu. (b) Durcissement progressif à mesure que la coalition avance. (c) Cherche en Maewa l’absolution qu’elle ne peut pas demander |
 
-### 12.7 Pistes pour [ANTAGONISTE]
+### 12.5 Pistes pour Aurélio Vasqueira
 
-| Case vide | ◆ Pistes |
+| Case ouverte | ◆ Pistes |
 |---|---|
-| Nom | (a) Dom Aurélio Vasqueira (Solmara). (b) Tavé-Rohan, « le Revenu » (un Parti). (c) Un nom double : un pour la coalition, un pour les tribus |
-| Âge | (a) La cinquantaine, âge de la reine : deux héritiers face à face. (b) Trente ans, trop jeune pour tant de certitudes. (c) Très âgé, pressé par le temps |
-| Origine / ethnie | (a) Humain de Solmara. (b) Descendant de la branche cadette de la royauté ahuvéa. (c) Enfant mixte, rejeté des deux côtés |
-| Capacité éveillée | (a) Invocation d’une créature fantastique rare. (b) Aucune, par principe affiché. (c) Un pouvoir de persuasion qu’on ne peut jamais prouver |
-| Apparence | (a) Sobre, sans insigne. (b) Cheveux bleu-vert délavés. (c) Marévo inachevé |
-| Personnalité | (a) À l’écoute, désarmant. (b) Froidement logique. (c) Chaleureux, mais jamais seul avec quelqu’un |
-| Défaut / faille | (a) Veut la pierre autant que la justice. (b) Parle au nom de peuples qui ne l’ont pas choisi. (c) Prêt à sacrifier le bidonville pour prendre la ville |
-| Relation avec l’héroïne | (a) Voit en elle un symbole à exhiber. (b) Un lien de lignée réel ou inventé. (c) La courtise comme la reine l’a fait : symétrie |
-| Position face à la vérité | (a) La connaît et la simplifie. (b) Cache la part de son propre camp. (c) La dit entière, ce qui le rend dangereux pour tous |
-| Camp à la fin / Arc | (a) Devient ce qu’il combat s’il gagne. (b) Se révèle sincère, trop tard. (c) Reste indéchiffrable : au joueur de juger |
+| Arc | (a) Devient ce qu’il combat s’il gagne. (b) Se révèle sincère, trop tard. (c) Reste indéchiffrable : au joueur de juger |
 
-### 12.8 Le reste de l’équipe d’élite
-
-Les pistes d’épéiste, d’archer et de magicien sont retirées : aucun des quatre derniers membres n’est encore écrit.
-
-### 12.9 Personnages secondaires possibles
+### 12.6 Personnages secondaires possibles
 
 - ◆ Noms pour la prophétesse manéva : Mère Tovéa ; Avé-Loé la Brumeuse ; « la Septième ».
 
 - ◆ Un agent pouha de la Constabulary, pris entre deux loyautés.
 
-- ◆ Une institutrice clandestine pikéa, qui désapprouve le colisée et porte la fin « Révéler la vérité ».
+- ◆ Une institutrice clandestine pikéa, qui désapprouve le colisée et porte l’esprit de la route 5.
 
 - ◆ Un ancien navaru, contrebandier, détenteur du secret honteux.
 
@@ -1183,36 +943,9 @@ Les pistes d’épéiste, d’archer et de magicien sont retirées : aucun des q
 
 - ◆ Une cheffe des Ahuvéa de dehors, miroir de ce que Maewa aurait pu être.
 
-### 12.10 Suite possible de l’histoire
+### 12.7 Pistes retirées le 21/12
 
-| Étape | ◆ Pistes |
-|---|---|
-| Début | (a) Ouvrir sur la récitation de lignée qui bute sur « la fumée ». (b) Tutoriel de combat : le premier combat au colisée, en costume imposé. (c) La prophétesse parle la veille de l’inscription |
-| Premières expéditions | (a) Une capture de créature pour le colisée. (b) Une mission de récupération où Maewa sent une pierre que la carte n’indique pas. (c) Une première ruine aperçue de loin, que personne ne commente |
-| Découverte de choses suspectes | (a) Un exilé la salue dans la langue ancienne. (b) Une mine secrète, des travailleurs, un sceau d’Industriel. (c) Elle sent son propre blason vibrer et comprend qu’on la suit |
-| Reveal du capoeiriste | (a) Elle le surprend avec un contact de la coalition. (b) Il se dévoile pour la sauver. (c) C’est la reine qui le lui apprend, pour la retourner |
-| Point de non-retour | (a) Maewa apprend la vraie raison de son recrutement. (b) Un ordre qu’elle ne peut pas exécuter : extraire une veine sacrée. (c) Le sort de sa famille révélé |
-
-### 12.11 Système de choix possible
-
-| À définir | ◆ Pistes |
-|---|---|
-| Ce que le jeu mesure | (a) Deux jauges cachées : Appartenance (New Haven) et Mémoire (tribus). (b) Des liens par personnage, sans jauge globale. (c) Une liste courte de dix décisions-clés |
-| Quand le joueur choisit | (a) Petites réponses tout au long du jeu, sans signal. (b) Trois grands carrefours annoncés. (c) Un seul choix final, rendu possible ou non par ce qui précède |
-| Rôle des tribus | (a) Chaque tribu détient un morceau de la vérité : les réunir ouvre certaines fins. (b) La réconciliation Ahuvéa–Navaru comme condition. (c) Les Pikéa comme boussole morale |
-| Épargner au colisée | (a) Compte pour les liens avec les Pikéa. (b) Change le regard de la foule sur « Mae ». (c) Les adversaires épargnés reviennent plus tard |
-
-### 12.12 Conditions possibles des fins
-
-| Fin | ◆ Pistes de conditions |
-|---|---|
-| Camp de la Reine | (a) Lien fort avec la reine et les jumeaux. (b) Appartenance haute. (c) Avoir vu ce que [ANTAGONISTE] cache |
-| Camp de [ANTAGONISTE] | (a) Lien réparé avec Kaïo. (b) Mémoire haute. (c) Avoir vu l’exploitation secrète de l’extérieur |
-| Révéler la vérité au peuple | (a) Avoir suivi les Pikéa. (b) Détenir une preuve écrite. (c) Disposer d’un moyen de diffusion : un journal, le colisée plein |
-| Détruire / rendre la pierre | (a) Avoir appris à lire la cape de cérémonie. (b) Avoir atteint une veine vivante dehors. (c) Confiance des anciens ahuvéa |
-| Troisième voie | (a) Les deux jauges hautes. (b) Les cinq tribus ralliées. (c) Une faille ouverte dans la coalition |
-| Mauvaise fin | (a) Aucun lien au-dessus d’un seuil. (b) Trop de choix reportés. (c) La mère perdue |
-| Prise de pouvoir | (a) Avoir toujours choisi la force. (b) Avoir gardé la pierre pour soi à chaque occasion. (c) Avoir pris le titre de champion |
+Les pistes déjà tranchées ont été retirées : Maewa (signature, marévo, famille), la mère, l’éveil de Kaïo, le nom, le rôle et le pouvoir de la reine, l’identité d’Aurélio Vasqueira, le reste de l’équipe d’élite. La suite possible de l’histoire, le système de choix et les conditions des anciennes fins sont remplacés par `rpg.md` (chapitres 1 à 9, jauges, dix fins ; les conditions de chaque route restent à revoir).
 
 ## 13. Points de vigilance
 
@@ -1232,7 +965,7 @@ Les pistes d’épéiste, d’archer et de magicien sont retirées : aucun des q
 | Rivage | Remplacé le 16 novembre (voir « Muraille et côte nord » plus bas) | 2.3 |
 | Tuer au colisée | Le joueur a le choix ; épargner est plus difficile | 2.8, 11.11 |
 | La mère au centre-ville | Un brassard justifie sa présence | 11.2 |
-| Choix et fins | Pas encore écrits, n’exigent rien pour le moment | 11.11, 11.12 |
+| Choix et fins | Écrits depuis dans `rpg.md` (jauges, dix fins) ; les conditions restent à revoir | 11.11, 11.12 |
 | Ambivalence de la reine | Montrée par ses dialogues et ses actions | 11.6 |
 | Image Nathan_Ninja | Plus utile ; je n’en tiens plus compte | – |
 | Carte | La carte du 18 novembre est la bonne version : elle reprend la géographie de la carte peinte et ajoute les régions et capitales de tous les pays | 2.1, 4, 7.2, 10 |
@@ -1241,7 +974,7 @@ Les pistes d’épéiste, d’archer et de magicien sont retirées : aucun des q
 | Verdamar | Forêt géante et marais à l’est (Manéva libres, ruines des Wairé) plus deux îlots, ports de la coalition | 4.1, 4.5 |
 | Réserves de pierre | Environ 200 ans. Récolter dehors prolonge ce chiffre et affaiblit les autres nations | 2.4 |
 | Colisée | L’arène s’appelle Old Park (le nom « Chaudron » disparaît) | 2.8, 8.1, 9 |
-| Équipe d’élite | Huit membres. Cercle très fermé : on y entre pistonné, nommé par le chef des armées ou par la reine. L’épéiste, l’archer et le magicien sont retirés : les quatre derniers membres restent à écrire | 2.6, 6.2, 11.8, 12.8 |
+| Équipe d’élite | Huit membres. Cercle très fermé : on y entre pistonné, nommé par le chef des armées ou par la reine. L’épéiste, l’archer et le magicien sont retirés ; les quatre derniers membres sont écrits depuis (Tess, Lily, Ezra, Mark) | 2.6, 6.2, 11.8, 12.8 |
 | Religion de New Haven | Un dieu unique, une Église proche de l’Église catholique ; environ 80 % des habitants hors bidonville sont religieux | 3.1, 2.5, 2.6, 8.1 |
 | Rituel d’éveil | N’échoue pas. Coûte une journée d’éclairage d’un quartier, ce qui permet de le donner aux prisonniers du colisée | 5.3 |
 | Fréquence des capacités | 4 sur 10 (Canalisation), 3 sur 10 (Don), 3 sur 10 (Invocation) | 5.4 |
@@ -1256,7 +989,7 @@ Les pistes d’épéiste, d’archer et de magicien sont retirées : aucun des q
 | Régions des autres pays | Chaque pays a aussi ses régions et ses capitales | 4.6 |
 | Métiers des tribus | Adaptés aux paysages : Ahuvéa mineurs à Deepwell, Pikéa bergers, tisserands et carriers du volcan | 2.4, 3.3, 3.7 |
 | Maison royale | Stanmere remplace Ashcombe (y compris le fondateur et la Lampe) | 2.5, 8.1, 9 |
-| Entrée des jumeaux, de Kaïo et de Maewa | Beaucoup de morts dans l’équipe d’élite. Les jumeaux, en accueillant les deux nouveaux, leur parlent des deux morts précédents. Kaïo, surqualifié, est nommé par la reine comme Maewa | 2.6, 8.1, 11.3 à 11.5 |
+| Entrée des jumeaux, de Kaïo et de Maewa | Beaucoup de morts dans l’équipe d’élite. Les jumeaux, en accueillant les deux nouveaux, leur parlent des deux morts précédents. Maewa est nommée par la reine ; Kaïo l’est peu après, une fois le champion battu (corrigé le 21/12) | 2.6, 8.1, 11.3 à 11.5 |
 | Institutions | Ajout d’une police de ville, de l’état-major, de la justice et du bagne, et de services civils | 2.6 |
 | Pubs | Breuvages et plats locaux | 2.7 |
 | Ferveur au colisée | Chaque combattant représente sa région de naissance ; le public veut voir son champion gagner | 2.1, 2.8 |
@@ -1274,18 +1007,25 @@ Les pistes d’épéiste, d’archer et de magicien sont retirées : aucun des q
 | Pierre et Ahuvéa | Les Ahuvéa, éveillés naturellement, n’ont pas besoin de pierre pour utiliser leur pouvoir. L’usage leur reste interdit hors du colisée | 2.8, 5.3, 5.5 |
 | Première expédition | Haut-Torak : les Ahuvéa du Lac fuient l’uniforme, villages détruits ou abandonnés, gravures illisibles et journal d’un soldat de la conquête, veine de Tavé-Lua, rapport à Mark devant Tess | 4.4 bis |
 | Mines de Saléo | Karrow exploite les mines avec la complicité de la Cité-Puits ; doubles de Rékaï ; Ezra capturé (relation très bonne) ou touché, indisponible au chapitre 5 ; réaction de Kaïo à Aurélio | 4.3 bis |
-| Chapitre 5 | Négociation avec Karrow (silence sur Saléo, conséquence à décider) ; cérémonie et attaques simultanées ; Aurélio à visage découvert au colisée ; équipe divisée ; sabotage de Kaïo ; disparition du Dr Marrow | RPG.docx |
-| Chapitre 6 | Rékaï fait accuser Maewa ; fuite selon l’opinion publique ; tunnels payés par la coalition ; représailles sur Karrow, combat sans vainqueur ; négociations (coalition divisée, Aldermere, prochaine cible à définir ; révélation de Saléo, conséquence à décider) ; Karrow ferme ses tunnels et reste neutre ; duel avec Rékaï, le joueur décide de son sort | RPG.docx, 4.3 |
-| Chapitre 7 | Guet-apens raté à Tavé-Lua ; la pierre reste vivante au contact des Ahuvéa (découverte obligatoire) ; confession de Mark (Walter Briggs) ; Tess dénonce Kaïo, flashback, le choix pèse sur la relation avec Kaïo et la coalition, il fuit grâce à son vent si Maewa tente de l’arrêter ; entretien avec la reine : parler de la pierre revient à choisir son camp | RPG.docx, 5.2 |
-| Chapitre 8 | Maewa enlevée par des contrebandiers navaru payés par la coalition ; créature marine pendant la traversée ; Solmara : Aurélio et le chef d’Hestmark, la ville sans pierre, roda, camps divisés d’Hestmark et de Qadira ; Aurélio la laisse repartir ; Kaïo au port ; retour : soupçonnée, mais pas par l’équipe | RPG.docx, 5.2 |
-| Chapitre 9 | Choix du camp avant l’attaque finale, sans ultimatum ; dialogues de la veille (mère qui refuse de partir, équipe, Kaïo, reine, Margot) ; acte fort par camp : livrer Solmara à la reine, livrer les plans de New Haven à Aurélio (et découvrir le sacrifice du bidonville), ou rallier les fortes têtes, Karrow et Qadira ; début de l’attaque selon le camp ; revirement possible au ch. 10, vers la version chaotique | RPG.docx |
-| Conséquence de Saléo | Si l’équipe a couvert Karrow, la reine retire son grade de capitaine à Mark lors de l’entretien du chapitre 7 ; Tess prend la tête de l’équipe | RPG.docx |
-| Chefs de la coalition | Torvald Halsen (Hestmark) et Samira Al-Nour (Qadira), qui se méprisent poliment ; piste : les Qadira pour la fin secrète (route 5, la fin indépendante), avec peut-être Karrow et Margot | 4.6, Personnages.docx |
-| Les dix fins | Cinq routes (2 camp de la Reine, 2 camp de Vasqueira, 1 troisième camp), chacune en version pacifique et chaotique ; exclusivités par fin (les chaotiques en sont l’ombre) ; épilogue à la carte ; successeurs : Tess et les jumeaux pour la Couronne, Kaïo pour la coalition ; la Muraille comme marqueur ; le sort des Ahuvéa et les conditions restent à préciser | RPG.docx, Personnages.docx |
-| Fins des personnages | Issues possibles pour les jumeaux, Mark, Lily, Ezra, Tess, Hiréa, Margot, le champion, Torvald, Samira et Rékaï, selon la route et la relation ; route 5 chaotique : tout est préparé, mais il manque assez de fortes têtes pour gagner par la parole. Temporaire, peut changer | RPG.docx, Personnages.docx |
-| Route 3 pacifique, Hugo et Mirabel | Aurélio sincère mais implacable, Solmara d’abord, équilibre fragile (Aldermere hostile) ; élites jugées, Havenais aux mines ; Kaïo héros embarrassant ; la Muraille contrôle qui sort. Hugo Pell et Mirabel Voss tués par Aurélio pour faire entrer Kaïo, avec les prédateurs domptés de Karrow via Felix (révélé seulement dans la route 3). Temporaire | RPG.docx, Personnages.docx |
+| Chapitre 5 | Négociation avec Karrow (silence sur Saléo, puni au chapitre 7) ; cérémonie et attaques simultanées ; Aurélio à visage découvert au colisée ; équipe divisée ; sabotage de Kaïo ; disparition du Dr Marrow | rpg.md |
+| Chapitre 6 | Rékaï fait accuser Maewa ; fuite selon l’opinion publique ; tunnels payés par la coalition ; représailles sur Karrow, combat sans vainqueur ; négociations (coalition divisée, Aldermere, prochaine cible à définir ; révélation de Saléo) ; Karrow ferme ses tunnels et reste neutre ; duel avec Rékaï, le joueur décide de son sort | rpg.md, 4.3 |
+| Chapitre 7 | Guet-apens raté à Tavé-Lua ; la pierre reste vivante au contact des Ahuvéa (découverte obligatoire) ; confession de Mark (Walter Briggs) ; Tess dénonce Kaïo, flashback, le choix pèse sur la relation avec Kaïo et la coalition, il fuit grâce à son vent si Maewa tente de l’arrêter ; entretien avec la reine : parler de la pierre revient à choisir son camp | rpg.md, 5.2 |
+| Chapitre 8 | Maewa enlevée par des contrebandiers navaru payés par la coalition ; créature marine pendant la traversée ; Solmara : Aurélio et le chef d’Hestmark, la ville sans pierre, roda, camps divisés d’Hestmark et de Qadira ; Aurélio la laisse repartir ; Kaïo au port ; retour : soupçonnée, mais pas par l’équipe | rpg.md, 5.2 |
+| Chapitre 9 | Choix du camp avant l’attaque finale, sans ultimatum ; dialogues de la veille (mère qui refuse de partir, équipe, Kaïo, reine, Margot) ; acte fort par camp : livrer Solmara à la reine, livrer les plans de New Haven à Aurélio (et découvrir le sacrifice du bidonville), ou rallier les fortes têtes, Karrow et Qadira ; début de l’attaque selon le camp ; revirement possible au ch. 10, vers la version chaotique | rpg.md |
+| Conséquence de Saléo | Si l’équipe a couvert Karrow, la reine retire son grade de capitaine à Mark lors de l’entretien du chapitre 7 ; Tess prend la tête de l’équipe | rpg.md |
+| Chefs de la coalition | Torvald Halsen (Hestmark) et Samira Al-Nour (Qadira), qui se méprisent poliment ; piste : les Qadira pour la fin secrète (route 5, la fin indépendante), avec peut-être Karrow et Margot | 4.6, personnages.md |
+| Les dix fins | Cinq routes (2 camp de la Reine, 2 camp de Vasqueira, 1 troisième camp), chacune en version pacifique et chaotique ; exclusivités par fin (les chaotiques en sont l’ombre) ; épilogue à la carte ; successeurs : Tess et les jumeaux pour la Couronne, Kaïo pour la coalition ; la Muraille comme marqueur ; le sort des Ahuvéa et les conditions restent à préciser | rpg.md, personnages.md |
+| Fins des personnages | Issues possibles pour les jumeaux, Mark, Lily, Ezra, Tess, Hiréa, Margot, le champion, Torvald, Samira et Rékaï, selon la route et la relation ; route 5 chaotique : tout est préparé, mais il manque assez de fortes têtes pour gagner par la parole. Temporaire, peut changer | rpg.md, personnages.md |
+| Route 3 pacifique, Hugo et Mirabel | Aurélio sincère mais implacable, Solmara d’abord, équilibre fragile (Aldermere hostile) ; élites jugées, Havenais aux mines ; Kaïo héros embarrassant ; la Muraille contrôle qui sort. Hugo Pell et Mirabel Voss tués par Aurélio pour faire entrer Kaïo, avec les prédateurs domptés de Karrow via Felix (révélé seulement dans la route 3). Temporaire | rpg.md, personnages.md |
+| Cohérence du 21/12 : Maewa | Grandit au bidonville de Deepwell ; petit marévo noir sur la joue ; tenue commune de l’équipe, avec manches ; au colisée, tenue traditionnelle ahuvéa (le costume kitsch est abandonné), et c’est le speaker qui lui impose le nom de Mae | 2.2, 2.8, 3.3, personnages.md |
+| Cohérence du 21/12 : Kaïo | Nommé après avoir battu le champion, peu après Maewa (et non en même temps) | 2.6, 8.1 |
+| Cohérence du 21/12 : colisée | Nouveau format, les équipes (3 contre 3), celui du premier combat de Maewa ; Old Park compte bien 40 000 places | 2.8, systeme-combat.md |
+| Cohérence du 21/12 : Hiréa et le Dr Marrow | Hiréa quitte le bidonville pour le centre de Deepwell ; le Dr Marrow soigne sa toux ; son alibi pour s’absenter : « descendre soigner les mineurs » | personnages.md, rpg.md |
+| Cohérence du 21/12 : la vérité | Toute l’équipe d’élite connaît la vérité, Ezra et Tess compris | 8.3, personnages.md |
+| Cohérence du 21/12 : Aldermere | Son existence est un secret ; l’Église passe pour née sur la Colline | 3.1, 4.5 |
+| Cohérence du 21/12 : divers | Aurélio a les yeux noisette, sans air de famille avec Kaïo ; Mark et Walter Briggs : Garnison, puis Corps expéditionnaire ; Rékaï peut mourir au chapitre 6 (il disparaît alors des fins) ; les combats contre Kaïo et les jumeaux ont toujours lieu, leur mort dépend de la route et de la relation ; route 4 : Tess désobéit pour Maewa, puis rentre à la ferme ; en combat, les jumeaux gardent leurs avant-bras de pouvoir (roche volcanique en flammes, glace) ; « lieutenants » de Margot, et non « généraux » | personnages.md, rpg.md |
 
-Vos fichiers sont à jour. Dans RPG.docx, seule la phrase sur les murailles a changé (Muraille sur trois côtés, présence militaire au nord). La présentation « (mise à jour) » reprend les mêmes décisions.
+Les renvois à la section 11 dans ce tableau visent son ancienne version, qui recopiait les fiches ; depuis le 21/12, elle renvoie à `personnages.md` et `rpg.md`, qui tiennent les fiches et le déroulé à jour.
 
 ### 13.2 Ce qui reste ouvert
 
@@ -1293,7 +1033,7 @@ Vos fichiers sont à jour. Dans RPG.docx, seule la phrase sur les murailles a ch
 
 2. « Détruire / rendre la pierre ». La rendre à qui, et comment ? Cela dépend de la nature réelle de la pierre. En partie réglé le 24 novembre : elle se renouvelle grâce aux Gardiens (5.2), le mécanisme reste à définir. Si la pierre disparaît, les capacités disparaissent-elles aussi ?
 
-3. Le pays d’origine et le mythe. Réglé : seuls la Couronne et les Industriels savent qu’Aldermere existe. Reste à décider : reçoit-il de la pierre ? Est-il visé par la coalition ?
+3. Le pays d’origine et le mythe. Réglé : seuls la Couronne, les Industriels et la Chambre des Archives savent qu’Aldermere existe ; l’Église passe pour née sur la Colline (21/12). Aldermere reçoit de la pierre en secret (chapitre 6). Reste à décider : est-il visé par la coalition ?
 
 4. Kaïo, déjà éveillé en arrivant. Réglé : tout combattant du colisée passe le rituel à son inscription ; « réservé aux soldats royaux et à l’équipe d’élite » désigne le droit de porter une pierre hors de l’arène. Kaïo joue la découverte.
 
@@ -1307,7 +1047,7 @@ Vos fichiers sont à jour. Dans RPG.docx, seule la phrase sur les murailles a ch
 
 9. Les ethnies disparues. Réglé : des ethnies humaines. Les Torak, Wairé et Hokoa sont validés.
 
-10. Noms et réponses à fixer : le nom de la reine, [ANTAGONISTE] et ce qu’il veut vraiment, le pouvoir de la reine, les quatre derniers membres de l’équipe d’élite, le sort de la famille de Maewa, les armes et la technologie, le trafic.
+10. Reste à fixer : le nom du champion, le nom du bidonville de Deepwell, les armes et la technologie, le trafic. Réglé : la reine (Eleanor Stanmere, pouvoir de la lumière), l’antagoniste (Aurélio Vasqueira, dont les vraies intentions ne se révèlent que dans certaines fins), les huit membres de l’équipe ; la famille de Maewa reste un mystère dans toutes les fins.
 
 11. La carte. Réglé : la carte du 18 novembre porte les régions et les capitales de tous les pays. Retouches possibles : certaines étiquettes de New Haven sont mal placées (Mont Sovereign, Terres Fumantes, Navaréo), les frontières des régions de New Haven ne sont pas tracées, et « Îlot » perd parfois son accent.
 
@@ -1328,3 +1068,5 @@ Vos fichiers sont à jour. Dans RPG.docx, seule la phrase sur les murailles a ch
 Deuxième relecture, après vos réponses du 16 novembre : la géographie suit la carte peinte, les éléments refusés sont retirés partout (y compris dans les pistes de la section 12 qui s’appuyaient dessus), les anecdotes sont renumérotées (23 au lieu de 24 : « L’Invocateur de Greywatch » reposait sur l’Invocation d’esprits ancestraux) et les points validés ont perdu leur ◆.
 
 Troisième relecture, après vos notes et vos réponses du 17 novembre : Ashcombe devient Stanmere et « moko » devient « marévo » partout ; les sections 3 (cultures) et 4 (monde extérieur) sont inversées et tous les renvois renumérotés ; la trahison des Navaru par les colons est retirée de la chronologie, de leur fiche et de leurs rites ; l’épéiste, l’archer et le magicien sont retirés de 6.2 et de 12.8. Ce que j’ai inventé pour remplir vos décisions (morts de l’élite, institutions, pubs, régions étrangères, détails de la religion) porte le repère ◆.
+
+Quatrième relecture, le 21 décembre 2026 : cohérence entre la bible, `personnages.md`, `rpg.md`, le Twine du chapitre 1 et les docs de combat. Les décisions sont en fin de 13.1. La section 11 ne recopie plus les fiches, elle renvoie à `personnages.md` et `rpg.md` ; les pistes déjà tranchées sont retirées de la section 12.
