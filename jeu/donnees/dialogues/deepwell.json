@@ -51,5 +51,9 @@
   "gare_mecanicien": [["Elle consommait un éclat par voyage, avant. Maintenant, c'est trois. Ne le répète pas."]],
   "gare_supporter": [["On monte à Old Park ! Le Plateau va gagner !", "> Comme la dernière fois ?", "La dernière fois, on a perdu avec beaucoup de panache."]],
   "gare_navaru": [["Moi, je monte devant. Permis permanent.", "> Tant mieux pour vous.", "Oui. C'est ce qu'on nous dit."]],
-  "gare_soldat": [["Trois jours de permission, dont deux dans le train."]]
+  "gare_soldat": [["Trois jours de permission, dont deux dans le train."]],
+  "rue_serveuse": [["Une table ? C'est pour les clients.", "> J'ai de quoi payer.", "Alors c'est pour les clients assis. Et il n'y a plus de chaise."]],
+  "rue_terrasse": [["Première bière depuis neuf jours. Je la regarde d'abord. Ça dure plus longtemps."]],
+  "rue_marrons": [["Marrons chauds ! Tiens, prends celui-là, il est trop laid pour être vendu."]],
+  "rue_allumeur": [["Quarante-deux réverbères, tous les soirs. Le quarante-troisième est de votre côté du mur. On ne me l'a jamais demandé."]]
 }

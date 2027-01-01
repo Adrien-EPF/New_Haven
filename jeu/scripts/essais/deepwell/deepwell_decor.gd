@@ -6,7 +6,8 @@ extends Node3D
 
 @export_enum("tente", "linge", "ferraille", "four", "chevalement", "terril", "poteau", "palissade", "muraille",
 	"pompe", "rails", "train", "marquise", "lanterne", "wagonnet", "bordure_quai", "butoir", "tas_pierres",
-	"bassine", "seau", "panneau_gare", "fleche", "cloture", "potager", "brasero", "citerne", "tas_bois", "banc_planche") var type: String = "tente": set = _set_type
+	"bassine", "seau", "panneau_gare", "fleche", "cloture", "potager", "brasero", "citerne", "tas_bois", "banc_planche", "bordure_rue", "passage", "ardoise", "cageots",
+	"outils", "borne", "abreuvoir", "journaux") var type: String = "tente": set = _set_type
 @export var couleur: Color = Color("c9bfa4"): set = _set_couleur
 ## Longueur des objets qui s'étirent ; échelle des autres.
 @export var longueur: float = 1.0: set = _set_longueur
@@ -47,7 +48,7 @@ func construire() -> void:
 	_hauteur_obstacle = 1.5
 	call("_" + type)
 	if not _b.vide():
-		_b.poser_dans(self, type not in ["rails", "bordure_quai"])
+		_b.poser_dans(self, type not in ["rails", "bordure_quai", "bordure_rue", "passage"])
 	if solide and _emprise != Vector2.ZERO and not Engine.is_editor_hint():
 		VilleBatisseur.obstacle(self, Vector3(0, _hauteur_obstacle / 2, 0), Vector3(_emprise.x, _hauteur_obstacle, _emprise.y))
 
@@ -559,6 +560,116 @@ func _banc_planche() -> void:
 		_bo(s * 0.4, 0, 0, 0.22, 0.24, 0.24, BOIS)
 	_bo(0, 0.24, 0, 1.2, 0.05, 0.28, BOIS_CLAIR)
 	_emprise = Vector2(1.2, 0.3)
+	_hauteur_obstacle = 0.5
+
+
+# --- Grand-Rue ---
+
+## Bordure de trottoir, longueur le long de X.
+func _bordure_rue() -> void:
+	var n := maxi(1, roundi(longueur / 0.9))
+	for i: int in n:
+		_b.boite(VilleMatieres.uni_sol(), -longueur / 2 + (i + 0.5) * longueur / n, 0, 0, longueur / n - 0.03, 0.06, 0.16, PIERRE.darkened(_alea.randf() * 0.1))
+	solide = false
+
+
+## Passage pavé clair en travers de la chaussée ; longueur : largeur de la chaussée, le long de Z.
+func _passage() -> void:
+	var n := maxi(1, roundi(longueur / 0.42))
+	for i: int in n:
+		_b.boite(VilleMatieres.uni_sol(), 0, 0.004, -longueur / 2 + (i + 0.5) * longueur / n, 1.1, 0.008, 0.26, Color("7c7a78"))
+	solide = false
+
+
+## Ardoise de trottoir à deux pans. contenu : texte, lignes séparées par « | ».
+func _ardoise() -> void:
+	for s: int in [-1, 1]:
+		var r := _b.repere
+		_b.repere = Transform3D(Basis(Vector3.RIGHT, -s * 0.22), Vector3(0, 0, s * 0.15))
+		_bo(0, 0, 0, 0.56, 0.74, 0.04, BOIS)
+		_bo(0, 0.1, s * 0.015, 0.46, 0.56, 0.03, Color("23292b"))
+		_b.repere = r
+	var t := Label3D.new()
+	t.text = contenu.replace("|", "\n")
+	t.font_size = 32
+	t.pixel_size = 0.0027
+	t.modulate = Color("f0ead8")
+	t.outline_size = 0
+	t.position = Vector3(0, 0.38, 0.115)
+	t.rotation.x = -0.22
+	t.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_interne(t)
+	_emprise = Vector2(0.56, 0.4)
+
+
+## Cageots de fruits et légumes sur tréteau incliné, longueur le long de X.
+func _cageots() -> void:
+	var n := maxi(1, roundi(longueur / 0.42))
+	var teintes: Array[Color] = [Color("b8442e"), Color("7d9a4a"), Color("d08a3a"), Color("8a5a72"), Color("c9b25a")]
+	for rang: int in 2:
+		var y := 0.34 - rang * 0.2
+		var z := -0.16 + rang * 0.36
+		_bo(0, 0, z, longueur, y, 0.32, BOIS)
+		for i: int in n:
+			var x := -longueur / 2 + (i + 0.5) * longueur / n
+			_bo(x, y, z, longueur / n - 0.04, 0.1, 0.32, BOIS_CLAIR)
+			var c: Color = teintes[_alea.randi() % teintes.size()]
+			for k: int in 6:
+				_b.boule(_uni, x - 0.11 + (k % 3) * 0.11, y + 0.12, z - 0.07 + floorf(k / 3.0) * 0.14, 0.06, c.darkened(_alea.randf() * 0.2), 5)
+	_emprise = Vector2(longueur, 0.7)
+	_hauteur_obstacle = 0.6
+
+
+## Présentoir d'outils : pioches, pelles et lampes accrochées à un panneau.
+func _outils() -> void:
+	var l := maxf(longueur, 1.0)
+	_bo(0, 0, -0.1, l, 1.05, 0.06, BOIS)
+	_bo(0, 0, 0.05, l, 0.2, 0.3, BOIS_CLAIR.darkened(0.2))
+	var n := int(l / 0.26)
+	for i: int in n:
+		var x := -l / 2 + (i + 0.5) * l / n
+		match i % 3:
+			0:
+				_bo(x, 0.2, -0.03, 0.04, 0.72, 0.04, BOIS_CLAIR)
+				_bo(x, 0.86, -0.03, 0.24, 0.05, 0.05, GRIS)
+			1:
+				_bo(x, 0.34, -0.03, 0.04, 0.6, 0.04, BOIS_CLAIR)
+				_bo(x, 0.2, -0.03, 0.15, 0.2, 0.03, GRIS)
+			2:
+				_cy(x, 0.55, 0.0, 0.06, 0.06, 0.16, FER, 7)
+				_b.boite(_lueur, x, 0.59, 0.0, 0.09, 0.07, 0.13, LUMERITE)
+	_emprise = Vector2(l, 0.45)
+
+
+## Borne de fonte au bord du trottoir.
+func _borne() -> void:
+	_cy(0, 0, 0, 0.09, 0.07, 0.42, Color("2e3038"), 8)
+	_cy(0, 0.3, 0, 0.09, 0.09, 0.04, Color("c79a4b"), 8)
+	_b.boule(_uni, 0, 0.46, 0, 0.085, Color("2e3038"), 7)
+	_emprise = Vector2(0.16, 0.16)
+	_hauteur_obstacle = 0.6
+
+
+## Abreuvoir de pierre pour les chevaux, longueur le long de X.
+func _abreuvoir() -> void:
+	var l := maxf(longueur, 1.2)
+	_b.boite(VilleMatieres.texture("wall_stone"), 0, 0, 0, l, 0.34, 0.5, Color(0.85, 0.85, 0.86))
+	_bo(0, 0.34, 0.22, l, 0.05, 0.08, PIERRE)
+	_bo(0, 0.34, -0.22, l, 0.05, 0.08, PIERRE)
+	for s: int in [-1, 1]:
+		_bo(s * (l / 2 - 0.04), 0.34, 0, 0.08, 0.05, 0.5, PIERRE)
+	_b.dalle(VilleMatieres.eau(), 0, 0.355, 0, l - 0.14, 0.38)
+	_emprise = Vector2(l, 0.5)
+	_hauteur_obstacle = 0.6
+
+
+## Piles de journaux sur une caisse.
+func _journaux() -> void:
+	_bo(0, 0, 0, 0.7, 0.3, 0.42, BOIS)
+	for i: int in 2:
+		for k: int in 4:
+			_bo(-0.17 + i * 0.34, 0.3 + k * 0.035, _alea.randf_range(-0.015, 0.015), 0.28, 0.03, 0.34, Color("e6dfcc").darkened(k % 2 * 0.1))
+	_emprise = Vector2(0.7, 0.45)
 	_hauteur_obstacle = 0.5
 
 
