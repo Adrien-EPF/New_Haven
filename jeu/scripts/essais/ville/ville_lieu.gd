@@ -7,9 +7,9 @@ extends Node3D
 @export var nom_lieu: String = ""
 @export var exterieur: bool = true
 @export_group("Caméra")
-## Valeurs de référence (petite ville, 18 décembre 2026) : 40 et 6 dehors, 50 et 6,5 à l'intérieur.
-@export_range(15.0, 80.0, 1.0) var plongee: float = 40.0
-@export_range(3.0, 30.0, 0.1) var distance: float = 6.0
+## Valeurs de référence (Deepwell, 1er janvier 2027) : 37 et 6,6 dehors, 50 et 6,5 à l'intérieur.
+@export_range(15.0, 80.0, 1.0) var plongee: float = 37.0
+@export_range(3.0, 30.0, 0.1) var distance: float = 6.6
 @export var hauteur_visee: float = 0.35
 @export var vitesse_suivi: float = 6.0
 @export var rotation_permise: bool = true
@@ -29,6 +29,10 @@ extends Node3D
 @export var gros_pixels: bool = false
 @export var ambiance_interieure: Color = Color("f0d8b8")
 @export var force_interieure: float = 0.6
+@export_group("Plan et discussions")
+## Partie du monde (x, z) que montre le plan (touche M).
+@export var bornes_plan: Rect2 = Rect2(-50, -38, 104, 70)
+@export_file("*.json") var fichier_dialogues: String = DIALOGUES
 
 const DIALOGUES := "res://donnees/dialogues/essai-ville.json"
 const COMBAT := "res://scenes/combat/combat.tscn"
@@ -60,7 +64,7 @@ var _nuit: float
 
 
 func _ready() -> void:
-	_donnees = DonneesCombat.lire_json(DIALOGUES)
+	_donnees = DonneesCombat.lire_json(fichier_dialogues)
 	maewa.add_to_group("ville_joueur")
 	var repere := get_node_or_null("Arrivees/" + VilleEtat.arrivee) as Node3D if VilleEtat.arrivee != "" else null
 	if repere != null:

@@ -39,6 +39,21 @@ func face(m: Material, points: Array[Vector3], uvs: Array[Vector2], couleur: Col
 		k.indices.append_array([debut, debut + i + 1, debut + i])
 
 
+## Polygone déjà placé, avec une couleur par sommet (VilleAtelier).
+func polygone(m: Material, points: PackedVector3Array, normale: Vector3, uvs: PackedVector2Array, couleurs: PackedColorArray) -> void:
+	if not _couches.has(m):
+		_couches[m] = Couche.new()
+	var k := _couches[m]
+	var debut := k.sommets.size()
+	k.sommets.append_array(points)
+	k.uvs.append_array(uvs)
+	k.couleurs.append_array(couleurs)
+	for i: int in points.size():
+		k.normales.append(normale)
+	for i: int in range(1, points.size() - 1):
+		k.indices.append_array([debut, debut + i + 1, debut + i])
+
+
 ## Boîte posée à la hauteur y, centrée en x et z.
 func boite(m: Material, x: float, y: float, z: float, l: float, h: float, p: float,
 		couleur: Color = Color.WHITE, echelle: float = 1.0) -> void:

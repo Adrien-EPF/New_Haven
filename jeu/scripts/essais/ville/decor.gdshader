@@ -6,6 +6,9 @@ render_mode specular_disabled;
 uniform sampler2D image : source_color, filter_nearest, repeat_enable;
 uniform sampler2D image_nuit : source_color, filter_nearest, repeat_enable;
 uniform float a_image_nuit = 0.0;
+// 1 : la texture vient du tableau de VilleGrains ; l'alpha du sommet en donne le rang.
+uniform sampler2DArray grains : source_color, filter_nearest, repeat_enable;
+uniform float a_grains = 0.0;
 uniform vec4 teinte : source_color = vec4(1.0);
 // Lumière propre, le jour et la nuit.
 uniform float lueur_jour = 0.0;
@@ -47,6 +50,9 @@ void fragment() {
 	}
 	vec2 uv = UV + defilement * TIME;
 	vec4 c = texture(image, uv);
+	if (a_grains > 0.5) {
+		c = texture(grains, vec3(uv, floor(COLOR.a * 15.0 + 0.5)));
+	}
 	float allume = smoothstep(0.25, 0.75, nuit) * a_image_nuit;
 	if (allume > 0.0) {
 		c = mix(c, texture(image_nuit, uv), allume);

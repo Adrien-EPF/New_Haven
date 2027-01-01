@@ -17,6 +17,10 @@ const SECOURS: Dictionary[String, Color] = {
 	"wall_brick": Color("8089a0"), "wall_timber": Color("b3a08e"), "wall_stone": Color("7d8498"),
 	"roof_clay_grey": Color("6a7184"), "roof_clay_red": Color("8e4641"), "roof_thatch": Color("b59652"),
 	"window": Color("3a4358"), "door": Color("5d3c29"),
+	"wall_tole_rouille": Color("9a6248"), "wall_tole_verte": Color("7d9a72"), "wall_tole_bleue": Color("7088a0"),
+	"wall_planches_grises": Color("9a948a"), "wall_planches": Color("8a6448"),
+	"roof_tole_rouille": Color("6e4434"), "roof_tole": Color("858890"), "roof_clay_blue": Color("4a6a9a"),
+	"floor_terre_battue": Color("c2905a"), "floor_terre_sombre": Color("7a5a40"),
 }
 
 static var _toutes: Dictionary[String, ShaderMaterial] = {}
@@ -28,6 +32,21 @@ static var _rayon: float = RAYON_PERCEE
 ## Couleurs unies, données par les sommets.
 static func uni() -> ShaderMaterial:
 	return _matiere("uni", null, null, 0.0, 0.0)
+
+
+## Toutes les matières de VilleAtelier (bois, fer, pierre, toile…) en une seule surface.
+## au_sol : pour ce qu'on foule (bordures, pavés), sans trou devant Maewa.
+static func atelier(au_sol: bool = false) -> ShaderMaterial:
+	var cle := "atelier_sol" if au_sol else "atelier"
+	var nouvelle := not _toutes.has(cle)
+	var m := _matiere(cle, null, null, 0.0, 0.0)
+	if nouvelle:
+		m.set_shader_parameter("grains", VilleGrains.tableau())
+		m.set_shader_parameter("a_grains", 1.0)
+		if au_sol:
+			m.set_shader_parameter("rayon_percee", 0.0)
+			m.set_meta("sans_percee", true)
+	return m
 
 
 ## Verre, braises, lanternes : brille un peu le jour, beaucoup la nuit.

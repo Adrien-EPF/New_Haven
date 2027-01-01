@@ -6,13 +6,13 @@ Choix important : Certains dialogues/actions auront un plus gros impact, on éc
 Quêtes secondaires : Certains PNJs vont proposer des quêtes secondaires, elles resteront disponibles jusqu’au chapitre 9. On les écrira QS (+ X, $Y) pour la réputation auprès de la communauté et l’argent rapporté.  
 Choix simples : Certains choix sont juste la pour que le joueur puisse récupérer des informations, il n’ont pas d’impact sur la relation.
 
-Chapitre 1 : Maewa découvre les principes du jeu. Elle explore le bidonville (commerces, habitants, interactions avec le Dr Marrow) et s’entraîne secrètement dans sa chambre (premiers tutoriels). Elle annonce à sa mère qu’elle va s’inscrire au colisée. Sur le chemin, elle rencontre Kaïo : le joueur découvre ici les différents dialogues qui ont un impact sur les relations. Maewa observe le premier combat de Kaïo, puis fait le sien un peu plus tard. Après le combat, elle fait un discours (impact sur l’opinion publique).
+Chapitre 1 : Maewa découvre les principes du jeu. Elle explore le bidonville de Deepwell (commerces, habitants, interactions avec le Dr Marrow) et s’entraîne secrètement dans sa chambre (premiers tutoriels). Elle annonce à sa mère qu’elle va s’inscrire au colisée, à Old Park, dans la capitale. Sur le chemin, elle rencontre Kaïo : le joueur découvre ici les différents dialogues qui ont un impact sur les relations. Maewa observe le premier combat de Kaïo, puis fait le sien un peu plus tard. Après le combat, elle fait un discours (impact sur l’opinion publique).
 
 Twine :
 
 === Début du Jeu ===
 
-Cinématique de départ, la caméra montre la ville, le bidonville, jusqu’à la maison de Maewa.
+Cinématique de départ, la caméra montre Deepwell, ses chevalements et ses terrils gris, le bidonville, jusqu’à la maison de Maewa.
 
 === Entrainement de Maewa ===
 
@@ -31,7 +31,7 @@ Maewa annonce à sa mère qu’elle va partir pour le Colisée. (CD 3, Mère).
 
 === Chemin du colisée ===
 
-Maewa débloque l’accès à la ville. La plupart des accès lui sont refusé car elle est Ahuvéa. Le joueur est naturellement guidé vers le Colisée. Devant le Colisée Kaïo attendra.
+Maewa prend le train pour Highcrown (◆ wagon gris des porteurs de permis) et débloque l’accès à la ville. La plupart des accès lui sont refusé car elle est Ahuvéa. Le joueur est naturellement guidé vers le Colisée. Devant le Colisée Kaïo attendra.
 
 === Dialogue avec Kaïo ===
 
@@ -39,14 +39,14 @@ Dialogue amical, Kaïo est très curieux, la première personne gentille avec Ma
 
 === Arrivée au colisée ===
 
-Maewa est accueillie par le speaker qui lui explique comment se tenir pour être aimée du public, et lui donne une tenue qui imite mal sa culture. Très vexant.  
+Maewa est accueillie par le speaker qui lui explique comment se tenir pour être aimée du public, et lui fait porter sa tenue traditionnelle ahuvéa, qu’il présente comme le costume d’une « sauvage ». Très vexant.  
   
 === Cinématique Combat Kaïo ===  
 Maewa observe le combat de Kaïo, il est très élégant et facile dans tout ce qu’il fait.
 
 === Premier combat de Maewa ===
 
-Premier combat de Maewa, elle a 2 alliés (découverte du format équipe contre équipe).  
+Premier combat de Maewa, elle a 2 alliés : combat en équipes, 3 contre 3 (découverte du format).  
   
 === Discours de victoire ===
 
@@ -138,7 +138,7 @@ CHOIX :
 
 === Dialogue Prophétesse ===
 
-*Elle dit la vérité sur la conquête, Maewa ne la croit pas. Condition de la fin « Révéler la vérité ».*
+*Elle dit la vérité sur la conquête, Maewa ne la croit pas. L’avoir écoutée facilite la route 5 (le troisième camp).*
 
 *[Bidonville, quartier Manéva, sous les fougères suspendues. Elle chante dans la langue ancienne.]*
 
@@ -214,7 +214,7 @@ SI au Réveil, choix 2 = « Je le porterai toujours. » : HIRÉA : Tu m’as pro
 
 *CD 2, Kaïo. Première personne gentille en ville. Glisser un indice Solmara.*
 
-*[Devant le colisée. Un garçon aux cheveux bleu-vert, assis sur les marches, observe la file.]*
+*[Devant le colisée. Un garçon aux cheveux bleu ciel, assis sur les marches, observe la file.]*
 
 **KAÏO :** Toi, tu n’as pas l’air de quelqu’un qui vient regarder.
 
@@ -257,7 +257,7 @@ KAÏO : Hahaha
 
 === Dialogue Speaker : Arrivée au colisée ===
 
-*Conseils pour plaire au public, tenue qui imite mal la culture Ahuvéa.*
+*Conseils pour plaire au public ; il présente sa vraie tenue ahuvéa comme un costume de « sauvage ». ◆ Passage de la tenue réécrit le 21/12 (tenue traditionnelle au lieu du costume kitsch) : à relire.*
 
 *[Coulisses du colisée. Le speaker, gilet à rayures, voix déjà prête pour la foule.]*
 
@@ -265,14 +265,18 @@ KAÏO : Hahaha
 
 **MAEWA :** Je m’appelle Maewa.
 
-**SPEAKER :** Pour ta mère, sûrement. Pour vingt mille personnes, tu es Mae. Bon, la tenue. (Il tend des plumes teintes, un pagne de raphia et un masque grimaçant.) Authentique !
+**SPEAKER :** Pour ta mère, sûrement. Pour quarante mille personnes, tu es Mae. Bon, la tenue. On t’a dit d’apporter quelque chose de… de chez vous ?
 
-**MAEWA :** Nous ne portons pas ça.
+*[Maewa sort de son sac la cape de fibres et de plumes de sa mère.]*
 
-**SPEAKER :** Personne ne sait ce que vous portez. Ils savent ce qu’ils veulent voir. Règle numéro un : tu souris. Règle numéro deux : tu frappes fort. Règle numéro trois : quand tu gagnes, tu les remercies. C’est eux qui paient.  
+**SPEAKER :** (Il la soulève du bout des doigts.) Parfait. Très sauvage. Ils vont adorer.
+
+**MAEWA :** Ce n’est pas un costume.
+
+**SPEAKER :** Ici, tout est un costume. Ils voient ce qu’ils veulent voir. Règle numéro un : tu souris. Règle numéro deux : tu frappes fort. Règle numéro trois : quand tu gagnes, tu les remercies. C’est eux qui paient.  
 **Maewa :** Tss
 
-*[Maewa prend la tenue.]*
+*[Maewa serre la cape contre elle.]*
 
 === Dialogue Speaker : Discours de victoire ===
 

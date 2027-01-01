@@ -1,0 +1,1933 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_sol.gd" id="sol"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_batiment.gd" id="bat"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="acc"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="int"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_limites.gd" id="lim"]
+[ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_cabane.gd" id="cab"]
+[ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_decor.gd" id="dec"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="pnj"]
+[ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_attelage.gd" id="att"]
+
+[node name="GrandRueDeepwell" instance=ExtResource("1")]
+nom_lieu = "Deepwell"
+bornes_plan = Rect2(-6, -13, 76, 26)
+fichier_dialogues = "res://donnees/dialogues/deepwell.json"
+
+[node name="Sols" type="Node3D" parent="."]
+
+[node name="Batiments" type="Node3D" parent="."]
+
+[node name="Cabanes" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Vegetation" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Lointain" type="Node3D" parent="."]
+
+[node name="Fond" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.02, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(-6, -14, 70, -14, 70, 14, -6, 14)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.659, 0.659, 0.682, 1.0)
+couleur_plan = Color(0.228, 0.235, 0.259, 1.0)
+
+[node name="PlaceDeLaGare" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.0, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(46, -7.2, 59.0, -7.2, 59.0, 7.2, 46, 7.2)
+texture = "floor_stone_sand_random"
+teinte = Color(0.839, 0.816, 0.776, 1.0)
+couleur_plan = Color(0.541, 0.518, 0.471, 1.0)
+
+[node name="RueDesMineurs" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(9.0, -12, 12.5, -12, 12.5, 12, 9.0, 12)
+texture = "floor_stone_pattern"
+teinte = Color(0.69, 0.682, 0.682, 1.0)
+couleur_plan = Color(0.365, 0.377, 0.408, 1.0)
+
+[node name="Douane" type="Node3D" parent="Batiments"]
+position = Vector3(-2.3, 0.0, 0.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(9.0, 4.2)
+graine = 157
+etages = 2
+mur = "wall_brick_small_stone"
+toit = "croupe"
+tuiles = "roof_clay_blue_center"
+enseigne = "DOUANE · POLICE"
+couleur_enseigne = Color(0.91, 0.933, 0.973, 1.0)
+
+[node name="Muraille" type="Node3D" parent="Objets"]
+position = Vector3(-2.3, 0.0, -9.25)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "muraille"
+longueur = 9.5
+
+[node name="Muraille2" type="Node3D" parent="Objets"]
+position = Vector3(-2.3, 0.0, 9.25)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "muraille"
+longueur = 9.5
+
+[node name="Douane" type="Node3D" parent="Interactions"]
+position = Vector3(0.25, 0.0, 0.0)
+script = ExtResource("int")
+nom = "Bidonville"
+verbe = "Rentrer"
+scene = "res://scenes/essais/deepwell/bidonville.tscn"
+arrivee = "Douane"
+rayon = 1.0
+
+[node name="Douane" type="Marker3D" parent="Arrivees"]
+position = Vector3(1.3, 0.0, 0.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+
+[node name="Maison" type="Node3D" parent="Batiments"]
+position = Vector3(2.5, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(5.4, 4.2)
+graine = 500
+etages = 2
+mur = "wall_stone"
+toit = "mansarde"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_square_divided"
+
+[node name="Maison2" type="Node3D" parent="Batiments"]
+position = Vector3(7.05, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(3.7, 4.2)
+graine = 501
+etages = 2
+mur = "wall_brick_stone_center"
+toit = "mansarde"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_tall_divided"
+devanture = true
+couleur_devanture = Color(0.353, 0.228, 0.165, 1.0)
+enseigne = "BOULANGERIE"
+auvent = Color(0.627, 0.377, 0.228, 1.0)
+
+[node name="Maison3" type="Node3D" parent="Batiments"]
+position = Vector3(14.9, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(4.6, 4.2)
+graine = 502
+etages = 3
+mur = "wall_brick_small_stone"
+toit = "mansarde"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_tall_vertical"
+devanture = true
+couleur_devanture = Color(0.29, 0.228, 0.165, 1.0)
+enseigne = "TOURTES DU MINEUR"
+auvent = Color(0.541, 0.29, 0.228, 1.0)
+
+[node name="Maison4" type="Node3D" parent="Batiments"]
+position = Vector3(19.9, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(5.4, 4.2)
+graine = 503
+etages = 2
+mur = "wall_brick_small_sand"
+toit = "deux_pans"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_square_divided"
+devanture = true
+couleur_devanture = Color(0.228, 0.165, 0.141, 1.0)
+enseigne = "LE ROUVÉ IVRE"
+
+[node name="Maison5" type="Node3D" parent="Batiments"]
+position = Vector3(25.3, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(5.4, 4.2)
+graine = 504
+etages = 2
+mur = "wall_brick_small_stone"
+toit = "croupe"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_square_divided"
+
+[node name="Maison6" type="Node3D" parent="Batiments"]
+position = Vector3(30.5, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(5.0, 4.2)
+graine = 505
+etages = 3
+mur = "wall_stone"
+toit = "mansarde"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_square_divided"
+devanture = false
+couleur_devanture = Color(0.165, 0.204, 0.251, 1.0)
+enseigne = "OFFICE DES MINES"
+bannieres = true
+
+[node name="Maison7" type="Node3D" parent="Batiments"]
+position = Vector3(35.1, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(4.2, 4.2)
+graine = 506
+etages = 2
+mur = "wall_brick_stone_center"
+toit = "mansarde"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_tall_vertical"
+devanture = true
+couleur_devanture = Color(0.184, 0.228, 0.29, 1.0)
+enseigne = "QUINCAILLERIE"
+auvent = Color(0.29, 0.353, 0.478, 1.0)
+
+[node name="Maison8" type="Node3D" parent="Batiments"]
+position = Vector3(39.3, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(4.2, 4.2)
+graine = 507
+etages = 3
+mur = "wall_brick_small_stone"
+toit = "croupe"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_tall_vertical"
+devanture = true
+couleur_devanture = Color(0.184, 0.29, 0.228, 1.0)
+enseigne = "ÉPICERIE"
+auvent = Color(0.29, 0.478, 0.353, 1.0)
+
+[node name="Maison9" type="Node3D" parent="Batiments"]
+position = Vector3(43.7, 0.0, -5.35)
+script = ExtResource("bat")
+taille = Vector2(4.6, 4.2)
+graine = 508
+etages = 2
+mur = "wall_brick_stone_center"
+toit = "croupe"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_tall_vertical"
+
+[node name="Maison10" type="Node3D" parent="Batiments"]
+position = Vector3(2.5, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.4, 4.2)
+graine = 509
+etages = 3
+mur = "wall_stone"
+toit = "deux_pans"
+tuiles = "roof_clay_grey_center"
+cheminees = 2
+fenetre = "window_tall_vertical"
+
+[node name="Grille" type="Node3D" parent="Objets"]
+position = Vector3(2.5, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 5.35
+
+[node name="Jardin" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(-0.1, 3.6, 5.1, 3.6, 5.1, 8.95, -0.1, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(2.0, 3.6, 3.0, 3.6, 3.0, 8.95, 2.0, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Massif" type="Node3D" parent="Vegetation"]
+position = Vector3(1.042, 0.0, 7.149)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.541, 0.541, 0.604, 1.0)
+graine = 508
+
+[node name="Massif2" type="Node3D" parent="Vegetation"]
+position = Vector3(3.958, 0.0, 7)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.788, 0.69, 0.416, 1.0)
+graine = 510
+
+[node name="Maison11" type="Node3D" parent="Batiments"]
+position = Vector3(7.05, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(3.7, 4.2)
+graine = 510
+etages = 3
+mur = "wall_stone"
+toit = "deux_pans"
+tuiles = "roof_clay_grey_center"
+cheminees = 2
+fenetre = "window_square_divided"
+
+[node name="Grille2" type="Node3D" parent="Objets"]
+position = Vector3(7.05, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 3.65
+
+[node name="Jardin2" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(5.3, 3.6, 8.8, 3.6, 8.8, 8.95, 5.3, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee2" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(6.55, 3.6, 7.55, 3.6, 7.55, 8.95, 6.55, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Massif3" type="Node3D" parent="Vegetation"]
+position = Vector3(6.051, 0.0, 6.994)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.541, 0.541, 0.604, 1.0)
+graine = 509
+
+[node name="Massif4" type="Node3D" parent="Vegetation"]
+position = Vector3(8.049, 0.0, 6.158)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.69, 0.478, 0.541, 1.0)
+graine = 511
+
+[node name="Maison12" type="Node3D" parent="Batiments"]
+position = Vector3(14.9, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(4.6, 4.2)
+graine = 511
+etages = 3
+mur = "wall_brick_small_sand"
+toit = "deux_pans"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_square_divided"
+
+[node name="Grille3" type="Node3D" parent="Objets"]
+position = Vector3(14.9, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 4.55
+
+[node name="Jardin3" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(12.7, 3.6, 17.1, 3.6, 17.1, 8.95, 12.7, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee3" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(14.4, 3.6, 15.4, 3.6, 15.4, 8.95, 14.4, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Maison13" type="Node3D" parent="Batiments"]
+position = Vector3(19.7, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.0, 4.2)
+graine = 512
+etages = 2
+mur = "wall_timber_structure_horizontal"
+toit = "croupe"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_square_divided"
+
+[node name="Grille4" type="Node3D" parent="Objets"]
+position = Vector3(19.7, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 4.95
+
+[node name="Jardin4" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(17.3, 3.6, 22.1, 3.6, 22.1, 8.95, 17.3, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee4" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(19.2, 3.6, 20.2, 3.6, 20.2, 8.95, 19.2, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Massif5" type="Node3D" parent="Vegetation"]
+position = Vector3(18.35, 0.0, 4.828)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.541, 0.541, 0.604, 1.0)
+graine = 511
+
+[node name="Massif6" type="Node3D" parent="Vegetation"]
+position = Vector3(21.05, 0.0, 6.613)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.541, 0.541, 0.604, 1.0)
+graine = 513
+
+[node name="Maison14" type="Node3D" parent="Batiments"]
+position = Vector3(24.9, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.4, 4.2)
+graine = 513
+etages = 2
+mur = "wall_brick_small_stone"
+toit = "croupe"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_tall_vertical"
+
+[node name="Grille5" type="Node3D" parent="Objets"]
+position = Vector3(24.9, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 5.35
+
+[node name="Jardin5" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(22.3, 3.6, 27.5, 3.6, 27.5, 8.95, 22.3, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee5" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(24.4, 3.6, 25.4, 3.6, 25.4, 8.95, 24.4, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Massif7" type="Node3D" parent="Vegetation"]
+position = Vector3(23.442, 0.0, 5.574)
+script = ExtResource("acc")
+type = "massif"
+couleur = Color(0.788, 0.69, 0.416, 1.0)
+graine = 512
+
+[node name="Massif8" type="Node3D" parent="Vegetation"]
+position = Vector3(26.358, 0.0, 5.076)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.69, 0.478, 0.541, 1.0)
+graine = 514
+
+[node name="Maison15" type="Node3D" parent="Batiments"]
+position = Vector3(30.3, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.4, 4.2)
+graine = 514
+etages = 3
+mur = "wall_brick_stone_center"
+toit = "croupe"
+tuiles = "roof_clay_grey_center"
+cheminees = 2
+fenetre = "window_tall_vertical"
+
+[node name="Grille6" type="Node3D" parent="Objets"]
+position = Vector3(30.3, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 5.35
+
+[node name="Jardin6" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(27.7, 3.6, 32.9, 3.6, 32.9, 8.95, 27.7, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee6" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(29.8, 3.6, 30.8, 3.6, 30.8, 8.95, 29.8, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Massif9" type="Node3D" parent="Vegetation"]
+position = Vector3(31.758, 0.0, 6.663)
+script = ExtResource("acc")
+type = "massif"
+couleur = Color(0.541, 0.541, 0.604, 1.0)
+graine = 515
+
+[node name="Maison16" type="Node3D" parent="Batiments"]
+position = Vector3(35.5, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.0, 4.2)
+graine = 515
+etages = 3
+mur = "wall_timber_structure_horizontal"
+toit = "croupe"
+tuiles = "roof_clay_grey_center"
+cheminees = 2
+fenetre = "window_tall_divided"
+
+[node name="Grille7" type="Node3D" parent="Objets"]
+position = Vector3(35.5, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 4.95
+
+[node name="Jardin7" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(33.1, 3.6, 37.9, 3.6, 37.9, 8.95, 33.1, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee7" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(35.0, 3.6, 36.0, 3.6, 36.0, 8.95, 35.0, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Massif10" type="Node3D" parent="Vegetation"]
+position = Vector3(34.15, 0.0, 6.294)
+script = ExtResource("acc")
+type = "massif"
+couleur = Color(0.788, 0.69, 0.416, 1.0)
+graine = 514
+
+[node name="Maison17" type="Node3D" parent="Batiments"]
+position = Vector3(40.3, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(4.6, 4.2)
+graine = 516
+etages = 2
+mur = "wall_timber_structure_horizontal"
+toit = "croupe"
+tuiles = "roof_clay_grey_center"
+cheminees = 2
+fenetre = "window_square_divided"
+
+[node name="Grille8" type="Node3D" parent="Objets"]
+position = Vector3(40.3, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 4.55
+
+[node name="Jardin8" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(38.1, 3.6, 42.5, 3.6, 42.5, 8.95, 38.1, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee8" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(39.8, 3.6, 40.8, 3.6, 40.8, 8.95, 39.8, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Massif11" type="Node3D" parent="Vegetation"]
+position = Vector3(41.542, 0.0, 6.685)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.788, 0.69, 0.416, 1.0)
+graine = 517
+
+[node name="Maison18" type="Node3D" parent="Batiments"]
+position = Vector3(44.3, 0.0, 11.1)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(3.4, 4.2)
+graine = 517
+etages = 2
+mur = "wall_brick_stone_center"
+toit = "deux_pans"
+tuiles = "roof_clay_grey_center"
+cheminees = 1
+fenetre = "window_square_divided"
+
+[node name="Grille9" type="Node3D" parent="Objets"]
+position = Vector3(44.3, 0.0, 3.45)
+script = ExtResource("acc")
+type = "grille"
+longueur = 3.35
+
+[node name="Jardin9" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(42.7, 3.6, 45.9, 3.6, 45.9, 8.95, 42.7, 8.95)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Allee9" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(43.8, 3.6, 44.8, 3.6, 44.8, 8.95, 43.8, 8.95)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.816, 0.8, 0.769, 1.0)
+
+[node name="Massif12" type="Node3D" parent="Vegetation"]
+position = Vector3(43.382, 0.0, 5.824)
+script = ExtResource("acc")
+type = "massif"
+couleur = Color(0.541, 0.541, 0.604, 1.0)
+graine = 516
+
+[node name="Massif13" type="Node3D" parent="Vegetation"]
+position = Vector3(45.218, 0.0, 4.773)
+script = ExtResource("acc")
+type = "buisson"
+couleur = Color(0.541, 0.541, 0.604, 1.0)
+graine = 518
+
+[node name="MaisonPlace" type="Node3D" parent="Batiments"]
+position = Vector3(49.3, 0.0, -9.3)
+script = ExtResource("bat")
+taille = Vector2(6.6, 4.2)
+graine = 700
+etages = 3
+mur = "wall_stone"
+teinte = Color(0.847, 0.831, 0.816, 1.0)
+toit = "mansarde"
+cheminees = 2
+
+[node name="MaisonPlace2" type="Node3D" parent="Batiments"]
+position = Vector3(49.3, 0.0, 13.2)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(6.6, 4.2)
+graine = 710
+etages = 3
+mur = "wall_brick_small_sand"
+teinte = Color(0.847, 0.831, 0.816, 1.0)
+toit = "mansarde"
+cheminees = 2
+
+[node name="MaisonPlace3" type="Node3D" parent="Batiments"]
+position = Vector3(55.9, 0.0, -9.3)
+script = ExtResource("bat")
+taille = Vector2(6.6, 4.2)
+graine = 701
+etages = 3
+mur = "wall_brick_small_sand"
+teinte = Color(0.847, 0.831, 0.816, 1.0)
+toit = "mansarde"
+cheminees = 2
+
+[node name="MaisonPlace4" type="Node3D" parent="Batiments"]
+position = Vector3(55.9, 0.0, 13.2)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("bat")
+taille = Vector2(6.6, 4.2)
+graine = 711
+etages = 3
+mur = "wall_stone"
+teinte = Color(0.847, 0.831, 0.816, 1.0)
+toit = "mansarde"
+cheminees = 2
+
+[node name="SquareDeLaGare" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(46.2, 6.2, 58.8, 6.2, 58.8, 11.0, 46.2, 11.0)
+texture = "floor_ground_grass"
+teinte = Color(0.784, 0.831, 0.722, 1.0)
+couleur_plan = Color(0.298, 0.416, 0.271, 1.0)
+
+[node name="Grille10" type="Node3D" parent="Objets"]
+position = Vector3(52.5, 0.0, 6.05)
+script = ExtResource("acc")
+type = "grille"
+longueur = 12.6
+
+[node name="Massif14" type="Node3D" parent="Vegetation"]
+position = Vector3(48.5, 0.0, 7.8)
+script = ExtResource("acc")
+type = "massif"
+couleur = Color(0.69, 0.478, 0.541, 1.0)
+graine = 48
+
+[node name="Massif15" type="Node3D" parent="Vegetation"]
+position = Vector3(52.5, 0.0, 7.8)
+script = ExtResource("acc")
+type = "massif"
+couleur = Color(0.69, 0.478, 0.541, 1.0)
+graine = 52
+
+[node name="Massif16" type="Node3D" parent="Vegetation"]
+position = Vector3(56.5, 0.0, 7.8)
+script = ExtResource("acc")
+type = "massif"
+couleur = Color(0.69, 0.478, 0.541, 1.0)
+graine = 56
+
+[node name="Gare" type="Node3D" parent="Batiments"]
+position = Vector3(62.0, 0.0, 0.0)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(14.0, 6.0)
+graine = 212
+etages = 3
+hauteur_etage = 1.3
+mur = "wall_brick_small_sand"
+toit = "mansarde"
+tuiles = "roof_clay_grey_center"
+portique = true
+horloge = true
+enseigne = "GARE DE DEEPWELL"
+fenetre = "window_tall_rounded"
+cheminees = 0
+
+[node name="Gare" type="Node3D" parent="Interactions"]
+position = Vector3(57.1, 0.0, 0.0)
+script = ExtResource("int")
+nom = "Gare de Deepwell"
+verbe = "Entrer"
+scene = "res://scenes/essais/deepwell/gare.tscn"
+arrivee = "Entree"
+rayon = 1.1
+
+[node name="Gare" type="Marker3D" parent="Arrivees"]
+position = Vector3(55.8, 0.0, 0.0)
+rotation = Vector3(0.0, -1.571, 0.0)
+
+[node name="Barriere" type="Node3D" parent="Objets"]
+position = Vector3(10.75, 0.0, -3.6)
+script = ExtResource("acc")
+type = "barriere"
+longueur = 3.6
+
+[node name="RueBarree" type="Node3D" parent="Interactions"]
+position = Vector3(10.75, 0.0, -2.9)
+script = ExtResource("int")
+nom = "Barrière de police"
+verbe = "Lire"
+dialogue = "rue_barree"
+rayon = 1.0
+
+[node name="Barriere2" type="Node3D" parent="Objets"]
+position = Vector3(10.75, 0.0, 3.6)
+script = ExtResource("acc")
+type = "barriere"
+longueur = 3.6
+
+[node name="RueBarree2" type="Node3D" parent="Interactions"]
+position = Vector3(10.75, 0.0, 2.9)
+script = ExtResource("int")
+nom = "Barrière de police"
+verbe = "Lire"
+dialogue = "rue_barree"
+rayon = 1.0
+
+[node name="Lampadaire" type="Node3D" parent="Objets"]
+position = Vector3(3.0, 0.0, -2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire2" type="Node3D" parent="Objets"]
+position = Vector3(6.5, 0.0, 2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire3" type="Node3D" parent="Objets"]
+position = Vector3(17.0, 0.0, -2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire4" type="Node3D" parent="Objets"]
+position = Vector3(20.5, 0.0, 2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire5" type="Node3D" parent="Objets"]
+position = Vector3(24.0, 0.0, -2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire6" type="Node3D" parent="Objets"]
+position = Vector3(27.5, 0.0, 2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire7" type="Node3D" parent="Objets"]
+position = Vector3(31.0, 0.0, -2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire8" type="Node3D" parent="Objets"]
+position = Vector3(34.5, 0.0, 2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire9" type="Node3D" parent="Objets"]
+position = Vector3(38.0, 0.0, -2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire10" type="Node3D" parent="Objets"]
+position = Vector3(41.5, 0.0, 2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire11" type="Node3D" parent="Objets"]
+position = Vector3(45.0, 0.0, -2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire12" type="Node3D" parent="Objets"]
+position = Vector3(48.5, 0.0, 2.95)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Pompe" type="Node3D" parent="Objets"]
+position = Vector3(13.4, 0.0, 2.75)
+script = ExtResource("dec")
+type = "pompe"
+
+[node name="Tonneaux" type="Node3D" parent="Objets"]
+position = Vector3(17.2, 0.0, -2.9)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="Caisses" type="Node3D" parent="Objets"]
+position = Vector3(24.0, 0.0, 2.9)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="BoiteAuxLettres" type="Node3D" parent="Objets"]
+position = Vector3(31.0, 0.0, -2.85)
+script = ExtResource("acc")
+type = "boite_lettres"
+
+[node name="ColonneAffiches" type="Node3D" parent="Objets"]
+position = Vector3(37.5, 0.0, 2.85)
+script = ExtResource("acc")
+type = "colonne_affiches"
+
+[node name="Banc" type="Node3D" parent="Objets"]
+position = Vector3(42.0, 0.0, -2.85)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Charrette" type="Node3D" parent="Objets"]
+position = Vector3(21.9, 0.0, 2.45)
+rotation = Vector3(0.0, 1.6, 0.0)
+script = ExtResource("acc")
+type = "charrette"
+
+[node name="Stele" type="Node3D" parent="Objets"]
+position = Vector3(52.0, 0.0, 0.0)
+script = ExtResource("acc")
+type = "obelisque"
+
+[node name="Stele" type="Node3D" parent="Interactions"]
+position = Vector3(52.0, 0.0, 1.0)
+script = ExtResource("int")
+nom = "Stèle"
+verbe = "Lire"
+dialogue = "stele_212"
+rayon = 1.2
+
+[node name="Caleche" type="Node3D" parent="Objets"]
+position = Vector3(55.0, 0.0, -4.6)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "caleche"
+
+[node name="KiosqueJournaux" type="Node3D" parent="Objets"]
+position = Vector3(49.5, 0.0, 4.4)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("acc")
+type = "kiosque_journaux"
+
+[node name="Banc2" type="Node3D" parent="Objets"]
+position = Vector3(49.0, 0.0, -5.8)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Banc3" type="Node3D" parent="Objets"]
+position = Vector3(55.0, 0.0, 5.2)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Lampadaire13" type="Node3D" parent="Objets"]
+position = Vector3(47.0, 0.0, -6.4)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire14" type="Node3D" parent="Objets"]
+position = Vector3(47.0, 0.0, 5.5)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire15" type="Node3D" parent="Objets"]
+position = Vector3(57.5, 0.0, -6.4)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Lampadaire16" type="Node3D" parent="Objets"]
+position = Vector3(57.5, 0.0, 5.5)
+script = ExtResource("acc")
+type = "lampadaire"
+contenu = ""
+
+[node name="Terril" type="Node3D" parent="Lointain"]
+position = Vector3(14.0, 0.0, -22.0)
+script = ExtResource("dec")
+type = "terril"
+longueur = 1.5
+solide = false
+
+[node name="Terril2" type="Node3D" parent="Lointain"]
+position = Vector3(38.0, 0.0, -24.0)
+script = ExtResource("dec")
+type = "terril"
+longueur = 1.3
+solide = false
+
+[node name="Chevalement" type="Node3D" parent="Lointain"]
+position = Vector3(26.0, 0.0, -16.0)
+script = ExtResource("dec")
+type = "chevalement"
+solide = false
+
+[node name="Chevalement2" type="Node3D" parent="Lointain"]
+position = Vector3(4.0, 0.0, -17.0)
+script = ExtResource("dec")
+type = "chevalement"
+longueur = 0.85
+solide = false
+
+[node name="DeepwellGrandRue" type="Node3D" parent="Zones"]
+position = Vector3(23.0, 0.0, 0.0)
+script = ExtResource("zone")
+nom = "Deepwell · Grand-Rue"
+taille = Vector2(47.0, 7.0)
+
+[node name="PlacedelaGare" type="Node3D" parent="Zones"]
+position = Vector3(52.5, 0.0, 0.0)
+script = ExtResource("zone")
+nom = "Place de la Gare"
+taille = Vector2(13.0, 15.0)
+priorite = 1
+
+[node name="Limites" type="Node3D" parent="Interactions"]
+script = ExtResource("lim")
+zone = Vector2(-0.4, -7.3)
+fin = Vector2(59.0, 5.95)
+
+[node name="Maewa" parent="."]
+position = Vector3(1.3, 0.0, 0.0)
+
+[node name="GardeDeLaDouane" type="Node3D" parent="Habitants"]
+position = Vector3(1.0, 0.0, -1.6)
+script = ExtResource("pnj")
+nom = "Garde de la douane"
+sprite = "habitant_26_garde"
+modele = "ouvrier"
+graine = 1
+regard = 2
+dialogue = "rue_garde"
+
+[node name="CrieurDeJournaux" type="Node3D" parent="Habitants"]
+position = Vector3(5.2, 0.0, 2.0)
+script = ExtResource("pnj")
+nom = "Crieur de journaux"
+sprite = "habitant_21_crieur_journaux"
+modele = "ouvrier"
+graine = 2
+regard = 0
+dialogue = "rue_crieur"
+bulle = "Demandez le Courrier !"
+
+[node name="Boulangère" type="Node3D" parent="Habitants"]
+position = Vector3(7.9, 0.0, -2.7)
+script = ExtResource("pnj")
+nom = "Boulangère"
+sprite = "habitant_20_boulangere"
+modele = "ouvrier"
+graine = 3
+regard = 0
+dialogue = "rue_boulangere"
+
+[node name="Cliente" type="Node3D" parent="Habitants"]
+position = Vector3(7.2, 0.0, -2.1)
+script = ExtResource("pnj")
+nom = "Cliente"
+sprite = "habitant_39_mere_panier"
+modele = "ouvrier"
+graine = 4
+regard = 3
+
+[node name="Policier" type="Node3D" parent="Habitants"]
+position = Vector3(10.0, 0.0, -2.5)
+script = ExtResource("pnj")
+nom = "Policier"
+sprite = "habitant_05_officiere"
+modele = "ouvrier"
+graine = 5
+regard = 0
+dialogue = "rue_policier"
+
+[node name="Policier2" type="Node3D" parent="Habitants"]
+position = Vector3(11.4, 0.0, 2.5)
+script = ExtResource("pnj")
+nom = "Policier"
+sprite = "habitant_26_garde"
+modele = "ouvrier"
+graine = 6
+regard = 0
+
+[node name="VendeurDeTourtes" type="Node3D" parent="Habitants"]
+position = Vector3(14.9, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Vendeur de tourtes"
+sprite = "habitant_37_vendeur"
+modele = "ouvrier"
+graine = 7
+regard = 0
+dialogue = "rue_tourtes"
+bulle = "Tourtes chaudes !"
+
+[node name="Mineur" type="Node3D" parent="Habitants"]
+position = Vector3(14.3, 0.0, -2.0)
+script = ExtResource("pnj")
+nom = "Mineur"
+sprite = "habitant_10_mineur"
+modele = "ouvrier"
+graine = 8
+regard = 3
+
+[node name="Ouvrier" type="Node3D" parent="Habitants"]
+position = Vector3(15.7, 0.0, -1.8)
+script = ExtResource("pnj")
+nom = "Ouvrier"
+sprite = "habitant_31_ouvrier"
+modele = "ouvrier"
+graine = 9
+regard = 3
+
+[node name="PatronDuRouvéIvre" type="Node3D" parent="Habitants"]
+position = Vector3(19.3, 0.0, -2.8)
+script = ExtResource("pnj")
+nom = "Patron du Rouvé Ivre"
+sprite = "habitant_44_patron"
+modele = "ouvrier"
+graine = 10
+regard = 0
+dialogue = "rue_patron"
+
+[node name="Habituée" type="Node3D" parent="Habitants"]
+position = Vector3(21.5, 0.0, -2.95)
+script = ExtResource("pnj")
+nom = "Habituée"
+sprite = "habitant_48_habituee_ivre"
+modele = "ouvrier"
+graine = 11
+regard = 0
+dialogue = "rue_habituee"
+
+[node name="Violoneux" type="Node3D" parent="Habitants"]
+position = Vector3(23.3, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Violoneux"
+sprite = "habitant_47_violoneux"
+modele = "ouvrier"
+graine = 12
+regard = 0
+dialogue = "rue_violoneux"
+
+[node name="Docker" type="Node3D" parent="Habitants"]
+position = Vector3(23.3, 0.0, 2.2)
+script = ExtResource("pnj")
+nom = "Docker"
+sprite = "habitant_16_docker"
+modele = "ouvrier"
+graine = 13
+regard = 1
+
+[node name="VieilleHabituée" type="Node3D" parent="Habitants"]
+position = Vector3(25.6, 0.0, 2.6)
+script = ExtResource("pnj")
+nom = "Vieille habituée"
+sprite = "habitant_33_vieille_habituee"
+modele = "ouvrier"
+graine = 14
+regard = 3
+dialogue = "rue_vieille"
+
+[node name="CommisDesMines" type="Node3D" parent="Habitants"]
+position = Vector3(30.1, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Commis des mines"
+sprite = "habitant_32_commis"
+modele = "ouvrier"
+graine = 15
+regard = 0
+dialogue = "rue_commis"
+
+[node name="Mineuse" type="Node3D" parent="Habitants"]
+position = Vector3(29.2, 0.0, -2.3)
+script = ExtResource("pnj")
+nom = "Mineuse"
+sprite = "saleo_09_mineuse"
+modele = "ouvrier"
+graine = 16
+regard = 2
+
+[node name="Mineur2" type="Node3D" parent="Habitants"]
+position = Vector3(28.5, 0.0, -2.4)
+script = ExtResource("pnj")
+nom = "Mineur"
+sprite = "saleo_08_mineur"
+modele = "ouvrier"
+graine = 17
+regard = 2
+
+[node name="Quincaillier" type="Node3D" parent="Habitants"]
+position = Vector3(35.1, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Quincaillier"
+sprite = "habitant_08_mecanicien"
+modele = "ouvrier"
+graine = 18
+regard = 0
+
+[node name="Parieur" type="Node3D" parent="Habitants"]
+position = Vector3(37.0, 0.0, 2.5)
+script = ExtResource("pnj")
+nom = "Parieur"
+sprite = "habitant_36_parieur"
+modele = "ouvrier"
+graine = 19
+regard = 1
+dialogue = "rue_parieur"
+
+[node name="Épicier" type="Node3D" parent="Habitants"]
+position = Vector3(39.3, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Épicier"
+sprite = "habitant_52_epicier"
+modele = "ouvrier"
+graine = 20
+regard = 0
+dialogue = "rue_epicier"
+
+[node name="ColporteuseNavaru" type="Node3D" parent="Habitants"]
+position = Vector3(40.9, 0.0, -2.2)
+script = ExtResource("pnj")
+nom = "Colporteuse navaru"
+sprite = "lisiere_19_colporteuse"
+modele = "ouvrier"
+graine = 21
+regard = 1
+dialogue = "rue_navaru"
+
+[node name="Bourgeoise" type="Node3D" parent="Habitants"]
+position = Vector3(42.6, 0.0, -1.95)
+script = ExtResource("pnj")
+nom = "Bourgeoise"
+sprite = "habitant_35_femme_manteau_rouge"
+modele = "ouvrier"
+graine = 22
+regard = 0
+dialogue = "rue_bourgeoise"
+parcours = PackedVector2Array(0, 0, -17.9, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Passant" type="Node3D" parent="Habitants"]
+position = Vector3(13.3, 0.0, 1.95)
+script = ExtResource("pnj")
+nom = "Passant"
+sprite = "habitant_42_riche_haut_de_forme"
+modele = "ouvrier"
+graine = 23
+regard = 0
+parcours = PackedVector2Array(0, 0, 7.0, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Facteur" type="Node3D" parent="Habitants"]
+position = Vector3(31.0, 0.0, -1.95)
+script = ExtResource("pnj")
+nom = "Facteur"
+sprite = "habitant_50_facteur"
+modele = "ouvrier"
+graine = 24
+regard = 0
+parcours = PackedVector2Array(0, 0, -5.5, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Étudiant" type="Node3D" parent="Habitants"]
+position = Vector3(33.0, 0.0, 1.95)
+script = ExtResource("pnj")
+nom = "Étudiant"
+sprite = "habitant_29_etudiant"
+modele = "ouvrier"
+graine = 25
+regard = 0
+parcours = PackedVector2Array(0, 0, -8.5, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Ramoneur" type="Node3D" parent="Habitants"]
+position = Vector3(45.3, 0.0, 1.95)
+script = ExtResource("pnj")
+nom = "Ramoneur"
+sprite = "habitant_11_ramoneur"
+modele = "ouvrier"
+graine = 26
+regard = 0
+parcours = PackedVector2Array(0, 0, -7.0, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="MarchandeDeJournaux" type="Node3D" parent="Habitants"]
+position = Vector3(49.5, 0.0, 3.5)
+script = ExtResource("pnj")
+nom = "Marchande de journaux"
+sprite = "habitant_34_jeune_femme"
+modele = "ouvrier"
+graine = 27
+regard = 3
+
+[node name="VeuveDeMineur" type="Node3D" parent="Habitants"]
+position = Vector3(52.6, 0.0, 1.15)
+script = ExtResource("pnj")
+nom = "Veuve de mineur"
+sprite = "habitant_23_herboriste"
+modele = "ouvrier"
+graine = 28
+regard = 3
+dialogue = "rue_veuve"
+
+[node name="Contremaîtresse" type="Node3D" parent="Habitants"]
+position = Vector3(49.2, 0.0, -3.9)
+script = ExtResource("pnj")
+nom = "Contremaîtresse"
+sprite = "habitant_09_contremaitresse"
+modele = "ouvrier"
+graine = 29
+regard = 2
+
+[node name="Cocher" type="Node3D" parent="Habitants"]
+position = Vector3(53.3, 0.0, -4.2)
+script = ExtResource("pnj")
+nom = "Cocher"
+sprite = "habitant_02_majordome"
+modele = "ouvrier"
+graine = 30
+regard = 2
+dialogue = "rue_cocher"
+
+[node name="Photographe" type="Node3D" parent="Habitants"]
+position = Vector3(50.9, 0.0, 4.4)
+script = ExtResource("pnj")
+nom = "Photographe"
+sprite = "habitant_53_photographe"
+modele = "ouvrier"
+graine = 31
+regard = 3
+
+[node name="Voyageuse" type="Node3D" parent="Habitants"]
+position = Vector3(48.6, 0.0, -5.0)
+script = ExtResource("pnj")
+nom = "Voyageuse"
+sprite = "habitant_51_secretaire"
+modele = "ouvrier"
+graine = 32
+regard = 0
+parcours = PackedVector2Array(0, 0, 3.4, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Orphelin" type="Node3D" parent="Habitants"]
+position = Vector3(54.6, 0.0, 4.6)
+script = ExtResource("pnj")
+nom = "Orphelin"
+sprite = "foyer_04_orphelin"
+modele = "enfant"
+graine = 33
+regard = 0
+parcours = PackedVector2Array(0, 0, -2.2, 0.3, -1.6, -0.5)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Chaussee" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.004, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(-0.3, -1.25, 49, -1.25, 49, 1.25, -0.3, 1.25)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.5, 0.5, 0.54, 1.0)
+couleur_plan = Color(0.25, 0.26, 0.29, 1.0)
+
+[node name="CarrefourMineurs" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.003, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(9, -3.25, 12.5, -3.25, 12.5, 3.25, 9, 3.25)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.5, 0.5, 0.54, 1.0)
+couleur_plan = Color(0.25, 0.26, 0.29, 1.0)
+
+[node name="Trottoir1" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.006, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(-0.3, -3.25, 9, -3.25, 9, -1.25, -0.3, -1.25)
+texture = "floor_stone_pattern"
+teinte = Color(0.97, 0.95, 0.91, 1.0)
+couleur_plan = Color(0.6, 0.6, 0.62, 1.0)
+
+[node name="Trottoir2" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.006, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(-0.3, 1.25, 9, 1.25, 9, 3.25, -0.3, 3.25)
+texture = "floor_stone_pattern"
+teinte = Color(0.97, 0.95, 0.91, 1.0)
+couleur_plan = Color(0.6, 0.6, 0.62, 1.0)
+
+[node name="Trottoir3" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.006, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(12.5, -3.25, 46, -3.25, 46, -1.25, 12.5, -1.25)
+texture = "floor_stone_pattern"
+teinte = Color(0.97, 0.95, 0.91, 1.0)
+couleur_plan = Color(0.6, 0.6, 0.62, 1.0)
+
+[node name="Trottoir4" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.006, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(12.5, 1.25, 46, 1.25, 46, 3.25, 12.5, 3.25)
+texture = "floor_stone_pattern"
+teinte = Color(0.97, 0.95, 0.91, 1.0)
+couleur_plan = Color(0.6, 0.6, 0.62, 1.0)
+
+[node name="RondPoint" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.005, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(55.5, 0.0, 55.33, 1.08, 54.83, 2.06, 54.06, 2.83, 53.08, 3.33, 52.0, 3.5, 50.92, 3.33, 49.94, 2.83, 49.17, 2.06, 48.67, 1.08, 48.5, 0.0, 48.67, -1.08, 49.17, -2.06, 49.94, -2.83, 50.92, -3.33, 52.0, -3.5, 53.08, -3.33, 54.06, -2.83, 54.83, -2.06, 55.33, -1.08)
+texture = "floor_stone_pattern_small"
+teinte = Color(0.5, 0.5, 0.54, 1.0)
+couleur_plan = Color(0.25, 0.26, 0.29, 1.0)
+
+[node name="IlotStele" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.008, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(53.55, 0.0, 53.47, 0.48, 53.25, 0.91, 52.91, 1.25, 52.48, 1.47, 52.0, 1.55, 51.52, 1.47, 51.09, 1.25, 50.75, 0.91, 50.53, 0.48, 50.45, 0.0, 50.53, -0.48, 50.75, -0.91, 51.09, -1.25, 51.52, -1.47, 52.0, -1.55, 52.48, -1.47, 52.91, -1.25, 53.25, -0.91, 53.47, -0.48)
+texture = "floor_stone_pattern"
+teinte = Color(0.97, 0.95, 0.91, 1.0)
+couleur_plan = Color(0.6, 0.6, 0.62, 1.0)
+
+[node name="BordureRue" type="Node3D" parent="Objets"]
+position = Vector3(4.35, 0.0, -1.25)
+script = ExtResource("dec")
+type = "bordure_rue"
+longueur = 9.3
+
+[node name="BordureRue2" type="Node3D" parent="Objets"]
+position = Vector3(4.35, 0.0, 1.25)
+script = ExtResource("dec")
+type = "bordure_rue"
+longueur = 9.3
+
+[node name="BordureRue3" type="Node3D" parent="Objets"]
+position = Vector3(29.25, 0.0, -1.25)
+script = ExtResource("dec")
+type = "bordure_rue"
+longueur = 33.5
+
+[node name="BordureRue4" type="Node3D" parent="Objets"]
+position = Vector3(29.25, 0.0, 1.25)
+script = ExtResource("dec")
+type = "bordure_rue"
+longueur = 33.5
+
+[node name="Passage" type="Node3D" parent="Objets"]
+position = Vector3(7.0, 0.0, 0)
+script = ExtResource("dec")
+type = "passage"
+longueur = 2.5
+
+[node name="Borne" type="Node3D" parent="Objets"]
+position = Vector3(6.25, 0.0, -1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne2" type="Node3D" parent="Objets"]
+position = Vector3(7.75, 0.0, -1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne3" type="Node3D" parent="Objets"]
+position = Vector3(6.25, 0.0, 1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne4" type="Node3D" parent="Objets"]
+position = Vector3(7.75, 0.0, 1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Passage2" type="Node3D" parent="Objets"]
+position = Vector3(24.1, 0.0, 0)
+script = ExtResource("dec")
+type = "passage"
+longueur = 2.5
+
+[node name="Borne5" type="Node3D" parent="Objets"]
+position = Vector3(23.35, 0.0, -1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne6" type="Node3D" parent="Objets"]
+position = Vector3(24.85, 0.0, -1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne7" type="Node3D" parent="Objets"]
+position = Vector3(23.35, 0.0, 1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne8" type="Node3D" parent="Objets"]
+position = Vector3(24.85, 0.0, 1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Passage3" type="Node3D" parent="Objets"]
+position = Vector3(31.0, 0.0, 0)
+script = ExtResource("dec")
+type = "passage"
+longueur = 2.5
+
+[node name="Borne9" type="Node3D" parent="Objets"]
+position = Vector3(30.25, 0.0, -1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne10" type="Node3D" parent="Objets"]
+position = Vector3(31.75, 0.0, -1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne11" type="Node3D" parent="Objets"]
+position = Vector3(30.25, 0.0, 1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne12" type="Node3D" parent="Objets"]
+position = Vector3(31.75, 0.0, 1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Passage4" type="Node3D" parent="Objets"]
+position = Vector3(43.5, 0.0, 0)
+script = ExtResource("dec")
+type = "passage"
+longueur = 2.5
+
+[node name="Borne13" type="Node3D" parent="Objets"]
+position = Vector3(42.75, 0.0, -1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne14" type="Node3D" parent="Objets"]
+position = Vector3(44.25, 0.0, -1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne15" type="Node3D" parent="Objets"]
+position = Vector3(42.75, 0.0, 1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne16" type="Node3D" parent="Objets"]
+position = Vector3(44.25, 0.0, 1.5)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Egout3" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.007, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(3.35, 0.75, 3.85, 0.75, 3.85, 1.15, 3.35, 1.15)
+texture = "floor_stone_grate"
+teinte = Color(0.6, 0.6, 0.62, 1.0)
+couleur_plan = Color(0.25, 0.26, 0.29, 1.0)
+
+[node name="Egout15" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.007, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(15.25, 0.75, 15.75, 0.75, 15.75, 1.15, 15.25, 1.15)
+texture = "floor_stone_grate"
+teinte = Color(0.6, 0.6, 0.62, 1.0)
+couleur_plan = Color(0.25, 0.26, 0.29, 1.0)
+
+[node name="Egout26" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.007, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(26.25, 0.75, 26.75, 0.75, 26.75, 1.15, 26.25, 1.15)
+texture = "floor_stone_grate"
+teinte = Color(0.6, 0.6, 0.62, 1.0)
+couleur_plan = Color(0.25, 0.26, 0.29, 1.0)
+
+[node name="Egout37" type="Node3D" parent="Sols"]
+position = Vector3(0.0, 0.007, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(36.75, 0.75, 37.25, 0.75, 37.25, 1.15, 36.75, 1.15)
+texture = "floor_stone_grate"
+teinte = Color(0.6, 0.6, 0.62, 1.0)
+couleur_plan = Color(0.25, 0.26, 0.29, 1.0)
+
+[node name="Ardoise" type="Node3D" parent="Objets"]
+position = Vector3(5.7, 0.0, -2.5)
+script = ExtResource("dec")
+type = "ardoise"
+contenu = "PAIN|DU JOUR"
+
+[node name="Jardiniere" type="Node3D" parent="Objets"]
+position = Vector3(1.9, 0.0, -3.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.6
+
+[node name="Journaux" type="Node3D" parent="Objets"]
+position = Vector3(4.4, 0.0, 2.2)
+script = ExtResource("dec")
+type = "journaux"
+graine = 2
+
+[node name="Banc1" type="Node3D" parent="Objets"]
+position = Vector3(2.6, 0.0, 2.95)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Jardiniere2" type="Node3D" parent="Objets"]
+position = Vector3(8.1, 0.0, 3.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.2
+
+[node name="Ardoise2" type="Node3D" parent="Objets"]
+position = Vector3(13.1, 0.0, -2.45)
+script = ExtResource("dec")
+type = "ardoise"
+contenu = "TOURTE|+ BRUNE|2 c."
+
+[node name="Tonneau" type="Node3D" parent="Objets"]
+position = Vector3(16.3, 0.0, -2.3)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Jardiniere3" type="Node3D" parent="Objets"]
+position = Vector3(18.0, 0.0, -1.62)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.1
+couleur = Color(0.75, 0.35, 0.2, 1.0)
+
+[node name="Jardiniere4" type="Node3D" parent="Objets"]
+position = Vector3(21.7, 0.0, -1.62)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.1
+couleur = Color(0.75, 0.35, 0.2, 1.0)
+
+[node name="Table" type="Node3D" parent="Objets"]
+position = Vector3(18.2, 0.0, -2.45)
+script = ExtResource("acc")
+type = "table"
+contenu = "ronde"
+graine = 3
+
+[node name="Chaise" type="Node3D" parent="Objets"]
+position = Vector3(17.62, 0.0, -2.45)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "chaise"
+
+[node name="Chaise2" type="Node3D" parent="Objets"]
+position = Vector3(18.78, 0.0, -2.45)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("acc")
+type = "chaise"
+
+[node name="Table2" type="Node3D" parent="Objets"]
+position = Vector3(21.0, 0.0, -2.45)
+script = ExtResource("acc")
+type = "table"
+contenu = "ronde"
+graine = 4
+
+[node name="Chaise3" type="Node3D" parent="Objets"]
+position = Vector3(20.42, 0.0, -2.45)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "chaise"
+
+[node name="Table3" type="Node3D" parent="Objets"]
+position = Vector3(22.1, 0.0, -2.5)
+script = ExtResource("acc")
+type = "table"
+contenu = "ronde"
+graine = 5
+
+[node name="Chaise4" type="Node3D" parent="Objets"]
+position = Vector3(22.68, 0.0, -2.5)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("acc")
+type = "chaise"
+
+[node name="Guirlande" type="Node3D" parent="Objets"]
+position = Vector3(19.9, 0.0, -1.45)
+script = ExtResource("acc")
+type = "guirlande"
+longueur = 5.2
+
+[node name="Ardoise3" type="Node3D" parent="Objets"]
+position = Vector3(20.2, 0.0, -1.75)
+script = ExtResource("dec")
+type = "ardoise"
+contenu = "BRUNE|DE FOND|1 c."
+
+[node name="Jardiniere5" type="Node3D" parent="Objets"]
+position = Vector3(24.9, 0.0, -3.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.3
+
+[node name="Banc4" type="Node3D" parent="Objets"]
+position = Vector3(26.5, 0.0, -2.9)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Jardiniere6" type="Node3D" parent="Objets"]
+position = Vector3(27.7, 0.0, -3.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 0.9
+
+[node name="Wagonnet" type="Node3D" parent="Objets"]
+position = Vector3(32.3, 0.0, -2.75)
+script = ExtResource("dec")
+type = "wagonnet"
+contenu = "rails"
+graine = 3
+
+[node name="Panneau" type="Node3D" parent="Objets"]
+position = Vector3(28.0, 0.0, -2.5)
+script = ExtResource("acc")
+type = "panneau"
+contenu = "EMBAUCHE"
+longueur = 0.9
+
+[node name="Outils" type="Node3D" parent="Objets"]
+position = Vector3(34.0, 0.0, -2.3)
+script = ExtResource("dec")
+type = "outils"
+longueur = 1.3
+
+[node name="Tonneau2" type="Node3D" parent="Objets"]
+position = Vector3(36.3, 0.0, -2.9)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Cageots" type="Node3D" parent="Objets"]
+position = Vector3(40.3, 0.0, -2.85)
+script = ExtResource("dec")
+type = "cageots"
+longueur = 1.3
+graine = 5
+
+[node name="Ardoise4" type="Node3D" parent="Objets"]
+position = Vector3(37.5, 0.0, -2.4)
+script = ExtResource("dec")
+type = "ardoise"
+contenu = "POMMES|3 POUR 1 c."
+
+[node name="Jardiniere7" type="Node3D" parent="Objets"]
+position = Vector3(44.0, 0.0, -3.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.4
+
+[node name="Banc5" type="Node3D" parent="Objets"]
+position = Vector3(15.6, 0.0, 2.95)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Jardiniere8" type="Node3D" parent="Objets"]
+position = Vector3(17.6, 0.0, 3.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.4
+
+[node name="Banc6" type="Node3D" parent="Objets"]
+position = Vector3(26.3, 0.0, 2.95)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Abreuvoir" type="Node3D" parent="Objets"]
+position = Vector3(29.4, 0.0, 2.85)
+script = ExtResource("dec")
+type = "abreuvoir"
+longueur = 1.6
+
+[node name="Tonneau3" type="Node3D" parent="Objets"]
+position = Vector3(30.6, 0.0, 2.9)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Brasero" type="Node3D" parent="Objets"]
+position = Vector3(36.1, 0.0, 2.35)
+script = ExtResource("dec")
+type = "brasero"
+
+[node name="Banc7" type="Node3D" parent="Objets"]
+position = Vector3(39.6, 0.0, 2.95)
+rotation = Vector3(0.0, 3.142, 0.0)
+script = ExtResource("acc")
+type = "banc"
+
+[node name="Jardiniere9" type="Node3D" parent="Objets"]
+position = Vector3(44.4, 0.0, 3.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.6
+
+[node name="Jardiniere10" type="Node3D" parent="Objets"]
+position = Vector3(32.6, 0.0, 3.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.4
+
+[node name="Borne17" type="Node3D" parent="Objets"]
+position = Vector3(53.23, 0.0, 0.71)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne18" type="Node3D" parent="Objets"]
+position = Vector3(52.0, 0.0, 1.42)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne19" type="Node3D" parent="Objets"]
+position = Vector3(50.77, 0.0, 0.71)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne20" type="Node3D" parent="Objets"]
+position = Vector3(50.77, 0.0, -0.71)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne21" type="Node3D" parent="Objets"]
+position = Vector3(52.0, 0.0, -1.42)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Borne22" type="Node3D" parent="Objets"]
+position = Vector3(53.23, 0.0, -0.71)
+script = ExtResource("dec")
+type = "borne"
+
+[node name="Panneau2" type="Node3D" parent="Objets"]
+position = Vector3(53.0, 0.0, -6.0)
+script = ExtResource("acc")
+type = "panneau"
+contenu = "CALÈCHES"
+longueur = 0.9
+
+[node name="Abreuvoir2" type="Node3D" parent="Objets"]
+position = Vector3(55.2, 0.0, -5.9)
+script = ExtResource("dec")
+type = "abreuvoir"
+longueur = 1.5
+
+[node name="TableParasol" type="Node3D" parent="Objets"]
+position = Vector3(56.2, 0.0, 3.2)
+script = ExtResource("acc")
+type = "table_parasol"
+couleur = Color(0.19, 0.33, 0.49, 1.0)
+
+[node name="TableParasol2" type="Node3D" parent="Objets"]
+position = Vector3(56.4, 0.0, -2.9)
+script = ExtResource("acc")
+type = "table_parasol"
+couleur = Color(0.19, 0.33, 0.49, 1.0)
+
+[node name="Jardiniere11" type="Node3D" parent="Objets"]
+position = Vector3(47.9, 0.0, -3.9)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.6
+
+[node name="Jardiniere12" type="Node3D" parent="Objets"]
+position = Vector3(47.9, 0.0, 3.6)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "jardiniere"
+longueur = 1.6
+
+[node name="Tonneaux1" type="Node3D" parent="Objets"]
+position = Vector3(57.9, 0.0, 4.6)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="Caisses1" type="Node3D" parent="Objets"]
+position = Vector3(57.8, 0.0, -4.9)
+rotation = Vector3(0.0, 0.2, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Serveuse" type="Node3D" parent="Habitants"]
+position = Vector3(19.75, 0.0, -2.2)
+script = ExtResource("pnj")
+nom = "Serveuse"
+sprite = "habitant_45_serveuse"
+modele = "ouvrier"
+graine = 61
+regard = 0
+dialogue = "rue_serveuse"
+
+[node name="MineurDeRepos" type="Node3D" parent="Habitants"]
+position = Vector3(17.9, 0.0, -2.95)
+script = ExtResource("pnj")
+nom = "Mineur de repos"
+sprite = "saleo_10_deserteur"
+modele = "ouvrier"
+graine = 62
+regard = 0
+dialogue = "rue_terrasse"
+
+[node name="AncienMineur" type="Node3D" parent="Habitants"]
+position = Vector3(18.7, 0.0, -2.95)
+script = ExtResource("pnj")
+nom = "Ancien mineur"
+sprite = "foyer_02_ancien_foyer"
+modele = "ouvrier"
+graine = 63
+regard = 0
+
+[node name="Apprentie" type="Node3D" parent="Habitants"]
+position = Vector3(34.3, 0.0, -1.7)
+script = ExtResource("pnj")
+nom = "Apprentie"
+sprite = "habitant_12_apprentie"
+modele = "ouvrier"
+graine = 64
+regard = 3
+
+[node name="MarchandeDeMarrons" type="Node3D" parent="Habitants"]
+position = Vector3(35.6, 0.0, 2.6)
+script = ExtResource("pnj")
+nom = "Marchande de marrons"
+sprite = "habitant_18_marchande_fruits"
+modele = "ouvrier"
+graine = 65
+regard = 0
+dialogue = "rue_marrons"
+
+[node name="Voyageur" type="Node3D" parent="Habitants"]
+position = Vector3(56.0, 0.0, 2.65)
+script = ExtResource("pnj")
+nom = "Voyageur"
+sprite = "habitant_07_precepteur"
+modele = "ouvrier"
+graine = 66
+regard = 0
+
+[node name="AllumeurDeRéverbères" type="Node3D" parent="Habitants"]
+position = Vector3(46.6, 0.0, -5.6)
+script = ExtResource("pnj")
+nom = "Allumeur de réverbères"
+sprite = "habitant_27_allumeur_reverberes"
+modele = "ouvrier"
+graine = 67
+regard = 2
+dialogue = "rue_allumeur"
+
+[node name="Attelages" type="Node3D" parent="."]
+
+[node name="Caleche" type="Node3D" parent="Attelages"]
+script = ExtResource("att")
+circuit = PackedVector2Array(4.6, 0.62, 4.1, 0.35, 3.95, 0, 4.1, -0.35, 4.6, -0.62, 48.2, -0.62, 49.65, -0.86, 50.23, -1.77, 51.14, -2.35, 52.22, -2.49, 53.25, -2.17, 54.05, -1.43, 54.46, -0.43, 54.41, 0.65, 53.92, 1.61, 53.06, 2.27, 52.0, 2.5, 50.94, 2.27, 50.08, 1.61, 49.65, 0.86, 48.2, 0.62)
+depart = 5
+vitesse = 1.5
+couleur = Color(0.48, 0.17, 0.17, 1.0)
+graine = 1
+
+[node name="Caleche2" type="Node3D" parent="Attelages"]
+script = ExtResource("att")
+circuit = PackedVector2Array(4.6, 0.62, 4.1, 0.35, 3.95, 0, 4.1, -0.35, 4.6, -0.62, 48.2, -0.62, 49.65, -0.86, 50.23, -1.77, 51.14, -2.35, 52.22, -2.49, 53.25, -2.17, 54.05, -1.43, 54.46, -0.43, 54.41, 0.65, 53.92, 1.61, 53.06, 2.27, 52.0, 2.5, 50.94, 2.27, 50.08, 1.61, 49.65, 0.86, 48.2, 0.62)
+depart = 19
+vitesse = 1.5
+couleur = Color(0.17, 0.27, 0.22, 1.0)
+graine = 2

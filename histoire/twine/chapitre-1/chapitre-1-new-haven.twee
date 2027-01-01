@@ -38,7 +38,7 @@ Chapitre 1 - New Haven
 
 
 :: Chemin du colisée [exploration] {"position":"1000,2200","size":"100,100"}
-//(Maewa débloque l’accès à la ville. La plupart des accès lui sont refusé car elle est Ahuvéa. Le joueur est naturellement guidé vers le Colisée. Devant le Colisée Kaïo attendra.)//
+//(Maewa prend le train pour Highcrown (◆ wagon gris des porteurs de permis) et débloque l’accès à la ville. La plupart des accès lui sont refusé car elle est Ahuvéa. Le joueur est naturellement guidé vers le Colisée. Devant le Colisée Kaïo attendra.)//
 
 [[Porte de la ville->PNJ : Bureau des Étrangers]]
 
@@ -268,11 +268,13 @@ Chapitre 1 - New Haven
 //(Coulisses du colisée. Le speaker, gilet à rayures, voix déjà prête pour la foule.)//
 ''SPEAKER :'' Ah ! Notre nouvelle recrue ! Maewa… Maewa… Non. Trop long. Le public aime ce qui claque. Mae. Tu seras Mae.
 ''MAEWA :'' Je m’appelle Maewa.
-''SPEAKER :'' Pour ta mère, sûrement. Pour vingt mille personnes, tu es Mae. Bon, la tenue. (Il tend des plumes teintes, un pagne de raphia et un masque grimaçant.) Authentique !
-''MAEWA :'' Nous ne portons pas ça.
-''SPEAKER :'' Personne ne sait ce que vous portez. Ils savent ce qu’ils veulent voir. Règle numéro un : tu souris. Règle numéro deux : tu frappes fort. Règle numéro trois : quand tu gagnes, tu les remercies. C’est eux qui paient.
+''SPEAKER :'' Pour ta mère, sûrement. Pour quarante mille personnes, tu es Mae. Bon, la tenue. On t’a dit d’apporter quelque chose de… de chez vous ?
+//(Maewa sort de son sac la cape de fibres et de plumes de sa mère.)//
+''SPEAKER :'' (Il la soulève du bout des doigts.) Parfait. Très sauvage. Ils vont adorer.
+''MAEWA :'' Ce n’est pas un costume.
+''SPEAKER :'' Ici, tout est un costume. Ils voient ce qu’ils veulent voir. Règle numéro un : tu souris. Règle numéro deux : tu frappes fort. Règle numéro trois : quand tu gagnes, tu les remercies. C’est eux qui paient.
 ''Maewa :'' Tss
-//(Maewa prend la tenue.)//
+//(Maewa serre la cape contre elle.)//
 
 [[Continuer->Cinématique combat de Kaïo]]
 
@@ -349,7 +351,7 @@ Chapitre 1 - New Haven
 
 
 :: Dialogue avec Kaïo [dialogue] {"position":"1000,2650","size":"100,100"}
-//(Devant le colisée. Un garçon aux cheveux bleu-vert, assis sur les marches, observe la file.)//
+//(Devant le colisée. Un garçon aux cheveux bleu ciel, assis sur les marches, observe la file.)//
 ''KAÏO :'' Toi, tu n’as pas l’air de quelqu’un qui vient regarder.
 ''MAEWA :'' Je viens m’inscrire.
 ''KAÏO :'' Une Ahuvéa ? Ils ont dû adorer, au Bureau. (Il se lève.) Ils t’ont laissée passer quand même ?
@@ -421,7 +423,7 @@ Chapitre 1 - New Haven
 (set: $rires_kaio to 0, $pendentif_promis to false, $nom_revele to false)
 (set: $marrow_suspect to false, $vu_prophetesse to false, $qs1 to "aucune", $qs2 to "aucune")
 
-//(Cinématique : Cinématique de départ, la caméra montre la ville, le bidonville, jusqu’à la maison de Maewa.)//
+//(Cinématique : Cinématique de départ, la caméra montre Deepwell, ses chevalements et ses terrils gris, le bidonville, jusqu’à la maison de Maewa.)//
 
 [[Continuer->Entraînement de Maewa]]
 
@@ -545,7 +547,7 @@ QS 1 : $qs1 · QS 2 : $qs2
 
 
 :: Premier combat de Maewa [gameplay] {"position":"1000,3850","size":"100,100"}
-//(GAMEPLAY : Premier combat de Maewa, elle a 2 alliés (découverte du format équipe contre équipe). Victoire obligatoire, sinon game over.)//
+//(GAMEPLAY : Premier combat de Maewa, elle a 2 alliés : combat en équipes, 3 contre 3 (découverte du format). Victoire obligatoire, sinon game over.)//
 
 [[Victoire->Dialogue Speaker : Discours de victoire]]
 

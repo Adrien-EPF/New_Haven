@@ -11,7 +11,7 @@ extends Node3D
 	"wall_stone", "wall_timber_structure_cross", "wall_timber_structure_horizontal", "wall_timber") var mur: String = "wall_brick_small_sand": set = _set_mur
 @export var teinte: Color = Color.WHITE: set = _set_teinte
 @export_enum("mansarde", "deux_pans", "croupe", "plat") var toit: String = "mansarde": set = _set_toit
-@export_enum("roof_clay_grey_center", "roof_clay_red_center", "roof_thatch_center") var tuiles: String = "roof_clay_grey_center": set = _set_tuiles
+@export_enum("roof_clay_grey_center", "roof_clay_red_center", "roof_thatch_center", "roof_clay_blue_center", "roof_tole_center") var tuiles: String = "roof_clay_grey_center": set = _set_tuiles
 @export_enum("window_tall_divided", "window_tall_rounded", "window_square_divided", "window_tall_vertical", "window_square_vertical") var fenetre: String = "window_tall_divided"
 @export var graine: int = 1
 @export_range(0, 4) var cheminees: int = 1
@@ -141,10 +141,14 @@ func _fenetres(b: VilleBatisseur, l: float, cote: int, alea: RandomNumberGenerat
 			b.boite(uni, x, y - 0.06, 0.05, lf + 0.14, 0.06, 0.12, PIERRE)
 			b.boite(uni, x, y + hf, 0.04, lf + 0.12, 0.07, 0.08, PIERRE.darkened(0.08))
 			if e > 0 and cote == 0 and alea.randf() < 0.3:
-				b.boite(uni, x, y - 0.02, 0.14, lf, 0.09, 0.14, BOIS)
+				var a := VilleAtelier.neuf(b, graine * 31 + i)
+				a.piece(VilleAtelier.BOIS, x, y - 0.03, 0.14, lf, 0.1, 0.14, VilleAtelier.C_BOIS, 0.01)
+				a.piece(VilleAtelier.TERRE, x, y + 0.06, 0.14, lf - 0.04, 0.015, 0.1, Color("5f4230"))
 				for k: int in 4:
 					var fleur: Color = [Color("d05a5a"), Color("e8b84a"), Color("d98aa8"), Color("5d8f4c")][alea.randi() % 4]
-					b.boule(uni, x - lf / 2 + lf * (k + 0.5) / 4, y + 0.1, 0.15, 0.06, fleur, 5)
+					var pied := Vector3(x - lf / 2 + lf * (k + 0.5) / 4, y + 0.07, 0.15)
+					a.touffe(pied, 0.075, Color("4d7f45"), 5)
+					a.fleur(pied, 0.09 + 0.03 * (k % 2), 0.05, fleur)
 
 
 func _porte(b: VilleBatisseur, x: float, z: float, texture: String) -> void:
@@ -152,7 +156,9 @@ func _porte(b: VilleBatisseur, x: float, z: float, texture: String) -> void:
 	var uni := VilleMatieres.uni()
 	for s: int in [-1, 1]:
 		b.boite(uni, x + s * 0.3, 0, z, 0.1, 0.9, 0.1, PIERRE)
-	b.boite(uni, x, 0.87, z, 0.78, 0.1, 0.16, PIERRE)
+	# sous un auvent, le linteau traverserait la toile
+	if auvent.a <= 0.1:
+		b.boite(uni, x, 0.87, z, 0.78, 0.1, 0.16, PIERRE)
 
 
 func _devanture(b: VilleBatisseur) -> void:
@@ -175,15 +181,19 @@ func _devanture(b: VilleBatisseur) -> void:
 			b.panneau(VilleMatieres.vitrine("window_square_divided"), x, 0.24, z + 0.09, large / n - 0.1, 0.58)
 			b.boite(uni, x - large / n / 2, 0, z + 0.09, 0.07, h - 0.1, 0.06, couleur_devanture.lightened(0.12))
 	if auvent.a > 0.1:
+		# toile rayée un peu détendue, lambrequin à festons, barre et bras de fer
 		var bandes := int(l / 0.22)
-		var r := b.repere
+		var a := VilleAtelier.neuf(b, graine)
+		var rayure := func(u: float) -> Color: return auvent if int(u * bandes) % 2 == 0 else Color("efe6d4")
+		a.toile(func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * l, lerpf(h - 0.28, h - 0.5, v) - sin(v * PI) * 0.025, z + lerpf(0.14, 0.75, v)), bandes, 3, rayure)
 		for i: int in bandes:
 			var x0 := -l / 2 + l * i / bandes
 			var x1 := -l / 2 + l * (i + 1) / bandes
-			var c := auvent if i % 2 == 0 else Color("efe6d4")
-			b.quad(uni, Vector3(x0, h - 0.5, z + 0.75), Vector3(x1, h - 0.5, z + 0.75), Vector3(x1, h - 0.28, z + 0.14), Vector3(x0, h - 0.28, z + 0.14), c)
-			b.quad(uni, Vector3(x0, h - 0.6, z + 0.75), Vector3(x1, h - 0.6, z + 0.75), Vector3(x1, h - 0.5, z + 0.75), Vector3(x0, h - 0.5, z + 0.75), c.darkened(0.12))
-		b.repere = r
+			var y := h - 0.5
+			a.feuille(VilleAtelier.TOILE, [Vector3(x0, y, z + 0.75), Vector3(x0, y - 0.07, z + 0.755), Vector3((x0 + x1) / 2, y - 0.125, z + 0.76), Vector3(x1, y - 0.07, z + 0.755), Vector3(x1, y, z + 0.75)], (rayure.call((i + 0.5) / bandes) as Color).darkened(0.1))
+		a.tube(VilleAtelier.METAL, Vector3(-l / 2, h - 0.505, z + 0.74), Vector3(l / 2, h - 0.505, z + 0.74), 0.012, 0.012, VilleAtelier.C_FER, 5)
+		for s: int in [-1, 1]:
+			a.barre(VilleAtelier.METAL, Vector3(s * (l / 2 - 0.03), h - 0.62, z + 0.12), Vector3(s * (l / 2 - 0.03), h - 0.51, z + 0.73), 0.018, VilleAtelier.C_FER)
 	if enseigne != "":
 		_ecrire(enseigne, Vector3(0, h - 0.15, z + 0.175), 0.0056)
 

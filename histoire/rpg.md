@@ -5,8 +5,8 @@
 L’histoire se déroule dans un monde industriel, centré dans le pays New Haven. Ce pays est fermé par une grande muraille à l’ouest, au sud et à l’est, et sa côte nord est gardée par une forte présence militaire, pour protéger les habitants du monde extérieur, que les rumeurs décrivent comme cruel et impitoyable.  
 Les habitants de ce pays sont humains, mais certains villages « bidonville » s’y trouve en périphérie des villes, ces villages sont habités par des étrangers d’ethnies différentes. Ces justement pour cela que ces étrangers sont marginalisés, du moins ces ce que les gens disent pour alléger leurs consciences.
 
-Notre personnage principal est une jeune fille, issue d’une ethnie marginalisée et vivant dans un de ces bidonvilles, qui rêve de quitter son village natal pour aider sa mère, seule membre de sa famille encore en vie. Elle s’inscrit donc le jour de ses 18 ans au colisée pour y combattre. Pour chaque combat effectué on y gagne beaucoup, bien entendu au risque d’y laisser sa vie.  
-Elle se fera repérer par la reine après quelques combats remportés haut la main. Elle intégrera une équipe d’élite, composée de huit membres, un cercle très fermé où l’on n’entre que pistonné ou nommé C’est ici qu’elle rencontrera ses premiers amis. Sa mère peut emménager dans le centre-ville et vivre une vie décente. Tout semble enfin rentrer dans l’ordre.
+Notre personnage principal est une jeune fille, issue d’une ethnie marginalisée et vivant dans un de ces bidonvilles, à Deepwell, la ville minière, qui rêve de quitter son village natal pour aider sa mère, seule membre de sa famille encore en vie. Elle s’inscrit donc le jour de ses 18 ans au colisée pour y combattre. Pour chaque combat effectué on y gagne beaucoup, bien entendu au risque d’y laisser sa vie.  
+Elle se fera repérer par la reine après quelques combats remportés haut la main. Elle intégrera une équipe d’élite, composée de huit membres, un cercle très fermé où l’on n’entre que pistonné ou nommé C’est ici qu’elle rencontrera ses premiers amis. Sa mère peut quitter le bidonville pour le centre de Deepwell et vivre une vie décente. Tout semble enfin rentrer dans l’ordre.
 
 Votre équipe à pour principal objectif de faire des missions en extérieur des frontières. Récupérer des ressources, capturer des créatures, explorer des zones inconnues. Et c’est justement dans ce monde extérieur que vous allez comprendre que quelque chose cloche.  
 Après avoir été témoin de choses suspectes, l’héroïne va se lancer dans une quête de vérité.
@@ -72,10 +72,13 @@ L’équipe d’élite : Tous les membres portent la même tenue, taillée par l
 - Blason : la Muraille couronnée en métal ouvragé, avec un éclat de Lumérite au centre. Il permet en secret à la couronne de localiser l’équipe, et l’héroïne pourrait le sentir avant de comprendre  
 - Matières nobles : cuir teint, métal bleui, soie technique, gravures  
 Les manches et armes par membre :  
-- Jumeaux de feu et de glace : sans manches, ce qui laisse voir leurs bras musclés  
+- Jumeaux de feu et de glace : sans manches, ce qui laisse voir leurs bras musclés. En combat, leurs avant-bras restent changés en permanence : roche volcanique entourée de flammes pour Sixtine, glace pour Jordan  
 - Capoeiriste : combat à mains nues, sans manches  
 - Héroïne : bâton-lance en bois sculpté, avec manches ; la lance devient violette et envoie de grandes décharges d’énergie pure  
-- Archère : arc, manches à définir  
+- Archère (Tess) : arc, tenue commune  
+- Lily : couteaux, une seule manche, qui dégage son bras de lancer  
+- Ezra : mains nues bandées de boxeur, sans manches  
+- Mark : fusil à pierre de la Garnison avec baïonnette, tenue classique avec brassard de capitaine  
 Le champion du colisée garde sa propre tenue : tenue de champion Pouha modernisée pour le combat, gilet de cuir sans manches rouge ocre, épaulière en obsidienne, kilt de combat en lanières de fibre et de cuir, ceinture de champion à boucle de laiton ; l’ombre vivante recouvre sa moitié gauche par-dessus les vêtements
 
 Ahuvéa – Gardiens de la Pierre (peuple de l’héroïne) : Le peuple qui vivait au cœur du gisement, là où se dresse aujourd’hui la capitale. Leur royauté a été exterminée pendant la conquête, il n’en reste qu’environ 10 000, ce sont les plus rares des tribus. Pour eux la Lumérite n’est pas une ressource mais un ancêtre, la voir brûlée dans les usines est un sacrilège.  
@@ -84,7 +87,7 @@ Ahuvéa – Gardiens de la Pierre (peuple de l’héroïne) : Le peuple qui viva
 - Marévo : les anciens portent un marévo doré au pigment de pierre, l’héroïne porte seulement un petit marévo noir, discret, sur la joue  
 - Armes : bâton long servant de lance, massue taillée dans la pierre (cachée, posséder de la pierre est interdit)  
 - Signature : pendentif d’éclat de pierre épuisée, transmis de mère en fille  
-- Au colisée, l’héroïne subit le costume de « sauvage » imposé, mais au début le bidonville est fier de voir l’une des siens gagner  
+- Au colisée, l’héroïne combat dans la tenue traditionnelle ahuvéa (cape de fibres et de plumes, jupe en lanières de lin, motifs noirs peints sur les bras), que le speaker présente comme celle d’une « sauvage » ; au début, le bidonville est fier de voir l’une des siens gagner  
 - Inspiration : Ngāi Tahu (gardiens du jade sacré) et Waikato-Tainui (terres confisquées en 1863)
 
 Pouha – Peuple des Sources : Un peuple des terres volcaniques qui a appris à vivre avec le royaume plutôt que contre lui, les autres tribus les accusent de s’être vendus. Leur statut à part leur permet de s’élever socialement bien plus facilement que les autres tribus. Environ 100 000.  
@@ -116,7 +119,7 @@ Pikéa – Peuple de la Montagne : Un peuple des pentes d’un volcan enneigé q
 - Tenue : sobre et soignée, capes grises et châles blancs, tout le quartier se vêt de blanc les jours de rassemblement  
 - Armes : aucune par principe, ils se battent par la parole, le chant et la désobéissance  
 - Signature : la plume blanche, interdite en ville et cachée sous le col  
-- Au bidonville : bergers de chèvres-nuage, tisserands, carriers du volcan ; la nuit, instituteurs clandestins, conteurs, médiateurs. Ils désapprouvent que l’héroïne combatte au colisée et incarnent la fin « Révéler la vérité au peuple »  
+- Au bidonville : bergers de chèvres-nuage, tisserands, carriers du volcan ; la nuit, instituteurs clandestins, conteurs, médiateurs. Ils désapprouvent que l’héroïne combatte au colisée et incarnent l’ancienne fin « Révéler la vérité au peuple », reprise dans la route 5  
 - Inspiration : Parihaka, village de résistance non violente envahi en 1881
 
 Vie au bidonville : Toutes les tribus partagent la même organisation : tribu, clan, famille étendue. Se présenter c’est réciter sa lignée, sa montagne, sa rivière, ses ancêtres. On y trouve des chefs, des sages, des guerriers (devenus gladiateurs), des gens ordinaires et des captifs. Le marévo est interdit en ville, tout comme les langues tribales à l’école et la possession de pierre, et le permis de circulation est obligatoire (permanent pour les Pouha et les Navaru). Les jeunes portent des vêtements usés de colons avec un détail tribal caché, les enfants mixtes ont des teintes mêlées et sont souvent rejetés des deux côtés.
@@ -125,20 +128,20 @@ Le monde extérieur : Dehors vivent les cousins des tribus, descendants de ceux 
 
 Solmara (nation du capoeiriste) : Un pays lointain d’humains, inspiré du Brésil, membre de la coalition qui veut reprendre le contrôle de la Lumérite. Sa culture se voit peu car le capoeiriste est un espion qui se fond dans le royaume, elle transparaît par des indices :  
 - Un style de combat déguisé en danse, inspiré de la capoeira  
-- Ses cheveux bleu-vert vif (#00ffbd), la teinte des marées de Solmara, que le royaume prend pour une excentricité  
+- Ses cheveux bleu ciel délavé (#8bc6c4), la teinte des marées de Solmara, que le royaume prend pour une excentricité  
 - Des jurons dans une autre langue, une chanson qu’il fredonne quand il se croit seul
 
 ## Déroulé de l’histoire
 
-Début : L’histoire commence dans le bidonville où vit l’héroïne.
+Début : L’histoire commence dans le bidonville de Deepwell, où vit l’héroïne.
 
-Chapitre 1 : Maewa découvre les principes du jeu. Elle explore le bidonville (commerces, habitants, interactions avec le Dr Marrow) et s’entraîne secrètement dans sa chambre (premiers tutoriels). Elle annonce à sa mère qu’elle va s’inscrire au colisée. Sur le chemin, elle rencontre Kaïo : le joueur découvre ici les différents dialogues qui ont un impact sur les relations. Maewa observe le premier combat de Kaïo, puis fait le sien un peu plus tard. Après le combat, elle fait un discours (impact sur l’opinion publique).
+Chapitre 1 : Maewa découvre les principes du jeu. Elle explore le bidonville (commerces, habitants, interactions avec le Dr Marrow) et s’entraîne secrètement dans sa chambre (premiers tutoriels). Elle annonce à sa mère qu’elle va s’inscrire au colisée, à Old Park, dans la capitale (◆ trajet en train, dans le wagon gris des porteurs de permis). Sur le chemin, elle rencontre Kaïo : le joueur découvre ici les différents dialogues qui ont un impact sur les relations. Maewa observe le premier combat de Kaïo, puis fait le sien un peu plus tard. Après le combat, elle fait un discours (impact sur l’opinion publique).
 
 Chapitre 2 : Ellipse entre les chapitres 1 et 2 : à la reprise, Maewa, Kaïo et Rékaï sont très haut dans le classement. Kaïo et Maewa sont devenus beaucoup plus proches, un dialogue fait comprendre que Kaïo a beaucoup appris à Maewa.  
 Durant une mêlée générale, Kaïo aide Maewa à vaincre Rékaï, futur membre de la Maison Karrow, puis la laisse gagner, ce qui donne à Maewa le premier « title shot » contre le champion, avant lui. La suite du chapitre consiste à enchaîner les combats, avec la possibilité de tuer ou non ses adversaires pour influencer l’opinion publique. Entre les combats, Maewa peut découvrir le centre-ville : la différence de traitement, des commerces plus chers mais de meilleure qualité. En passant dans certains endroits comme la taverne, elle peut rencontrer certains personnages importants, ou des PNJ qui lui donnent des quêtes secondaires.  
 Le chapitre se termine par le combat de Maewa contre le champion, qu’elle perd. Après un rendez-vous avec la reine elle-même, Maewa est nommée dans l’équipe d’élite. Kaïo la félicite sincèrement. Un peu plus tard, il bat le champion, ce qui justifie sa venue dans l’équipe pour ses capacités, et il est nommé à son tour.
 
-Chapitre 3 : Le chapitre commence par Maewa et Kaïo étant accueillis par les jumeaux dans la caserne de l’équipe d’élite, là-bas on leur donne leurs tenues, et la pierre pour Kaïo. Après avoir expliqué le principe de l’équipe (possibilité de se rapprocher des jumeaux dès cette discussion). Les jumeaux donnent rendez-vous a la taverne aux deux protagoniste (possibilité d’explorer le monde entre temps, et de réaliser des quêtes secondaires). A la taverne toute l’équipe sera présente pour accueillir les nouveaux, Maewa aura un court dialogue avec chacun des membres (le joueur comprend qui est qui dans l’équipe). Le lendemain, l’équipe part pour sa première expédition a Haut-Torak (pour y arriver le joueur doit récupérer un certain nombre d’objets, dont certains optionnels comme la pierre, car le joueur commence à décider dès maintenant quel camp il veut aider). Pendant cette expédition, les premiers équipe vs équipe auront lieu, contre des prédateurs sauvages.  
+Chapitre 3 : Le chapitre commence par Maewa et Kaïo étant accueillis par les jumeaux dans la caserne de l’équipe d’élite, là-bas on leur donne leurs tenues, et la pierre pour Kaïo. Après avoir expliqué le principe de l’équipe (possibilité de se rapprocher des jumeaux dès cette discussion). Les jumeaux donnent rendez-vous a la taverne aux deux protagoniste (possibilité d’explorer le monde entre temps, et de réaliser des quêtes secondaires). A la taverne toute l’équipe sera présente pour accueillir les nouveaux, Maewa aura un court dialogue avec chacun des membres (le joueur comprend qui est qui dans l’équipe). Le lendemain, l’équipe part pour sa première expédition a Haut-Torak (pour y arriver le joueur doit récupérer un certain nombre d’objets, dont certains optionnels comme la pierre, car le joueur commence à décider dès maintenant quel camp il veut aider). Pendant cette expédition ont lieu les premiers combats à 4 contre 4, contre des prédateurs sauvages (le colisée n’a connu que des combats à 3 contre 3).  
 Mission officielle : repérer de la pierre grâce à Maewa, capturer une créature pour la Chasse d’Old Park, et récupérer des objets que l’on trouve uniquement dehors.  
 Sur place, Maewa voit des Ahuvéa du Lac, des gens qui lui ressemblent. Ils ont peur d’elle (en réalité de l’uniforme) et désertent leur village. Le joueur trouve des villages ahuvéa détruits ou abandonnés, des gravures que Maewa ne sait pas lire, et le journal d’un soldat de la conquête, qui raconte la guerre vue de l’intérieur.  
 Pendant l’expédition, la réaction de l’équipe dépend de qui Maewa va voir avec les preuves. Maewa localise la veine de Tavé-Lua : si le joueur observe suffisamment, il comprend que cette pierre est importante pour les Ahuvéa locaux.  
@@ -155,8 +158,8 @@ La pierre : si Maewa la donne, le quiproquo est assuré au rapport. Pour piéger
 Aurélio : en plus du déserteur (un ancien ouvrier de New Haven), le joueur entend parler de lui par des rumeurs et des traces dans la mine, même s’il ne trouve pas le déserteur.  
 Kaïo : quand on parle d’Aurélio devant lui, il a une réaction à peine trop neutre (un léger temps d’arrêt, une phrase un peu trop prudente). Le joueur doit pouvoir s’en douter très légèrement.
 
-Chapitre 5 : Si Ezra a été capturé, il y aura une petite scène de négociation entre l’équipe et les 3 principaux de la Maison Karrow (introduction de Margot, la cheffe des mercenaires, et de son pouvoir). Karrow réclame le silence sur les mines de Saléo en échange d’Ezra : l’équipe doit couvrir Karrow auprès de la Couronne. Cela finira par se savoir et aura une conséquence (à décider). Si Ezra a été blessé, un dialogue avec lui à l’hôpital pour essayer de se racheter. Si personne n’a été capturé ni blessé, Maewa aura une scène d’entraînement avec le membre de son choix (elle apprendra une nouvelle attaque et augmentera la relation).  
-On revient ensuite sur la route principale. Maewa arrive au bidonville et parle à sa mère, qui lui mentionne dans une phrase anodine que le Docteur n’était pas là au moment de la mission de Maewa. Les gens du bidonville sont méfiants et froids envers Maewa, par des dialogues elle peut augmenter sa réputation auprès des Ahuvéa.  
+Chapitre 5 : Si Ezra a été capturé, il y aura une petite scène de négociation entre l’équipe et les 3 principaux de la Maison Karrow (introduction de Margot, la cheffe des mercenaires, et de son pouvoir). Karrow réclame le silence sur les mines de Saléo en échange d’Ezra : l’équipe doit couvrir Karrow auprès de la Couronne. Cela finira par se savoir (révélé au chapitre 6) : au chapitre 7, la reine retire son grade de capitaine à Mark. Si Ezra a été blessé, un dialogue avec lui à l’hôpital pour essayer de se racheter. Si personne n’a été capturé ni blessé, Maewa aura une scène d’entraînement avec le membre de son choix (elle apprendra une nouvelle attaque et augmentera la relation).  
+On revient ensuite sur la route principale. Maewa rentre à Deepwell et parle à sa mère, qui lui mentionne dans une phrase anodine que le Docteur n’était pas là au moment de la mission de Maewa (« il était descendu soigner les mineurs »). Au bidonville, les gens sont méfiants et froids envers Maewa, par des dialogues elle peut augmenter sa réputation auprès des Ahuvéa.  
 Sur le chemin de la caserne, Maewa observe une scène où Lily est « abusée » moralement par les gens du foyer. Le joueur peut intervenir ou non : s’il intervient, il comprend mieux Lily (une des rares occasions de se rapprocher d’elle), sinon la relation baisse énormément.  
 La Couronne rend ensuite hommage à l’équipe d’élite lors d’une cérémonie publique, où Maewa est décorée. Au milieu de la cérémonie, la coalition lance des attaques simultanées sur les points stratégiques du pays, la plus grande étant le colisée, où l’équipe peut arriver à temps pour intervenir. Aurélio y fait un discours à visage découvert, à la foule, aux tribus, à la reine et à Maewa. Il n’a plus besoin de son identité secrète car son plan est en marche : le joueur peut reconnaître le Dr Marrow, mais ce n’est pas annoncé explicitement.  
 L’équipe est divisée : Lily et les jumeaux pensent que c’est l’occasion rêvée de faire tomber les « terroristes », Mark, Tess et Ezra (seulement si le joueur a bien joué au chapitre 4) pensent qu’on ne les connaît pas assez et qu’il faut protéger les civils. Maewa doit choisir, Kaïo la suit.  
@@ -166,10 +169,10 @@ Après le chapitre, le Dr Marrow disparaît du bidonville. Le chapitre 6 commenc
 
 Chapitre 6 : Maewa est en état d’arrestation car Rékaï s’est déguisé en elle pour un travail où il a fait exprès de ne pas être discret. La police recherche activement Maewa. Le joueur devra aller voir l’équipe (ils connaissent Rékaï, ils pourront la défendre). Pour cela il devra esquiver la police, et convaincre les quelques personnes qu’elle croisera de ne pas la dénoncer (dépendra de l’opinion publique). En cas d’arrestation, la fuite devient plus dure, Maewa peut être sauvée si elle a une bonne relation avec Mark ou Tess, sinon game over et le joueur recommence la poursuite.  
 L’équipe la croit, mais certains membres avec des mauvaises relations peuvent être réticents.  
-En enquêtant sur l’affaire de Rékaï, Tess découvre que la coalition a payé les tunnels de Karrow pour passer. L’équipe a l’accord de la reine pour des représailles sur Karrow. L’attaque se passe directement sur les Terres Brûlées. A 8, vous forcez la sécurité (des prédateurs domptés et quelques mercenaires). En arrivant en haut, vous tombez sur Margot qui sentait le coup venir, accompagnée de ses deux généraux et de quelques mercenaires (dont l’ancien champion de l’arène, recruté depuis) : premier vrai combat de « boss ». Pendant le combat, Walter Briggs, ancien camarade de Mark à la Garnison, fait une allusion à l’acte de Mark (« Tu leur as dit ce que tu as fait là-bas ? ») : Mark se ferme, et les jumeaux le remarquent. Aucun des camps ne gagne.  
-Sentant la bascule, Margot propose des négociations avec ses frères. On y apprend que la coalition n’est pas un bloc, qu’Aldermere reçoit de la pierre en secret, et quelle est la prochaine cible de la coalition (à définir). Si l’équipe a gardé le silence sur Saléo au chapitre 5, Karrow le révèle (conséquence à décider). Margot sait que Kaïo ment et s’en sert pour semer le trouble dans l’équipe : « Vous feriez mieux d’être vigilants, votre ennemi est sûrement plus proche que vous ne l’imaginez. »  
+En enquêtant sur l’affaire de Rékaï, Tess découvre que la coalition a payé les tunnels de Karrow pour passer. L’équipe a l’accord de la reine pour des représailles sur Karrow. L’attaque se passe directement sur les Terres Brûlées. A 8, vous forcez la sécurité (des prédateurs domptés et quelques mercenaires). En arrivant en haut, vous tombez sur Margot qui sentait le coup venir, accompagnée de deux de ses lieutenants (Walter Briggs et Tanéhu) et de quelques mercenaires (dont l’ancien champion de l’arène, recruté depuis) : premier vrai combat de « boss ». Pendant le combat, Walter Briggs, ancien camarade de Mark à la Garnison puis au Corps expéditionnaire, fait une allusion à l’acte de Mark (« Tu leur as dit ce que tu as fait là-bas ? ») : Mark se ferme, et les jumeaux le remarquent. Aucun des camps ne gagne.  
+Sentant la bascule, Margot propose des négociations avec ses frères. On y apprend que la coalition n’est pas un bloc, qu’Aldermere reçoit de la pierre en secret, et quelle est la prochaine cible de la coalition (à définir). Si l’équipe a gardé le silence sur Saléo au chapitre 5, Karrow le révèle (conséquence au chapitre 7 : Mark perd son grade). Margot sait que Kaïo ment et s’en sert pour semer le trouble dans l’équipe : « Vous feriez mieux d’être vigilants, votre ennemi est sûrement plus proche que vous ne l’imaginez. »  
 Issue des négociations : Karrow ferme ses tunnels jusqu’à la fin du conflit, et reste neutre. Il est donc possible d’utiliser Karrow comme allié plus tard, si les moyens sont là.  
-A l’issue des négociations, ultime confrontation avec Rékaï : dans un lieu fermé, ses doubles de toute l’équipe se mêlent aux vrais, le joueur doit trouver le vrai grâce aux souvenirs et aux relations, puis le combattre. Le joueur décide ensuite de l’achever ou de l’épargner.  
+A l’issue des négociations, ultime confrontation avec Rékaï : dans un lieu fermé, ses doubles de toute l’équipe se mêlent aux vrais, le joueur doit trouver le vrai grâce aux souvenirs et aux relations, puis le combattre. Le joueur décide ensuite de l’achever ou de l’épargner. Achevé, il disparaît de l’histoire et des fins ; épargné, il reste un saboteur jusqu’aux épilogues.  
 Kaïo sera révélé au chapitre 7.
 
 Chapitre 7 : L’équipe prépare un guet-apens à Aurélio, à Tavé-Lua (grâce aux informations des négociations). Si Maewa avait signalé la veine au chapitre 3, un camp d’extraction de la Couronne y est installé (effet sur les relations). Durant les préparatifs, Maewa remarque qu’il n’y a aucune trace de pierre grise ou un peu épuisée : elle comprend qu’au contact des Ahuvéa, la pierre reste en vie (important pour la 5ème fin, la fin indépendante). Cette découverte est obligatoire.  
@@ -228,7 +231,7 @@ Les conditions facilitantes ne décident pas du succès, mais rendent la suite p
 Les échecs sont de courts épilogues (une ou deux scènes après le choix). Ils découlent toujours des choix du joueur, et le jeu prévient avant : Kaïo devient froid, Tess observe davantage, la reine pose des questions.
 
 Jauges et marqueurs :  
-- Relations : une jauge par personnage (voir Personnages.docx). Les coéquipiers en bons termes avec Maewa sont ses alliés, les autres sont contre elle.  
+- Relations : une jauge par personnage (voir personnages.md). Les coéquipiers en bons termes avec Maewa sont ses alliés, les autres sont contre elle.  
 - Confiance de la reine : rapports de Tess, obéissance aux ordres clés, tête-à-tête avec la reine.  
 - Opinion publique : colisée, missions médiatisées, apparitions publiques.  
 - Opinion de la coalition : actions en mission (par exemple, épargner un membre de la coalition et le laisser fuir).  
@@ -296,19 +299,21 @@ Fins des personnages : Chaque personnage a plusieurs issues possibles, selon la 
 - Mark : la retraite, sobre (fins pacifiques, relation bonne) ; il meurt en ramenant enfin tout le monde vivant (fins chaotiques, relation bonne) ; sans domicile, alcoolique, abandonné par le système comme beaucoup de vétérans (relation mauvaise, ou routes 1 et 3, où le système gagne ou tombe sans lui).  
 - Lily : abandonnée, sa plus grande peur (Sixtine morte, ou relation mauvaise) ; une vraie famille, avec Sixtine ou avec Maewa, et elle arrête de se haïr (bonne relation, et intervention de Maewa au chapitre 5).  
 - Ezra : il se sacrifie et devient le mur dans le bain de sang (fins chaotiques, relation très bonne) ; il quitte l’armée, parce qu’il ne comprend plus ce qu’il protège (route 1 chaotique et route 3) ; sinon, il survit, simplement.  
-- Tess : elle dirige la Couronne (route 2 pacifique) ; elle désobéit enfin et refuse un ordre pour Maewa (route 2 chaotique, routes 4 et 5) ; elle quitte l’armée et rentre à la ferme de son père (routes 3 et 4, où la Couronne tombe sans elle).  
+- Tess : elle dirige la Couronne (route 2 pacifique) ; elle désobéit enfin et refuse un ordre pour Maewa (route 2 chaotique, routes 4 et 5) ; elle quitte l’armée et rentre à la ferme de son père (routes 3 et 4, où la Couronne tombe sans elle). Dans la route 4, les deux se suivent : elle désobéit pour Maewa, puis rentre à la ferme.  
 - Hiréa : otage (échec de la route 1, routes 3 et 4) ; elle meurt dans les fins chaotiques où personne ne la protège.  
 - Margot : cheffe de la Maison Karrow, si le camp sur lequel elle a misé gagne ; alliée de Maewa dans la route 5, si Maewa ne lui a jamais menti (elle le lit dans ses yeux) ; écrasée par ses frères, Edmund dans les routes de la reine, Felix dans celles de la coalition.  
 - Le champion : il redevient champion, l’ancien système survit et lui avec (route 1) ; il témoigne des expériences faites sur lui, preuve vivante de ce que fait la Couronne (routes 2 et 5) ; le colisée ferme et il est libéré (routes 2, 4 et 5 pacifiques) ; il meurt, et le symbole de l’ancien système tombe avec lui (routes 2 et 3 chaotiques).  
 - Torvald Halsen : il s’enrichit, Hestmark obtient ses routes et devient la nouvelle puissance marchande (routes 3 et 4).  
 - Samira Al-Nour : elle retire Qadira de la coalition (route 4, signe qu’Aurélio va trop loin, et route 5).  
-- Rékaï : il reste un saboteur dans toutes les fins. ◆ Clin d’œil : un de ses doubles est caché dans la foule de chaque épilogue, pour les joueurs attentifs.
+- Rékaï : s’il a été épargné au chapitre 6, il reste un saboteur dans toutes les fins ; s’il a été achevé, il n’apparaît dans aucune. ◆ Clin d’œil : un de ses doubles est caché dans la foule de chaque épilogue, pour les joueurs attentifs.
 
 Anciennes fins : Les fins de « Potentielles fins » sont en partie intégrées aux dix fins : « Révéler la vérité au peuple » et « Troisième voie » vivent dans la route 5, « Prise de pouvoir » dans la route 5 chaotique, devenue une vraie victoire payée cher. ◆ La Mauvaise fin peut devenir la version ratée de n’importe quelle route. « Détruire / rendre la pierre » reste une piste.
 
 À voir plus tard : les conditions de chaque fin (pacifique et chaotique) ; le sort exact des Ahuvéa dans chaque fin ; affiner les fins des personnages ; les morts possibles de Kaïo et des jumeaux selon les versions.
 
 ## Potentielles fins
+
+*Archive (avant le 27 novembre) : remplacée par les dix fins de la partie « Choix ».*
 
 Révéler la vérité au peuple : L’héroïne ne choisit ni la reine ni Vasqueira et révèle la vérité à tout le pays, c’est le peuple qui décide. Révolution chaotique, mais honnête.
 
@@ -320,8 +325,10 @@ Mauvaise fin : L’héroïne hésite trop ou perd tous ses liens, la guerre rav
 
 Prise de pouvoir : L’héroïne utilise sa sensibilité à la pierre pour prendre le pouvoir. Fin sombre et ambiguë.
 
-## Idées :
+## Idées :
 
-Capoeiriste aux cheveux bleu-vert : Un membre de l’équipe, meilleur ami de l’héroïne, est en fait un espion de l’extérieur, trahir la reine a la fin est significatif de retrouvaille avec ce personnage (relation qui a finit sur une dispute au moment du reveal). Dans le cas d’une alliance avec la reine, significatif d’un combat à mort.
+*Archive : premières idées, précisées depuis dans personnages.md. Les combats contre Kaïo ou les jumeaux ont toujours lieu, mais leur mort dépend de la route et de la relation.*
+
+Capoeiriste aux cheveux bleu ciel : Un membre de l’équipe, meilleur ami de l’héroïne, est en fait un espion de l’extérieur, trahir la reine a la fin est significatif de retrouvaille avec ce personnage (relation qui a finit sur une dispute au moment du reveal). Dans le cas d’une alliance avec la reine, significatif d’un combat à mort.
 
 Jumeaux de feu et de glace : Membres de l’équipe sœur de feu et frère de glace sont les faux aveugles (veulent rejoindre l’héroïne dans la révolte mais sont trop attachés à leur monde). Choisir [Antagoniste] signifie les affronter à mort avec le capoeiriste bleu.

@@ -1,0 +1,3849 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/essais/ville/lieu_base.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_sol.gd" id="sol"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_batiment.gd" id="bat"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_accessoire.gd" id="acc"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_interactif.gd" id="int"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_limites.gd" id="lim"]
+[ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_cabane.gd" id="cab"]
+[ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_decor.gd" id="dec"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="pnj"]
+[ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_chemin.gd" id="chemin"]
+
+[node name="BidonvilleDeepwell" instance=ExtResource("1")]
+nom_lieu = "Bidonville de Deepwell"
+bornes_plan = Rect2(-27, -21, 54, 42)
+fichier_dialogues = "res://donnees/dialogues/deepwell.json"
+
+[node name="Sols" type="Node3D" parent="."]
+
+[node name="Batiments" type="Node3D" parent="."]
+
+[node name="Cabanes" type="Node3D" parent="."]
+
+[node name="Objets" type="Node3D" parent="."]
+
+[node name="Bords" type="Node3D" parent="."]
+
+[node name="CabanesDecor" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
+
+[node name="Vegetation" type="Node3D" parent="."]
+
+[node name="Interactions" type="Node3D" parent="."]
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Lointain" type="Node3D" parent="."]
+
+[node name="Terre" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.02, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(-27.5, -21.5, 25.5, -21.5, 25.5, 21.5, -27.5, 21.5)
+texture = "floor_terre_sombre"
+teinte = Color(0.91, 0.863, 0.8, 1.0)
+couleur_plan = Color(0.361, 0.275, 0.212, 1.0)
+
+[node name="Chemins" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("chemin")
+contour = PackedVector2Array(-19.6, -15.9, -10, -16.2, -1.0, -16.2, 0.4, -12.6, 2.8, -7.9, 11.3, -7.9, 11.3, -12.2, 8.4, -12.2, 8.4, -14.9, 16.6, -14.9, 16.6, -12.2, 13.7, -12.2, 13.7, -7.9, 24.7, -7.9, 24.7, -4.3, 13.6, -4.3, 13.6, -0.3, 17.2, -0.3, 17.2, 2.7, 8.2, 2.7, 8.2, -0.3, 11.2, -0.3, 11.2, -4.3, 2.8, -4.1, 1.4, -1.6, -3, -0.6, -7.4, 0.2, -7.4, 5.4, -3.5, 5.4, -3.5, 2.0, -0.5, 2.0, -0.5, 10.0, -3.5, 10.0, -3.5, 7.5, -7.4, 7.5, -7.4, 12.2, -10.2, 13.1, -12.2, 15.2, -12.3, 17.3, -13.2, 18.4, -17.6, 18.4, -18.5, 16.6, -17.8, 14.5, -14.2, 14.2, -12.4, 12.2, -12.4, 0.2, -13.4, -1.4, -17.4, -1.6, -19.7, -4.4, -20.3, -10.8)
+texture = "floor_terre_battue"
+teinte = Color(1.0, 0.957, 0.894, 1.0)
+bordure = 0.05
+couleur_bordure = Color(0.541, 0.416, 0.29, 1.0)
+couleur_plan = Color(0.788, 0.655, 0.455, 1.0)
+
+[node name="PavesDeepwell" type="Node3D" parent="Sols"]
+position = Vector3(0.0, -0.02, 0.0)
+script = ExtResource("sol")
+contour = PackedVector2Array(25.6, -21.5, 42, -21.5, 42, 21.5, 25.6, 21.5)
+texture = "floor_stone_pattern"
+teinte = Color(0.784, 0.784, 0.8, 1.0)
+couleur_plan = Color(0.427, 0.439, 0.471, 1.0)
+
+[node name="Commerce" type="Node3D" parent="Cabanes"]
+position = Vector3(-16.31, 0.0, -18.25)
+script = ExtResource("cab")
+taille = Vector2(7.5, 2.5)
+graine = 1
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.25
+poele = true
+portes = 3
+pente = 0.45
+
+[node name="Commerce2" type="Node3D" parent="Cabanes"]
+position = Vector3(-6.62, 0.0, -17.69)
+script = ExtResource("cab")
+taille = Vector2(6.88, 2.62)
+graine = 2
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+auvent = Color(0.435, 0.561, 0.659, 1.0)
+portes = 3
+pente = 0.45
+
+[node name="Commerce3" type="Node3D" parent="Cabanes"]
+position = Vector3(-22.62, 0.0, -13.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(5.5, 3.0)
+graine = 3
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+auvent = Color(0.541, 0.604, 0.416, 1.0)
+portes = 2
+pente = 0.45
+
+[node name="Commerce4" type="Node3D" parent="Cabanes"]
+position = Vector3(-22.62, 0.0, -5.41)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(6.81, 3.0)
+graine = 4
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+auvent = Color(0.541, 0.604, 0.416, 1.0)
+portes = 3
+pente = 0.45
+
+[node name="MaisonMaewa" type="Node3D" parent="Cabanes"]
+position = Vector3(12.5, 0.0, -16.15)
+script = ExtResource("cab")
+taille = Vector2(3.0, 2.2)
+graine = 77
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.2
+auvent = Color(0.478, 0.353, 0.541, 1.0)
+poele = true
+portes = 1
+
+[node name="Etal" type="Node3D" parent="Objets"]
+position = Vector3(-15.688, 0.0, -10.875)
+script = ExtResource("acc")
+type = "etal"
+longueur = 1.5
+contenu = "tissus"
+couleur = Color(0.541, 0.353, 0.228, 1.0)
+
+[node name="Etal2" type="Node3D" parent="Objets"]
+position = Vector3(-13.188, 0.0, -10.875)
+script = ExtResource("acc")
+type = "etal"
+longueur = 1.5
+contenu = "pain"
+couleur = Color(0.353, 0.416, 0.228, 1.0)
+
+[node name="Etal3" type="Node3D" parent="Objets"]
+position = Vector3(-10.688, 0.0, -10.875)
+script = ExtResource("acc")
+type = "etal"
+longueur = 1.5
+contenu = "bibelots"
+couleur = Color(0.228, 0.353, 0.416, 1.0)
+
+[node name="Etal4" type="Node3D" parent="Objets"]
+position = Vector3(-8.188, 0.0, -10.875)
+script = ExtResource("acc")
+type = "etal"
+longueur = 1.5
+contenu = "poisson"
+couleur = Color(0.416, 0.29, 0.353, 1.0)
+
+[node name="StandDeSoins" type="Node3D" parent="Objets"]
+position = Vector3(-5.375, 0.0, -13.25)
+script = ExtResource("dec")
+type = "tente"
+couleur = Color(0.902, 0.878, 0.824, 1.0)
+contenu = "SOINS"
+longueur = 1.3
+
+[node name="Ferraille13" type="Node3D" parent="Objets"]
+position = Vector3(-17.875, 0.0, -7.438)
+script = ExtResource("dec")
+type = "ferraille"
+longueur = 1.3
+graine = 5
+
+[node name="Ferraille14" type="Node3D" parent="Objets"]
+position = Vector3(-18.625, 0.0, -9.312)
+script = ExtResource("dec")
+type = "ferraille"
+longueur = 0.8
+graine = 9
+
+[node name="Charrette" type="Node3D" parent="Objets"]
+position = Vector3(-15.688, 0.0, -6.5)
+rotation = Vector3(0.0, 0.6, 0.0)
+script = ExtResource("acc")
+type = "charrette"
+contenu = "foin"
+
+[node name="Forge" type="Node3D" parent="Objets"]
+position = Vector3(-16.625, 0.0, -3.25)
+script = ExtResource("acc")
+type = "forge"
+
+[node name="Enclume" type="Node3D" parent="Objets"]
+position = Vector3(-14.625, 0.0, -2.438)
+rotation = Vector3(0.0, 0.3, 0.0)
+script = ExtResource("acc")
+type = "enclume"
+
+[node name="Four" type="Node3D" parent="Objets"]
+position = Vector3(-18.625, 0.0, -3.875)
+script = ExtResource("dec")
+type = "four"
+
+[node name="Tonneaux" type="Node3D" parent="Objets"]
+position = Vector3(-13.5, 0.0, -3.5)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="Seau9" type="Node3D" parent="Objets"]
+position = Vector3(-12.75, 0.0, -2.125)
+script = ExtResource("dec")
+type = "seau"
+
+[node name="Puits" type="Node3D" parent="Objets"]
+position = Vector3(-0.688, 0.0, -2.625)
+script = ExtResource("acc")
+type = "puits"
+
+[node name="Bassine" type="Node3D" parent="Objets"]
+position = Vector3(-2.875, 0.0, -2.0)
+rotation = Vector3(0.0, 0.131, 0.0)
+script = ExtResource("dec")
+type = "bassine"
+
+[node name="Caisses12" type="Node3D" parent="Objets"]
+position = Vector3(-9.125, 0.0, -4.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Lanterne3" type="Node3D" parent="Objets"]
+position = Vector3(-10.375, 0.0, -4.625)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 250
+
+[node name="Lanterne10" type="Node3D" parent="Objets"]
+position = Vector3(23.375, 0.0, -3.875)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 790
+
+[node name="Lanterne11" type="Node3D" parent="Objets"]
+position = Vector3(-18.5, 0.0, -14.0)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 120
+
+[node name="Mannequin" type="Node3D" parent="Objets"]
+position = Vector3(-16.625, 0.0, 15.188)
+rotation = Vector3(0.0, 0.08, 0.0)
+script = ExtResource("acc")
+type = "mannequin"
+couleur = Color(0.722, 0.635, 0.478, 1.0)
+
+[node name="Poteau" type="Node3D" parent="Objets"]
+position = Vector3(-15.125, 0.0, 15.062)
+rotation = Vector3(0.0, 0.009, 0.0)
+script = ExtResource("dec")
+type = "poteau"
+graine = 1
+
+[node name="Mannequin2" type="Node3D" parent="Objets"]
+position = Vector3(-17.062, 0.0, 17.25)
+rotation = Vector3(0.0, 0.078, 0.0)
+script = ExtResource("acc")
+type = "mannequin"
+couleur = Color(0.722, 0.635, 0.478, 1.0)
+
+[node name="Poteau2" type="Node3D" parent="Objets"]
+position = Vector3(-15.75, 0.0, 17.5)
+rotation = Vector3(0.0, -0.109, 0.0)
+script = ExtResource("dec")
+type = "poteau"
+graine = 3
+
+[node name="Mannequin3" type="Node3D" parent="Objets"]
+position = Vector3(-14.375, 0.0, 17.25)
+rotation = Vector3(0.0, 0.213, 0.0)
+script = ExtResource("acc")
+type = "mannequin"
+couleur = Color(0.722, 0.635, 0.478, 1.0)
+
+[node name="Ratelier" type="Node3D" parent="Objets"]
+position = Vector3(-17.6, 0.0, 13.9)
+script = ExtResource("acc")
+type = "ratelier"
+longueur = 1.2
+
+[node name="Douane" type="Node3D" parent="Batiments"]
+position = Vector3(26.6, 0.0, -6.0)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(9.0, 4.2)
+graine = 157
+etages = 2
+mur = "wall_brick_small_stone"
+toit = "croupe"
+tuiles = "roof_clay_blue_center"
+enseigne = "DOUANE · POLICE"
+couleur_enseigne = Color(0.91, 0.933, 0.973, 1.0)
+cheminees = 1
+
+[node name="Muraille" type="Node3D" parent="Objets"]
+position = Vector3(26.6, 0.0, -16.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "muraille"
+longueur = 11.0
+
+[node name="Muraille2" type="Node3D" parent="Objets"]
+position = Vector3(26.6, 0.0, 10.0)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "muraille"
+longueur = 23.0
+
+[node name="Barriere" type="Node3D" parent="Objets"]
+position = Vector3(23.6, 0.0, -8.2)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "barriere"
+longueur = 1.6
+
+[node name="Barriere2" type="Node3D" parent="Objets"]
+position = Vector3(23.6, 0.0, -3.8)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("acc")
+type = "barriere"
+longueur = 1.6
+
+[node name="Douane" type="Node3D" parent="Interactions"]
+position = Vector3(24.0, 0.0, -6.0)
+script = ExtResource("int")
+nom = "Deepwell"
+verbe = "Passer la douane"
+scene = "res://scenes/essais/deepwell/rue_principale.tscn"
+arrivee = "Douane"
+rayon = 1.0
+
+[node name="Douane" type="Marker3D" parent="Arrivees"]
+position = Vector3(23.0, 0.0, -6.0)
+rotation = Vector3(0.0, -1.571, 0.0)
+
+[node name="MaisonDeepwell" type="Node3D" parent="Lointain"]
+position = Vector3(32.0, 0.0, -15.0)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.0, 4.5)
+graine = 400
+etages = 3
+mur = "wall_stone"
+toit = "mansarde"
+cheminees = 2
+
+[node name="MaisonDeepwell2" type="Node3D" parent="Lointain"]
+position = Vector3(32.0, 0.0, -8.5)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.5, 4.5)
+graine = 401
+etages = 2
+mur = "wall_brick_small_stone"
+toit = "deux_pans"
+cheminees = 2
+
+[node name="MaisonDeepwell3" type="Node3D" parent="Lointain"]
+position = Vector3(32.0, 0.0, 1.5)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.0, 4.5)
+graine = 402
+etages = 3
+mur = "wall_stone"
+toit = "croupe"
+cheminees = 2
+
+[node name="MaisonDeepwell4" type="Node3D" parent="Lointain"]
+position = Vector3(32.0, 0.0, 8.5)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.5, 4.5)
+graine = 403
+etages = 2
+mur = "wall_brick_small_stone"
+toit = "mansarde"
+cheminees = 2
+
+[node name="MaisonDeepwell5" type="Node3D" parent="Lointain"]
+position = Vector3(32.0, 0.0, 15.5)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("bat")
+taille = Vector2(5.0, 4.5)
+graine = 404
+etages = 3
+mur = "wall_stone"
+toit = "deux_pans"
+cheminees = 2
+
+[node name="Terril" type="Node3D" parent="Lointain"]
+position = Vector3(-14.0, 0.0, -29.0)
+script = ExtResource("dec")
+type = "terril"
+longueur = 1.5
+solide = false
+
+[node name="Terril2" type="Node3D" parent="Lointain"]
+position = Vector3(6.0, 0.0, -31.0)
+script = ExtResource("dec")
+type = "terril"
+longueur = 1.2
+solide = false
+
+[node name="Terril3" type="Node3D" parent="Lointain"]
+position = Vector3(-36.0, 0.0, 4.0)
+script = ExtResource("dec")
+type = "terril"
+longueur = 1.4
+solide = false
+
+[node name="Chevalement" type="Node3D" parent="Lointain"]
+position = Vector3(-3.0, 0.0, -25.5)
+script = ExtResource("dec")
+type = "chevalement"
+solide = false
+
+[node name="Chevalement2" type="Node3D" parent="Lointain"]
+position = Vector3(17.0, 0.0, -27.0)
+script = ExtResource("dec")
+type = "chevalement"
+longueur = 0.9
+solide = false
+
+[node name="BidonvilledeDeepwell" type="Node3D" parent="Zones"]
+position = Vector3(-1.0, 0.0, 0.0)
+script = ExtResource("zone")
+nom = "Bidonville de Deepwell"
+taille = Vector2(54.0, 44.0)
+
+[node name="Courahuvea" type="Node3D" parent="Zones"]
+position = Vector3(12.438, 0.0, -13.062)
+script = ExtResource("zone")
+nom = "Cour ahuvéa"
+taille = Vector2(10.625, 10.625)
+priorite = 1
+
+[node name="Courpikea" type="Node3D" parent="Zones"]
+position = Vector3(12.75, 0.0, 0.125)
+script = ExtResource("zone")
+nom = "Cour pikéa"
+taille = Vector2(10.0, 9.25)
+priorite = 1
+
+[node name="Courmaneva" type="Node3D" parent="Zones"]
+position = Vector3(-3.5, 0.0, 6.312)
+script = ExtResource("zone")
+nom = "Cour manéva"
+taille = Vector2(7.5, 9.375)
+priorite = 1
+
+[node name="Placedescommerces" type="Node3D" parent="Zones"]
+position = Vector3(-8.875, 0.0, -8.375)
+script = ExtResource("zone")
+nom = "Place des commerces"
+taille = Vector2(23.25, 16.25)
+priorite = 1
+
+[node name="Terraindentrainement" type="Node3D" parent="Zones"]
+position = Vector3(-15.438, 0.0, 16.625)
+script = ExtResource("zone")
+nom = "Terrain d'entraînement"
+taille = Vector2(7.375, 6.25)
+priorite = 1
+
+[node name="Douane" type="Node3D" parent="Zones"]
+position = Vector3(23.688, 0.0, -5.562)
+script = ExtResource("zone")
+nom = "Douane"
+taille = Vector2(4.375, 10.625)
+priorite = 1
+
+[node name="Limites" type="Node3D" parent="Interactions"]
+script = ExtResource("lim")
+zone = Vector2(-25.7, -19.9)
+fin = Vector2(24.8, 19.9)
+
+[node name="Maewa" parent="."]
+position = Vector3(12.5, 0.0, -13.2)
+
+[node name="Cabane" type="Node3D" parent="Cabanes"]
+position = Vector3(-11.3, 0.0, -17.426)
+script = ExtResource("cab")
+taille = Vector2(2.2, 1.851)
+graine = 101
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.06
+portes = 1
+poele = true
+
+[node name="Cabane2" type="Node3D" parent="Cabanes"]
+position = Vector3(3.915, 0.0, -9.14)
+script = ExtResource("cab")
+taille = Vector2(2.03, 1.88)
+graine = 102
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.15
+portes = 1
+
+[node name="Cabane3" type="Node3D" parent="Cabanes"]
+position = Vector3(6.056, 0.0, -8.994)
+script = ExtResource("cab")
+taille = Vector2(1.928, 1.588)
+graine = 103
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.09
+portes = 1
+
+[node name="Cabane4" type="Node3D" parent="Cabanes"]
+position = Vector3(8.089, 0.0, -9.184)
+script = ExtResource("cab")
+taille = Vector2(1.875, 1.968)
+graine = 104
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.22
+portes = 1
+
+[node name="Cabane5" type="Node3D" parent="Cabanes"]
+position = Vector3(10.118, 0.0, -9.138)
+script = ExtResource("cab")
+taille = Vector2(1.764, 1.876)
+graine = 105
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.09
+portes = 1
+auvent = Color(0.541, 0.604, 0.416, 1.0)
+
+[node name="Cabane6" type="Node3D" parent="Cabanes"]
+position = Vector3(15.154, 0.0, -8.989)
+script = ExtResource("cab")
+taille = Vector2(2.308, 1.579)
+graine = 106
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 1
+poele = true
+
+[node name="Cabane7" type="Node3D" parent="Cabanes"]
+position = Vector3(17.709, 0.0, -9.098)
+script = ExtResource("cab")
+taille = Vector2(2.436, 1.796)
+graine = 107
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+portes = 1
+auvent = Color(0.788, 0.749, 0.643, 1.0)
+poele = true
+
+[node name="Cabane8" type="Node3D" parent="Cabanes"]
+position = Vector3(20.006, 0.0, -9.046)
+script = ExtResource("cab")
+taille = Vector2(1.768, 1.691)
+graine = 108
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.06
+portes = 1
+poele = true
+
+[node name="Cabane9" type="Node3D" parent="Cabanes"]
+position = Vector3(22.477, 0.0, -9.185)
+script = ExtResource("cab")
+taille = Vector2(2.9, 1.971)
+graine = 109
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.0
+portes = 2
+
+[node name="Cabane10" type="Node3D" parent="Cabanes"]
+position = Vector3(1.429, 0.0, -14.715)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.171, 1.857)
+graine = 110
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 1
+poele = true
+
+[node name="Cabane11" type="Node3D" parent="Cabanes"]
+position = Vector3(2.171, 0.0, -12.411)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.165, 1.743)
+graine = 111
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.04
+portes = 1
+auvent = Color(0.639, 0.4, 0.29, 1.0)
+poele = true
+
+[node name="Cabane12" type="Node3D" parent="Cabanes"]
+position = Vector3(9.65, 0.0, -16.197)
+script = ExtResource("cab")
+taille = Vector2(2.5, 1.995)
+graine = 112
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.13
+portes = 1
+poele = true
+
+[node name="Cabane13" type="Node3D" parent="Cabanes"]
+position = Vector3(15.5, 0.0, -16.086)
+script = ExtResource("cab")
+taille = Vector2(2.6, 1.772)
+graine = 113
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.01
+portes = 1
+
+[node name="Cabane14" type="Node3D" parent="Cabanes"]
+position = Vector3(7.211, 0.0, -13.55)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.9, 1.777)
+graine = 114
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 2
+
+[node name="Cabane15" type="Node3D" parent="Cabanes"]
+position = Vector3(17.682, 0.0, -13.55)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.9, 1.564)
+graine = 115
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 1
+
+[node name="Cabane16" type="Node3D" parent="Cabanes"]
+position = Vector3(9.55, 0.0, -1.464)
+script = ExtResource("cab")
+taille = Vector2(2.7, 1.729)
+graine = 116
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.09
+portes = 2
+
+[node name="Cabane17" type="Node3D" parent="Cabanes"]
+position = Vector3(15.35, 0.0, -1.49)
+script = ExtResource("cab")
+taille = Vector2(2.9, 1.78)
+graine = 117
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.17
+portes = 1
+auvent = Color(0.435, 0.561, 0.659, 1.0)
+
+[node name="Cabane18" type="Node3D" parent="Cabanes"]
+position = Vector3(7.119, 0.0, 1.15)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.9, 1.563)
+graine = 118
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.08
+portes = 1
+auvent = Color(0.478, 0.416, 0.541, 1.0)
+
+[node name="Cabane19" type="Node3D" parent="Cabanes"]
+position = Vector3(18.381, 0.0, 1.15)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.9, 1.761)
+graine = 119
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.03
+portes = 2
+poele = true
+
+[node name="Cabane20" type="Node3D" parent="Cabanes"]
+position = Vector3(-6.259, 0.0, 4.3)
+script = ExtResource("cab")
+taille = Vector2(1.881, 1.6)
+graine = 120
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.24
+portes = 1
+
+[node name="Cabane21" type="Node3D" parent="Cabanes"]
+position = Vector3(-4.362, 0.0, 1.909)
+script = ExtResource("cab")
+taille = Vector2(1.524, 1.982)
+graine = 121
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.16
+portes = 1
+poele = true
+
+[node name="Cabane22" type="Node3D" parent="Cabanes"]
+position = Vector3(0.689, 0.0, 2.963)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.927, 1.777)
+graine = 122
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.0
+portes = 1
+
+[node name="Cabane23" type="Node3D" parent="Cabanes"]
+position = Vector3(0.62, 0.0, 5.166)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.008, 1.64)
+graine = 123
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.19
+portes = 1
+
+[node name="Cabane24" type="Node3D" parent="Cabanes"]
+position = Vector3(0.7, 0.0, 7.28)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.813, 1.8)
+graine = 124
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.13
+portes = 1
+auvent = Color(0.435, 0.561, 0.659, 1.0)
+
+[node name="Cabane25" type="Node3D" parent="Cabanes"]
+position = Vector3(0.774, 0.0, 9.198)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.604, 1.947)
+graine = 125
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.1
+portes = 1
+poele = true
+
+[node name="Cabane26" type="Node3D" parent="Cabanes"]
+position = Vector3(-6.315, 0.0, 8.752)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.104, 1.57)
+graine = 126
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.07
+portes = 1
+
+[node name="Cabane27" type="Node3D" parent="Cabanes"]
+position = Vector3(-6.15, 0.0, 11.241)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.918, 1.9)
+graine = 127
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.2
+portes = 1
+
+[node name="Cabane28" type="Node3D" parent="Cabanes"]
+position = Vector3(-13.67, 0.0, 1.262)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.724, 1.941)
+graine = 128
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.2
+portes = 1
+
+[node name="Cabane29" type="Node3D" parent="Cabanes"]
+position = Vector3(-13.687, 0.0, 3.444)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.266, 1.974)
+graine = 129
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 1
+
+[node name="Cabane30" type="Node3D" parent="Cabanes"]
+position = Vector3(-13.492, 0.0, 6.205)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.384, 1.584)
+graine = 130
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+portes = 1
+
+[node name="Cabane31" type="Node3D" parent="Cabanes"]
+position = Vector3(-13.573, 0.0, 8.591)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.147, 1.745)
+graine = 131
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.13
+portes = 1
+
+[node name="Cabane32" type="Node3D" parent="Cabanes"]
+position = Vector3(-13.553, 0.0, 11.157)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.086, 1.706)
+graine = 132
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 1
+poele = true
+
+[node name="Cabane33" type="Node3D" parent="Cabanes"]
+position = Vector3(-19.668, 0.0, 15.464)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.527, 1.737)
+graine = 133
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.24
+portes = 2
+auvent = Color(0.722, 0.635, 0.478, 1.0)
+
+[node name="Cabane34" type="Node3D" parent="Cabanes"]
+position = Vector3(-19.731, 0.0, 17.658)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.483, 1.863)
+graine = 134
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.04
+portes = 1
+
+[node name="Cabane35" type="Node3D" parent="Cabanes"]
+position = Vector3(-9.346, 0.0, 14.572)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.344, 1.908)
+graine = 135
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.24
+portes = 1
+
+[node name="Cabane36" type="Node3D" parent="Cabanes"]
+position = Vector3(-11.083, 0.0, 17.053)
+rotation = Vector3(0.0, -1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.295, 1.633)
+graine = 136
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.11
+portes = 1
+auvent = Color(0.435, 0.561, 0.659, 1.0)
+
+[node name="Cabane37" type="Node3D" parent="Cabanes"]
+position = Vector3(-20.082, 0.0, -2.6)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.0, 1.565)
+graine = 137
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.04
+portes = 1
+poele = true
+
+[node name="Cloture" type="Node3D" parent="Bords"]
+position = Vector3(9.85, 0.0, -12.08)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 2.9
+graine = 912
+
+[node name="Potager" type="Node3D" parent="Bords"]
+position = Vector3(9.3, 0.0, -11.25)
+script = ExtResource("dec")
+type = "potager"
+longueur = 1.5
+graine = 237
+
+[node name="Cloture2" type="Node3D" parent="Bords"]
+position = Vector3(15.15, 0.0, -12.08)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 2.9
+graine = 125
+
+[node name="Tonneau" type="Node3D" parent="Bords"]
+position = Vector3(14.6, 0.0, -11.25)
+rotation = Vector3(0.0, 0.732, 0.0)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Cloture3" type="Node3D" parent="Bords"]
+position = Vector3(19.15, 0.0, -4.18)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 11.1
+graine = 365
+
+[node name="Caisses" type="Node3D" parent="Bords"]
+position = Vector3(14.5, 0.0, -3.35)
+rotation = Vector3(0.0, 0.168, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Potager2" type="Node3D" parent="Bords"]
+position = Vector3(16.25, 0.0, -3.35)
+script = ExtResource("dec")
+type = "potager"
+longueur = 1.5
+graine = 410
+
+[node name="TasDeBois" type="Node3D" parent="Bords"]
+position = Vector3(18.0, 0.0, -3.35)
+script = ExtResource("dec")
+type = "tas_bois"
+longueur = 1.3
+graine = 890
+
+[node name="Caisses2" type="Node3D" parent="Bords"]
+position = Vector3(19.75, 0.0, -3.35)
+rotation = Vector3(0.0, 0.754, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="TasDeBois2" type="Node3D" parent="Bords"]
+position = Vector3(21.5, 0.0, -3.35)
+script = ExtResource("dec")
+type = "tas_bois"
+longueur = 1.3
+graine = 453
+
+[node name="Caisses3" type="Node3D" parent="Bords"]
+position = Vector3(23.25, 0.0, -3.35)
+rotation = Vector3(0.0, 0.848, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Cloture4" type="Node3D" parent="Bords"]
+position = Vector3(12.7, 0.0, 2.82)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 9.0
+graine = 378
+
+[node name="TasDeBois3" type="Node3D" parent="Bords"]
+position = Vector3(9.1, 0.0, 3.65)
+script = ExtResource("dec")
+type = "tas_bois"
+longueur = 1.3
+graine = 209
+
+[node name="Tonneau2" type="Node3D" parent="Bords"]
+position = Vector3(10.85, 0.0, 3.65)
+rotation = Vector3(0.0, 0.956, 0.0)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="TasDeBois4" type="Node3D" parent="Bords"]
+position = Vector3(12.6, 0.0, 3.65)
+script = ExtResource("dec")
+type = "tas_bois"
+longueur = 1.3
+graine = 703
+
+[node name="Ferraille" type="Node3D" parent="Bords"]
+position = Vector3(14.35, 0.0, 3.65)
+script = ExtResource("dec")
+type = "ferraille"
+longueur = 0.6
+graine = 868
+
+[node name="Ferraille2" type="Node3D" parent="Bords"]
+position = Vector3(16.1, 0.0, 3.65)
+script = ExtResource("dec")
+type = "ferraille"
+longueur = 0.6
+graine = 659
+
+[node name="Cloture5" type="Node3D" parent="Bords"]
+position = Vector3(7.0, 0.0, -4.08)
+rotation = Vector3(0.0, 0.024, 0.0)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 8.4
+graine = 893
+
+[node name="TasDeBois5" type="Node3D" parent="Bords"]
+position = Vector3(3.7, 0.0, -3.171)
+script = ExtResource("dec")
+type = "tas_bois"
+longueur = 1.3
+graine = 621
+
+[node name="Caisses4" type="Node3D" parent="Bords"]
+position = Vector3(5.449, 0.0, -3.213)
+rotation = Vector3(0.0, 0.298, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Potager3" type="Node3D" parent="Bords"]
+position = Vector3(7.199, 0.0, -3.255)
+script = ExtResource("dec")
+type = "potager"
+longueur = 1.5
+graine = 982
+
+[node name="Potager4" type="Node3D" parent="Bords"]
+position = Vector3(8.948, 0.0, -3.296)
+script = ExtResource("dec")
+type = "potager"
+longueur = 1.5
+graine = 861
+
+[node name="Cloture6" type="Node3D" parent="Bords"]
+position = Vector3(-0.8, 0.0, -0.98)
+rotation = Vector3(0.0, 0.223, 0.0)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 4.51
+graine = 835
+
+[node name="Ferraille3" type="Node3D" parent="Bords"]
+position = Vector3(-2.122, 0.0, 0.151)
+script = ExtResource("dec")
+type = "ferraille"
+longueur = 0.6
+graine = 93
+
+[node name="Potager5" type="Node3D" parent="Bords"]
+position = Vector3(-0.416, 0.0, -0.237)
+script = ExtResource("dec")
+type = "potager"
+longueur = 1.5
+graine = 998
+
+[node name="Cloture7" type="Node3D" parent="Bords"]
+position = Vector3(-5.2, 0.0, -0.08)
+rotation = Vector3(0.0, 0.18, 0.0)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 4.47
+graine = 860
+
+[node name="TasDeBois6" type="Node3D" parent="Bords"]
+position = Vector3(-6.515, 0.0, 0.989)
+script = ExtResource("dec")
+type = "tas_bois"
+longueur = 1.3
+graine = 759
+
+[node name="Cloture8" type="Node3D" parent="Bords"]
+position = Vector3(-2.0, 0.0, 10.12)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 3.0
+graine = 39
+
+[node name="Caisses5" type="Node3D" parent="Bords"]
+position = Vector3(-2.6, 0.0, 10.95)
+rotation = Vector3(0.0, 0.741, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Cloture9" type="Node3D" parent="Bords"]
+position = Vector3(-5.45, 0.0, 7.62)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 3.9
+graine = 472
+
+[node name="Cloture10" type="Node3D" parent="Bords"]
+position = Vector3(-8.8, 0.0, 12.77)
+rotation = Vector3(0.0, 0.311, 0.0)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 2.94
+graine = 220
+
+[node name="Cloture11" type="Node3D" parent="Bords"]
+position = Vector3(-11.2, 0.0, 14.27)
+rotation = Vector3(0.0, 0.81, 0.0)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 2.9
+graine = 988
+
+[node name="Cloture12" type="Node3D" parent="Bords"]
+position = Vector3(-12.75, 0.0, 17.97)
+rotation = Vector3(0.0, 0.885, 0.0)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 1.42
+graine = 660
+
+[node name="Cloture13" type="Node3D" parent="Bords"]
+position = Vector3(-15.4, 0.0, 18.52)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 4.4
+graine = 339
+
+[node name="Ferraille4" type="Node3D" parent="Bords"]
+position = Vector3(-16.7, 0.0, 19.35)
+script = ExtResource("dec")
+type = "ferraille"
+longueur = 0.6
+graine = 183
+
+[node name="Potager6" type="Node3D" parent="Bords"]
+position = Vector3(-14.95, 0.0, 19.35)
+script = ExtResource("dec")
+type = "potager"
+longueur = 1.5
+graine = 136
+
+[node name="Cloture14" type="Node3D" parent="Bords"]
+position = Vector3(-15.4, 0.0, -1.38)
+rotation = Vector3(0.0, -0.05, 0.0)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 4.0
+graine = 174
+
+[node name="Potager7" type="Node3D" parent="Bords"]
+position = Vector3(-16.501, 0.0, -0.605)
+script = ExtResource("dec")
+type = "potager"
+longueur = 1.5
+graine = 628
+
+[node name="Tonneau3" type="Node3D" parent="Bords"]
+position = Vector3(-14.753, 0.0, -0.518)
+rotation = Vector3(0.0, 0.124, 0.0)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Cloture15" type="Node3D" parent="Bords"]
+position = Vector3(-18.55, 0.0, -2.88)
+rotation = Vector3(0.0, -0.883, 0.0)
+script = ExtResource("dec")
+type = "cloture"
+longueur = 3.62
+graine = 814
+
+[node name="Cabane" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.658, 0.0, -20.1)
+rotation = Vector3(0.0, -0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.888, 1.773)
+graine = 138
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.03
+portes = 1
+
+[node name="Cabane2" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-21.787, 0.0, -20.1)
+rotation = Vector3(0.0, 0.014, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.562, 1.729)
+graine = 139
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.1
+portes = 0
+
+[node name="Cabane3" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-11.289, 0.0, -20.1)
+rotation = Vector3(0.0, 0.027, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.73, 1.771)
+graine = 140
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.24
+portes = 0
+
+[node name="Cabane4" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-8.898, 0.0, -20.1)
+rotation = Vector3(0.0, -0.013, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.93, 1.584)
+graine = 141
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.17
+portes = 0
+
+[node name="Cabane5" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-6.343, 0.0, -20.1)
+rotation = Vector3(0.0, 0.027, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.025, 1.7)
+graine = 142
+mur = "wall_tole_verte"
+toit = "roof_tole_center"
+hauteur = 1.06
+portes = 0
+
+[node name="Cabane6" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-3.7, 0.0, -20.1)
+rotation = Vector3(0.0, -0.016, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.248, 1.69)
+graine = 143
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.13
+portes = 0
+
+[node name="Cabane7" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-1.3, 0.0, -20.1)
+rotation = Vector3(0.0, 0.034, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.955, 1.538)
+graine = 144
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.17
+portes = 0
+
+[node name="Cabane8" type="Node3D" parent="CabanesDecor"]
+position = Vector3(1.833, 0.0, -20.1)
+rotation = Vector3(0.0, -0.013, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.492, 1.74)
+graine = 145
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.01
+portes = 1
+
+[node name="Cabane9" type="Node3D" parent="CabanesDecor"]
+position = Vector3(4.713, 0.0, -20.1)
+rotation = Vector3(0.0, 0.007, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.215, 1.717)
+graine = 146
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.03
+portes = 1
+
+[node name="Cabane10" type="Node3D" parent="CabanesDecor"]
+position = Vector3(7.398, 0.0, -20.1)
+rotation = Vector3(0.0, -0.05, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.517, 1.776)
+graine = 147
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.01
+portes = 0
+
+[node name="Cabane11" type="Node3D" parent="CabanesDecor"]
+position = Vector3(10.076, 0.0, -20.1)
+rotation = Vector3(0.0, -0.002, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.906, 1.63)
+graine = 148
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.07
+portes = 1
+
+[node name="Cabane12" type="Node3D" parent="CabanesDecor"]
+position = Vector3(12.509, 0.0, -20.1)
+rotation = Vector3(0.0, 0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.956, 1.563)
+graine = 149
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.13
+portes = 0
+
+[node name="Cabane13" type="Node3D" parent="CabanesDecor"]
+position = Vector3(14.991, 0.0, -20.1)
+rotation = Vector3(0.0, 0.01, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.448, 1.643)
+graine = 150
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.1
+portes = 0
+
+[node name="Cabane14" type="Node3D" parent="CabanesDecor"]
+position = Vector3(17.452, 0.0, -20.1)
+rotation = Vector3(0.0, 0.003, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.026, 1.578)
+graine = 151
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.2
+portes = 0
+
+[node name="Cabane15" type="Node3D" parent="CabanesDecor"]
+position = Vector3(20.06, 0.0, -20.1)
+rotation = Vector3(0.0, 0.03, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.595, 1.626)
+graine = 152
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.22
+portes = 1
+
+[node name="Cabane16" type="Node3D" parent="CabanesDecor"]
+position = Vector3(22.728, 0.0, -20.1)
+rotation = Vector3(0.0, -0.011, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.179, 1.776)
+graine = 153
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.21
+portes = 0
+
+[node name="Cabane17" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.681, 0.0, -17.95)
+rotation = Vector3(0.0, -0.004, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.828, 1.864)
+graine = 154
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.05
+portes = 0
+
+[node name="Cabane18" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.385, 0.0, -18.2)
+rotation = Vector3(0.0, 0.011, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.85, 1.568)
+graine = 155
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.07
+portes = 0
+
+[node name="Cabane19" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-1.965, 0.0, -18.2)
+rotation = Vector3(0.0, -0.011, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.754, 1.567)
+graine = 156
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.2
+portes = 0
+
+[node name="Cabane20" type="Node3D" parent="CabanesDecor"]
+position = Vector3(0.085, 0.0, -17.95)
+rotation = Vector3(0.0, -0.048, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.711, 1.941)
+graine = 157
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.23
+portes = 0
+
+[node name="Cabane21" type="Node3D" parent="CabanesDecor"]
+position = Vector3(2.291, 0.0, -18.2)
+rotation = Vector3(0.0, 0.039, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.034, 1.503)
+graine = 158
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.13
+portes = 1
+
+[node name="Cabane22" type="Node3D" parent="CabanesDecor"]
+position = Vector3(4.681, 0.0, -18.2)
+rotation = Vector3(0.0, 0.039, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.075, 1.536)
+graine = 159
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+portes = 1
+
+[node name="Cabane23" type="Node3D" parent="CabanesDecor"]
+position = Vector3(6.843, 0.0, -18.2)
+rotation = Vector3(0.0, 0.049, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.864, 1.52)
+graine = 160
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.14
+portes = 0
+
+[node name="Cabane24" type="Node3D" parent="CabanesDecor"]
+position = Vector3(15.198, 0.0, -18.2)
+rotation = Vector3(0.0, 0.043, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.744, 1.669)
+graine = 161
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.16
+portes = 0
+
+[node name="Cabane25" type="Node3D" parent="CabanesDecor"]
+position = Vector3(17.574, 0.0, -18.2)
+rotation = Vector3(0.0, 0.028, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.935, 1.945)
+graine = 162
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.14
+portes = 0
+
+[node name="Cabane26" type="Node3D" parent="CabanesDecor"]
+position = Vector3(20.064, 0.0, -17.95)
+rotation = Vector3(0.0, 0.022, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.033, 1.72)
+graine = 163
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.07
+portes = 0
+
+[node name="Cabane27" type="Node3D" parent="CabanesDecor"]
+position = Vector3(22.319, 0.0, -17.95)
+rotation = Vector3(0.0, -0.026, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.904, 1.841)
+graine = 164
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+portes = 0
+
+[node name="Cabane28" type="Node3D" parent="CabanesDecor"]
+position = Vector3(3.744, 0.0, -16.3)
+rotation = Vector3(0.0, -0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.307, 1.56)
+graine = 165
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.05
+portes = 1
+
+[node name="Cabane29" type="Node3D" parent="CabanesDecor"]
+position = Vector3(6.132, 0.0, -16.3)
+rotation = Vector3(0.0, 0.047, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.948, 1.686)
+graine = 166
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.23
+portes = 0
+
+[node name="Cabane30" type="Node3D" parent="CabanesDecor"]
+position = Vector3(18.811, 0.0, -16.05)
+rotation = Vector3(0.0, 0.0, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.824, 1.679)
+graine = 167
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.14
+portes = 0
+
+[node name="Cabane31" type="Node3D" parent="CabanesDecor"]
+position = Vector3(21.341, 0.0, -15.8)
+rotation = Vector3(0.0, -0.023, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.582, 1.687)
+graine = 168
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.01
+portes = 1
+poele = true
+
+[node name="Cabane32" type="Node3D" parent="CabanesDecor"]
+position = Vector3(23.916, 0.0, -15.8)
+rotation = Vector3(0.0, 0.024, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.025, 1.761)
+graine = 169
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.09
+portes = 0
+
+[node name="Cabane33" type="Node3D" parent="CabanesDecor"]
+position = Vector3(4.374, 0.0, -14.15)
+rotation = Vector3(0.0, -0.006, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.377, 1.61)
+graine = 170
+mur = "wall_tole_verte"
+toit = "roof_tole_center"
+hauteur = 1.04
+portes = 1
+
+[node name="Cabane34" type="Node3D" parent="CabanesDecor"]
+position = Vector3(19.821, 0.0, -13.9)
+rotation = Vector3(0.0, 0.042, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.31, 1.589)
+graine = 171
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.1
+portes = 0
+
+[node name="Cabane35" type="Node3D" parent="CabanesDecor"]
+position = Vector3(22.526, 0.0, -13.65)
+rotation = Vector3(0.0, 0.035, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.408, 1.648)
+graine = 172
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.21
+portes = 0
+
+[node name="Cabane36" type="Node3D" parent="CabanesDecor"]
+position = Vector3(4.397, 0.0, -12.0)
+rotation = Vector3(0.0, 0.042, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.939, 1.847)
+graine = 173
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.01
+portes = 0
+
+[node name="Cabane37" type="Node3D" parent="CabanesDecor"]
+position = Vector3(19.771, 0.0, -12.0)
+rotation = Vector3(0.0, -0.026, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.92, 1.696)
+graine = 174
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.03
+portes = 0
+
+[node name="Cabane38" type="Node3D" parent="CabanesDecor"]
+position = Vector3(21.996, 0.0, -11.5)
+rotation = Vector3(0.0, 0.045, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.998, 1.769)
+graine = 175
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.02
+portes = 1
+
+[node name="Cabane39" type="Node3D" parent="CabanesDecor"]
+position = Vector3(24.067, 0.0, -11.5)
+rotation = Vector3(0.0, 0.027, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.805, 1.717)
+graine = 176
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.24
+portes = 0
+
+[node name="Cabane40" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-25.34, 0.0, -3.4)
+rotation = Vector3(0.0, 0.048, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.719, 1.555)
+graine = 177
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.15
+portes = 1
+
+[node name="Cabane41" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.323, 0.0, -1.0)
+rotation = Vector3(0.0, 0.014, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.599, 1.571)
+graine = 178
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.17
+portes = 0
+
+[node name="Cabane42" type="Node3D" parent="CabanesDecor"]
+position = Vector3(4.084, 0.0, -0.75)
+rotation = Vector3(0.0, -0.002, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.157, 1.594)
+graine = 179
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.07
+portes = 0
+
+[node name="Cabane43" type="Node3D" parent="CabanesDecor"]
+position = Vector3(20.859, 0.0, -1.0)
+rotation = Vector3(0.0, -0.005, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.539, 1.872)
+graine = 180
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.1
+portes = 0
+
+[node name="Cabane44" type="Node3D" parent="CabanesDecor"]
+position = Vector3(23.425, 0.0, -1.0)
+rotation = Vector3(0.0, 0.024, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.051, 1.512)
+graine = 181
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.04
+portes = 0
+
+[node name="Cabane45" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.874, 0.0, 0.9)
+rotation = Vector3(0.0, 0.043, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.104, 1.668)
+graine = 182
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.2
+portes = 1
+
+[node name="Cabane46" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.511, 0.0, 1.15)
+rotation = Vector3(0.0, 0.037, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.2, 1.815)
+graine = 183
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.1
+portes = 0
+poele = true
+
+[node name="Cabane47" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-20.221, 0.0, 0.9)
+rotation = Vector3(0.0, -0.0, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.92, 1.513)
+graine = 184
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.22
+portes = 1
+
+[node name="Cabane48" type="Node3D" parent="CabanesDecor"]
+position = Vector3(3.076, 0.0, 1.15)
+rotation = Vector3(0.0, -0.032, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.246, 1.734)
+graine = 185
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.2
+portes = 0
+
+[node name="Cabane49" type="Node3D" parent="CabanesDecor"]
+position = Vector3(20.758, 0.0, 1.15)
+rotation = Vector3(0.0, -0.002, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.505, 1.913)
+graine = 186
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 1
+
+[node name="Cabane50" type="Node3D" parent="CabanesDecor"]
+position = Vector3(23.18, 0.0, 1.15)
+rotation = Vector3(0.0, 0.028, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.895, 1.776)
+graine = 187
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.21
+portes = 1
+
+[node name="Cabane51" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.892, 0.0, 3.05)
+rotation = Vector3(0.0, -0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.271, 1.711)
+graine = 188
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.18
+portes = 0
+
+[node name="Cabane52" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.059, 0.0, 3.3)
+rotation = Vector3(0.0, -0.016, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.424, 1.785)
+graine = 189
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.21
+portes = 0
+
+[node name="Cabane53" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-19.627, 0.0, 3.05)
+rotation = Vector3(0.0, -0.032, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.04, 1.553)
+graine = 190
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.17
+portes = 0
+poele = true
+
+[node name="Cabane54" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-17.389, 0.0, 3.05)
+rotation = Vector3(0.0, 0.034, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.765, 1.89)
+graine = 191
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.15
+portes = 0
+
+[node name="Cabane55" type="Node3D" parent="CabanesDecor"]
+position = Vector3(3.094, 0.0, 3.3)
+rotation = Vector3(0.0, 0.005, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.112, 1.637)
+graine = 192
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.12
+portes = 0
+
+[node name="Cabane56" type="Node3D" parent="CabanesDecor"]
+position = Vector3(21.031, 0.0, 3.3)
+rotation = Vector3(0.0, -0.045, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.486, 1.687)
+graine = 193
+mur = "wall_tole_verte"
+toit = "roof_tole_center"
+hauteur = 1.24
+portes = 1
+
+[node name="Cabane57" type="Node3D" parent="CabanesDecor"]
+position = Vector3(23.444, 0.0, 3.05)
+rotation = Vector3(0.0, -0.024, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.727, 1.515)
+graine = 194
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.07
+portes = 1
+
+[node name="Cabane58" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.87, 0.0, 5.2)
+rotation = Vector3(0.0, -0.027, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.877, 1.697)
+graine = 195
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.23
+portes = 0
+
+[node name="Cabane59" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.175, 0.0, 5.45)
+rotation = Vector3(0.0, 0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.484, 1.748)
+graine = 196
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.13
+portes = 0
+poele = true
+
+[node name="Cabane60" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-19.281, 0.0, 5.2)
+rotation = Vector3(0.0, 0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.394, 1.838)
+graine = 197
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.12
+portes = 1
+
+[node name="Cabane61" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-16.836, 0.0, 5.2)
+rotation = Vector3(0.0, 0.028, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.937, 1.833)
+graine = 198
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.22
+portes = 0
+
+[node name="Cabane62" type="Node3D" parent="CabanesDecor"]
+position = Vector3(2.943, 0.0, 5.2)
+rotation = Vector3(0.0, -0.047, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.726, 1.606)
+graine = 199
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.22
+portes = 1
+
+[node name="Cabane63" type="Node3D" parent="CabanesDecor"]
+position = Vector3(5.335, 0.0, 5.45)
+rotation = Vector3(0.0, -0.007, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.975, 1.913)
+graine = 200
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.1
+portes = 0
+
+[node name="Cabane64" type="Node3D" parent="CabanesDecor"]
+position = Vector3(18.772, 0.0, 5.45)
+rotation = Vector3(0.0, -0.001, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.222, 1.747)
+graine = 201
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.15
+portes = 0
+
+[node name="Cabane65" type="Node3D" parent="CabanesDecor"]
+position = Vector3(21.339, 0.0, 5.45)
+rotation = Vector3(0.0, -0.022, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.226, 1.705)
+graine = 202
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.17
+portes = 0
+
+[node name="Cabane66" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.838, 0.0, 7.35)
+rotation = Vector3(0.0, -0.017, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.978, 1.635)
+graine = 203
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.18
+portes = 0
+
+[node name="Cabane67" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.297, 0.0, 7.35)
+rotation = Vector3(0.0, 0.014, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.474, 1.778)
+graine = 204
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.01
+portes = 0
+
+[node name="Cabane68" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-19.899, 0.0, 7.6)
+rotation = Vector3(0.0, -0.013, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.758, 1.888)
+graine = 205
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.2
+portes = 1
+
+[node name="Cabane69" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-17.756, 0.0, 7.35)
+rotation = Vector3(0.0, -0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.157, 1.719)
+graine = 206
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.23
+portes = 1
+
+[node name="Cabane70" type="Node3D" parent="CabanesDecor"]
+position = Vector3(3.338, 0.0, 7.6)
+rotation = Vector3(0.0, -0.022, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.204, 1.701)
+graine = 207
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.04
+portes = 0
+
+[node name="Cabane71" type="Node3D" parent="CabanesDecor"]
+position = Vector3(5.857, 0.0, 7.6)
+rotation = Vector3(0.0, 0.042, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.361, 1.861)
+graine = 208
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.25
+portes = 1
+
+[node name="Cabane72" type="Node3D" parent="CabanesDecor"]
+position = Vector3(8.584, 0.0, 7.35)
+rotation = Vector3(0.0, -0.037, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.457, 1.618)
+graine = 209
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.11
+portes = 0
+
+[node name="Cabane73" type="Node3D" parent="CabanesDecor"]
+position = Vector3(11.054, 0.0, 7.35)
+rotation = Vector3(0.0, 0.044, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.981, 1.839)
+graine = 210
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.18
+portes = 0
+poele = true
+
+[node name="Cabane74" type="Node3D" parent="CabanesDecor"]
+position = Vector3(13.361, 0.0, 7.35)
+rotation = Vector3(0.0, -0.014, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.135, 1.931)
+graine = 211
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.07
+portes = 0
+
+[node name="Cabane75" type="Node3D" parent="CabanesDecor"]
+position = Vector3(15.793, 0.0, 7.35)
+rotation = Vector3(0.0, -0.032, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.271, 1.759)
+graine = 212
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.11
+portes = 1
+
+[node name="Cabane76" type="Node3D" parent="CabanesDecor"]
+position = Vector3(18.396, 0.0, 7.6)
+rotation = Vector3(0.0, -0.046, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.277, 1.823)
+graine = 213
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.22
+portes = 1
+
+[node name="Cabane77" type="Node3D" parent="CabanesDecor"]
+position = Vector3(20.862, 0.0, 7.35)
+rotation = Vector3(0.0, -0.028, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.129, 1.686)
+graine = 214
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.18
+portes = 1
+
+[node name="Cabane78" type="Node3D" parent="CabanesDecor"]
+position = Vector3(23.11, 0.0, 7.35)
+rotation = Vector3(0.0, -0.006, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.767, 1.505)
+graine = 215
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.01
+portes = 1
+
+[node name="Cabane79" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-25.28, 0.0, 9.5)
+rotation = Vector3(0.0, 0.045, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.765, 1.711)
+graine = 216
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.05
+portes = 0
+
+[node name="Cabane80" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-23.026, 0.0, 9.5)
+rotation = Vector3(0.0, 0.003, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.123, 1.743)
+graine = 217
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.07
+portes = 0
+
+[node name="Cabane81" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-20.46, 0.0, 9.75)
+rotation = Vector3(0.0, -0.008, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.353, 1.748)
+graine = 218
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.23
+portes = 1
+
+[node name="Cabane82" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-17.958, 0.0, 9.75)
+rotation = Vector3(0.0, -0.036, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.049, 1.723)
+graine = 219
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.19
+portes = 0
+
+[node name="Cabane83" type="Node3D" parent="CabanesDecor"]
+position = Vector3(3.191, 0.0, 9.75)
+rotation = Vector3(0.0, -0.002, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.901, 1.685)
+graine = 220
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.05
+portes = 0
+
+[node name="Cabane84" type="Node3D" parent="CabanesDecor"]
+position = Vector3(5.595, 0.0, 9.75)
+rotation = Vector3(0.0, 0.032, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.305, 1.708)
+graine = 221
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.1
+portes = 1
+
+[node name="Cabane85" type="Node3D" parent="CabanesDecor"]
+position = Vector3(8.346, 0.0, 9.5)
+rotation = Vector3(0.0, -0.009, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.599, 1.559)
+graine = 222
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.03
+portes = 0
+
+[node name="Cabane86" type="Node3D" parent="CabanesDecor"]
+position = Vector3(10.935, 0.0, 9.5)
+rotation = Vector3(0.0, 0.035, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.06, 1.522)
+graine = 223
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.24
+portes = 0
+
+[node name="Cabane87" type="Node3D" parent="CabanesDecor"]
+position = Vector3(13.302, 0.0, 9.5)
+rotation = Vector3(0.0, -0.036, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.095, 1.829)
+graine = 224
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.16
+portes = 1
+poele = true
+
+[node name="Cabane88" type="Node3D" parent="CabanesDecor"]
+position = Vector3(15.803, 0.0, 9.75)
+rotation = Vector3(0.0, -0.022, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.505, 1.709)
+graine = 225
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.01
+portes = 1
+poele = true
+
+[node name="Cabane89" type="Node3D" parent="CabanesDecor"]
+position = Vector3(18.316, 0.0, 9.75)
+rotation = Vector3(0.0, -0.008, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.039, 1.854)
+graine = 226
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.1
+portes = 1
+
+[node name="Cabane90" type="Node3D" parent="CabanesDecor"]
+position = Vector3(20.831, 0.0, 9.75)
+rotation = Vector3(0.0, -0.001, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.551, 1.738)
+graine = 227
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.16
+portes = 0
+
+[node name="Cabane91" type="Node3D" parent="CabanesDecor"]
+position = Vector3(23.747, 0.0, 9.5)
+rotation = Vector3(0.0, 0.003, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.282, 1.715)
+graine = 228
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.23
+portes = 1
+
+[node name="Cabane92" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.632, 0.0, 11.65)
+rotation = Vector3(0.0, 0.04, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.238, 1.656)
+graine = 229
+mur = "wall_tole_verte"
+toit = "roof_tole_center"
+hauteur = 1.04
+portes = 1
+
+[node name="Cabane93" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.227, 0.0, 11.65)
+rotation = Vector3(0.0, -0.018, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.224, 1.653)
+graine = 230
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.03
+portes = 1
+
+[node name="Cabane94" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-19.764, 0.0, 11.65)
+rotation = Vector3(0.0, -0.009, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.31, 1.644)
+graine = 231
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.18
+portes = 0
+
+[node name="Cabane95" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-17.408, 0.0, 11.9)
+rotation = Vector3(0.0, -0.035, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.705, 1.844)
+graine = 232
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.05
+portes = 0
+
+[node name="Cabane96" type="Node3D" parent="CabanesDecor"]
+position = Vector3(1.169, 0.0, 11.9)
+rotation = Vector3(0.0, -0.038, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.561, 1.799)
+graine = 233
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.2
+portes = 0
+
+[node name="Cabane97" type="Node3D" parent="CabanesDecor"]
+position = Vector3(3.993, 0.0, 11.65)
+rotation = Vector3(0.0, 0.035, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.502, 1.556)
+graine = 234
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.05
+portes = 0
+
+[node name="Cabane98" type="Node3D" parent="CabanesDecor"]
+position = Vector3(6.702, 0.0, 11.65)
+rotation = Vector3(0.0, 0.023, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.592, 1.509)
+graine = 235
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 0
+
+[node name="Cabane99" type="Node3D" parent="CabanesDecor"]
+position = Vector3(9.467, 0.0, 11.65)
+rotation = Vector3(0.0, 0.011, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.44, 1.821)
+graine = 236
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.24
+portes = 1
+
+[node name="Cabane100" type="Node3D" parent="CabanesDecor"]
+position = Vector3(11.906, 0.0, 11.65)
+rotation = Vector3(0.0, -0.03, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.137, 1.769)
+graine = 237
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.1
+portes = 1
+
+[node name="Cabane101" type="Node3D" parent="CabanesDecor"]
+position = Vector3(14.669, 0.0, 11.65)
+rotation = Vector3(0.0, -0.023, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.467, 1.568)
+graine = 238
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.07
+portes = 0
+
+[node name="Cabane102" type="Node3D" parent="CabanesDecor"]
+position = Vector3(17.003, 0.0, 11.9)
+rotation = Vector3(0.0, 0.008, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.873, 1.946)
+graine = 239
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.09
+portes = 1
+
+[node name="Cabane103" type="Node3D" parent="CabanesDecor"]
+position = Vector3(19.626, 0.0, 11.65)
+rotation = Vector3(0.0, -0.027, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.377, 1.621)
+graine = 240
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.24
+portes = 0
+
+[node name="Cabane104" type="Node3D" parent="CabanesDecor"]
+position = Vector3(22.084, 0.0, 11.9)
+rotation = Vector3(0.0, 0.021, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.064, 1.809)
+graine = 241
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.23
+portes = 1
+
+[node name="Cabane105" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.652, 0.0, 13.8)
+rotation = Vector3(0.0, -0.021, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.182, 1.824)
+graine = 242
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.06
+portes = 0
+
+[node name="Cabane106" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.162, 0.0, 13.8)
+rotation = Vector3(0.0, 0.002, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.43, 1.637)
+graine = 243
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.1
+portes = 0
+
+[node name="Cabane107" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-5.799, 0.0, 13.8)
+rotation = Vector3(0.0, 0.028, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.105, 1.88)
+graine = 244
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+portes = 0
+
+[node name="Cabane108" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-3.444, 0.0, 13.8)
+rotation = Vector3(0.0, 0.01, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.993, 1.908)
+graine = 245
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.12
+portes = 0
+
+[node name="Cabane109" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-0.736, 0.0, 13.8)
+rotation = Vector3(0.0, 0.049, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.432, 1.683)
+graine = 246
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.24
+portes = 0
+
+[node name="Cabane110" type="Node3D" parent="CabanesDecor"]
+position = Vector3(1.86, 0.0, 13.8)
+rotation = Vector3(0.0, 0.035, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.144, 1.548)
+graine = 247
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.18
+portes = 1
+
+[node name="Cabane111" type="Node3D" parent="CabanesDecor"]
+position = Vector3(4.717, 0.0, 13.8)
+rotation = Vector3(0.0, 0.004, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.559, 1.813)
+graine = 248
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.21
+portes = 0
+
+[node name="Cabane112" type="Node3D" parent="CabanesDecor"]
+position = Vector3(7.093, 0.0, 13.8)
+rotation = Vector3(0.0, -0.034, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.732, 1.769)
+graine = 249
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.11
+portes = 1
+
+[node name="Cabane113" type="Node3D" parent="CabanesDecor"]
+position = Vector3(9.429, 0.0, 13.8)
+rotation = Vector3(0.0, 0.035, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.514, 1.819)
+graine = 250
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.21
+portes = 0
+
+[node name="Cabane114" type="Node3D" parent="CabanesDecor"]
+position = Vector3(12.082, 0.0, 13.8)
+rotation = Vector3(0.0, 0.046, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.188, 1.62)
+graine = 251
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.17
+portes = 0
+
+[node name="Cabane115" type="Node3D" parent="CabanesDecor"]
+position = Vector3(14.522, 0.0, 13.8)
+rotation = Vector3(0.0, 0.026, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.328, 1.69)
+graine = 252
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.12
+portes = 0
+
+[node name="Cabane116" type="Node3D" parent="CabanesDecor"]
+position = Vector3(17.06, 0.0, 14.05)
+rotation = Vector3(0.0, 0.029, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.122, 1.798)
+graine = 253
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.2
+portes = 0
+
+[node name="Cabane117" type="Node3D" parent="CabanesDecor"]
+position = Vector3(19.362, 0.0, 13.8)
+rotation = Vector3(0.0, 0.014, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.98, 1.538)
+graine = 254
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.01
+portes = 1
+
+[node name="Cabane118" type="Node3D" parent="CabanesDecor"]
+position = Vector3(21.65, 0.0, 14.05)
+rotation = Vector3(0.0, -0.017, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.002, 1.856)
+graine = 255
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.23
+portes = 0
+
+[node name="Cabane119" type="Node3D" parent="CabanesDecor"]
+position = Vector3(23.73, 0.0, 14.05)
+rotation = Vector3(0.0, -0.048, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.795, 1.746)
+graine = 256
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.09
+portes = 0
+
+[node name="Cabane120" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-24.363, 0.0, 15.95)
+rotation = Vector3(0.0, -0.036, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.509, 1.854)
+graine = 257
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.2
+portes = 0
+
+[node name="Cabane121" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-7.226, 0.0, 15.95)
+rotation = Vector3(0.0, -0.04, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.915, 1.784)
+graine = 258
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.21
+portes = 0
+
+[node name="Cabane122" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-4.863, 0.0, 15.95)
+rotation = Vector3(0.0, 0.045, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.248, 1.646)
+graine = 259
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.13
+portes = 0
+
+[node name="Cabane123" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-2.237, 0.0, 15.95)
+rotation = Vector3(0.0, -0.03, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.328, 1.811)
+graine = 260
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.17
+portes = 0
+
+[node name="Cabane124" type="Node3D" parent="CabanesDecor"]
+position = Vector3(0.253, 0.0, 15.95)
+rotation = Vector3(0.0, 0.012, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.998, 1.943)
+graine = 261
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.1
+portes = 1
+
+[node name="Cabane125" type="Node3D" parent="CabanesDecor"]
+position = Vector3(2.94, 0.0, 15.95)
+rotation = Vector3(0.0, 0.048, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.285, 1.624)
+graine = 262
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.11
+portes = 0
+
+[node name="Cabane126" type="Node3D" parent="CabanesDecor"]
+position = Vector3(5.319, 0.0, 15.95)
+rotation = Vector3(0.0, -0.022, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.025, 1.753)
+graine = 263
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.19
+portes = 0
+
+[node name="Cabane127" type="Node3D" parent="CabanesDecor"]
+position = Vector3(7.504, 0.0, 15.95)
+rotation = Vector3(0.0, 0.025, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.921, 1.851)
+graine = 264
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.19
+portes = 0
+
+[node name="Cabane128" type="Node3D" parent="CabanesDecor"]
+position = Vector3(9.9, 0.0, 15.95)
+rotation = Vector3(0.0, 0.017, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.971, 1.859)
+graine = 265
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.13
+portes = 0
+
+[node name="Cabane129" type="Node3D" parent="CabanesDecor"]
+position = Vector3(12.44, 0.0, 15.95)
+rotation = Vector3(0.0, 0.038, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.146, 1.821)
+graine = 266
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.15
+portes = 0
+
+[node name="Cabane130" type="Node3D" parent="CabanesDecor"]
+position = Vector3(14.837, 0.0, 15.95)
+rotation = Vector3(0.0, 0.009, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.985, 1.577)
+graine = 267
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.13
+portes = 0
+
+[node name="Cabane131" type="Node3D" parent="CabanesDecor"]
+position = Vector3(17.184, 0.0, 16.2)
+rotation = Vector3(0.0, 0.003, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.209, 1.666)
+graine = 268
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.13
+portes = 1
+
+[node name="Cabane132" type="Node3D" parent="CabanesDecor"]
+position = Vector3(19.587, 0.0, 16.2)
+rotation = Vector3(0.0, 0.02, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.129, 1.637)
+graine = 269
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.06
+portes = 0
+
+[node name="Cabane133" type="Node3D" parent="CabanesDecor"]
+position = Vector3(21.851, 0.0, 16.2)
+rotation = Vector3(0.0, -0.031, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.998, 1.94)
+graine = 270
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.12
+portes = 0
+
+[node name="Cabane134" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-25.053, 0.0, 18.1)
+rotation = Vector3(0.0, -0.01, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.717, 1.876)
+graine = 271
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.06
+portes = 0
+
+[node name="Cabane135" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.645, 0.0, 18.1)
+rotation = Vector3(0.0, 0.038, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.503, 1.545)
+graine = 272
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.23
+portes = 0
+
+[node name="Cabane136" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-8.793, 0.0, 18.1)
+rotation = Vector3(0.0, 0.029, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.965, 1.668)
+graine = 273
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.1
+portes = 0
+
+[node name="Cabane137" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-6.241, 0.0, 18.1)
+rotation = Vector3(0.0, -0.02, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.44, 1.611)
+graine = 274
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.02
+portes = 0
+
+[node name="Cabane138" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-3.71, 0.0, 18.1)
+rotation = Vector3(0.0, -0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.141, 1.866)
+graine = 275
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.12
+portes = 0
+
+[node name="Cabane139" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-1.148, 0.0, 18.1)
+rotation = Vector3(0.0, 0.003, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.312, 1.525)
+graine = 276
+mur = "wall_tole_bleue"
+toit = "roof_tole_center"
+hauteur = 1.02
+portes = 0
+
+[node name="Cabane140" type="Node3D" parent="CabanesDecor"]
+position = Vector3(1.281, 0.0, 18.1)
+rotation = Vector3(0.0, -0.044, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.077, 1.637)
+graine = 277
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.25
+portes = 0
+
+[node name="Cabane141" type="Node3D" parent="CabanesDecor"]
+position = Vector3(3.767, 0.0, 18.1)
+rotation = Vector3(0.0, 0.022, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.92, 1.95)
+graine = 278
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.07
+portes = 0
+
+[node name="Cabane142" type="Node3D" parent="CabanesDecor"]
+position = Vector3(5.908, 0.0, 18.1)
+rotation = Vector3(0.0, -0.03, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.701, 1.927)
+graine = 279
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.01
+portes = 1
+
+[node name="Cabane143" type="Node3D" parent="CabanesDecor"]
+position = Vector3(8.122, 0.0, 18.1)
+rotation = Vector3(0.0, 0.042, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.086, 1.908)
+graine = 280
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.23
+portes = 0
+
+[node name="Cabane144" type="Node3D" parent="CabanesDecor"]
+position = Vector3(10.591, 0.0, 18.1)
+rotation = Vector3(0.0, -0.004, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.527, 1.885)
+graine = 281
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.0
+portes = 0
+
+[node name="Cabane145" type="Node3D" parent="CabanesDecor"]
+position = Vector3(12.898, 0.0, 18.1)
+rotation = Vector3(0.0, 0.006, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.745, 1.533)
+graine = 282
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.25
+portes = 0
+
+[node name="Cabane146" type="Node3D" parent="CabanesDecor"]
+position = Vector3(14.98, 0.0, 18.1)
+rotation = Vector3(0.0, 0.03, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.904, 1.552)
+graine = 283
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.23
+portes = 0
+
+[node name="Cabane147" type="Node3D" parent="CabanesDecor"]
+position = Vector3(17.256, 0.0, 18.35)
+rotation = Vector3(0.0, 0.045, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.304, 1.809)
+graine = 284
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.05
+portes = 0
+
+[node name="Cabane148" type="Node3D" parent="CabanesDecor"]
+position = Vector3(19.623, 0.0, 18.1)
+rotation = Vector3(0.0, -0.033, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.818, 1.551)
+graine = 285
+mur = "wall_tole_bleue"
+toit = "roof_tole_rouille"
+hauteur = 1.19
+portes = 0
+
+[node name="Cabane149" type="Node3D" parent="CabanesDecor"]
+position = Vector3(21.854, 0.0, 18.35)
+rotation = Vector3(0.0, 0.024, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.281, 1.793)
+graine = 286
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.19
+portes = 1
+
+[node name="Cabane150" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-22.93, 0.0, 20.0)
+rotation = Vector3(0.0, 0.042, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.929, 1.661)
+graine = 287
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.25
+portes = 1
+
+[node name="Cabane151" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-20.224, 0.0, 20.0)
+rotation = Vector3(0.0, -0.019, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.576, 1.891)
+graine = 288
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.07
+portes = 0
+
+[node name="Cabane152" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-10.58, 0.0, 20.0)
+rotation = Vector3(0.0, -0.012, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.365, 1.507)
+graine = 289
+mur = "wall_tole_verte"
+toit = "roof_tole_rouille"
+hauteur = 1.01
+portes = 0
+poele = true
+
+[node name="Cabane153" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-7.964, 0.0, 20.0)
+rotation = Vector3(0.0, 0.023, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.826, 1.504)
+graine = 290
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.04
+portes = 0
+
+[node name="Cabane154" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-4.183, 0.0, 20.0)
+rotation = Vector3(0.0, 0.049, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.342, 1.537)
+graine = 291
+mur = "wall_tole_rouille"
+toit = "roof_tole_center"
+hauteur = 1.23
+portes = 1
+
+[node name="Cabane155" type="Node3D" parent="CabanesDecor"]
+position = Vector3(-1.088, 0.0, 20.0)
+rotation = Vector3(0.0, 0.049, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.169, 1.695)
+graine = 292
+mur = "wall_tole_rouille"
+toit = "roof_tole_rouille"
+hauteur = 1.04
+portes = 1
+
+[node name="Cabane156" type="Node3D" parent="CabanesDecor"]
+position = Vector3(1.382, 0.0, 20.0)
+rotation = Vector3(0.0, -0.039, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.115, 1.771)
+graine = 293
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.19
+portes = 0
+
+[node name="Cabane157" type="Node3D" parent="CabanesDecor"]
+position = Vector3(3.738, 0.0, 20.0)
+rotation = Vector3(0.0, -0.015, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.29, 1.564)
+graine = 294
+mur = "wall_planches_grises"
+toit = "roof_tole_rouille"
+hauteur = 1.06
+portes = 0
+
+[node name="Cabane158" type="Node3D" parent="CabanesDecor"]
+position = Vector3(6.116, 0.0, 20.0)
+rotation = Vector3(0.0, -0.041, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.917, 1.538)
+graine = 295
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.17
+portes = 0
+
+[node name="Cabane159" type="Node3D" parent="CabanesDecor"]
+position = Vector3(8.156, 0.0, 20.0)
+rotation = Vector3(0.0, 0.004, 0.0)
+script = ExtResource("cab")
+taille = Vector2(1.814, 1.562)
+graine = 296
+mur = "wall_planches_grises"
+toit = "roof_tole_center"
+hauteur = 1.16
+portes = 0
+
+[node name="Cabane160" type="Node3D" parent="CabanesDecor"]
+position = Vector3(10.499, 0.0, 20.0)
+rotation = Vector3(0.0, 0.037, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.274, 1.504)
+graine = 297
+mur = "wall_planches"
+toit = "roof_tole_rouille"
+hauteur = 1.11
+portes = 0
+poele = true
+
+[node name="Cabane161" type="Node3D" parent="CabanesDecor"]
+position = Vector3(13.315, 0.0, 20.0)
+rotation = Vector3(0.0, 0.018, 0.0)
+script = ExtResource("cab")
+taille = Vector2(2.39, 1.709)
+graine = 298
+mur = "wall_planches"
+toit = "roof_tole_center"
+hauteur = 1.23
+portes = 0
+
+[node name="Etal51" type="Node3D" parent="Objets"]
+position = Vector3(-14.4, 0.0, -7.7)
+script = ExtResource("acc")
+type = "etal"
+contenu = "legumes"
+longueur = 1.5
+couleur = Color(0.42, 0.33, 0.2, 1.0)
+
+[node name="Etal52" type="Node3D" parent="Objets"]
+position = Vector3(-11.8, 0.0, -7.7)
+script = ExtResource("acc")
+type = "etal"
+contenu = "tissus"
+longueur = 1.5
+couleur = Color(0.3, 0.4, 0.42, 1.0)
+
+[node name="Etal53" type="Node3D" parent="Objets"]
+position = Vector3(-9.2, 0.0, -7.7)
+script = ExtResource("acc")
+type = "etal"
+contenu = "bibelots"
+longueur = 1.5
+couleur = Color(0.5, 0.3, 0.25, 1.0)
+
+[node name="Tente" type="Node3D" parent="Objets"]
+position = Vector3(-2.9, 0.0, -14.6)
+script = ExtResource("dec")
+type = "tente"
+couleur = Color(0.541, 0.604, 0.416, 1.0)
+
+[node name="BancPlanche" type="Node3D" parent="Objets"]
+position = Vector3(-6.8, 0.0, -12.2)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="BancPlanche2" type="Node3D" parent="Objets"]
+position = Vector3(-4.0, 0.0, -12.0)
+rotation = Vector3(0.0, 0.1, 0.0)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="Citerne" type="Node3D" parent="Objets"]
+position = Vector3(-18.6, 0.0, -14.9)
+script = ExtResource("dec")
+type = "citerne"
+
+[node name="Caisses51" type="Node3D" parent="Objets"]
+position = Vector3(-17.3, 0.0, -15.2)
+rotation = Vector3(0.0, 0.2, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Tonneaux51" type="Node3D" parent="Objets"]
+position = Vector3(-10.9, 0.0, -15.5)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="Brasero" type="Node3D" parent="Objets"]
+position = Vector3(-5.3, 0.0, -7.6)
+script = ExtResource("dec")
+type = "brasero"
+
+[node name="BancPlanche3" type="Node3D" parent="Objets"]
+position = Vector3(-5.3, 0.0, -8.5)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="BancPlanche4" type="Node3D" parent="Objets"]
+position = Vector3(-6.5, 0.0, -7.5)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="BancPlanche5" type="Node3D" parent="Objets"]
+position = Vector3(-4.1, 0.0, -7.5)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="Charrette51" type="Node3D" parent="Objets"]
+position = Vector3(-2.2, 0.0, -10.6)
+rotation = Vector3(0.0, -0.5, 0.0)
+script = ExtResource("acc")
+type = "charrette"
+contenu = "sacs"
+
+[node name="Caisses52" type="Node3D" parent="Objets"]
+position = Vector3(-0.9, 0.0, -11.6)
+rotation = Vector3(0.0, 0.4, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Tonneau" type="Node3D" parent="Objets"]
+position = Vector3(-0.6, 0.0, -13.9)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="TasBois" type="Node3D" parent="Objets"]
+position = Vector3(-19.0, 0.0, -5.9)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "tas_bois"
+longueur = 1.3
+
+[node name="Wagonnet" type="Node3D" parent="Objets"]
+position = Vector3(-9.6, 0.0, -2.2)
+rotation = Vector3(0.0, 0.3, 0.0)
+script = ExtResource("dec")
+type = "wagonnet"
+
+[node name="Linge" type="Node3D" parent="Objets"]
+position = Vector3(-5.3, 0.0, -2.7)
+rotation = Vector3(0.0, 0.2, 0.0)
+script = ExtResource("dec")
+type = "linge"
+longueur = 2.4
+graine = 4
+
+[node name="Linge2" type="Node3D" parent="Objets"]
+position = Vector3(-2.4, 0.0, -4.6)
+rotation = Vector3(0.0, 0.1, 0.0)
+script = ExtResource("dec")
+type = "linge"
+longueur = 2.2
+graine = 8
+
+[node name="Ferraille51" type="Node3D" parent="Objets"]
+position = Vector3(-8.9, 0.0, -15.3)
+script = ExtResource("dec")
+type = "ferraille"
+longueur = 0.7
+graine = 77
+
+[node name="Tonneaux52" type="Node3D" parent="Objets"]
+position = Vector3(-1.6, 0.0, -15.5)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="Table" type="Node3D" parent="Objets"]
+position = Vector3(-11.6, 0.0, -3.3)
+script = ExtResource("acc")
+type = "table"
+
+[node name="BancPlanche6" type="Node3D" parent="Objets"]
+position = Vector3(-11.6, 0.0, -3.75)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="Caisses53" type="Node3D" parent="Objets"]
+position = Vector3(-13.0, 0.0, -5.5)
+rotation = Vector3(0.0, 0.5, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Wagonnet2" type="Node3D" parent="Objets"]
+position = Vector3(18.6, 0.0, -4.9)
+script = ExtResource("dec")
+type = "wagonnet"
+
+[node name="Wagonnet3" type="Node3D" parent="Objets"]
+position = Vector3(19.9, 0.0, -4.9)
+rotation = Vector3(0.0, 0.15, 0.0)
+script = ExtResource("dec")
+type = "wagonnet"
+graine = 4
+
+[node name="TasPierres" type="Node3D" parent="Objets"]
+position = Vector3(21.6, 0.0, -5.0)
+script = ExtResource("dec")
+type = "tas_pierres"
+longueur = 0.75
+
+[node name="Caisses54" type="Node3D" parent="Objets"]
+position = Vector3(7.9, 0.0, -7.3)
+rotation = Vector3(0.0, 0.1, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Tonneau2" type="Node3D" parent="Objets"]
+position = Vector3(5.2, 0.0, -7.4)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="BancPlanche7" type="Node3D" parent="Objets"]
+position = Vector3(9.4, 0.0, -7.4)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="Brasero2" type="Node3D" parent="Objets"]
+position = Vector3(16.2, 0.0, -7.3)
+script = ExtResource("dec")
+type = "brasero"
+
+[node name="TasBois2" type="Node3D" parent="Objets"]
+position = Vector3(15.0, 0.0, -4.7)
+script = ExtResource("dec")
+type = "tas_bois"
+longueur = 1.0
+
+[node name="Charrette52" type="Node3D" parent="Objets"]
+position = Vector3(6.4, 0.0, -5.0)
+rotation = Vector3(0.0, 0.1, 0.0)
+script = ExtResource("acc")
+type = "charrette"
+contenu = "charbon"
+
+[node name="Tonneaux53" type="Node3D" parent="Objets"]
+position = Vector3(20.2, 0.0, -7.4)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="BancPlanche8" type="Node3D" parent="Objets"]
+position = Vector3(14.9, 0.0, -12.7)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="Brasero3" type="Node3D" parent="Objets"]
+position = Vector3(14.9, 0.0, -13.5)
+script = ExtResource("dec")
+type = "brasero"
+
+[node name="Linge3" type="Node3D" parent="Objets"]
+position = Vector3(9.9, 0.0, -12.7)
+script = ExtResource("dec")
+type = "linge"
+longueur = 2.2
+graine = 616
+
+[node name="Tonneau3" type="Node3D" parent="Objets"]
+position = Vector3(10.9, 0.0, -14.5)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Bassine51" type="Node3D" parent="Objets"]
+position = Vector3(9.3, 0.0, -14.2)
+script = ExtResource("dec")
+type = "bassine"
+
+[node name="Caisses55" type="Node3D" parent="Objets"]
+position = Vector3(16.1, 0.0, -14.5)
+rotation = Vector3(0.0, 0.3, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Linge4" type="Node3D" parent="Objets"]
+position = Vector3(15.2, 0.0, 2.2)
+script = ExtResource("dec")
+type = "linge"
+longueur = 2.4
+graine = 575
+
+[node name="BancPlanche9" type="Node3D" parent="Objets"]
+position = Vector3(9.6, 0.0, 1.9)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="Brasero4" type="Node3D" parent="Objets"]
+position = Vector3(10.8, 0.0, 1.9)
+script = ExtResource("dec")
+type = "brasero"
+
+[node name="Table2" type="Node3D" parent="Objets"]
+position = Vector3(13.0, 0.0, 0.3)
+script = ExtResource("acc")
+type = "table"
+
+[node name="BancPlanche10" type="Node3D" parent="Objets"]
+position = Vector3(13.0, 0.0, -0.12)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="Tonneau4" type="Node3D" parent="Objets"]
+position = Vector3(16.8, 0.0, 0.2)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Linge5" type="Node3D" parent="Objets"]
+position = Vector3(-2.0, 0.0, 9.4)
+script = ExtResource("dec")
+type = "linge"
+longueur = 2.2
+graine = 420
+
+[node name="Caisses56" type="Node3D" parent="Objets"]
+position = Vector3(-0.95, 0.0, 2.5)
+rotation = Vector3(0.0, 0.2, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Tonneaux54" type="Node3D" parent="Objets"]
+position = Vector3(-3.0, 0.0, 2.6)
+script = ExtResource("acc")
+type = "tonneaux"
+
+[node name="Bassine52" type="Node3D" parent="Objets"]
+position = Vector3(-0.95, 0.0, 7.6)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "bassine"
+
+[node name="BancPlanche11" type="Node3D" parent="Objets"]
+position = Vector3(-0.9, 0.0, 5.2)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="TasBois3" type="Node3D" parent="Objets"]
+position = Vector3(-12.0, 0.0, 3.4)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "tas_bois"
+
+[node name="Tonneau5" type="Node3D" parent="Objets"]
+position = Vector3(-7.9, 0.0, 2.0)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Caisses57" type="Node3D" parent="Objets"]
+position = Vector3(-7.9, 0.0, 3.3)
+rotation = Vector3(0.0, 0.2, 0.0)
+script = ExtResource("acc")
+type = "caisses"
+
+[node name="Ferraille52" type="Node3D" parent="Objets"]
+position = Vector3(-11.9, 0.0, 8.6)
+script = ExtResource("dec")
+type = "ferraille"
+longueur = 0.55
+graine = 9
+
+[node name="Bassine53" type="Node3D" parent="Objets"]
+position = Vector3(-7.95, 0.0, 9.8)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "bassine"
+
+[node name="BancPlanche12" type="Node3D" parent="Objets"]
+position = Vector3(-12.0, 0.0, 6.2)
+rotation = Vector3(0.0, 1.571, 0.0)
+script = ExtResource("dec")
+type = "banc_planche"
+
+[node name="Charrette53" type="Node3D" parent="Objets"]
+position = Vector3(-8.5, 0.0, 11.3)
+rotation = Vector3(0.0, 1.2, 0.0)
+script = ExtResource("acc")
+type = "charrette"
+
+[node name="Tonneau6" type="Node3D" parent="Objets"]
+position = Vector3(-12.0, 0.0, 10.6)
+script = ExtResource("acc")
+type = "tonneau"
+
+[node name="Lanterne51" type="Node3D" parent="Objets"]
+position = Vector3(2.9, 0.0, -7.6)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne52" type="Node3D" parent="Objets"]
+position = Vector3(11.0, 0.0, -7.6)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne53" type="Node3D" parent="Objets"]
+position = Vector3(14.0, 0.0, -7.6)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne54" type="Node3D" parent="Objets"]
+position = Vector3(-12.9, 0.0, -1.2)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne55" type="Node3D" parent="Objets"]
+position = Vector3(-7.7, 0.0, 0.9)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne56" type="Node3D" parent="Objets"]
+position = Vector3(-7.7, 0.0, 5.1)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne57" type="Node3D" parent="Objets"]
+position = Vector3(-12.1, 0.0, 12.3)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne58" type="Node3D" parent="Objets"]
+position = Vector3(11.55, 0.0, -12.0)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne59" type="Node3D" parent="Objets"]
+position = Vector3(8.5, 0.0, -14.4)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne60" type="Node3D" parent="Objets"]
+position = Vector3(8.5, 0.0, 2.4)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne61" type="Node3D" parent="Objets"]
+position = Vector3(-0.8, 0.0, 9.6)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Lanterne62" type="Node3D" parent="Objets"]
+position = Vector3(-3.4, 0.0, -11.2)
+script = ExtResource("dec")
+type = "lanterne"
+graine = 7
+
+[node name="Fleche" type="Node3D" parent="Objets"]
+position = Vector3(3.6, 0.0, -4.5)
+script = ExtResource("dec")
+type = "fleche"
+contenu = "<Place|>Douane"
+
+[node name="Fleche2" type="Node3D" parent="Objets"]
+position = Vector3(10.9, 0.0, -4.6)
+script = ExtResource("dec")
+type = "fleche"
+contenu = ">Douane|<Place"
+
+[node name="Fleche3" type="Node3D" parent="Objets"]
+position = Vector3(-7.0, 0.0, -1.0)
+script = ExtResource("dec")
+type = "fleche"
+contenu = ">Douane|<Forge"
+
+[node name="Fleche4" type="Node3D" parent="Objets"]
+position = Vector3(-7.75, 0.0, 7.9)
+script = ExtResource("dec")
+type = "fleche"
+contenu = ">Cour manéva|<Terrain"
+
+[node name="MarchandDeTissus" type="Node3D" parent="Habitants"]
+position = Vector3(-15.7, 0.0, -11.75)
+script = ExtResource("pnj")
+nom = "Marchand de tissus"
+sprite = "lisiere_14_tisserande"
+modele = "ouvrier"
+graine = 1
+regard = 0
+
+[node name="Boulangère" type="Node3D" parent="Habitants"]
+position = Vector3(-13.2, 0.0, -11.75)
+script = ExtResource("pnj")
+nom = "Boulangère"
+sprite = "karrow_10_tenanciere"
+modele = "ouvrier"
+graine = 2
+regard = 0
+dialogue = "boulangere"
+
+[node name="Troqueur" type="Node3D" parent="Habitants"]
+position = Vector3(-10.7, 0.0, -11.75)
+script = ExtResource("pnj")
+nom = "Troqueur"
+sprite = "lisiere_04_chiffonnier"
+modele = "ouvrier"
+graine = 3
+regard = 0
+dialogue = "troqueur"
+
+[node name="MarchandeDePoisson" type="Node3D" parent="Habitants"]
+position = Vector3(-8.2, 0.0, -11.75)
+script = ExtResource("pnj")
+nom = "Marchande de poisson séché"
+sprite = "habitant_17_marchande_louche"
+modele = "ouvrier"
+graine = 4
+regard = 0
+dialogue = "poissonniere"
+
+[node name="Cliente" type="Node3D" parent="Habitants"]
+position = Vector3(-13.3, 0.0, -9.8)
+script = ExtResource("pnj")
+nom = "Cliente"
+sprite = "lisiere_01_lavandiere"
+modele = "ouvrier"
+graine = 5
+regard = 3
+dialogue = "cliente"
+
+[node name="Client" type="Node3D" parent="Habitants"]
+position = Vector3(-8.4, 0.0, -9.8)
+script = ExtResource("pnj")
+nom = "Client"
+sprite = "habitant_31_ouvrier"
+modele = "ouvrier"
+graine = 6
+regard = 3
+
+[node name="MarchandeDeLégumes" type="Node3D" parent="Habitants"]
+position = Vector3(-14.4, 0.0, -8.55)
+script = ExtResource("pnj")
+nom = "Marchande de légumes"
+sprite = "habitant_18_marchande_fruits"
+modele = "ouvrier"
+graine = 7
+regard = 0
+
+[node name="Chineur" type="Node3D" parent="Habitants"]
+position = Vector3(-9.3, 0.0, -6.6)
+script = ExtResource("pnj")
+nom = "Chineur"
+sprite = "habitant_30_vieil_homme"
+modele = "ouvrier"
+graine = 8
+regard = 3
+
+[node name="Forgeron" type="Node3D" parent="Habitants"]
+position = Vector3(-15.5, 0.0, -2.9)
+script = ExtResource("pnj")
+nom = "Forgeron"
+sprite = "torak_14_forgeron_pouha"
+modele = "ouvrier"
+graine = 9
+regard = 2
+dialogue = "forgeron"
+
+[node name="FilleDeLaForge" type="Node3D" parent="Habitants"]
+position = Vector3(-14.6, 0.0, -4.5)
+script = ExtResource("pnj")
+nom = "Fille de la forge"
+sprite = "lisiere_09_fille_forge"
+modele = "fillette"
+graine = 10
+regard = 0
+parcours = PackedVector2Array(0, 0, 1.3, 0.2)
+vitesse = 0.6
+pause = 2.5
+
+[node name="Ferrailleur" type="Node3D" parent="Habitants"]
+position = Vector3(-16.6, 0.0, -8.9)
+script = ExtResource("pnj")
+nom = "Ferrailleur"
+sprite = "habitant_22_remouleur"
+modele = "ouvrier"
+graine = 11
+regard = 1
+dialogue = "ferrailleur"
+
+[node name="MineurMalade" type="Node3D" parent="Habitants"]
+position = Vector3(-6.8, 0.0, -11.75)
+script = ExtResource("pnj")
+nom = "Mineur malade"
+sprite = "habitant_10_mineur"
+modele = "ouvrier"
+graine = 12
+regard = 0
+dialogue = "patient"
+
+[node name="Patiente" type="Node3D" parent="Habitants"]
+position = Vector3(-4.1, 0.0, -11.6)
+script = ExtResource("pnj")
+nom = "Patiente"
+sprite = "lisiere_03_ancienne"
+modele = "ouvrier"
+graine = 13
+regard = 1
+
+[node name="GuérisseuseManéva" type="Node3D" parent="Habitants"]
+position = Vector3(-1.5, 0.0, -9.3)
+script = ExtResource("pnj")
+nom = "Guérisseuse manéva"
+sprite = "lisiere_10_guerisseuse"
+modele = "ouvrier"
+graine = 14
+regard = 0
+dialogue = "prophetesse"
+
+[node name="ConteurPikéa" type="Node3D" parent="Habitants"]
+position = Vector3(-5.3, 0.0, -8.95)
+script = ExtResource("pnj")
+nom = "Conteur pikéa"
+sprite = "lisiere_16_conteur"
+modele = "ouvrier"
+graine = 15
+regard = 0
+dialogue = "conteur"
+
+[node name="Écolière" type="Node3D" parent="Habitants"]
+position = Vector3(-6.2, 0.0, -6.7)
+script = ExtResource("pnj")
+nom = "Écolière"
+sprite = "lisiere_17_ecoliere"
+modele = "fillette"
+graine = 16
+regard = 2
+
+[node name="Garçon" type="Node3D" parent="Habitants"]
+position = Vector3(-4.5, 0.0, -6.6)
+script = ExtResource("pnj")
+nom = "Garçon"
+sprite = "torak_06_garcon"
+modele = "enfant"
+graine = 17
+regard = 1
+
+[node name="PorteuseDEau" type="Node3D" parent="Habitants"]
+position = Vector3(-1.9, 0.0, -3.3)
+script = ExtResource("pnj")
+nom = "Porteuse d’eau"
+sprite = "lisiere_07_chauffeuse"
+modele = "ouvrier"
+graine = 18
+regard = 2
+dialogue = "porteuse_eau"
+
+[node name="TrieurDePierre" type="Node3D" parent="Habitants"]
+position = Vector3(-9.0, 0.0, -13.9)
+script = ExtResource("pnj")
+nom = "Trieur de pierre"
+sprite = "lisiere_02_trieur_pierre"
+modele = "ouvrier"
+graine = 19
+regard = 0
+parcours = PackedVector2Array(0, 0, -7.5, 0, -7.5, -0.3)
+vitesse = 0.7
+pause = 2.5
+
+[node name="Passante" type="Node3D" parent="Habitants"]
+position = Vector3(-11.3, 0.0, -5.6)
+script = ExtResource("pnj")
+nom = "Passante"
+sprite = "habitant_39_mere_panier"
+modele = "ouvrier"
+graine = 20
+regard = 0
+parcours = PackedVector2Array(0, 0, 11, -0.4)
+vitesse = 0.7
+pause = 2.5
+
+[node name="Chien" type="Node3D" parent="Habitants"]
+position = Vector3(-17.3, 0.0, -12.5)
+script = ExtResource("pnj")
+nom = "Chien"
+modele = "chien"
+graine = 21
+regard = 0
+parcours = PackedVector2Array(0, 0, 0.8, -1.5, 3.5, -1.8)
+vitesse = 1.0
+pause = 2.5
+
+[node name="JoueurDeDés" type="Node3D" parent="Habitants"]
+position = Vector3(-11.9, 0.0, -4.05)
+script = ExtResource("pnj")
+nom = "Joueur de dés"
+sprite = "karrow_09_joueur_ruine"
+modele = "ouvrier"
+graine = 22
+regard = 0
+dialogue = "joueurs"
+
+[node name="MineurAuRepos" type="Node3D" parent="Habitants"]
+position = Vector3(-11.1, 0.0, -4.05)
+script = ExtResource("pnj")
+nom = "Mineur au repos"
+sprite = "saleo_08_mineur"
+modele = "ouvrier"
+graine = 23
+regard = 0
+
+[node name="AncienAhuvéa" type="Node3D" parent="Habitants"]
+position = Vector3(-12.6, 0.0, -2.9)
+script = ExtResource("pnj")
+nom = "Ancien ahuvéa"
+sprite = "torak_08_ancien"
+modele = "ouvrier"
+graine = 24
+regard = 2
+
+[node name="Constable" type="Node3D" parent="Habitants"]
+position = Vector3(23.2, 0.0, -7.3)
+script = ExtResource("pnj")
+nom = "Constable"
+sprite = "lisiere_06_constable"
+modele = "ouvrier"
+graine = 25
+regard = 0
+dialogue = "constable"
+bulle = "Permis."
+
+[node name="CommisDuBureauDesÉtrangers" type="Node3D" parent="Habitants"]
+position = Vector3(22.4, 0.0, -5.4)
+script = ExtResource("pnj")
+nom = "Commis du Bureau des Étrangers"
+sprite = "lisiere_20_commis_bureau"
+modele = "ouvrier"
+graine = 26
+regard = 1
+dialogue = "commis"
+
+[node name="Mineuse" type="Node3D" parent="Habitants"]
+position = Vector3(19.2, 0.0, -5.9)
+script = ExtResource("pnj")
+nom = "Mineuse"
+sprite = "saleo_09_mineuse"
+modele = "ouvrier"
+graine = 27
+regard = 0
+dialogue = "mineuse"
+
+[node name="Mineur" type="Node3D" parent="Habitants"]
+position = Vector3(4.5, 0.0, -6.2)
+script = ExtResource("pnj")
+nom = "Mineur"
+sprite = "habitant_10_mineur"
+modele = "ouvrier"
+graine = 28
+regard = 2
+parcours = PackedVector2Array(0, 0, 13, 0.3)
+vitesse = 0.75
+pause = 2.5
+
+[node name="Contremaîtresse" type="Node3D" parent="Habitants"]
+position = Vector3(17.0, 0.0, -6.7)
+script = ExtResource("pnj")
+nom = "Contremaîtresse"
+sprite = "habitant_55_contremaitresse_pouha"
+modele = "ouvrier"
+graine = 29
+regard = 1
+dialogue = "contremaitresse"
+
+[node name="Ouvrier" type="Node3D" parent="Habitants"]
+position = Vector3(16.2, 0.0, -6.55)
+script = ExtResource("pnj")
+nom = "Ouvrier"
+sprite = "habitant_31_ouvrier"
+modele = "ouvrier"
+graine = 30
+regard = 3
+
+[node name="Lavandière" type="Node3D" parent="Habitants"]
+position = Vector3(12.5, 0.0, -6.9)
+script = ExtResource("pnj")
+nom = "Lavandière"
+sprite = "lisiere_01_lavandiere"
+modele = "ouvrier"
+graine = 31
+regard = 1
+parcours = PackedVector2Array(0, 0, -8, 0.6)
+vitesse = 0.65
+pause = 2.5
+
+[node name="AncienneAhuvéa" type="Node3D" parent="Habitants"]
+position = Vector3(14.9, 0.0, -12.95)
+script = ExtResource("pnj")
+nom = "Ancienne ahuvéa"
+sprite = "lisiere_03_ancienne"
+modele = "ouvrier"
+graine = 32
+regard = 0
+dialogue = "ancienne"
+
+[node name="FilletteAhuvéa" type="Node3D" parent="Habitants"]
+position = Vector3(11.3, 0.0, -13.1)
+script = ExtResource("pnj")
+nom = "Fillette ahuvéa"
+sprite = "torak_05_fillette"
+modele = "fillette"
+graine = 33
+regard = 0
+dialogue = "fillette"
+parcours = PackedVector2Array(0, 0, 2.2, -0.3, 1.6, 0.7)
+vitesse = 0.9
+pause = 1
+
+[node name="Chiffonnier" type="Node3D" parent="Habitants"]
+position = Vector3(9.1, 0.0, -13.3)
+script = ExtResource("pnj")
+nom = "Chiffonnier"
+sprite = "lisiere_04_chiffonnier"
+modele = "ouvrier"
+graine = 34
+regard = 2
+
+[node name="TisserandePikéa" type="Node3D" parent="Habitants"]
+position = Vector3(14.6, 0.0, 0.3)
+script = ExtResource("pnj")
+nom = "Tisserande pikéa"
+sprite = "torak_13_tisserande_pikea"
+modele = "ouvrier"
+graine = 35
+regard = 1
+dialogue = "tisserande"
+
+[node name="MédiateurPikéa" type="Node3D" parent="Habitants"]
+position = Vector3(9.6, 0.0, 1.4)
+script = ExtResource("pnj")
+nom = "Médiateur pikéa"
+sprite = "torak_12_mediateur_pikea"
+modele = "ouvrier"
+graine = 36
+regard = 2
+dialogue = "mediateur"
+
+[node name="BergerPikéa" type="Node3D" parent="Habitants"]
+position = Vector3(12.2, 0.0, 1.6)
+script = ExtResource("pnj")
+nom = "Berger pikéa"
+sprite = "lisiere_15_berger"
+modele = "ouvrier"
+graine = 37
+regard = 0
+parcours = PackedVector2Array(0, 0, 0, -4.6)
+vitesse = 0.55
+pause = 2.5
+
+[node name="TrappeurManeva" type="Node3D" parent="Habitants"]
+position = Vector3(-1.5, 0.0, 5.2)
+script = ExtResource("pnj")
+nom = "Trappeur manéva"
+sprite = "lisiere_11_trappeur"
+modele = "ouvrier"
+graine = 38
+regard = 1
+dialogue = "trappeur"
+
+[node name="CueilleuseManeva" type="Node3D" parent="Habitants"]
+position = Vector3(-2.6, 0.0, 3.6)
+script = ExtResource("pnj")
+nom = "Cueilleuse manéva"
+dialogue = "cueilleuse"
+sprite = "lisiere_12_cueilleuse"
+modele = "ouvrier"
+graine = 39
+regard = 0
+
+[node name="AncienDanseurPouha" type="Node3D" parent="Habitants"]
+position = Vector3(-11.5, 0.0, 6.2)
+script = ExtResource("pnj")
+nom = "Ancien danseur pouha"
+sprite = "lisiere_08_ancien_danseur"
+modele = "ouvrier"
+graine = 40
+regard = 2
+dialogue = "danseur"
+
+[node name="Enfant" type="Node3D" parent="Habitants"]
+position = Vector3(-10.6, 0.0, 9.2)
+script = ExtResource("pnj")
+nom = "Enfant"
+sprite = "lisiere_05_enfant_mixte"
+modele = "fillette"
+graine = 41
+regard = 0
+parcours = PackedVector2Array(0, 0, 1.8, -1.2, 0.2, -2.6)
+vitesse = 1.0
+pause = 0.8
+
+[node name="GarçonAuxPièges" type="Node3D" parent="Habitants"]
+position = Vector3(-9.0, 0.0, 2.2)
+script = ExtResource("pnj")
+nom = "Garçon aux pièges"
+sprite = "lisiere_13_garcon_piege"
+modele = "enfant"
+graine = 42
+regard = 0
+parcours = PackedVector2Array(0, 0, -1.6, 6.5)
+vitesse = 0.8
+pause = 2.5
+
+[node name="Chat" type="Node3D" parent="Habitants"]
+position = Vector3(-10.9, 0.0, 13.4)
+script = ExtResource("pnj")
+nom = "Chat"
+modele = "chat"
+graine = 43
+regard = 0
