@@ -49,15 +49,12 @@ func _repliquer(texte: String) -> void:
 
 
 func _dire(qui: String, texte: String) -> void:
-	_nom.text = NOMS.get(qui, qui)
-	_cadre.color = Planches.couleur(qui).darkened(0.45) if NOMS.has(qui) else Color("3a3340")
-	_cadre.visible = true
+	_nommer(NOMS.get(qui, qui))
 	if qui == _nom_pnj and _portrait_pnj != null:
 		_portrait.texture = _portrait_pnj
 	else:
 		_portrait.texture = Planches.texture("portraits/%s.png" % qui) if NOMS.has(qui) else null
-		_cadre.visible = _portrait.texture != null or NOMS.has(qui)
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_cadre.visible = _portrait.texture != null
 	_texte.text = texte
 	_texte.visible_ratio = 0.0
 	await suite_demandee
@@ -72,6 +69,7 @@ func _choisir(options: Array) -> Array:
 		bouton.text = possibles[i]["texte"]
 		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		bouton.pressed.connect(func() -> void: choix_fait.emit(i))
+		bouton.mouse_entered.connect(bouton.grab_focus)
 		_choix.add_child(bouton)
 		if i == 0:
 			bouton.grab_focus()
@@ -79,5 +77,6 @@ func _choisir(options: Array) -> Array:
 	for enfant: Node in _choix.get_children():
 		_choix.remove_child(enfant)
 		enfant.queue_free()
+	_choix.reset_size()
 	_choix_ouvert = false
 	return possibles[choisi].get("reponse", [])

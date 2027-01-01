@@ -44,7 +44,7 @@ Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses 
 ## Interface
 
 - **Suivre `charte-interface.md`** (choix de l'auteur, 1er janvier 2027) : laiton et police « gravure » partout, papier seulement pour les écrits que Maewa trouve, violet réservé à la Lumérite.
-- `scenes/interface/vitrine_interface.tscn` (F6) montre tous les composants. Les vrais écrans n'y sont pas encore reliés.
+- `scenes/interface/vitrine_interface.tscn` (F6) montre tous les composants. Dialogues, bulles et interface des villes y sont reliés ; pas encore le combat ni la pause.
 - Conversion d'une police en pixels : `outils/polices/bdf_vers_ttf.py`.
 
 ## Sprites, sons, histoire

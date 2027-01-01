@@ -202,7 +202,7 @@ func _chercher_proche() -> void:
 	if _proche == null:
 		interface.inviter("", Vector2.ZERO)
 	else:
-		var ou := _camera.unproject_position(_proche.global_position + Vector3.UP * 1.15)
+		var ou := _camera.unproject_position(maewa.global_position)
 		interface.inviter(_proche.invite(), ou)
 
 

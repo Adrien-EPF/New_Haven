@@ -16,10 +16,12 @@ var _tween_avis: Tween
 
 @onready var _boite: VilleBoite = %BoiteDialogue
 @onready var _lieu: Label = %Lieu
-@onready var _filet: ColorRect = %Filet
+@onready var _cadre_lieu: Control = %CadreLieu
 @onready var _bourse: Label = %Bourse
 @onready var _invite: Label = %Invite
+@onready var _cadre_invite: Control = %CadreInvite
 @onready var _avis: Label = %Avis
+@onready var _cadre_avis: Control = %CadreAvis
 @onready var _voile: ColorRect = %Voile
 @onready var _aide: Control = %Aide
 @onready var _plan: Control = %Plan
@@ -31,11 +33,10 @@ var _tween_avis: Tween
 
 
 func _ready() -> void:
-	for c: Control in [_aide, _plan, _panneau, _invite]:
+	for c: Control in [_aide, _plan, _panneau, _cadre_invite]:
 		c.hide()
-	_lieu.modulate.a = 0.0
-	_filet.modulate.a = 0.0
-	_avis.modulate.a = 0.0
+	_cadre_lieu.modulate.a = 0.0
+	_cadre_avis.modulate.a = 0.0
 	_voile.show()
 	actualiser()
 
@@ -62,31 +63,42 @@ func annoncer(nom: String) -> void:
 	if _tween_lieu != null:
 		_tween_lieu.kill()
 	_lieu.text = nom
+	_recadrer(_cadre_lieu)
 	_tween_lieu = create_tween()
-	_tween_lieu.tween_property(_lieu, "modulate:a", 1.0, 0.35)
-	_tween_lieu.parallel().tween_property(_filet, "modulate:a", 1.0, 0.35)
+	_tween_lieu.tween_property(_cadre_lieu, "modulate:a", 1.0, 0.35)
 	_tween_lieu.tween_interval(2.2)
-	_tween_lieu.tween_property(_lieu, "modulate:a", 0.0, 0.7)
-	_tween_lieu.parallel().tween_property(_filet, "modulate:a", 0.0, 0.7)
+	_tween_lieu.tween_property(_cadre_lieu, "modulate:a", 0.0, 0.7)
 
 
 func prevenir(texte: String) -> void:
 	if _tween_avis != null:
 		_tween_avis.kill()
 	_avis.text = texte
-	_avis.modulate.a = 1.0
+	_recadrer(_cadre_avis)
+	_cadre_avis.modulate.a = 1.0
 	_tween_avis = create_tween()
 	_tween_avis.tween_interval(1.8)
-	_tween_avis.tween_property(_avis, "modulate:a", 0.0, 0.5)
+	_tween_avis.tween_property(_cadre_avis, "modulate:a", 0.0, 0.5)
 
 
+## Remet un cadre à la taille de son texte, autour de son point d'attache.
+func _recadrer(cadre: Control) -> void:
+	var l := cadre.get_combined_minimum_size().x
+	var milieu := cadre.grow_horizontal == Control.GROW_DIRECTION_BOTH
+	var attache := 320.0 if milieu else 634.0
+	cadre.reset_size()
+	cadre.position.x = roundf(attache - (l / 2 if milieu else l))
+
+
+## Geste possible, affiché sous le point donné (les pieds de Maewa).
 func inviter(texte: String, ou: Vector2) -> void:
-	_invite.visible = texte != ""
+	_cadre_invite.visible = texte != ""
 	if texte == "":
 		return
 	_invite.text = "Entrée  ·  " + texte
-	_invite.reset_size()
-	_invite.position = Vector2(clampf(ou.x - _invite.size.x / 2, 4, 636 - _invite.size.x), clampf(ou.y - 14, 24, 330)).round()
+	_cadre_invite.reset_size()
+	var t := _cadre_invite.size
+	_cadre_invite.position = Vector2(clampf(ou.x - t.x / 2, 4, 636 - t.x), clampf(ou.y + 10, 24, 356 - t.y)).round()
 
 
 func eclairer() -> void:
@@ -101,7 +113,7 @@ func obscurcir() -> void:
 
 
 func discuter(lignes: Array, nom: String, portrait: Texture2D) -> String:
-	_invite.hide()
+	_cadre_invite.hide()
 	return await _boite.discuter(lignes, nom, portrait)
 
 
@@ -115,7 +127,7 @@ func ouvrir_plan(joueur: Node3D, _arbre: SceneTree) -> void:
 
 
 func _montrer(quoi: Control) -> void:
-	_invite.hide()
+	_cadre_invite.hide()
 	quoi.show()
 	await _ferme
 	quoi.hide()

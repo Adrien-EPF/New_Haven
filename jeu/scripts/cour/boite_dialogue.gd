@@ -13,10 +13,11 @@ const NOMS: Dictionary[String, String] = {
 var _choix_ouvert: bool
 
 @onready var _portrait: TextureRect = %Portrait
-@onready var _cadre: ColorRect = %CadrePortrait
+@onready var _cadre: Control = %CadrePortrait
+@onready var _plaque: Control = %PlaqueNom
 @onready var _nom: Label = %Nom
 @onready var _texte: Label = %Texte
-@onready var _indice: Label = %Indice
+@onready var _indice: Control = %Indice
 @onready var _choix: VBoxContainer = %Choix
 
 
@@ -60,12 +61,19 @@ func jouer(lignes: Array) -> String:
 
 
 func _dire(qui: String, texte: String) -> void:
-	_nom.text = NOMS.get(qui, qui)
+	_nommer(NOMS.get(qui, qui))
 	_portrait.texture = Planches.texture("portraits/%s.png" % qui)
-	_cadre.color = Planches.couleur(qui).darkened(0.45)
+	_cadre.visible = _portrait.texture != null
 	_texte.text = texte
 	_texte.visible_ratio = 0.0
 	await suite_demandee
+
+
+## La plaque se met à la largeur du nom ; pas de nom, pas de plaque.
+func _nommer(nom: String) -> void:
+	_nom.text = nom
+	_plaque.visible = nom != ""
+	_plaque.reset_size()
 
 
 func _proposer(options: Array) -> void:
@@ -75,12 +83,15 @@ func _proposer(options: Array) -> void:
 		bouton.text = "%s   (%s)" % [options[i]["texte"], options[i]["effet"]]
 		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		bouton.pressed.connect(func() -> void: choix_fait.emit(i))
+		bouton.mouse_entered.connect(bouton.grab_focus)
 		_choix.add_child(bouton)
 		if i == 0:
 			bouton.grab_focus()
 	var choisi: int = await choix_fait
 	for enfant: Node in _choix.get_children():
+		_choix.remove_child(enfant)
 		enfant.queue_free()
+	_choix.reset_size()
 	_choix_ouvert = false
 	for ligne: Dictionary in options[choisi]["reponse"]:
 		await _dire(ligne["qui"], ligne["texte"])

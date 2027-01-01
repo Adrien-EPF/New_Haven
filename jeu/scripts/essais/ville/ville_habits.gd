@@ -279,7 +279,7 @@ static func _chapeau(im: Image, m: Dictionary, y: int, x: int, l: int) -> void:
 		"bonnet":
 			_r(im, x, 0 + y, l, 8, Color("2a2c3a"))
 			_r(im, x, 7 + y, l, 1, Color("d9b25a"))
-			_r(im, x + l / 2 - 1, 2 + y, 2, 3, Color("8fd0ff"))
+			_r(im, x + l / 2 - 1, 2 + y, 2, 3, VilleAtelier.C_LUMERITE)
 		"lampe":
 			_r(im, x, 3 + y, l, 5, Color("8a7a52"))
 			_r(im, x - 1, 8 + y, l + 2, 1, Color("6a5c3c"))

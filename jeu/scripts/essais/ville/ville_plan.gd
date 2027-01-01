@@ -4,6 +4,8 @@ extends Control
 
 @export var marge: float = 6.0
 
+const POLICE := preload("res://polices/imprimerie_10.ttf")
+
 var joueur: Node3D
 var _temps: float
 
@@ -61,12 +63,12 @@ func _draw() -> void:
 		var p := Vector2(i.global_position.x, i.global_position.z) * e + o
 		draw_rect(Rect2(p - Vector2(2, 2), Vector2(4, 4)), Color("f2cf6b"))
 		# descend le nom tant qu'il en recouvre un autre
-		var large := get_theme_default_font().get_string_size(i.nom, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x + 4
-		var cadre := Rect2(p.x - large / 2, p.y + 3, large, 9)
+		var large := POLICE.get_string_size(i.nom, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x + 4
+		var cadre := Rect2(p.x - large / 2, p.y + 3, large, 11)
 		while noms.any(func(a: Rect2) -> bool: return a.intersects(cadre)):
-			cadre.position.y += 9
+			cadre.position.y += 11
 		noms.append(cadre)
-		_nommer(i.nom, Vector2(p.x, cadre.position.y + 7), 8, Color("f6e6b8"))
+		_nommer(i.nom, Vector2(p.x, cadre.position.y + 9), 10, Color("f6e6b8"))
 	if fmod(_temps, 0.8) < 0.55:
 		var p := Vector2(joueur.global_position.x, joueur.global_position.z) * e + o
 		draw_circle(p, 4.0, Color.WHITE)
@@ -74,9 +76,8 @@ func _draw() -> void:
 
 
 func _nommer(texte: String, ou: Vector2, corps: int, c: Color) -> void:
-	var police := get_theme_default_font()
-	var l := police.get_string_size(texte, HORIZONTAL_ALIGNMENT_LEFT, -1, corps).x
+	var l := POLICE.get_string_size(texte, HORIZONTAL_ALIGNMENT_LEFT, -1, corps).x
 	var p := ou - Vector2(l / 2, 0)
 	p.x = clampf(p.x, 2.0, size.x - l - 2.0)
-	draw_string_outline(police, p, texte, HORIZONTAL_ALIGNMENT_LEFT, -1, corps, 4, Color(0, 0, 0, 0.85))
-	draw_string(police, p, texte, HORIZONTAL_ALIGNMENT_LEFT, -1, corps, c)
+	draw_string_outline(POLICE, p, texte, HORIZONTAL_ALIGNMENT_LEFT, -1, corps, 4, Color(0, 0, 0, 0.85))
+	draw_string(POLICE, p, texte, HORIZONTAL_ALIGNMENT_LEFT, -1, corps, c)
