@@ -9,6 +9,8 @@ const BOIS_CLAIR := Color("9a7350")
 const FER := Color("2c303a")
 const LAITON := Color("c79a4b")
 const CUIR := Color("5a2a22")
+## Hauteur des brancards le long du cheval.
+const BRANCARDS := 0.53
 const CHAUD := Color("ffd27a")
 const ROUE_ARRIERE := 0.28
 const ROUE_AVANT := 0.21
@@ -186,12 +188,16 @@ func _chassis() -> void:
 		_bo(s * 0.2, 0.28, -0.64, 0.04, 0.05, 0.34, FER)
 		_bo(s * 0.2, 0.23, 0.2, 0.04, 0.1, 0.2, FER)
 		_arc(s * 0.35, -0.64, ROUE_ARRIERE)
-		# brancard : monte vers le collier du cheval
+		# brancard : part du châssis, monte, puis longe le flanc jusqu'à l'épaule
+		var x := s * 0.17
+		_bo(x, 0.3, 0.41, 0.032, 0.032, 0.22, BOIS_CLAIR)
+		var monte := Vector2(0.28, BRANCARDS - 0.3)
 		var r := _b.repere
-		_b.repere = Transform3D(Basis(Vector3.RIGHT, -0.12), Vector3(s * 0.19, 0.3, 0.3))
-		_bo(0, 0, 0.56, 0.032, 0.032, 1.16, BOIS_CLAIR)
-		_bo(0, -0.003, 1.13, 0.04, 0.04, 0.05, LAITON)
+		_b.repere = Transform3D(Basis(Vector3.RIGHT, -monte.angle()), Vector3(x, 0.3, 0.5))
+		_bo(0, 0, monte.length() / 2, 0.032, 0.032, monte.length() + 0.02, BOIS_CLAIR)
 		_b.repere = r
+		_bo(x, BRANCARDS, 1.04, 0.032, 0.032, 0.54, BOIS_CLAIR)
+		_bo(x, BRANCARDS - 0.004, 1.32, 0.04, 0.04, 0.05, LAITON)
 	_bo(0, 0.29, 0.4, 0.42, 0.035, 0.035, BOIS)
 
 
@@ -232,6 +238,7 @@ func _atteler() -> void:
 		cheval.sprite = nom
 		cheval.echelle = 1.3
 		cheval.longueur = 0.8
+		cheval.brancards = BRANCARDS
 		cheval.position.z = 1.06
 		add_child(cheval, false, Node.INTERNAL_MODE_BACK)
 	else:

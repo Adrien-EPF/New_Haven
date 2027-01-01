@@ -14,6 +14,9 @@ const PIXEL := 0.0115
 @export var echelle: float = 1.0
 ## Lignes de pixels cachées en bas de la planche (jambes d'un personnage assis).
 @export var coupe: int = 0
+## Hauteur des brancards entre lesquels se tient l'animal (0 : aucun). Le sprite, penché vers la
+## caméra, est avancé pour que la tige du fond passe derrière lui et celle de devant, devant.
+@export var brancards: float = 0.0
 ## Longueur de l'ombre, le long de Z (0 : pas d'ombre).
 @export var longueur: float = 0.62
 
@@ -60,6 +63,12 @@ func _process(delta: float) -> void:
 		return
 	var vers := global_basis.z.rotated(Vector3.UP, -camera.global_rotation.y)
 	_sprite.frame = posmod(roundi(atan2(vers.x, vers.z) / (TAU / DIRECTIONS)), DIRECTIONS)
+	if brancards > 0.0:
+		var ecart := camera.global_position - global_position
+		var part := brancards * camera.global_basis.z.y / maxf(ecart.dot(camera.global_basis.z), 0.1)
+		# avancé vers l'œil et réduit d'autant : à l'écran, rien ne bouge
+		_sprite.global_position = global_position + ecart * part
+		_sprite.pixel_size = PIXEL * echelle * (1.0 - part)
 	if coupe > 0:
 		return
 	# pas de planche de marche : un petit rebond en tient lieu
