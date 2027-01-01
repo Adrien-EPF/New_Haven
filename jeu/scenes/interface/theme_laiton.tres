@@ -1,11 +1,8 @@
 [gd_resource type="Theme" format=3]
 
 [ext_resource type="Script" path="res://scripts/interface/cadre_interface.gd" id="cadre"]
-[ext_resource type="FontFile" path="res://polices/imprimerie_12.ttf" id="corps"]
-[ext_resource type="FontFile" path="res://polices/imprimerie_gras_12.ttf" id="gras"]
-[ext_resource type="FontFile" path="res://polices/imprimerie_gras_14.ttf" id="gras14"]
-[ext_resource type="FontFile" path="res://polices/imprimerie_10.ttf" id="petit"]
 [ext_resource type="FontFile" path="res://polices/gravure_19.ttf" id="gravure"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_10.ttf" id="petit"]
 
 [sub_resource type="StyleBox" id="grand"]
 script = ExtResource("cadre")
@@ -33,7 +30,7 @@ content_margin_bottom = 4.0
 
 [sub_resource type="StyleBox" id="vignette"]
 script = ExtResource("cadre")
-genre = 9
+genre = 6
 fond = Color(0.2275, 0.2902, 0.4235, 1)
 bord = Color(0.7255, 0.5529, 0.2824, 1)
 clair = Color(0.9569, 0.851, 0.5843, 1)
@@ -45,7 +42,7 @@ content_margin_bottom = 4.0
 
 [sub_resource type="StyleBox" id="bulle"]
 script = ExtResource("cadre")
-genre = 10
+genre = 7
 fond = Color(0.9529, 0.9176, 0.8314, 1)
 bord = Color(0.4196, 0.3098, 0.1647, 1)
 content_margin_left = 7.0
@@ -85,9 +82,9 @@ bord = Color(0.3725, 0.3333, 0.251, 1)
 clair = Color(0.4902, 0.4392, 0.3137, 1)
 sombre = Color(0.08235, 0.0902, 0.1216, 1)
 content_margin_left = 18.0
-content_margin_top = 2.0
+content_margin_top = 0.0
 content_margin_right = 8.0
-content_margin_bottom = 3.0
+content_margin_bottom = 1.0
 
 [sub_resource type="StyleBox" id="choisi"]
 script = ExtResource("cadre")
@@ -97,15 +94,15 @@ bord = Color(0.7255, 0.5529, 0.2824, 1)
 clair = Color(0.9569, 0.851, 0.5843, 1)
 sombre = Color(0.08235, 0.0902, 0.1216, 1)
 content_margin_left = 18.0
-content_margin_top = 2.0
+content_margin_top = 0.0
 content_margin_right = 8.0
-content_margin_bottom = 3.0
+content_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxEmpty" id="vide"]
 content_margin_left = 18.0
-content_margin_top = 2.0
+content_margin_top = 0.0
 content_margin_right = 8.0
-content_margin_bottom = 2.0
+content_margin_bottom = 1.0
 
 [sub_resource type="StyleBoxLine" id="filet"]
 color = Color(0.7255, 0.5529, 0.2824, 1)
@@ -114,6 +111,7 @@ thickness = 1
 [resource]
 Bulle/base_type = &"PanelContainer"
 Bulle/styles/panel = SubResource("bulle")
+BulleTexte/constants/line_spacing = 1
 BulleTexte/base_type = &"Label"
 BulleTexte/colors/font_color = Color(0.1843, 0.1647, 0.1725, 1)
 BulleTexte/font_sizes/font_size = 10
@@ -130,7 +128,6 @@ Button/styles/hover = SubResource("choisi")
 Button/styles/hover_pressed = SubResource("choisi")
 Button/styles/normal = SubResource("bouton")
 Button/styles/pressed = SubResource("choisi")
-CurseurInterface/constants/style = 0
 EnTete/base_type = &"Label"
 EnTete/colors/font_color = Color(0.9569, 0.851, 0.5843, 1)
 EnTete/font_sizes/font_size = 19
@@ -140,8 +137,8 @@ Filet/constants/separation = 5
 Filet/styles/separator = SubResource("filet")
 Fort/base_type = &"Label"
 Fort/colors/font_color = Color(0.9569, 0.9255, 0.8471, 1)
-Fort/font_sizes/font_size = 12
-Fort/fonts/font = ExtResource("gras")
+Fort/font_sizes/font_size = 19
+Fort/fonts/font = ExtResource("gravure")
 Grand/base_type = &"PanelContainer"
 Grand/styles/panel = SubResource("grand")
 Invite/base_type = &"PanelContainer"
@@ -152,13 +149,14 @@ JaugeInterface/colors/pierre = Color(0.6039, 0.3608, 0.9412, 1)
 JaugeInterface/colors/plein = Color(0.4353, 0.749, 0.5608, 1)
 JaugeInterface/colors/vide = Color(0.07059, 0.08627, 0.1333, 1)
 Label/colors/font_color = Color(0.9569, 0.9255, 0.8471, 1)
-Label/constants/line_spacing = 1
+Label/constants/line_spacing = -5
 Ligne/base_type = &"PanelContainer"
 Ligne/styles/panel = SubResource("ligne")
 Nom/base_type = &"Label"
 Nom/colors/font_color = Color(0.1686, 0.1255, 0.08627, 1)
 Nom/font_sizes/font_size = 19
 Nom/fonts/font = ExtResource("gravure")
+Petit/constants/line_spacing = 1
 Petit/base_type = &"Label"
 Petit/colors/font_color = Color(0.7255, 0.7529, 0.8235, 1)
 Petit/font_sizes/font_size = 10
@@ -171,9 +169,9 @@ Tampon/font_sizes/font_size = 19
 Tampon/fonts/font = ExtResource("gravure")
 Titre/base_type = &"Label"
 Titre/colors/font_color = Color(0.9569, 0.851, 0.5843, 1)
-Titre/font_sizes/font_size = 14
-Titre/fonts/font = ExtResource("gras14")
+Titre/font_sizes/font_size = 19
+Titre/fonts/font = ExtResource("gravure")
 Vignette/base_type = &"PanelContainer"
 Vignette/styles/panel = SubResource("vignette")
-default_font = ExtResource("corps")
-default_font_size = 12
+default_font = ExtResource("gravure")
+default_font_size = 19

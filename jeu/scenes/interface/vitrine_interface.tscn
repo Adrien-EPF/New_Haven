@@ -1,16 +1,19 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/essais/interface/essai_interface.gd" id="essai"]
+[ext_resource type="Script" path="res://scripts/interface/vitrine_interface.gd" id="essai"]
 [ext_resource type="Script" path="res://scripts/interface/jauge_interface.gd" id="jauge"]
 [ext_resource type="Script" path="res://scripts/interface/curseur_interface.gd" id="curseur"]
+[ext_resource type="Theme" path="res://scenes/interface/theme_laiton.tres" id="laiton"]
+[ext_resource type="Theme" path="res://scenes/interface/theme_ecrits.tres" id="ecrits"]
 
-[node name="EssaiInterface" type="Node"]
+[node name="VitrineInterface" type="Node"]
 script = ExtResource("essai")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Racine" type="Control" parent="Interface"]
 unique_name_in_owner = true
+theme = ExtResource("laiton")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -167,12 +170,12 @@ theme_type_variation = &"Grand"
 theme_override_constants/separation = 3
 
 [node name="EnTete" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne"]
-unique_name_in_owner = true
 theme_type_variation = &"EnTete"
+text = "Licence de combattante"
 horizontal_alignment = 1
 
 [node name="SousTitre" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne"]
-unique_name_in_owner = true
+text = "Colisée d'Old Park · n° 4 017 · à présenter à toute demande"
 theme_type_variation = &"Petit"
 horizontal_alignment = 1
 
@@ -597,6 +600,387 @@ unique_name_in_owner = true
 theme_type_variation = &"Petit"
 text = "Ligne de 3 cases, traverse les ennemis."
 
+[node name="Ecrits" type="Control" parent="Interface/Racine"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("ecrits")
+
+[node name="Voile" type="ColorRect" parent="Interface/Racine/Ecrits"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.08, 0.6)
+
+[node name="Journal" type="PanelContainer" parent="Interface/Racine/Ecrits"]
+offset_left = 20.0
+offset_top = 22.0
+offset_right = 372.0
+offset_bottom = 350.0
+theme_type_variation = &"Grand"
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/Racine/Ecrits/Journal"]
+theme_override_constants/separation = 3
+
+[node name="Titre" type="Label" parent="Interface/Racine/Ecrits/Journal/Colonne"]
+theme_type_variation = &"EnTete"
+text = "The Haven Lantern"
+horizontal_alignment = 1
+
+[node name="Date" type="Label" parent="Interface/Racine/Ecrits/Journal/Colonne"]
+theme_type_variation = &"Petit"
+text = "Journal du soir · Highcrown, an 212 A.F. · Une couronne"
+horizontal_alignment = 1
+
+[node name="Filet" type="HSeparator" parent="Interface/Racine/Ecrits/Journal/Colonne"]
+theme_type_variation = &"Filet"
+
+[node name="Une" type="Label" parent="Interface/Racine/Ecrits/Journal/Colonne"]
+theme_type_variation = &"Une"
+text = "Kaïo, encore lui !"
+horizontal_alignment = 1
+
+[node name="Chapeau" type="Label" parent="Interface/Racine/Ecrits/Journal/Colonne"]
+theme_type_variation = &"Titre"
+text = "Old Park debout pour sa douzième victoire"
+horizontal_alignment = 1
+
+[node name="Filet2" type="HSeparator" parent="Interface/Racine/Ecrits/Journal/Colonne"]
+theme_type_variation = &"Filet"
+
+[node name="Articles" type="HBoxContainer" parent="Interface/Racine/Ecrits/Journal/Colonne"]
+theme_override_constants/separation = 14
+
+[node name="Gauche" type="Label" parent="Interface/Racine/Ecrits/Journal/Colonne/Articles"]
+text = "Il n'aura fallu que trois reprises au favori du public pour coucher son adversaire. « Il faisait beau », a-t-il répondu à ceux qui demandaient son secret."
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="Droite" type="Label" parent="Interface/Racine/Ecrits/Journal/Colonne/Articles"]
+text = "Éclairage : l'Office royal annonce de nouveaux soirs sans lampe dans les quartiers ouvriers. Le palais n'est pas concerné."
+size_flags_horizontal = 3
+size_flags_vertical = 0
+autowrap_mode = 3
+
+[node name="Lettre" type="PanelContainer" parent="Interface/Racine/Ecrits"]
+offset_left = 390.0
+offset_top = 62.0
+offset_right = 620.0
+offset_bottom = 318.0
+theme_type_variation = &"Feuille"
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/Racine/Ecrits/Lettre"]
+theme_override_constants/separation = 8
+
+[node name="Date" type="Label" parent="Interface/Racine/Ecrits/Lettre/Colonne"]
+theme_type_variation = &"Petit"
+text = "Deepwell, un soir sans lampe"
+horizontal_alignment = 2
+
+[node name="Texte" type="Label" parent="Interface/Racine/Ecrits/Lettre/Colonne"]
+theme_type_variation = &"Plume"
+text = "Ma petite,\n\nJe rentrerai tard, la file est longue au puits. Il reste du pain sous le linge, et de la soupe si le feu a tenu.\n\nNe m'attends pas pour dormir.\n\nMaman"
+autowrap_mode = 3
+
+[node name="Composants" type="Control" parent="Interface/Racine"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Cadre" type="PanelContainer" parent="Interface/Racine/Composants"]
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 624.0
+offset_bottom = 352.0
+theme_type_variation = &"Grand"
+
+[node name="Colonnes" type="HBoxContainer" parent="Interface/Racine/Composants/Cadre"]
+theme_override_constants/separation = 24
+
+[node name="Gauche" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="T1" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche"]
+theme_type_variation = &"Titre"
+text = "Textes"
+
+[node name="F1" type="HSeparator" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche"]
+theme_type_variation = &"Filet"
+
+[node name="Courant" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche"]
+text = "Texte courant : « Voilà, c'est gênant… »"
+
+[node name="Petit" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche"]
+theme_type_variation = &"Petit"
+text = "Petit : indications, chiffres, 1 234 c."
+
+[node name="Plaque" type="PanelContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche"]
+theme_type_variation = &"Plaque"
+size_flags_horizontal = 0
+
+[node name="Nom" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Plaque"]
+theme_type_variation = &"Nom"
+text = "Nom gravé"
+
+[node name="T2" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche"]
+theme_type_variation = &"Titre"
+text = "Couleurs"
+
+[node name="F2" type="HSeparator" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche"]
+theme_type_variation = &"Filet"
+
+[node name="Couleurs" type="GridContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche"]
+columns = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 5
+
+[node name="Acier" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Acier"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.1529, 0.1961, 0.298, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Acier"]
+theme_type_variation = &"Petit"
+text = "Acier"
+
+[node name="Nuit" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Nuit"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.08235, 0.0902, 0.1216, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Nuit"]
+theme_type_variation = &"Petit"
+text = "Nuit"
+
+[node name="Laiton" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Laiton"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.7255, 0.5529, 0.2824, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Laiton"]
+theme_type_variation = &"Petit"
+text = "Laiton"
+
+[node name="Reflet" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Reflet"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.9569, 0.851, 0.5843, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Reflet"]
+theme_type_variation = &"Petit"
+text = "Reflet"
+
+[node name="Creme" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Creme"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.9569, 0.9255, 0.8471, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Creme"]
+theme_type_variation = &"Petit"
+text = "Crème"
+
+[node name="Choix" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Choix"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.2549, 0.3294, 0.4941, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Choix"]
+theme_type_variation = &"Petit"
+text = "Choix"
+
+[node name="Sante" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Sante"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.4353, 0.749, 0.5608, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Sante"]
+theme_type_variation = &"Petit"
+text = "Santé"
+
+[node name="Danger" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Danger"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.8784, 0.3765, 0.2471, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Danger"]
+theme_type_variation = &"Petit"
+text = "Danger"
+
+[node name="Lumerite" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Lumerite"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.6039, 0.3608, 0.9412, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Lumerite"]
+theme_type_variation = &"Petit"
+text = "Lumérite"
+
+[node name="Pierregrise" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Pierregrise"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.4667, 0.4588, 0.4863, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Pierregrise"]
+theme_type_variation = &"Petit"
+text = "Pierre grise"
+
+[node name="Eteint" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Eteint"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.498, 0.5176, 0.5882, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Eteint"]
+theme_type_variation = &"Petit"
+text = "Éteint"
+
+[node name="Bulle" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs"]
+theme_override_constants/separation = 0
+
+[node name="Teinte" type="ColorRect" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Bulle"]
+custom_minimum_size = Vector2(60, 14)
+color = Color(0.9529, 0.9176, 0.8314, 1)
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Gauche/Couleurs/Bulle"]
+theme_type_variation = &"Petit"
+text = "Bulle"
+
+[node name="Droite" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="T1" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+theme_type_variation = &"Titre"
+text = "Boutons"
+
+[node name="F1" type="HSeparator" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+theme_type_variation = &"Filet"
+
+[node name="Boutons" type="VBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+unique_name_in_owner = true
+theme_override_constants/separation = 3
+
+[node name="Choisi" type="Button" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/Boutons"]
+text = "Choisi"
+alignment = 0
+
+[node name="Normal" type="Button" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/Boutons"]
+text = "Normal"
+alignment = 0
+
+[node name="Eteint" type="Button" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/Boutons"]
+text = "Impossible"
+alignment = 0
+disabled = true
+
+[node name="T2" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+theme_type_variation = &"Titre"
+text = "Jauges"
+
+[node name="F2" type="HSeparator" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+theme_type_variation = &"Filet"
+
+[node name="PV" type="HBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/PV"]
+theme_type_variation = &"Petit"
+custom_minimum_size = Vector2(56, 0)
+text = "PV"
+
+[node name="Jauge" type="Control" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/PV"]
+script = ExtResource("jauge")
+genre = 0
+valeur = 58
+maximum = 72
+custom_minimum_size = Vector2(120, 7)
+size_flags_vertical = 4
+
+[node name="PVbas" type="HBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/PVbas"]
+theme_type_variation = &"Petit"
+custom_minimum_size = Vector2(56, 0)
+text = "PV bas"
+
+[node name="Jauge" type="Control" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/PVbas"]
+script = ExtResource("jauge")
+genre = 0
+valeur = 15
+maximum = 72
+custom_minimum_size = Vector2(120, 7)
+size_flags_vertical = 4
+
+[node name="Energie" type="HBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/Energie"]
+theme_type_variation = &"Petit"
+custom_minimum_size = Vector2(56, 0)
+text = "Énergie"
+
+[node name="Jauge" type="Control" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/Energie"]
+script = ExtResource("jauge")
+genre = 1
+valeur = 6
+maximum = 10
+custom_minimum_size = Vector2(120, 7)
+size_flags_vertical = 4
+
+[node name="Crans" type="HBoxContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/Crans"]
+theme_type_variation = &"Petit"
+custom_minimum_size = Vector2(56, 0)
+text = "Crans"
+
+[node name="Jauge" type="Control" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/Crans"]
+script = ExtResource("jauge")
+genre = 2
+valeur = 7
+maximum = 10
+custom_minimum_size = Vector2(120, 7)
+size_flags_vertical = 4
+
+[node name="T3" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+theme_type_variation = &"Titre"
+text = "Passants"
+
+[node name="F3" type="HSeparator" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+theme_type_variation = &"Filet"
+
+[node name="Bulle" type="PanelContainer" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite"]
+theme_type_variation = &"Bulle"
+size_flags_horizontal = 0
+
+[node name="Mot" type="Label" parent="Interface/Racine/Composants/Cadre/Colonnes/Droite/Bulle"]
+theme_type_variation = &"BulleTexte"
+text = "Une bulle discrète."
+
 [node name="Curseur" type="Control" parent="Interface/Racine"]
 unique_name_in_owner = true
 script = ExtResource("curseur")
@@ -618,27 +1002,33 @@ theme_override_constants/separation = 10
 alignment = 1
 mouse_filter = 2
 
-[node name="Laiton" type="Button" parent="Interface/Reglette"]
-text = "1 Laiton"
-flat = true
+[node name="Dialogue" type="Button" parent="Interface/Reglette"]
 focus_mode = 0
+text = "1 Dialogue"
+flat = true
 
-[node name="Papier" type="Button" parent="Interface/Reglette"]
-text = "2 Papier"
-flat = true
+[node name="Rue" type="Button" parent="Interface/Reglette"]
 focus_mode = 0
+text = "2 Rue"
+flat = true
 
-[node name="Lumerite" type="Button" parent="Interface/Reglette"]
-text = "3 Lumérite"
-flat = true
+[node name="Menu" type="Button" parent="Interface/Reglette"]
 focus_mode = 0
+text = "3 Menu"
+flat = true
 
-[node name="Ecran" type="Button" parent="Interface/Reglette"]
-text = "Tab : écran suivant"
-flat = true
+[node name="Combat" type="Button" parent="Interface/Reglette"]
 focus_mode = 0
+text = "4 Combat"
+flat = true
 
-[node name="Police" type="Button" parent="Interface/Reglette"]
-text = "4 : autre police"
-flat = true
+[node name="Ecrits" type="Button" parent="Interface/Reglette"]
 focus_mode = 0
+text = "5 Écrits"
+flat = true
+
+[node name="Composants" type="Button" parent="Interface/Reglette"]
+focus_mode = 0
+text = "6 Composants"
+flat = true
+

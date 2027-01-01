@@ -41,13 +41,11 @@ Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses 
 - Objets 3D du décor : ils se modèlent avec `ville_atelier.gd` (pièces aux arêtes cassées, tubes, cordes, toiles, tas, cailloux, et objets tout faits : roue, pelle, seau, caisse, tonneau…), au niveau de détail de la calèche ; pas de simple boîte unie pour un objet vu de près. Une seule matière pour tous, dont les textures en pixels sont calculées au lancement par `ville_grains.gd` (aucune image à fournir). Le champ `contenu` change le chargement : charrette (`sable`, `charbon`, `minerai`, `sacs`, `foin`, `malles`), wagonnet (`rails` : posé sur un bout de voie ; `voie` : sur une voie de la gare). Dans un bâtiment, passer par `VilleAtelier.neuf(...)`, qui a son propre hasard et ne change pas les tirages existants.
 - `scenes/essais/petite_ville/petite_ville.tscn` (F6) : petite ville de test (Grand-Rue, trois commerces avec intérieur, petit parc) où ont été choisis les réglages de référence. Réutilise les scripts et discussions de l'essai de ville.
 
-## Interface (en essai, janvier 2027)
+## Interface
 
-- Intention de l'auteur : une interface qui reprend les codes de New Haven, comme Zelda Ocarina of Time avec son univers. Boîte en bas pour les dialogues, bulle discrète pour les passants.
-- `scenes/essais/interface/essai_interface.tscn` (F6) : trois directions à choisir (laiton, papier, Lumérite), un thème chacune. Rien n'est encore relié aux vrais écrans ; la charte s'écrira après son choix.
-- Cadres dessinés au pixel, sans image : `cadre_interface.gd` (un StyleBox, réglable dans les thèmes), `jauge_interface.gd`, `curseur_interface.gd`.
-- Violet : réservé à la Lumérite. Pierre vidée : grise.
-- Polices dans `polices/` (libres, licences à côté). Le nombre du nom est la taille nette : n'utiliser que celle-là ou ses multiples. Conversion : `outils/polices/bdf_vers_ttf.py`.
+- **Suivre `charte-interface.md`** (choix de l'auteur, 1er janvier 2027) : laiton et police « gravure » partout, papier seulement pour les écrits que Maewa trouve, violet réservé à la Lumérite.
+- `scenes/interface/vitrine_interface.tscn` (F6) montre tous les composants. Les vrais écrans n'y sont pas encore reliés.
+- Conversion d'une police en pixels : `outils/polices/bdf_vers_ttf.py`.
 
 ## Sprites, sons, histoire
 

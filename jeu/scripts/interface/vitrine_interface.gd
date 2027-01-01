@@ -1,32 +1,18 @@
 extends Node
-## Essai de la charte d'interface : trois directions (laiton, papier, Lumérite) sur les mêmes écrans,
-## devant la vraie Grand-Rue. Seul le thème change d'une direction à l'autre.
-## 1, 2, 3 : direction ; Tab : écran ; 4 : autre police ; flèches et Entrée dans les menus.
+## Vitrine de la charte d'interface (charte-interface.md) : tous les composants, sur des écrans
+## d'exemple, devant la vraie Grand-Rue. 1 à 6 ou Tab : écran ; flèches et Entrée dans les menus.
 ## Captures : -- <dossier> (temporaire, des sprites sont visibles).
 
-const ECRANS: Array[String] = ["Dialogue", "Rue", "Menu", "Combat"]
+const ECRANS: Array[String] = ["Dialogue", "Rue", "Menu", "Combat", "Ecrits", "Composants"]
 const LIEU := "res://scenes/essais/deepwell/rue_principale.tscn"
 const MAEWA := Vector3(5.95, 0, 1.85)
 const MINUSCULE := preload("res://polices/minuscule_8.ttf")
-const IMPRIMERIE := preload("res://polices/imprimerie_12.ttf")
-const GRAVURE := preload("res://polices/gravure_19.ttf")
 
-@export var themes: Array[Theme] = [
-	preload("res://scenes/essais/interface/theme_laiton.tres"),
-	preload("res://scenes/essais/interface/theme_papier.tres"),
-	preload("res://scenes/essais/interface/theme_lumerite.tres"),
-]
-## Titre du menu dans chaque direction (◆ provisoire).
-@export var titres: Array[String] = ["Licence de combattante", "The Haven Lantern", "Équipe"]
-@export var sous_titres: Array[String] = ["Colisée d'Old Park · n° 4 017 · à présenter à toute demande",
-	"Journal du soir · Highcrown, an 212 A.F. · Une couronne", "Éclats portés : 7 sur 10"]
 ## Réplique d'exemple (◆ provisoire).
 @export_multiline var replique: String = "Les lampes ont encore baissé, ce soir. Celles du palais, elles, ne baissent jamais. Tu ne trouves pas ça étrange ?"
 @export var caracteres_par_seconde: float = 45.0
 
-var direction: int
 var ecran: int
-var _autre_police: bool
 var _lieu: VilleLieu
 var _crieur: VillePnj
 var _temps: float
@@ -43,10 +29,8 @@ func _ready() -> void:
 	%Maewa.texture = _premiere_frame("maewa")
 	%Jordan.texture = _premiere_frame("jordan")
 	_texte.text = replique
-	for i: int in 3:
-		(%Reglette.get_child(i) as Button).pressed.connect(choisir.bind(i))
-	(%Reglette.get_child(3) as Button).pressed.connect(_ecran_suivant)
-	(%Reglette.get_child(4) as Button).pressed.connect(_changer_police)
+	for i: int in ECRANS.size():
+		(%Reglette.get_child(i) as Button).pressed.connect(montrer.bind(i))
 	for b: Node in %Reglette.get_children():
 		var bouton := b as Button
 		bouton.add_theme_font_override("font", MINUSCULE)
@@ -57,7 +41,6 @@ func _ready() -> void:
 		bouton.add_theme_color_override("font_outline_color", Color("15171f"))
 	for b: Node in %Choix.get_children():
 		(b as Button).pressed.connect(func() -> void: _temps = 0.0)
-	choisir(0)
 	montrer(0)
 	if not OS.get_cmdline_user_args().is_empty():
 		_photographier(OS.get_cmdline_user_args()[0])
@@ -94,33 +77,11 @@ func _input(event: InputEvent) -> void:
 		return
 	if touche.is_action("autre_visee"):
 		_ecran_suivant()
-	elif touche.physical_keycode >= KEY_1 and touche.physical_keycode <= KEY_3:
-		choisir(touche.physical_keycode - KEY_1)
-	elif touche.physical_keycode == KEY_4:
-		_changer_police()
+	elif touche.physical_keycode >= KEY_1 and touche.physical_keycode < KEY_1 + ECRANS.size():
+		montrer(touche.physical_keycode - KEY_1)
 	else:
 		return
 	get_viewport().set_input_as_handled()
-
-
-func choisir(i: int) -> void:
-	direction = i
-	var theme := themes[i].duplicate() as Theme
-	if _autre_police:
-		var gravure := theme.default_font == GRAVURE
-		theme.default_font = IMPRIMERIE if gravure else GRAVURE
-		theme.default_font_size = 12 if gravure else 19
-		theme.set_constant("line_spacing", "Label", 1 if gravure else -6)
-	_racine.theme = theme
-	%EnTete.text = titres[i]
-	%SousTitre.text = sous_titres[i]
-	for k: int in 3:
-		(%Reglette.get_child(k) as Button).add_theme_color_override("font_color", Color("ffd98a") if k == i else Color.WHITE)
-
-
-func _changer_police() -> void:
-	_autre_police = not _autre_police
-	choisir(direction)
 
 
 func _ecran_suivant() -> void:
@@ -136,12 +97,15 @@ func montrer(i: int) -> void:
 			actrice.visible = ECRANS[i] != "Combat"
 	for k: int in ECRANS.size():
 		(_racine.get_node(ECRANS[k]) as Control).visible = k == i
+		(%Reglette.get_child(k) as Button).add_theme_color_override("font_color", Color("ffd98a") if k == i else Color.WHITE)
 	get_viewport().gui_release_focus()
 	match ECRANS[i]:
 		"Menu":
 			(%Onglets.get_child(0) as Control).grab_focus()
 		"Combat":
 			(%Liste.get_child(1) as Control).grab_focus()
+		"Composants":
+			(%Boutons.get_child(0) as Control).grab_focus()
 
 
 func _process(delta: float) -> void:
@@ -178,12 +142,10 @@ func _poser(p: Control, ou: Vector2) -> void:
 func _photographier(dossier: String) -> void:
 	DirAccess.make_dir_recursive_absolute(dossier)
 	await get_tree().create_timer(1.0).timeout
-	for d: int in 3:
-		choisir(d)
-		for e: int in ECRANS.size():
-			montrer(e)
-			_temps = 60.0
-			await get_tree().create_timer(0.3).timeout
-			await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_png("%s/%d_%d_%s.png" % [dossier, d + 1, e + 1, ECRANS[e].to_lower()])
+	for e: int in ECRANS.size():
+		montrer(e)
+		_temps = 60.0
+		await get_tree().create_timer(0.3).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s/%d_%s.png" % [dossier, e + 1, ECRANS[e].to_lower()])
 	get_tree().quit()

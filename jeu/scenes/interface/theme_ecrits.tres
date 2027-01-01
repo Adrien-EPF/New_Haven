@@ -1,0 +1,71 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Script" path="res://scripts/interface/cadre_interface.gd" id="cadre"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_gras_18.ttf" id="une"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_italique_12.ttf" id="plume"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_12.ttf" id="corps"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_gras_14.ttf" id="gras14"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_10.ttf" id="petit"]
+[ext_resource type="FontFile" path="res://polices/journal_43.ttf" id="journal"]
+
+[sub_resource type="StyleBox" id="grand"]
+script = ExtResource("cadre")
+genre = 3
+fond = Color(0.9373, 0.8941, 0.7961, 1)
+bord = Color(0.1804, 0.1529, 0.1882, 1)
+sombre = Color(0.7882, 0.7176, 0.5569, 1)
+clair = Color(0.9843, 0.9529, 0.8706, 1)
+content_margin_left = 16.0
+content_margin_top = 13.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxLine" id="filet"]
+color = Color(0.1804, 0.1529, 0.1882, 1)
+thickness = 2
+
+[sub_resource type="StyleBox" id="feuille"]
+script = ExtResource("cadre")
+genre = 4
+fond = Color(0.902, 0.847, 0.714, 1)
+bord = Color(0.741, 0.655, 0.49, 1)
+clair = Color(0.98, 0.95, 0.87, 1)
+sombre = Color(0.64, 0.55, 0.4, 1)
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+
+[resource]
+EnTete/base_type = &"Label"
+EnTete/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+EnTete/font_sizes/font_size = 43
+EnTete/fonts/font = ExtResource("journal")
+Filet/base_type = &"HSeparator"
+Filet/constants/separation = 5
+Filet/styles/separator = SubResource("filet")
+Grand/base_type = &"PanelContainer"
+Grand/styles/panel = SubResource("grand")
+Label/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+Label/constants/line_spacing = 1
+Petit/base_type = &"Label"
+Petit/colors/font_color = Color(0.4196, 0.3647, 0.3098, 1)
+Petit/font_sizes/font_size = 10
+Petit/fonts/font = ExtResource("petit")
+Titre/base_type = &"Label"
+Titre/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+Titre/font_sizes/font_size = 14
+Titre/fonts/font = ExtResource("gras14")
+default_font = ExtResource("corps")
+default_font_size = 12
+Une/base_type = &"Label"
+Une/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+Une/font_sizes/font_size = 18
+Une/fonts/font = ExtResource("une")
+Feuille/base_type = &"PanelContainer"
+Feuille/styles/panel = SubResource("feuille")
+Plume/base_type = &"Label"
+Plume/colors/font_color = Color(0.2, 0.2, 0.36, 1)
+Plume/constants/line_spacing = 3
+Plume/font_sizes/font_size = 12
+Plume/fonts/font = ExtResource("plume")

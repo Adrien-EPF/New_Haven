@@ -6,7 +6,6 @@ extends StyleBox
 enum Genre {
 	LAITON, LAITON_PLAQUE, LAITON_BOUTON,
 	PAPIER, PAPIER_COUPURE, PAPIER_ENCRE,
-	LUMERITE, LUMERITE_PLAQUE, LUMERITE_CHOIX,
 	VIGNETTE, BULLE,
 }
 
@@ -29,11 +28,6 @@ enum Genre {
 @export var sombre: Color = Color("15171f"):
 	set(v):
 		sombre = v
-		emit_changed()
-## Lueur de la pierre : violet, seulement pour la Lumérite.
-@export var pierre: Color = Color("9a5cf0"):
-	set(v):
-		pierre = v
 		emit_changed()
 
 var _ci: RID
@@ -70,20 +64,6 @@ func _draw(ci: RID, rect: Rect2) -> void:
 			_r(x + 1, y, l - 2, h, fond)
 			_r(x, y + 1, l, h - 2, fond)
 			_r(x + 2, y + h - 2, l - 4, 1, bord)
-		Genre.LUMERITE:
-			_lumerite(x, y, l, h)
-		Genre.LUMERITE_PLAQUE:
-			_pan(x, y, l, h, sombre, 3)
-			_pan(x + 1, y + 1, l - 2, h - 2, bord, 3)
-			_pan(x + 2, y + 2, l - 4, h - 4, fond, 2)
-			_r(x + 5, y + h - 3, l - 10, 1, pierre)
-		Genre.LUMERITE_CHOIX:
-			# lueur qui s'éteint vers la droite
-			for i: int in 16:
-				var a := x + l * i / 16
-				_r(a, y, x + l * (i + 1) / 16 - a, h, Color(pierre, 0.55 * (1.0 - i / 16.0) + 0.06))
-			_r(x, y, 2, h, clair)
-			_r(x + 2, y + h - 1, l / 2, 1, pierre)
 		Genre.VIGNETTE:
 			_r(x, y, l, h, sombre)
 			_r(x + 1, y + 1, l - 2, h - 2, bord)
@@ -172,47 +152,6 @@ func _dechire(x: int, y: int, l: int, h: int) -> void:
 			_r(x, y + 1 + i, 1, mini(4, h - 2 - i), fond)
 		if _alea.randf() < 0.6:
 			_r(x + l - 1, y + 1 + i, 1, mini(4, h - 2 - i), sombre)
-
-
-func _lumerite(x: int, y: int, l: int, h: int) -> void:
-	_pan(x - 1, y - 1, l + 2, h + 2, Color(pierre, 0.16), 7)
-	_pan(x, y, l, h, sombre, 6)
-	_pan(x + 1, y + 1, l - 2, h - 2, bord, 6)
-	_pan(x + 2, y + 2, l - 4, h - 4, sombre, 5)
-	_pan(x + 3, y + 3, l - 6, h - 6, fond, 5)
-	_r(x + 8, y + 3, l - 16, 1, fond.lightened(0.12))
-	# veines de la pierre, qui partent de deux coins opposés
-	for depart: int in 2:
-		for k: int in 3:
-			var px := x + 9 if depart == 0 else x + l - 10
-			var py := y + h - 9 if depart == 0 else y + 9
-			var sens := 1 if depart == 0 else -1
-			var pas := mini(l / 4, 74) / (k + 1)
-			for i: int in pas:
-				var force := 0.5 * (1.0 - i / float(pas))
-				_r(px, py, 1, 1, Color(pierre, force))
-				px += sens
-				if _alea.randf() < 0.16 + 0.22 * k:
-					py = clampi(py - sens, y + 5, y + h - 6)
-	_cristaux(x, y + h, 1)
-	_cristaux(x + l, y, -1)
-
-
-## Grappe de cristaux à cheval sur un coin.
-func _cristaux(x: int, y: int, sens: int) -> void:
-	var tailles: Array[Vector3i] = [Vector3i(2, 0, 13), Vector3i(7, 1, 9), Vector3i(12, 1, 6)]
-	for t: Vector3i in tailles:
-		for i: int in t.z:
-			var large := mini(mini(i + 1, 4), (t.z - i) * 2)
-			var py := y + sens * (1 - t.y - t.z + i) + (-1 if sens < 0 else 0)
-			var px := x + sens * (t.x - large / 2)
-			_r(px - (large if sens < 0 else 0) - 1, py, large + 2, 1, sombre)
-		for i: int in t.z:
-			var large := mini(mini(i + 1, 4), (t.z - i) * 2)
-			var py := y + sens * (1 - t.y - t.z + i) + (-1 if sens < 0 else 0)
-			var px := x + sens * (t.x - large / 2) - (large if sens < 0 else 0)
-			_r(px, py, large, 1, pierre)
-			_r(px, py, maxi(1, large / 2), 1, clair)
 
 
 func _bulle(x: int, y: int, l: int, h: int) -> void:
