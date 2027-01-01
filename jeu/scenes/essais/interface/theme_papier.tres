@@ -1,0 +1,178 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Script" path="res://scripts/interface/cadre_interface.gd" id="cadre"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_12.ttf" id="corps"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_gras_12.ttf" id="gras"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_gras_14.ttf" id="gras14"]
+[ext_resource type="FontFile" path="res://polices/imprimerie_10.ttf" id="petit"]
+[ext_resource type="FontFile" path="res://polices/gravure_19.ttf" id="gravure"]
+[ext_resource type="FontFile" path="res://polices/journal_43.ttf" id="journal"]
+
+[sub_resource type="StyleBox" id="grand"]
+script = ExtResource("cadre")
+genre = 3
+fond = Color(0.9373, 0.8941, 0.7961, 1)
+bord = Color(0.1804, 0.1529, 0.1882, 1)
+sombre = Color(0.7882, 0.7176, 0.5569, 1)
+clair = Color(0.9843, 0.9529, 0.8706, 1)
+content_margin_left = 16.0
+content_margin_top = 13.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBox" id="plaque"]
+script = ExtResource("cadre")
+genre = 5
+fond = Color(0.1804, 0.1529, 0.1882, 1)
+bord = Color(0.9373, 0.8941, 0.7961, 1)
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBox" id="vignette"]
+script = ExtResource("cadre")
+genre = 9
+fond = Color(0.8118, 0.749, 0.5961, 1)
+bord = Color(0.9373, 0.8941, 0.7961, 1)
+clair = Color(0.9373, 0.8941, 0.7961, 1)
+sombre = Color(0.1804, 0.1529, 0.1882, 1)
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBox" id="bulle"]
+script = ExtResource("cadre")
+genre = 10
+fond = Color(0.9373, 0.8941, 0.7961, 1)
+bord = Color(0.1804, 0.1529, 0.1882, 1)
+sombre = Color(0.7882, 0.7176, 0.5569, 1)
+clair = Color(0.9843, 0.9529, 0.8706, 1)
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBox" id="invite"]
+script = ExtResource("cadre")
+genre = 4
+fond = Color(0.9373, 0.8941, 0.7961, 1)
+bord = Color(0.1804, 0.1529, 0.1882, 1)
+sombre = Color(0.7882, 0.7176, 0.5569, 1)
+clair = Color(0.9843, 0.9529, 0.8706, 1)
+content_margin_left = 7.0
+content_margin_top = 3.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBox" id="ligne"]
+script = ExtResource("cadre")
+genre = 4
+fond = Color(0.9373, 0.8941, 0.7961, 1)
+bord = Color(0.1804, 0.1529, 0.1882, 1)
+sombre = Color(0.7882, 0.7176, 0.5569, 1)
+clair = Color(0.9843, 0.9529, 0.8706, 1)
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBox" id="bouton"]
+script = ExtResource("cadre")
+genre = 4
+fond = Color(0.9373, 0.8941, 0.7961, 1)
+bord = Color(0.1804, 0.1529, 0.1882, 1)
+sombre = Color(0.7882, 0.7176, 0.5569, 1)
+clair = Color(0.9843, 0.9529, 0.8706, 1)
+content_margin_left = 21.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBox" id="choisi"]
+script = ExtResource("cadre")
+genre = 5
+fond = Color(0.1804, 0.1529, 0.1882, 1)
+bord = Color(0.6392, 0.2275, 0.1725, 1)
+content_margin_left = 21.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="vide"]
+content_margin_left = 21.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxLine" id="filet"]
+color = Color(0.1804, 0.1529, 0.1882, 1)
+thickness = 2
+
+[resource]
+Bulle/base_type = &"PanelContainer"
+Bulle/styles/panel = SubResource("bulle")
+BulleTexte/base_type = &"Label"
+BulleTexte/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+BulleTexte/font_sizes/font_size = 10
+BulleTexte/fonts/font = ExtResource("petit")
+Button/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+Button/colors/font_disabled_color = Color(0.6392, 0.5882, 0.4863, 1)
+Button/colors/font_focus_color = Color(0.9843, 0.9529, 0.8706, 1)
+Button/colors/font_hover_color = Color(0.9843, 0.9529, 0.8706, 1)
+Button/colors/font_hover_pressed_color = Color(0.9843, 0.9529, 0.8706, 1)
+Button/colors/font_pressed_color = Color(0.9843, 0.9529, 0.8706, 1)
+Button/styles/disabled = SubResource("vide")
+Button/styles/focus = SubResource("choisi")
+Button/styles/hover = SubResource("choisi")
+Button/styles/hover_pressed = SubResource("choisi")
+Button/styles/normal = SubResource("bouton")
+Button/styles/pressed = SubResource("choisi")
+CurseurInterface/constants/style = 1
+EnTete/base_type = &"Label"
+EnTete/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+EnTete/font_sizes/font_size = 43
+EnTete/fonts/font = ExtResource("journal")
+Filet/base_type = &"HSeparator"
+Filet/constants/separation = 5
+Filet/styles/separator = SubResource("filet")
+Fort/base_type = &"Label"
+Fort/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+Fort/font_sizes/font_size = 12
+Fort/fonts/font = ExtResource("gras")
+Grand/base_type = &"PanelContainer"
+Grand/styles/panel = SubResource("grand")
+Invite/base_type = &"PanelContainer"
+Invite/styles/panel = SubResource("invite")
+JaugeInterface/colors/bord = Color(0.1804, 0.1529, 0.1882, 1)
+JaugeInterface/colors/danger = Color(0.698, 0.2353, 0.1647, 1)
+JaugeInterface/colors/pierre = Color(0.6039, 0.3608, 0.9412, 1)
+JaugeInterface/colors/plein = Color(0.302, 0.498, 0.3608, 1)
+JaugeInterface/colors/vide = Color(0.8392, 0.7804, 0.6353, 1)
+Label/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+Label/constants/line_spacing = 1
+Ligne/base_type = &"PanelContainer"
+Ligne/styles/panel = SubResource("ligne")
+Nom/base_type = &"Label"
+Nom/colors/font_color = Color(0.9843, 0.9529, 0.8706, 1)
+Nom/font_sizes/font_size = 14
+Nom/fonts/font = ExtResource("gras14")
+Petit/base_type = &"Label"
+Petit/colors/font_color = Color(0.4196, 0.3647, 0.3098, 1)
+Petit/font_sizes/font_size = 10
+Petit/fonts/font = ExtResource("petit")
+Plaque/base_type = &"PanelContainer"
+Plaque/styles/panel = SubResource("plaque")
+Tampon/base_type = &"Label"
+Tampon/colors/font_color = Color(0.6392, 0.2275, 0.1725, 1)
+Tampon/font_sizes/font_size = 19
+Tampon/fonts/font = ExtResource("gravure")
+Titre/base_type = &"Label"
+Titre/colors/font_color = Color(0.1804, 0.1529, 0.1882, 1)
+Titre/font_sizes/font_size = 14
+Titre/fonts/font = ExtResource("gras14")
+Vignette/base_type = &"PanelContainer"
+Vignette/styles/panel = SubResource("vignette")
+default_font = ExtResource("corps")
+default_font_size = 12

@@ -1,0 +1,644 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/essais/interface/essai_interface.gd" id="essai"]
+[ext_resource type="Script" path="res://scripts/interface/jauge_interface.gd" id="jauge"]
+[ext_resource type="Script" path="res://scripts/interface/curseur_interface.gd" id="curseur"]
+
+[node name="EssaiInterface" type="Node"]
+script = ExtResource("essai")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Racine" type="Control" parent="Interface"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dialogue" type="Control" parent="Interface/Racine"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Choix" type="VBoxContainer" parent="Interface/Racine/Dialogue"]
+unique_name_in_owner = true
+offset_left = 330.0
+offset_top = 150.0
+offset_right = 606.0
+offset_bottom = 244.0
+theme_override_constants/separation = 3
+alignment = 2
+
+[node name="Choix1" type="Button" parent="Interface/Racine/Dialogue/Choix"]
+text = "Tu l'as remarqué, toi aussi ?"
+alignment = 0
+
+[node name="Choix2" type="Button" parent="Interface/Racine/Dialogue/Choix"]
+text = "Ici, on s'y habitue."
+alignment = 0
+
+[node name="Choix3" type="Button" parent="Interface/Racine/Dialogue/Choix"]
+text = "Ne rien dire."
+alignment = 0
+
+[node name="Boite" type="PanelContainer" parent="Interface/Racine/Dialogue"]
+offset_left = 24.0
+offset_top = 258.0
+offset_right = 616.0
+offset_bottom = 350.0
+theme_type_variation = &"Grand"
+mouse_filter = 2
+
+[node name="Ligne" type="HBoxContainer" parent="Interface/Racine/Dialogue/Boite"]
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="Vignette" type="PanelContainer" parent="Interface/Racine/Dialogue/Boite/Ligne"]
+theme_type_variation = &"Vignette"
+custom_minimum_size = Vector2(72, 72)
+size_flags_vertical = 4
+
+[node name="Portrait" type="TextureRect" parent="Interface/Racine/Dialogue/Boite/Ligne/Vignette"]
+unique_name_in_owner = true
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Texte" type="Label" parent="Interface/Racine/Dialogue/Boite/Ligne"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 1
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="PlaqueNom" type="PanelContainer" parent="Interface/Racine/Dialogue"]
+offset_left = 116.0
+offset_top = 247.0
+offset_right = 176.0
+offset_bottom = 269.0
+theme_type_variation = &"Plaque"
+
+[node name="Nom" type="Label" parent="Interface/Racine/Dialogue/PlaqueNom"]
+unique_name_in_owner = true
+theme_type_variation = &"Nom"
+text = "Kaïo"
+
+[node name="Suite" type="Control" parent="Interface/Racine/Dialogue"]
+unique_name_in_owner = true
+offset_left = 584.0
+offset_top = 330.0
+offset_right = 594.0
+offset_bottom = 340.0
+script = ExtResource("curseur")
+suite = true
+
+[node name="Rue" type="Control" parent="Interface/Racine"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Lieu" type="PanelContainer" parent="Interface/Racine/Rue"]
+offset_left = 12.0
+offset_top = 22.0
+offset_right = 100.0
+offset_bottom = 44.0
+theme_type_variation = &"Plaque"
+
+[node name="NomLieu" type="Label" parent="Interface/Racine/Rue/Lieu"]
+theme_type_variation = &"Nom"
+text = "Grand-Rue"
+
+[node name="Bourse" type="PanelContainer" parent="Interface/Racine/Rue"]
+offset_left = 566.0
+offset_top = 22.0
+offset_right = 628.0
+offset_bottom = 40.0
+theme_type_variation = &"Invite"
+
+[node name="Somme" type="Label" parent="Interface/Racine/Rue/Bourse"]
+text = "60 c."
+horizontal_alignment = 1
+
+[node name="Bulle" type="PanelContainer" parent="Interface/Racine/Rue"]
+unique_name_in_owner = true
+theme_type_variation = &"Bulle"
+
+[node name="Phrase" type="Label" parent="Interface/Racine/Rue/Bulle"]
+theme_type_variation = &"BulleTexte"
+text = "Demandez le Haven Lantern !
+Kaïo encore vainqueur !"
+horizontal_alignment = 1
+
+[node name="Invite" type="PanelContainer" parent="Interface/Racine/Rue"]
+unique_name_in_owner = true
+theme_type_variation = &"Invite"
+
+[node name="Geste" type="Label" parent="Interface/Racine/Rue/Invite"]
+theme_type_variation = &"Fort"
+text = "Entrée : parler"
+
+[node name="Menu" type="Control" parent="Interface/Racine"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Voile" type="ColorRect" parent="Interface/Racine/Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.04, 0.08, 0.55)
+mouse_filter = 2
+
+[node name="Cadre" type="PanelContainer" parent="Interface/Racine/Menu"]
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 624.0
+offset_bottom = 352.0
+theme_type_variation = &"Grand"
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/Racine/Menu/Cadre"]
+theme_override_constants/separation = 3
+
+[node name="EnTete" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne"]
+unique_name_in_owner = true
+theme_type_variation = &"EnTete"
+horizontal_alignment = 1
+
+[node name="SousTitre" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne"]
+unique_name_in_owner = true
+theme_type_variation = &"Petit"
+horizontal_alignment = 1
+
+[node name="Filet" type="HSeparator" parent="Interface/Racine/Menu/Cadre/Colonne"]
+theme_type_variation = &"Filet"
+
+[node name="Corps" type="HBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne"]
+theme_override_constants/separation = 16
+size_flags_vertical = 3
+
+[node name="Onglets" type="VBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps"]
+unique_name_in_owner = true
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(112, 0)
+
+[node name="OngletEquipe" type="Button" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Onglets"]
+text = "Équipe"
+alignment = 0
+
+[node name="OngletObjets" type="Button" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Onglets"]
+text = "Objets"
+alignment = 0
+
+[node name="OngletPlan" type="Button" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Onglets"]
+text = "Plan"
+alignment = 0
+
+[node name="OngletCarnet" type="Button" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Onglets"]
+text = "Carnet"
+alignment = 0
+
+[node name="OngletReglages" type="Button" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Onglets"]
+text = "Réglages"
+alignment = 0
+
+[node name="OngletSauvegarder" type="Button" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Onglets"]
+text = "Sauvegarder"
+alignment = 0
+
+[node name="Fiche" type="VBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps"]
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+
+[node name="Haut" type="HBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche"]
+theme_override_constants/separation = 12
+
+[node name="Vignette" type="PanelContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut"]
+theme_type_variation = &"Vignette"
+custom_minimum_size = Vector2(72, 72)
+size_flags_vertical = 0
+
+[node name="PortraitFiche" type="TextureRect" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Vignette"]
+unique_name_in_owner = true
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Identite" type="VBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut"]
+theme_override_constants/separation = 1
+size_flags_horizontal = 3
+
+[node name="NomFiche" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite"]
+theme_type_variation = &"Titre"
+text = "Maewa, dite « Mae »"
+
+[node name="Region" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite"]
+text = "Plateau de la Couronne"
+
+[node name="Arme" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite"]
+theme_type_variation = &"Petit"
+text = "Bâton-lance · 18 ans"
+
+[node name="PV" type="HBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite"]
+theme_override_constants/separation = 6
+
+[node name="Mot" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite/PV"]
+theme_type_variation = &"Petit"
+text = "PV"
+
+[node name="Jauge" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite/PV"]
+script = ExtResource("jauge")
+genre = 0
+valeur = 58
+maximum = 72
+custom_minimum_size = Vector2(110, 7)
+size_flags_vertical = 4
+
+[node name="Compte" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite/PV"]
+theme_type_variation = &"Petit"
+text = "58 / 72"
+
+[node name="Energie" type="HBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite"]
+theme_override_constants/separation = 6
+
+[node name="Mot" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite/Energie"]
+theme_type_variation = &"Petit"
+text = "Énergie"
+
+[node name="Jauge" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Identite/Energie"]
+script = ExtResource("jauge")
+genre = 1
+valeur = 7
+maximum = 10
+size_flags_vertical = 4
+
+[node name="Rang" type="VBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut"]
+theme_override_constants/separation = 0
+size_flags_vertical = 4
+
+[node name="Mot" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Rang"]
+theme_type_variation = &"Petit"
+text = "Rang"
+horizontal_alignment = 1
+
+[node name="Tampon" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Haut/Rang"]
+theme_type_variation = &"Tampon"
+text = "SCIURE"
+horizontal_alignment = 1
+
+[node name="Filet" type="HSeparator" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche"]
+theme_type_variation = &"Filet"
+
+[node name="Bas" type="HBoxContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche"]
+theme_override_constants/separation = 18
+
+[node name="Traits" type="GridContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas"]
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 3
+columns = 2
+size_flags_vertical = 0
+
+[node name="Attaque" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+text = "Attaque"
+
+[node name="CransAttaque" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+script = ExtResource("jauge")
+genre = 2
+valeur = 7
+maximum = 10
+size_flags_vertical = 4
+
+[node name="Defense" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+text = "Défense"
+
+[node name="CransDefense" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+script = ExtResource("jauge")
+genre = 2
+valeur = 5
+maximum = 10
+size_flags_vertical = 4
+
+[node name="Vitalite" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+text = "Vitalité"
+
+[node name="CransVitalite" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+script = ExtResource("jauge")
+genre = 2
+valeur = 6
+maximum = 10
+size_flags_vertical = 4
+
+[node name="Vitesse" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+text = "Vitesse"
+
+[node name="CransVitesse" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+script = ExtResource("jauge")
+genre = 2
+valeur = 7
+maximum = 10
+size_flags_vertical = 4
+
+[node name="Energie" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+text = "Énergie"
+
+[node name="CransEnergie" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Traits"]
+script = ExtResource("jauge")
+genre = 2
+valeur = 5
+maximum = 10
+size_flags_vertical = 4
+
+[node name="Attaques" type="GridContainer" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas"]
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 3
+columns = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="CoupDeLance" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Attaques"]
+text = "Coup de lance"
+size_flags_horizontal = 3
+
+[node name="CoutCoupDeLance" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Attaques"]
+theme_type_variation = &"Petit"
+text = "gratuit"
+
+[node name="Parade" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Attaques"]
+text = "Parade"
+size_flags_horizontal = 3
+
+[node name="CoutParade" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Attaques"]
+theme_type_variation = &"Petit"
+text = "gratuit"
+
+[node name="Decharge" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Attaques"]
+text = "Décharge"
+size_flags_horizontal = 3
+
+[node name="CoutDecharge" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Attaques"]
+script = ExtResource("jauge")
+genre = 1
+valeur = 3
+maximum = 3
+size_flags_vertical = 4
+
+[node name="Surcharge" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Attaques"]
+text = "Surcharge"
+size_flags_horizontal = 3
+
+[node name="CoutSurcharge" type="Control" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche/Bas/Attaques"]
+script = ExtResource("jauge")
+genre = 1
+valeur = 7
+maximum = 7
+size_flags_vertical = 4
+
+[node name="FiletBas" type="HSeparator" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche"]
+theme_type_variation = &"Filet"
+
+
+[node name="Echo" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne/Corps/Fiche"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+text = "« Une inconnue de Deepwell descend dans l'arène. »"
+autowrap_mode = 3
+
+
+[node name="Aide" type="Label" parent="Interface/Racine/Menu/Cadre/Colonne"]
+theme_type_variation = &"Petit"
+text = "Flèches : choisir  ·  Entrée : ouvrir  ·  Espace : retour"
+horizontal_alignment = 2
+
+
+[node name="Combat" type="Control" parent="Interface/Racine"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Voile" type="ColorRect" parent="Interface/Racine/Combat"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.05, 0.1, 0.5)
+mouse_filter = 2
+
+[node name="Maewa" type="TextureRect" parent="Interface/Racine/Combat"]
+unique_name_in_owner = true
+offset_left = 210.0
+offset_top = 110.0
+offset_right = 306.0
+offset_bottom = 206.0
+texture_filter = 1
+mouse_filter = 2
+
+[node name="Jordan" type="TextureRect" parent="Interface/Racine/Combat"]
+unique_name_in_owner = true
+offset_left = 330.0
+offset_top = 110.0
+offset_right = 426.0
+offset_bottom = 206.0
+texture_filter = 1
+flip_h = true
+mouse_filter = 2
+
+[node name="Tour" type="PanelContainer" parent="Interface/Racine/Combat"]
+offset_left = 250.0
+offset_top = 22.0
+offset_right = 390.0
+offset_bottom = 44.0
+theme_type_variation = &"Plaque"
+
+[node name="NomTour" type="Label" parent="Interface/Racine/Combat/Tour"]
+theme_type_variation = &"Nom"
+text = "Tour de Maewa"
+horizontal_alignment = 1
+
+[node name="Equipe" type="VBoxContainer" parent="Interface/Racine/Combat"]
+offset_left = 12.0
+offset_top = 214.0
+offset_right = 188.0
+offset_bottom = 350.0
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="Maewa" type="PanelContainer" parent="Interface/Racine/Combat/Equipe"]
+theme_type_variation = &"Ligne"
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/Racine/Combat/Equipe/Maewa"]
+theme_override_constants/separation = 3
+
+[node name="Haut" type="HBoxContainer" parent="Interface/Racine/Combat/Equipe/Maewa/Colonne"]
+
+[node name="Nom" type="Label" parent="Interface/Racine/Combat/Equipe/Maewa/Colonne/Haut"]
+theme_type_variation = &"Fort"
+text = "Maewa"
+size_flags_horizontal = 3
+
+[node name="PV" type="Label" parent="Interface/Racine/Combat/Equipe/Maewa/Colonne/Haut"]
+theme_type_variation = &"Petit"
+text = "58 / 72"
+
+[node name="Jauge" type="Control" parent="Interface/Racine/Combat/Equipe/Maewa/Colonne"]
+script = ExtResource("jauge")
+genre = 0
+valeur = 58
+maximum = 72
+
+[node name="Energie" type="Control" parent="Interface/Racine/Combat/Equipe/Maewa/Colonne"]
+script = ExtResource("jauge")
+genre = 1
+valeur = 6
+maximum = 10
+
+[node name="Kaio" type="PanelContainer" parent="Interface/Racine/Combat/Equipe"]
+theme_type_variation = &"Ligne"
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/Racine/Combat/Equipe/Kaio"]
+theme_override_constants/separation = 3
+
+[node name="Haut" type="HBoxContainer" parent="Interface/Racine/Combat/Equipe/Kaio/Colonne"]
+
+[node name="Nom" type="Label" parent="Interface/Racine/Combat/Equipe/Kaio/Colonne/Haut"]
+theme_type_variation = &"Fort"
+text = "Kaïo"
+size_flags_horizontal = 3
+
+[node name="PV" type="Label" parent="Interface/Racine/Combat/Equipe/Kaio/Colonne/Haut"]
+theme_type_variation = &"Petit"
+text = "17 / 65"
+
+[node name="Jauge" type="Control" parent="Interface/Racine/Combat/Equipe/Kaio/Colonne"]
+script = ExtResource("jauge")
+genre = 0
+valeur = 17
+maximum = 65
+
+[node name="Energie" type="Control" parent="Interface/Racine/Combat/Equipe/Kaio/Colonne"]
+script = ExtResource("jauge")
+genre = 1
+valeur = 4
+maximum = 6
+
+[node name="Actions" type="PanelContainer" parent="Interface/Racine/Combat"]
+offset_left = 404.0
+offset_top = 196.0
+offset_right = 628.0
+offset_bottom = 350.0
+theme_type_variation = &"Grand"
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/Racine/Combat/Actions"]
+theme_override_constants/separation = 3
+
+[node name="Liste" type="VBoxContainer" parent="Interface/Racine/Combat/Actions/Colonne"]
+unique_name_in_owner = true
+theme_override_constants/separation = 3
+
+[node name="CoupDeLance" type="Button" parent="Interface/Racine/Combat/Actions/Colonne/Liste"]
+text = "Coup de lance"
+alignment = 0
+
+[node name="Decharge" type="Button" parent="Interface/Racine/Combat/Actions/Colonne/Liste"]
+text = "Décharge"
+alignment = 0
+
+[node name="Cout" type="Control" parent="Interface/Racine/Combat/Actions/Colonne/Liste/Decharge"]
+script = ExtResource("jauge")
+genre = 1
+valeur = 3
+maximum = 3
+layout_mode = 1
+anchors_preset = 6
+anchor_left = "1.0"
+anchor_top = "0.5"
+anchor_right = "1.0"
+anchor_bottom = "0.5"
+offset_left = -25
+offset_top = -4
+offset_right = -8
+offset_bottom = 3
+mouse_filter = 2
+
+[node name="Surcharge" type="Button" parent="Interface/Racine/Combat/Actions/Colonne/Liste"]
+text = "Surcharge"
+alignment = 0
+disabled = true
+
+[node name="Cout" type="Control" parent="Interface/Racine/Combat/Actions/Colonne/Liste/Surcharge"]
+script = ExtResource("jauge")
+genre = 1
+valeur = 0
+maximum = 7
+layout_mode = 1
+anchors_preset = 6
+anchor_left = "1.0"
+anchor_top = "0.5"
+anchor_right = "1.0"
+anchor_bottom = "0.5"
+offset_left = -49
+offset_top = -4
+offset_right = -8
+offset_bottom = 3
+mouse_filter = 2
+
+[node name="Parade" type="Button" parent="Interface/Racine/Combat/Actions/Colonne/Liste"]
+text = "Parade"
+alignment = 0
+
+[node name="Detail" type="Label" parent="Interface/Racine/Combat/Actions/Colonne"]
+unique_name_in_owner = true
+theme_type_variation = &"Petit"
+text = "Ligne de 3 cases, traverse les ennemis."
+
+[node name="Curseur" type="Control" parent="Interface/Racine"]
+unique_name_in_owner = true
+script = ExtResource("curseur")
+mouse_filter = 2
+
+[node name="FondReglette" type="ColorRect" parent="Interface"]
+offset_right = 640.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.08, 0.85)
+
+[node name="Reglette" type="HBoxContainer" parent="Interface"]
+unique_name_in_owner = true
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 636.0
+offset_bottom = 15.0
+theme_override_constants/separation = 10
+alignment = 1
+mouse_filter = 2
+
+[node name="Laiton" type="Button" parent="Interface/Reglette"]
+text = "1 Laiton"
+flat = true
+focus_mode = 0
+
+[node name="Papier" type="Button" parent="Interface/Reglette"]
+text = "2 Papier"
+flat = true
+focus_mode = 0
+
+[node name="Lumerite" type="Button" parent="Interface/Reglette"]
+text = "3 Lumérite"
+flat = true
+focus_mode = 0
+
+[node name="Ecran" type="Button" parent="Interface/Reglette"]
+text = "Tab : écran suivant"
+flat = true
+focus_mode = 0
+
+[node name="Police" type="Button" parent="Interface/Reglette"]
+text = "4 : autre police"
+flat = true
+focus_mode = 0
