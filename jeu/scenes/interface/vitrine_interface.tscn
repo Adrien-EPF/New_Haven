@@ -982,8 +982,8 @@ theme_type_variation = &"BulleTexte"
 text = "Une bulle discrète."
 
 [node name="Curseur" type="Control" parent="Interface/Racine"]
-unique_name_in_owner = true
 script = ExtResource("curseur")
+zone = NodePath("..")
 mouse_filter = 2
 
 [node name="FondReglette" type="ColorRect" parent="Interface"]

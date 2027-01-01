@@ -28,7 +28,7 @@ const PIERRE := Color("c9c0b2")
 const PAPIER := Color("e9dfc8")
 const VERT := Color("4d7f45")
 const ACIER := Color("b9c2d0")
-const LUMERITE := Color("8fd0ff")
+const LUMERITE := A.C_LUMERITE
 const CHAUD := Color("ffd27a")
 
 ## Modèles Kenney, remplacés par une forme simple s'ils manquent.

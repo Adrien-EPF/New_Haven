@@ -25,6 +25,7 @@ extends VilleInteractif
 
 const COTES: Array[Vector3] = [Vector3.BACK, Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD]
 const PIXEL := 0.0115
+const BULLE := preload("res://scenes/interface/bulle_passant.tscn")
 
 ## Colonne de la planche selon l'angle vu par la caméra, de face puis en tournant vers la droite.
 const DIRECTIONS := 8
@@ -32,7 +33,7 @@ const DIRECTIONS := 8
 var en_discussion: bool
 var _planche: Texture2D
 var _sprite: Sprite3D
-var _bulle: Label3D
+var _bulle: BullePassant
 var _depart: Vector3
 var _etape: int
 var _attente: float
@@ -73,21 +74,9 @@ func _ready() -> void:
 	var ombre := VilleBatisseur.new()
 	ombre.cylindre(VilleMatieres.uni_sol(), 0, 0.012, 0, 0.13, 0.13, 0.004, Color(0.2, 0.19, 0.24), 10)
 	ombre.poser_dans(self, false)
-	if bulle != "":
-		_bulle = Label3D.new()
-		_bulle.text = bulle
-		_bulle.font_size = 32
-		_bulle.pixel_size = 0.0042
-		_bulle.outline_size = 12
-		_bulle.width = 420
-		_bulle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_bulle.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		_bulle.no_depth_test = true
-		_bulle.render_priority = 3
-		_bulle.outline_render_priority = 2
-		_bulle.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-		_bulle.position.y = 0.95
-		_bulle.visible = false
+	if bulle != "" and not Engine.is_editor_hint():
+		_bulle = BULLE.instantiate() as BullePassant
+		_bulle.texte = bulle
 		add_child(_bulle, false, Node.INTERNAL_MODE_BACK)
 	if Engine.is_editor_hint():
 		return

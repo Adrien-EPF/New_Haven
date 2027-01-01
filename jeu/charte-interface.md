@@ -8,7 +8,7 @@ Choisie par l'auteur le 1er janvier 2027, après un essai de trois directions. P
 
 1. **Laiton partout** : dialogues, rue, menus, combat. Thème `scenes/interface/theme_laiton.tres`.
 2. **Le papier est réservé aux écrits que Maewa trouve** (journaux, lettres, carnets, avis). Jamais dans un menu. Thème `scenes/interface/theme_ecrits.tres`.
-3. **Le violet est réservé à la Lumérite** : énergie, coût d'un pouvoir, pierre du curseur. Une pierre vidée est grise.
+3. **Le violet est réservé à la Lumérite** : énergie, coût d'un pouvoir, pierre du curseur. Une pierre vidée est grise. Dans les décors, la couleur de la pierre est `VilleAtelier.C_LUMERITE`, jamais réécrite ailleurs.
 4. Aucune couleur, police ou marge réglée dans un écran : tout vient du thème. Un besoin nouveau devient une variation du thème, et s'ajoute à la vitrine.
 5. Toute information donnée par une couleur l'est aussi autrement (chiffre, forme, texte).
 
@@ -61,6 +61,8 @@ Scripts, dans `scripts/interface/` : `cadre_interface.gd` (les cadres, dessinés
 
 - **Scène d'histoire** : boîte en bas, portrait à gauche, nom gravé sur une plaque à cheval sur le bord. Trois lignes au plus. Les choix s'ouvrent au-dessus, à droite.
 - **Passant** : bulle discrète au-dessus de la tête, deux lignes courtes, sans portrait. Elle ne bloque pas Maewa.
+- Boîte : `scenes/interface/boite_dialogue.tscn` (la même partout). Bulle : `scenes/interface/bulle_passant.tscn`, remplie par le champ `bulle` d'un `VillePnj`.
+- Le geste possible (« Entrée · Parler : … ») s'affiche sous les pieds de Maewa, pour ne pas toucher les bulles.
 - Le texte s'écrit peu à peu ; Entrée l'affiche en entier, puis passe à la suite.
 
 ## Menus
@@ -71,7 +73,7 @@ Scripts, dans `scripts/interface/` : `cadre_interface.gd` (les cadres, dessinés
 
 ## Reste à faire ◆
 
-- Relier les vrais écrans : dialogue, carte, combat, pause. Ils utilisent encore l'ancien thème (`theme.tres`).
+- Relier le combat, la pause et l'invite de la cour de la caserne : ils utilisent encore l'ancien thème (`theme.tres`).
 - Écran titre, sauvegarde, objets, plan, carnet, réglages.
 - Lecture d'un écrit trouvé, sons, animations d'ouverture.
 - Les textes de la vitrine sont des exemples provisoires.

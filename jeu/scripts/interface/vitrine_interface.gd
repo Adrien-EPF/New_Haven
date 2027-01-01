@@ -19,7 +19,6 @@ var _temps: float
 
 @onready var _racine: Control = %Racine
 @onready var _texte: Label = %Texte
-@onready var _curseur: Control = %Curseur
 
 
 func _ready() -> void:
@@ -119,10 +118,6 @@ func _process(delta: float) -> void:
 		if fini:
 			(%Choix.get_child(0) as Control).grab_focus()
 	_suivre_passants()
-	var choisi := get_viewport().gui_get_focus_owner()
-	_curseur.visible = choisi != null and choisi.is_visible_in_tree()
-	if _curseur.visible:
-		_curseur.global_position = (choisi.global_position + Vector2(4, choisi.size.y / 2 - 4)).round()
 
 
 func _suivre_passants() -> void:

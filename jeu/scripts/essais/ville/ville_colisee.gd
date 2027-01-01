@@ -89,7 +89,7 @@ func _travee(l: float, ornee: bool) -> ArrayMesh:
 		b.panneau(uni, 0, 2 * h - 1.9, 0.2, 0.74, 1.76, c)
 		b.panneau(uni, 0, 2 * h - 1.8, 0.21, 0.64, 0.06, or_)
 		b.panneau(uni, 0, 2 * h - 1.1, 0.21, 0.34, 0.34, or_)
-		b.panneau(uni, 0, 2 * h - 1.02, 0.215, 0.18, 0.18, Color("a8dcff"))
+		b.panneau(uni, 0, 2 * h - 1.02, 0.215, 0.18, 0.18, VilleAtelier.C_LUMERITE.lightened(0.3))
 		b.boite(uni, 0, 3 * h + 1.05, -0.15, 0.05, 1.3, 0.05, Color("d9d2c4"))
 		b.quad(uni, Vector3(0.02, 3 * h + 1.85, -0.15), Vector3(0.8, 3 * h + 1.8, -0.1), Vector3(0.8, 3 * h + 2.25, -0.1), Vector3(0.02, 3 * h + 2.3, -0.15), Color("b8382f"))
 	return b.finir()
@@ -129,7 +129,7 @@ func _porche(l: float) -> void:
 	b.boite(uni, 0, 4.95, 0.14, 3.16, 0.82, 0.08, or_)
 	b.boite(uni, 0, h - 0.1, 0.1, l + 0.3, 0.2, 0.5, clair)
 	b.face(uni, [Vector3(-l / 2 - 0.1, h + 0.1, 0.1), Vector3(l / 2 + 0.1, h + 0.1, 0.1), Vector3(0, h + 1.3, 0.1)], [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO], clair)
-	b.boule(VilleMatieres.lueur(), 0, h + 0.55, 0.16, 0.26, Color("8fd0ff"))
+	b.boule(VilleMatieres.lueur(), 0, h + 0.55, 0.16, 0.26, VilleAtelier.C_LUMERITE)
 	for k: int in 3:
 		b.boite(VilleMatieres.uni_sol(), 0, 0, 0.5 + 0.1 * (3 - k), 4.4 + 0.3 * (3 - k), 0.035 * (k + 1), 1.2, PIERRE.lightened(0.1 * k))
 	var t := Label3D.new()

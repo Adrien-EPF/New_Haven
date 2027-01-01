@@ -15,7 +15,8 @@ const C_ACIER := Color("a9b0bc")
 const C_LAITON := Color("d0a252")
 const C_CORDE := Color("c4aa78")
 const C_PAPIER := Color("ece3cd")
-const C_LUMERITE := Color("8fd0ff")
+## Cristal violet translucide (bible, 5.1).
+const C_LUMERITE := Color("a668ff")
 
 var b: VilleBatisseur
 var alea: RandomNumberGenerator

@@ -69,7 +69,7 @@ func construire() -> void:
 		b.repere = Transform3D(Basis(Vector3.UP, a), Vector3(sin(a), 0, cos(a)) * 3.2)
 		b.dalle(VilleMatieres.uni_sol(), 0, 0.02, 0, 0.7, 0.12, Color("f2ead8"))
 		if i % 3 == 0:
-			b.boite(VilleMatieres.lueur(), 0, 0.0, 0.16, 0.12, 0.05, 0.12, Color("8fd0ff"))
+			b.boite(VilleMatieres.lueur(), 0, 0.0, 0.16, 0.12, 0.05, 0.12, VilleAtelier.C_LUMERITE)
 	b.repere = Transform3D.IDENTITY
 	for a: float in [0.0, PI]:
 		b.repere = Transform3D(Basis(Vector3.UP, a), Vector3.ZERO) * Transform3D(Basis(Vector3.UP, 0.0), Vector3(0, 0, -rayon + 0.12))
@@ -117,7 +117,7 @@ func _loge(b: VilleBatisseur, h0: float) -> void:
 		b.cylindre(uni, s * 1.95, h0 + 1.15, z - 0.8, 0.09, 0.08, 1.8, Color("efe6d4"), 8)
 	b.repere = Transform3D(Basis.IDENTITY, Vector3(0, 0, z))
 	b.tronc(uni, h0 + 2.95, h0 + 3.7, 4.5, 2.5, 0.8, 0.5, bleu)
-	b.boule(VilleMatieres.lueur(), 0, h0 + 3.85, 0, 0.18, Color("8fd0ff"))
+	b.boule(VilleMatieres.lueur(), 0, h0 + 3.85, 0, 0.18, VilleAtelier.C_LUMERITE)
 	b.repere = Transform3D.IDENTITY
 	b.boite(uni, 0, h0 + 1.15, z - 0.2, 0.6, 0.3, 0.5, Color("8e2f2c"))
 	b.boite(uni, 0, h0 + 1.15, z - 0.45, 0.66, 1.1, 0.1, or_)

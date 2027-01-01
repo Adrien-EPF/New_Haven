@@ -327,7 +327,7 @@ func _clocher(b: VilleBatisseur, h: float) -> void:
 	b.repere = Transform3D(Basis.IDENTITY, Vector3(0, 0, z))
 	b.tronc(VilleMatieres.texture(tuiles), haut + 0.12, haut + 3.4, t + 0.2, t + 0.2, 0.02, 0.02)
 	b.boite(uni, 0, haut + 3.2, 0, 0.05, 0.8, 0.05, Color("d9b25a"))
-	b.boule(VilleMatieres.lueur(), 0, haut + 3.95, 0, 0.16, Color("8fd0ff"))
+	b.boule(VilleMatieres.lueur(), 0, haut + 3.95, 0, 0.16, VilleAtelier.C_LUMERITE)
 	b.repere = Transform3D.IDENTITY
 	# rosace et grand portail
 	b.panneau(VilleMatieres.fenetre("window_round_divided"), 0, h * 0.5 + 0.2, taille.y / 2 + 0.28, 0.95, 0.95)
@@ -356,7 +356,7 @@ func _banniere(b: VilleBatisseur, x: float, y: float, z: float, l: float, h: flo
 	b.panneau(uni, x, y - h, z + 0.02, l, h, bleu)
 	b.panneau(uni, x, y - h + 0.1, z + 0.03, l * 0.8, 0.05, Color("e0b95c"))
 	b.panneau(uni, x, y - h * 0.55, z + 0.03, l * 0.36, l * 0.36, Color("e0b95c"))
-	b.panneau(uni, x, y - h * 0.55 + l * 0.1, z + 0.035, l * 0.16, l * 0.16, Color("a8dcff"))
+	b.panneau(uni, x, y - h * 0.55 + l * 0.1, z + 0.035, l * 0.16, l * 0.16, VilleAtelier.C_LUMERITE.lightened(0.3))
 
 
 func _refaire() -> void:

@@ -23,7 +23,7 @@ const FER := Color("34363e")
 const ROUILLE := Color("94614a")
 const PIERRE := Color("b9b2a6")
 const GRIS := Color("6e7078")
-const LUMERITE := Color("8fd0ff")
+const LUMERITE := VilleAtelier.C_LUMERITE
 const LINGE: Array[Color] = [Color("d8d0bc"), Color("8fa3b8"), Color("b8644a"), Color("6f8a5a"), Color("c9a64a"), Color("7a5a8a")]
 
 var _b: VilleBatisseur

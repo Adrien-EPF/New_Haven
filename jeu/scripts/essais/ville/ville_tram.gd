@@ -31,7 +31,7 @@ func _ready() -> void:
 		for i: int in 6:
 			b.boite(lueur, -1.5 + i * 0.6, 0.74, s * 0.452, 0.44, 0.34, 0.01, Color("ffe2a0"))
 		b.boite(lueur, s * 1.955, 0.74, 0, 0.01, 0.34, 0.6, Color("ffe2a0"))
-		b.boite(lueur, s * 2.01, 0.36, 0, 0.04, 0.14, 0.16, Color("8fd0ff"))
+		b.boite(lueur, s * 2.01, 0.36, 0, 0.04, 0.14, 0.16, VilleAtelier.C_LUMERITE)
 		for i: int in [-1, 1]:
 			b.repere = Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(i * 1.2, 0.15, s * 0.42))
 			b.cylindre(uni, 0, -0.03, 0, 0.15, 0.15, 0.06, Color("5a5d6a"), 10)
