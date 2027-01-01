@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_decor.gd" id="dec"]
 
 [node name="GareDeepwell" instance=ExtResource("1")]
+plongee = 37.0
+distance = 6.6
 nom_lieu = "Gare de Deepwell"
 bornes_plan = Rect2(-14, -20, 28, 40)
 fichier_dialogues = "res://donnees/dialogues/deepwell.json"
@@ -337,6 +339,8 @@ type = "tonneaux"
 [node name="GaredeDeepwell" type="Node3D" parent="Zones"]
 position = Vector3(-2.0, 0.0, 0.0)
 script = ExtResource("zone")
+plongee = 37.0
+distance = 6.6
 nom = "Gare de Deepwell"
 taille = Vector2(8.0, 34.0)
 

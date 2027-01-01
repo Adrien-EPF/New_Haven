@@ -6,7 +6,7 @@ extends Node3D
 
 @export_enum("tente", "linge", "ferraille", "four", "chevalement", "terril", "poteau", "palissade", "muraille",
 	"pompe", "rails", "train", "marquise", "lanterne", "wagonnet", "bordure_quai", "butoir", "tas_pierres",
-	"bassine", "seau", "panneau_gare") var type: String = "tente": set = _set_type
+	"bassine", "seau", "panneau_gare", "fleche", "cloture", "potager", "brasero", "citerne", "tas_bois", "banc_planche") var type: String = "tente": set = _set_type
 @export var couleur: Color = Color("c9bfa4"): set = _set_couleur
 ## Longueur des objets qui s'étirent ; échelle des autres.
 @export var longueur: float = 1.0: set = _set_longueur
@@ -301,11 +301,18 @@ func _train() -> void:
 	_cy(x + 0.2, 0.3, 0, 0.42, 0.42, 0.01, FER)
 	var r := _b.repere
 	_b.repere = Transform3D(Basis(Vector3.FORWARD, PI / 2), Vector3(x - 0.3, 0.75, 0))
-	_b.cylindre(_uni, 0, -1.6, 0, 0.42, 0.42, 2.2, Color("2a3a5a"), 12)
+	_b.cylindre(_uni, 0, -0.5, 0, 0.42, 0.42, 2.3, Color("2a3a5a"), 12)
+	# boîte à fumée et sa porte ronde, à l'avant
+	_b.cylindre(_uni, 0, 1.45, 0, 0.45, 0.45, 0.4, FER, 12)
+	_b.cylindre(_uni, 0, 1.85, 0, 0.3, 0.26, 0.05, Color("4a4d58"), 12)
 	_b.repere = r
 	_cy(x + 1.4, 1.1, 0, 0.12, 0.16, 0.5, FER, 8)
 	_fumee(Vector3(x + 1.4, 1.7, 0), Color(0.85, 0.85, 0.88, 0.5), 8, 0.35)
-	_b.boule(_lueur, x + 1.92, 0.75, 0, 0.14, LUMERITE)
+	_b.boule(_lueur, x + 1.68, 0.75, 0, 0.14, LUMERITE)
+	# traverse avant et tampons
+	_bo(x + 1.72, 0.2, 0, 0.1, 0.22, 1.1, Color("8a2a24"))
+	for s: int in [-1, 1]:
+		_bo(x + 1.84, 0.27, s * 0.36, 0.16, 0.1, 0.1, GRIS)
 	_bo(x - 1.2, 0.3, 0, 1.0, 1.2, 1.0, Color("2a3a5a"))
 	_bo(x - 1.2, 1.5, 0, 1.15, 0.08, 1.15, FER)
 	_b.boite(_lueur, x - 1.2, 0.95, 0.51, 0.5, 0.3, 0.01, Color("ffe2a0"))
@@ -450,6 +457,109 @@ func _panneau_gare() -> void:
 	_interne(t)
 	_emprise = Vector2(1.8, 0.12)
 	_hauteur_obstacle = 1.0
+
+
+## Poteau indicateur. contenu : une planche par « | » ; « < » ou « > » en tête donne le sens.
+func _fleche() -> void:
+	_bo(0, 0, 0, 0.09, 1.75, 0.09, BOIS)
+	var y := 1.48
+	for ligne: String in contenu.split("|", false):
+		var s := -1.0 if ligne.begins_with("<") else 1.0
+		var texte := ligne.trim_prefix("<").trim_prefix(">")
+		var l := maxf(0.7, texte.length() * 0.085 + 0.2)
+		var x := s * (l / 2 - 0.12)
+		_bo(x, y, 0.06, l, 0.22, 0.04, BOIS_CLAIR)
+		var bout := x + s * l / 2
+		var pointe: Array[Vector3] = [Vector3(bout, y, 0.08), Vector3(bout + s * 0.15, y + 0.11, 0.08), Vector3(bout, y + 0.22, 0.08)]
+		if s < 0:
+			pointe.reverse()
+		_b.face(_uni, pointe, [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO], BOIS_CLAIR)
+		var t := Label3D.new()
+		t.text = texte
+		t.font_size = 32
+		t.pixel_size = 0.0045
+		t.modulate = Color("fff3d4")
+		t.outline_modulate = Color("2a1c14")
+		t.outline_size = 10
+		t.position = Vector3(x, y + 0.11, 0.09)
+		t.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_interne(t)
+		y -= 0.29
+	_emprise = Vector2(0.14, 0.14)
+
+
+## Clôture basse de piquets et de fil, pour le bord sud des chemins : ne cache pas Maewa.
+func _cloture() -> void:
+	var l := longueur
+	var n := maxi(1, roundi(l / 0.55))
+	for i: int in n + 1:
+		_bo(-l / 2 + l * i / n, 0, 0, 0.07, _alea.randf_range(0.36, 0.5), 0.07, BOIS.lightened(_alea.randf() * 0.15))
+	for y: float in [0.14, 0.3]:
+		_bo(0, y, 0, l, 0.05, 0.03, BOIS_CLAIR.darkened(0.15))
+	solide = false
+
+
+## Petit potager : billons de terre, choux et fanes. longueur le long de X.
+func _potager() -> void:
+	var l := longueur
+	for k: int in 3:
+		var z := -0.4 + k * 0.4
+		_bo(0, 0, z, l, 0.07, 0.24, Color("4a3526"))
+		var n := int(l / 0.32)
+		for i: int in n:
+			if _alea.randf() < 0.15:
+				continue
+			var vert := Color("6f8f4a").darkened(_alea.randf() * 0.3) if k != 1 else Color("8aa86a")
+			_b.boule(_uni, -l / 2 + (i + 0.5) * l / n, 0.12, z, _alea.randf_range(0.06, 0.11), vert, 5)
+	_emprise = Vector2(l, 1.1)
+	_hauteur_obstacle = 0.5
+
+
+## Bidon percé où brûle un feu.
+func _brasero() -> void:
+	_cy(0, 0, 0, 0.19, 0.21, 0.5, ROUILLE.darkened(0.25), 9)
+	_b.cylindre(_lueur, 0, 0.47, 0, 0.17, 0.15, 0.05, Color("ff8a3c"), 8)
+	_b.tour(_lueur, Vector3(0, 0.5, 0), [Vector2(0.12, 0), Vector2(0.07, 0.16), Vector2(0, 0.3)], 5, Color("ffc24a"))
+	_fumee(Vector3(0, 0.85, 0), Color(0.5, 0.5, 0.52, 0.45), 7, 0.22)
+	_lumiere(Color("ff9a4a"), 1.0, 3.0, Vector3(0, 0.8, 0))
+	_emprise = Vector2(0.42, 0.42)
+
+
+## Citerne de tôle sur pilotis, avec son robinet.
+func _citerne() -> void:
+	for sx: int in [-1, 1]:
+		for sz: int in [-1, 1]:
+			_bo(sx * 0.42, 0, sz * 0.42, 0.1, 0.9, 0.1, BOIS)
+	_bo(0, 0.88, 0, 1.1, 0.07, 1.1, BOIS_CLAIR)
+	_cy(0, 0.95, 0, 0.5, 0.5, 0.95, Color("6a7a80"), 12)
+	for y: float in [1.1, 1.65]:
+		_cy(0, y, 0, 0.52, 0.52, 0.05, ROUILLE, 12)
+	_cy(0, 1.9, 0, 0.54, 0.1, 0.16, ROUILLE.darkened(0.2), 12)
+	_bo(0, 0.55, 0.5, 0.05, 0.42, 0.05, GRIS)
+	_cy(0, 0, 0.55, 0.14, 0.17, 0.24, Color("7a7c84"), 8)
+	_emprise = Vector2(1.1, 1.2)
+
+
+## Bûches empilées, longueur le long de X.
+func _tas_bois() -> void:
+	var n := maxi(3, int(longueur / 0.17))
+	for rang: int in 3:
+		for i: int in n - rang:
+			var r := _b.repere
+			_b.repere = Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3((i - (n - rang - 1) / 2.0) * 0.17, 0.08 + rang * 0.145, -0.25))
+			_b.cylindre(_uni, 0, 0, 0, 0.08, 0.08, 0.5, BOIS_CLAIR.darkened(_alea.randf() * 0.35), 6)
+			_b.repere = r
+	_emprise = Vector2(n * 0.17, 0.5)
+	_hauteur_obstacle = 0.6
+
+
+## Planche posée sur deux caisses, pour s'asseoir.
+func _banc_planche() -> void:
+	for s: int in [-1, 1]:
+		_bo(s * 0.4, 0, 0, 0.22, 0.24, 0.24, BOIS)
+	_bo(0, 0.24, 0, 1.2, 0.05, 0.28, BOIS_CLAIR)
+	_emprise = Vector2(1.2, 0.3)
+	_hauteur_obstacle = 0.5
 
 
 func _set_type(v: String) -> void:

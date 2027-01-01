@@ -2,5 +2,27 @@
   "_lecture": "◆ Carte de Deepwell (début du chapitre 1), sans scène ni combat. Textes provisoires écrits par Claude, à remplacer. Même format que essai-ville.json : « > texte » est dit par Maewa.",
 
   "rue_barree": [["> Une barrière de la police : « Rue des Mineurs. Accès réservé aux porteurs de permis. »", "> Je n'ai pas le droit d'aller plus loin."]],
-  "stele_212": [["> « À nos 212 mineurs, ensevelis le Vendredi gris, an 157. »", "> Il y a des fleurs fraîches au pied. Il y en a toujours."]]
+  "stele_212": [["> « À nos 212 mineurs, ensevelis le Vendredi gris, an 157. »", "> Il y a des fleurs fraîches au pied. Il y en a toujours."]],
+
+  "boulangere": [["Pain d'hier, prix d'hier.", "> Et le pain d'aujourd'hui ?", "Il est passé de l'autre côté de la douane, comme tous les matins."], ["Prends un quignon pour ta mère. Tu me le paieras quand tu pourras."]],
+  "troqueur": [["Boutons, clous, lampes mortes. Je prends tout, je rends presque tout."], ["Pas de pierre ici, hein. Si un constable te le demande : pas de pierre."]],
+  "poissonniere": [["Poisson séché de Saltmouth ! Il a fait plus de route que toi."], ["Il ne sent pas fort. Il s'exprime."]],
+  "cliente": [["Le pain a encore augmenté. Pas les salaires, rassure-toi."]],
+  "forgeron": [["Recule un peu, les étincelles ne choisissent pas.", "> Toujours des pioches ?", "Toujours. Elles s'usent plus vite que les mineurs. Enfin, je crois."], ["Si tu croises ma fille, dis-lui que les clous ne se comptent pas tout seuls."]],
+  "ferrailleur": [["Tout ce que la ville jette finit ici. Parfois, ça marche encore."]],
+  "patient": [["J'attends le docteur. C'est la poussière. C'est toujours la poussière.", "> Il y a du monde avant vous ?", "Il y a toujours du monde avant moi."]],
+  "prophetesse": [["Tu marches sur quelqu'un, petite.", "> … Pardon ?", "Sous la terre. Elle dort. On ne te l'a pas appris ?"], ["On ne me croit pas. C'est plus simple pour tout le monde."]],
+  "conteur": [["Assieds-toi, l'histoire commence à peine. Elle commence toujours à peine."], ["Ils ont pris le village. Ils n'ont pas pris la raison. Voilà, tu connais la fin."]],
+  "porteuse_eau": [["Le puits baisse. Chaque seau est un peu plus loin que le précédent."]],
+  "joueurs": [["On joue des cailloux. Les couronnes, c'est pour les gens qui en ont."], ["Trois fois que je perds contre lui. Il triche, mais avec beaucoup de politesse."]],
+  "constable": [["Le permis, s'il te plaît.", "> Le voilà.", "C'est bon. Retour avant la nuit."], ["Avance, tu bloques la file."]],
+  "commis": [["Un formulaire pour sortir, un formulaire pour rentrer, et un pour dire que vous avez rempli les deux."]],
+  "mineuse": [["Encore un chargement de grise. On descend plus bas chaque mois pour en remonter moins."]],
+  "contremaitresse": [["L'équipe du soir descend dans une heure. Ne traîne pas dans le passage."]],
+  "ancienne": [["Bonjour, petite. Ta mère te cherchait ce matin.", "> Je m'entraî… je me promenais.", "Mais oui. Et moi, je danse."], ["Récite-moi ta lignée, un de ces jours. Les noms s'oublient quand on ne les dit pas."]],
+  "fillette": [["Maewa ! Maewa ! Tu me montres le bâton ?", "> Quand tu seras plus grande.", "J'ai grandi depuis hier !"]],
+  "tisserande": [["De la laine grise pour des gens gris. Elle tient chaud, c'est tout ce qu'on lui demande."]],
+  "mediateur": [["Deux familles se disputent un mur. Le mur, lui, penche des deux côtés."]],
+  "batelier": [["Qu'est-ce que tu regardes ?", "> Rien.", "Alors regarde-le ailleurs."]],
+  "danseur": [["J'ai dansé devant mille personnes, à Old Park. Elles criaient. Je n'ai jamais su si c'était pour moi."]]
 }

@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_decor.gd" id="dec"]
 
 [node name="GrandRueDeepwell" instance=ExtResource("1")]
+plongee = 37.0
+distance = 6.6
 nom_lieu = "Deepwell"
 bornes_plan = Rect2(-6, -13, 76, 26)
 fichier_dialogues = "res://donnees/dialogues/deepwell.json"
@@ -984,12 +986,16 @@ solide = false
 [node name="DeepwellGrandRue" type="Node3D" parent="Zones"]
 position = Vector3(23.0, 0.0, 0.0)
 script = ExtResource("zone")
+plongee = 37.0
+distance = 6.6
 nom = "Deepwell · Grand-Rue"
 taille = Vector2(47.0, 7.0)
 
 [node name="PlacedelaGare" type="Node3D" parent="Zones"]
 position = Vector3(52.5, 0.0, 0.0)
 script = ExtResource("zone")
+plongee = 37.0
+distance = 6.6
 nom = "Place de la Gare"
 taille = Vector2(13.0, 15.0)
 priorite = 1
