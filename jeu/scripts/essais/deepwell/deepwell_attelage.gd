@@ -2,7 +2,7 @@
 class_name DeepwellAttelage
 extends Node3D
 ## Calèche qui suit un circuit en boucle et s'arrête si Maewa, un habitant ou un autre attelage
-## est devant elle. Le cheval est provisoire : il sera remplacé par un sprite.
+## est devant elle.
 
 ## Circuit (x, z), parcouru dans l'ordre puis repris au début.
 @export var circuit: PackedVector2Array = PackedVector2Array([Vector2(0, 0), Vector2(10, 0), Vector2(10, 2), Vector2(0, 2)])
@@ -18,19 +18,16 @@ const DEMI_LARGEUR := 0.62
 
 var _but: int
 var _allure: float
-var _temps: float
 var _joueur: Node3D
-var _caisse: VilleAccessoire
 
 
 func _ready() -> void:
 	add_to_group("deepwell_attelage")
-	_caisse = VilleAccessoire.new()
-	_caisse.type = "caleche"
-	_caisse.couleur = couleur
-	_caisse.graine = graine
-	_caisse.solide = false
-	add_child(_caisse, false, Node.INTERNAL_MODE_BACK)
+	var caleche := VilleCaleche.new()
+	caleche.couleur = couleur
+	caleche.graine = graine
+	caleche.cocher = true
+	add_child(caleche, false, Node.INTERNAL_MODE_BACK)
 	if Engine.is_editor_hint() or circuit.size() < 2:
 		return
 	var p := circuit[depart % circuit.size()]
@@ -68,8 +65,6 @@ func _physics_process(delta: float) -> void:
 	var loin := _plus_loin(0.7) - Vector2(position.x, position.z)
 	if _allure > 0.05 and loin.length() > 0.05:
 		rotation.y = lerp_angle(rotation.y, atan2(loin.x, loin.y), 1.0 - exp(-5.0 * delta))
-	_temps += _allure * delta
-	_caisse.position.y = absf(sin(_temps * 5.0)) * 0.018
 
 
 func _plus_loin(distance: float) -> Vector2:

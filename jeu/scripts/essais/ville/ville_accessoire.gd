@@ -458,37 +458,11 @@ func _roue(x: float, z: float, r: float, c: Color) -> void:
 
 
 func _caleche() -> void:
-	_bo(0, 0.32, -0.35, 0.62, 0.42, 0.9, couleur)
-	_bo(0, 0.74, -0.45, 0.66, 0.46, 0.7, Color("252531"))
-	_b.panneau(_lueur, 0, 0.8, -0.095, 0.4, 0.26, Color("caa25e"))
-	_bo(0, 0.5, 0.2, 0.56, 0.08, 0.3, BOIS)
-	for s: int in [-1, 1]:
-		_roue(s * 0.36, -0.6, 0.3, BOIS)
-		_roue(s * 0.36, 0.1, 0.22, BOIS)
-		_bo(s * 0.2, 0.36, 0.75, 0.03, 0.03, 1.1, BOIS)
-		_b.boite(_lueur, s * 0.36, 0.66, 0.06, 0.07, 0.12, 0.07, CHAUD)
+	var c := VilleCaleche.new()
+	c.couleur = couleur
+	c.graine = graine
+	add_child(c, false, Node.INTERNAL_MODE_BACK)
 	_emprise = Vector2(0.8, 2.5)
-	var z := 0.95
-	# cheval en sprite ; à défaut de la planche, un cheval en boîtes
-	var nom := "cheval_bai" if graine % 2 else "cheval_gris"
-	if VilleAnimal.existe(nom):
-		var cheval := VilleAnimal.new()
-		cheval.sprite = nom
-		cheval.echelle = 1.3
-		cheval.longueur = 0.8
-		cheval.position.z = z + 0.08
-		add_child(cheval, false, Node.INTERNAL_MODE_BACK)
-		return
-	var robe := Color("7a4f36") if graine % 2 else Color("8d8a88")
-	var crin := Color("2a2022")
-	_bo(0, 0.36, z, 0.24, 0.26, 0.62, robe)
-	for s: int in [-1, 1]:
-		_bo(s * 0.08, 0, z - 0.24, 0.07, 0.38, 0.08, robe.darkened(0.2))
-		_bo(s * 0.08, 0, z + 0.24, 0.07, 0.38, 0.08, robe.darkened(0.2))
-	_bo(0, 0.56, z + 0.34, 0.14, 0.3, 0.18, robe)
-	_bo(0, 0.76, z + 0.46, 0.13, 0.14, 0.3, robe.lightened(0.06))
-	_bo(0, 0.6, z + 0.24, 0.05, 0.32, 0.08, crin)
-	_bo(0, 0.24, z - 0.34, 0.06, 0.32, 0.06, crin)
 
 
 func _charrette() -> void:
