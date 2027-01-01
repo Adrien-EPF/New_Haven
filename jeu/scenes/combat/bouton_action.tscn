@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/affichage/bouton_action.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interface/jauge_interface.gd" id="jauge"]
+
+[node name="BoutonAction" type="Button"]
+theme_type_variation = &"Action"
+script = ExtResource("1")
+size_flags_horizontal = 3
+alignment = 0
+action_mode = 0
+text = "Action"
+
+[node name="Cout" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = -5.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="Nombre" type="Label" parent="Cout"]
+unique_name_in_owner = true
+theme_type_variation = &"Petit"
+size_flags_vertical = 4
+
+[node name="Pierre" type="Control" parent="Cout"]
+unique_name_in_owner = true
+script = ExtResource("jauge")
+genre = 1
+valeur = 1
+maximum = 1
+size_flags_vertical = 4
+mouse_filter = 2
+

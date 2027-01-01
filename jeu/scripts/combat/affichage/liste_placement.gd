@@ -11,6 +11,8 @@ var actif: bool:
 		for bouton: Button in _grille.get_children():
 			bouton.focus_mode = Control.FOCUS_ALL if valeur else Control.FOCUS_NONE
 
+const BOUTON := preload("res://scenes/combat/bouton_action.tscn")
+
 ## Dernier personnage parcouru.
 var _rang: int
 
@@ -23,11 +25,7 @@ func _ready() -> void:
 
 func preparer(equipe: Array[PersoCombat]) -> void:
 	for p: PersoCombat in equipe:
-		var bouton := Button.new()
-		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		bouton.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-		bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		bouton.clip_text = true
+		var bouton := BOUTON.instantiate() as BoutonAction
 		bouton.pressed.connect(func() -> void:
 			# sinon le même appui sur Entrée poserait aussi le personnage
 			get_viewport().set_input_as_handled()
@@ -43,11 +41,10 @@ func preparer(equipe: Array[PersoCombat]) -> void:
 func actualiser(equipe: Array[PersoCombat], a_placer: Array[int]) -> void:
 	for i: int in equipe.size():
 		var p := equipe[i]
-		var bouton := _grille.get_child(i) as Button
+		var bouton := _grille.get_child(i) as BoutonAction
 		var place := p.indice not in a_placer
 		bouton.text = p.fiche.nom
-		if place:
-			bouton.text += "  (banc)" if p.au_banc else "  (terrain)"
+		bouton.note = "" if not place else ("banc" if p.au_banc else "terrain")
 		bouton.modulate.a = 0.6 if place else 1.0
 
 

@@ -1,10 +1,11 @@
 @tool
 class_name JaugeInterface
 extends Control
-## Jauge de PV, rangée de cristaux (énergie ou coût) ou rangée de crans (caractéristiques).
+## Jauge de PV, rangée de cristaux (énergie ou coût), rangée de crans (caractéristiques) ou barre
+## d'énergie (PIERRE, quand la place manque pour les cristaux).
 ## Couleurs et style viennent du thème (type « JaugeInterface »).
 
-enum Genre { PV, CRISTAUX, CRANS }
+enum Genre { PV, CRISTAUX, CRANS, PIERRE }
 
 @export var genre: Genre = Genre.PV:
 	set(v):
@@ -38,7 +39,7 @@ func _get_minimum_size() -> Vector2:
 			return Vector2(maximum * 6 - 1, 7)
 		Genre.CRANS:
 			return Vector2(maximum * 6 - 1, 6)
-	return Vector2(60, 7)
+	return Vector2(20, 7)
 
 
 func _draw() -> void:
@@ -59,15 +60,19 @@ func _draw() -> void:
 		_:
 			var l := roundf(size.x)
 			var part := clampf(valeur / float(maxi(1, maximum)), 0.0, 1.0)
+			var h := roundf(size.y)
 			var c := plein if part > 0.3 else get_theme_color("danger", "JaugeInterface")
-			draw_rect(Rect2(0, 0, l, 7), bord)
-			draw_rect(Rect2(1, 1, l - 2, 5), vide)
+			if genre == Genre.PIERRE:
+				c = get_theme_color("pierre", "JaugeInterface")
+			draw_rect(Rect2(0, 0, l, h), bord)
+			draw_rect(Rect2(1, 1, l - 2, h - 2), vide)
 			var large := roundf((l - 2) * part)
-			draw_rect(Rect2(1, 1, large, 5), c)
+			draw_rect(Rect2(1, 1, large, h - 2), c)
 			draw_rect(Rect2(1, 1, large, 1), c.lightened(0.4))
-			draw_rect(Rect2(1, 5, large, 1), c.darkened(0.25))
-			for i: int in range(1, 4):
-				draw_rect(Rect2(roundf(l * i / 4.0), 4, 1, 2), bord)
+			draw_rect(Rect2(1, h - 2, large, 1), c.darkened(0.25))
+			if l > 50:
+				for i: int in range(1, 4):
+					draw_rect(Rect2(roundf(l * i / 4.0), h - 3, 1, 2), bord)
 
 
 ## Dessine une petite image écrite en lettres ; « . » : vide.

@@ -9,7 +9,7 @@ Choisie par l'auteur le 1er janvier 2027, après un essai de trois directions. P
 1. **Laiton partout** : dialogues, rue, menus, combat. Thème `scenes/interface/theme_laiton.tres`.
 2. **Le papier est réservé aux écrits que Maewa trouve** (journaux, lettres, carnets, avis). Jamais dans un menu. Thème `scenes/interface/theme_ecrits.tres`.
 3. **Le violet est réservé à la Lumérite** : énergie, coût d'un pouvoir, pierre du curseur. Une pierre vidée est grise. Dans les décors, la couleur de la pierre est `VilleAtelier.C_LUMERITE`, jamais réécrite ailleurs.
-4. Aucune couleur, police ou marge réglée dans un écran : tout vient du thème. Un besoin nouveau devient une variation du thème, et s'ajoute à la vitrine.
+4. Aucune couleur, police ou marge réglée dans un écran : tout vient du thème. Un besoin nouveau devient une variation du thème, et s'ajoute à la vitrine (celles du combat se voient dans le combat).
 5. Toute information donnée par une couleur l'est aussi autrement (chiffre, forme, texte).
 
 ## Polices
@@ -18,6 +18,7 @@ Choisie par l'auteur le 1er janvier 2027, après un essai de trois directions. P
 |---|---|---|
 | Tout le texte du jeu : dialogues, boutons, noms, titres | `gravure_19` | 19 |
 | Petites indications, chiffres, bulles des passants | `imprimerie_10` | 10 |
+| Combat seulement, sur le terrain et les fiches à 16 : nom, état, nombres | `minuscule_8` | 8 |
 | Écrits : titre de journal | `journal_43` | 43 |
 | Écrits : gros titre, chapeau, texte | `imprimerie_gras_18`, `imprimerie_gras_14`, `imprimerie_12` | 18, 14, 12 |
 | Écrits à la main | `imprimerie_italique_12` | 12 |
@@ -48,14 +49,18 @@ Variations à choisir dans « Theme Type Variation » :
 | `Grand` | boîte de dialogue, menu, liste d'actions |
 | `Plaque` + `Nom` | nom de qui parle, lieu, tour en cours |
 | `Vignette` | portrait |
-| `Ligne` | fiche courte (équipe en combat) |
+| `Ligne`, `LigneChoisie` | fiche courte (équipe en combat), et celle de qui joue |
+| `Serre`, `SerreChoisie` | la même à 16 personnages |
+| `Tableau` | cadre mince des menus du combat |
+| `Action`, `ActionSerree` | bouton du combat ; en petits caractères quand il y a trop d'actions |
+| `Minuscule`, `Annonce` | textes posés sur le terrain : état, dégâts |
 | `Invite` | geste possible, bourse |
 | `Bulle` + `BulleTexte` | passants |
 | `EnTete`, `Titre`, `Petit`, `Tampon`, `Filet` | textes et séparations |
 | `Grand`, `EnTete`, `Une`, `Titre` (écrits) | page de journal |
 | `Feuille` + `Plume` (écrits) | page écrite à la main |
 
-Scripts, dans `scripts/interface/` : `cadre_interface.gd` (les cadres, dessinés au pixel), `jauge_interface.gd` (PV, cristaux, crans), `curseur_interface.gd` (la pierre sertie).
+Scripts, dans `scripts/interface/` : `cadre_interface.gd` (les cadres, dessinés au pixel), `jauge_interface.gd` (PV, cristaux, crans, barre d'énergie), `curseur_interface.gd` (la pierre sertie), `cadre_ajuste.gd` (plaque à la taille de son texte).
 
 ## Dialogues
 
@@ -71,9 +76,16 @@ Scripts, dans `scripts/interface/` : `cadre_interface.gd` (les cadres, dessinés
 - Le curseur et le fond du choix vont toujours ensemble.
 - Une action impossible reste visible, éteinte, avec ses pierres grises.
 
+## Combat
+
+- En haut : une fiche par personnage, l'énergie en cristaux à compter. À 16, des barres avec leur nombre.
+- Plaque du tour sous les fiches, aide sur une ligne, puis les actions sur quatre colonnes avec leur coût en pierre (`scenes/combat/bouton_action.tscn`).
+- Une aide d'attaque tient sur une ligne de 636 pixels : raccourcir le texte plutôt que la police.
+- Bleu et rouge des camps : `Camp/colors/allie` et `adverse` dans le thème.
+
 ## Reste à faire ◆
 
-- Relier le combat, la pause et l'invite de la cour de la caserne : ils utilisent encore l'ancien thème (`theme.tres`).
+- Relier l'invite de la cour de la caserne et les étiquettes des anciens essais : ils utilisent encore l'ancien thème (`theme.tres`).
 - Écran titre, sauvegarde, objets, plan, carnet, réglages.
 - Lecture d'un écrit trouvé, sons, animations d'ouverture.
 - Les textes de la vitrine sont des exemples provisoires.

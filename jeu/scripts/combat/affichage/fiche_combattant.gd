@@ -8,29 +8,31 @@ extends PanelContainer
 var choisie: bool:
 	set(valeur):
 		choisie = valeur
-		var teinte := Color(5.0, 4.0, 1.5) if compacte else Color(1.6, 1.5, 1.0)
-		self_modulate = teinte if valeur else Color.WHITE
+		var cadre := "Serre" if compacte else "Ligne"
+		theme_type_variation = cadre + "Choisie" if valeur else cadre
 
 @onready var _nom: Label = %Nom
 @onready var _etat: Label = %Etat
-@onready var _pv: ProgressBar = %Pv
+@onready var _pv: JaugeInterface = %Pv
 @onready var _texte_pv: Label = %TextePv
-@onready var _nrj: ProgressBar = %Energie
-@onready var _texte_nrj: Label = %TexteEnergie
+@onready var _nrj: JaugeInterface = %Energie
+## Fiche compacte seulement : ailleurs, les cristaux se comptent.
+@onready var _texte_nrj: Label = get_node_or_null("%TexteEnergie")
 
 
 func preparer(p: PersoCombat) -> void:
 	_nom.text = p.fiche.nom
-	_nom.add_theme_color_override("font_color", Color("a9ceff") if p.camp == 0 else Color("ffb59e"))
-	_pv.max_value = p.pvmax
-	_nrj.max_value = p.nrjmax
+	_nom.add_theme_color_override("font_color", get_theme_color("allie" if p.camp == 0 else "adverse", "Camp"))
+	_pv.maximum = p.pvmax
+	_nrj.maximum = p.nrjmax
 	actualiser(p)
 
 
 func actualiser(p: PersoCombat) -> void:
-	_pv.value = p.pv
-	_texte_pv.text = str(p.pv) if compacte else "%d / %d PV" % [p.pv, p.pvmax]
-	_nrj.value = p.nrj
-	_texte_nrj.text = str(p.nrj) if compacte else "%d / %d én." % [p.nrj, p.nrjmax]
+	_pv.valeur = p.pv
+	_texte_pv.text = str(p.pv) if compacte else "%d / %d" % [p.pv, p.pvmax]
+	_nrj.valeur = p.nrj
+	if _texte_nrj != null:
+		_texte_nrj.text = str(p.nrj)
 	_etat.text = VuePerso.etat_de(p) if p.vivant() else "KO"
 	modulate.a = 0.4 if not p.vivant() else (0.7 if p.au_banc else 1.0)

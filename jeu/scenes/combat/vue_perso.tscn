@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/commun/silhouette.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/affichage/barres_perso.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/combat/affichage/icone_perso.gd" id="4"]
+[ext_resource type="Theme" path="res://scenes/interface/theme_laiton.tres" id="laiton"]
 
 [node name="VuePerso" type="Node2D"]
 script = ExtResource("1")
@@ -25,24 +26,21 @@ position = Vector2(0, 4)
 script = ExtResource("3")
 
 [node name="Etat" type="Label" parent="."]
+theme = ExtResource("laiton")
+theme_type_variation = &"Minuscule"
 z_index = 2
 offset_left = -48.0
 offset_top = -12.0
 offset_right = 48.0
 offset_bottom = 2.0
-theme_override_colors/font_color = Color(0.75, 1, 0.75, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 
 [node name="Apercu" type="Label" parent="."]
+theme = ExtResource("laiton")
+theme_type_variation = &"Annonce"
 z_index = 3
 offset_left = -60.0
 offset_top = -106.0
 offset_right = 60.0
 offset_bottom = -88.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 13
 horizontal_alignment = 1

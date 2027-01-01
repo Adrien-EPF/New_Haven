@@ -8,10 +8,13 @@
 [ext_resource type="PackedScene" path="res://scenes/combat/vue_perso.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/combat/vue_mur.tscn" id="7"]
 [ext_resource type="Script" path="res://scripts/combat/affichage/liste_placement.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/interface/cadre_ajuste.gd" id="ajuste"]
+[ext_resource type="Script" path="res://scripts/interface/curseur_interface.gd" id="curseur"]
+[ext_resource type="Theme" path="res://scenes/interface/theme_laiton.tres" id="laiton"]
 
 [node name="Combat" type="Node2D" node_paths=PackedStringArray("_fiches")]
 script = ExtResource("1")
-_fiches = NodePath("Interface/Fiches")
+_fiches = NodePath("Interface/Racine/Fiches")
 scene_perso = ExtResource("6")
 scene_mur = ExtResource("7")
 
@@ -49,146 +52,163 @@ y_sort_enabled = true
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
-[node name="Fiches" type="HBoxContainer" parent="Interface"]
+[node name="Racine" type="Control" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("laiton")
+
+[node name="Fiches" type="HBoxContainer" parent="Interface/Racine"]
 unique_name_in_owner = true
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 638.0
-offset_bottom = 36.0
+offset_bottom = 46.0
 mouse_filter = 2
 theme_override_constants/separation = 2
 
-[node name="Fiche0" parent="Interface/Fiches" instance=ExtResource("4")]
+[node name="Fiche0" parent="Interface/Racine/Fiches" instance=ExtResource("4")]
 
-[node name="Fiche1" parent="Interface/Fiches" instance=ExtResource("4")]
+[node name="Fiche1" parent="Interface/Racine/Fiches" instance=ExtResource("4")]
 
-[node name="Fiche2" parent="Interface/Fiches" instance=ExtResource("4")]
+[node name="Fiche2" parent="Interface/Racine/Fiches" instance=ExtResource("4")]
 
-[node name="Fiche3" parent="Interface/Fiches" instance=ExtResource("4")]
+[node name="Fiche3" parent="Interface/Racine/Fiches" instance=ExtResource("4")]
 
-[node name="Bandeau" type="Label" parent="Interface"]
-unique_name_in_owner = true
+[node name="CadreBandeau" type="PanelContainer" parent="Interface/Racine"]
 offset_left = 220.0
-offset_top = 38.0
+offset_top = 50.0
 offset_right = 420.0
-offset_bottom = 56.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
+offset_bottom = 70.0
+theme_type_variation = &"Plaque"
+script = ExtResource("ajuste")
+mouse_filter = 2
+
+[node name="Bandeau" type="Label" parent="Interface/Racine/CadreBandeau"]
+unique_name_in_owner = true
+theme_type_variation = &"Nom"
 horizontal_alignment = 1
 
-[node name="FondAide" type="ColorRect" parent="Interface"]
+[node name="FondAide" type="ColorRect" parent="Interface/Racine"]
+offset_left = 0.0
 offset_top = 269.0
 offset_right = 640.0
-offset_bottom = 284.0
+offset_bottom = 283.0
 mouse_filter = 2
-color = Color(0.05, 0.06, 0.1, 0.8)
+color = Color(0.082, 0.09, 0.122, 0.85)
 
-[node name="Aide" type="Label" parent="Interface"]
+[node name="Aide" type="Label" parent="Interface/Racine"]
 unique_name_in_owner = true
-offset_left = 4.0
+offset_left = 2.0
 offset_top = 269.0
-offset_right = 636.0
-offset_bottom = 284.0
+offset_right = 638.0
+offset_bottom = 283.0
+theme_type_variation = &"Petit"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="MenuActions" type="PanelContainer" parent="Interface"]
+[node name="MenuActions" type="PanelContainer" parent="Interface/Racine"]
 unique_name_in_owner = true
 offset_left = 2.0
-offset_top = 286.0
+offset_top = 285.0
 offset_right = 638.0
-offset_bottom = 358.0
+offset_bottom = 359.0
+theme_type_variation = &"Tableau"
 script = ExtResource("3")
 
-[node name="GrilleActions" type="GridContainer" parent="Interface/MenuActions"]
+[node name="GrilleActions" type="GridContainer" parent="Interface/Racine/MenuActions"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/h_separation = 4
-theme_override_constants/v_separation = 4
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 2
 columns = 4
 
-[node name="ListePlacement" type="PanelContainer" parent="Interface"]
+[node name="ListePlacement" type="PanelContainer" parent="Interface/Racine"]
 unique_name_in_owner = true
 offset_left = 2.0
-offset_top = 286.0
+offset_top = 285.0
 offset_right = 508.0
-offset_bottom = 358.0
+offset_bottom = 359.0
+theme_type_variation = &"Tableau"
 script = ExtResource("8")
 
-[node name="GrillePlacement" type="GridContainer" parent="Interface/ListePlacement"]
+[node name="GrillePlacement" type="GridContainer" parent="Interface/Racine/ListePlacement"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/h_separation = 4
-theme_override_constants/v_separation = 4
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 2
 columns = 4
 
-[node name="Commencer" type="Button" parent="Interface"]
+[node name="Commencer" type="Button" parent="Interface/Racine"]
 unique_name_in_owner = true
-offset_left = 516.0
-offset_top = 304.0
+offset_left = 514.0
+offset_top = 311.0
 offset_right = 636.0
-offset_bottom = 328.0
-theme_override_font_sizes/font_size = 12
+offset_bottom = 333.0
 text = "Commencer"
 
-[node name="Proposition" type="PanelContainer" parent="Interface"]
+[node name="Proposition" type="PanelContainer" parent="Interface/Racine"]
 unique_name_in_owner = true
+offset_left = 180.0
+offset_top = 124.0
+offset_right = 460.0
+offset_bottom = 226.0
+theme_type_variation = &"Grand"
 visible = false
-offset_left = 200.0
-offset_top = 130.0
-offset_right = 440.0
-offset_bottom = 220.0
 
-[node name="Colonne" type="VBoxContainer" parent="Interface/Proposition"]
-layout_mode = 2
-theme_override_constants/separation = 8
+[node name="Colonne" type="VBoxContainer" parent="Interface/Racine/Proposition"]
+theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Question" type="Label" parent="Interface/Proposition/Colonne"]
-layout_mode = 2
+[node name="Question" type="Label" parent="Interface/Racine/Proposition/Colonne"]
 text = "Garder la formation précédente ?"
 horizontal_alignment = 1
 
-[node name="Garder" type="Button" parent="Interface/Proposition/Colonne"]
+[node name="Garder" type="Button" parent="Interface/Racine/Proposition/Colonne"]
 unique_name_in_owner = true
-layout_mode = 2
 text = "Garder"
+alignment = 0
 
-[node name="Replacer" type="Button" parent="Interface/Proposition/Colonne"]
+[node name="Replacer" type="Button" parent="Interface/Racine/Proposition/Colonne"]
 unique_name_in_owner = true
-layout_mode = 2
 text = "Tout replacer"
+alignment = 0
 
-[node name="Fin" type="PanelContainer" parent="Interface"]
+[node name="Fin" type="PanelContainer" parent="Interface/Racine"]
 unique_name_in_owner = true
+offset_left = 210.0
+offset_top = 120.0
+offset_right = 430.0
+offset_bottom = 226.0
+theme_type_variation = &"Grand"
 visible = false
-offset_left = 220.0
-offset_top = 130.0
-offset_right = 420.0
-offset_bottom = 220.0
 
-[node name="Colonne" type="VBoxContainer" parent="Interface/Fin"]
-layout_mode = 2
-theme_override_constants/separation = 8
+[node name="Colonne" type="VBoxContainer" parent="Interface/Racine/Fin"]
+theme_override_constants/separation = 6
 alignment = 1
 
-[node name="TitreFin" type="Label" parent="Interface/Fin/Colonne"]
+[node name="TitreFin" type="Label" parent="Interface/Racine/Fin/Colonne"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"EnTete"
 horizontal_alignment = 1
 
-[node name="Retour" type="Button" parent="Interface/Fin/Colonne"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Retour à la cour"
+[node name="Filet" type="HSeparator" parent="Interface/Racine/Fin/Colonne"]
+theme_type_variation = &"Filet"
 
-[node name="Recommencer" type="Button" parent="Interface/Fin/Colonne"]
+[node name="Retour" type="Button" parent="Interface/Racine/Fin/Colonne"]
 unique_name_in_owner = true
-layout_mode = 2
+text = "Retour à la cour"
+alignment = 0
+
+[node name="Recommencer" type="Button" parent="Interface/Racine/Fin/Colonne"]
+unique_name_in_owner = true
 text = "Recommencer"
+alignment = 0
+
+[node name="Curseur" type="Control" parent="Interface/Racine"]
+script = ExtResource("curseur")
+zone = NodePath("..")
+mouse_filter = 2
 
 [node name="MenuPause" parent="." instance=ExtResource("5")]
 unique_name_in_owner = true

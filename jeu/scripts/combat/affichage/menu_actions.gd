@@ -37,6 +37,8 @@ var _choix: Array[Choix] = []
 ## Dernière entrée parcourue.
 var _rang: int
 
+const BOUTON := preload("res://scenes/combat/bouton_action.tscn")
+
 @onready var _grille: GridContainer = %GrilleActions
 
 
@@ -50,8 +52,8 @@ func montrer(m: MoteurCombat, p: PersoCombat) -> void:
 		var x := _ajouter(ActionCombat.Type.ATTAQUE, v.nom, _decrire(m, v),
 			v.cout <= p.nrj and not (v.durable and p.forme != null))
 		x.variante = v
-	_ajouter(ActionCombat.Type.PREPARER, "Attendre (se préparer)",
-		"R : finit le tour tout de suite. Réduit un peu les dégâts reçus jusqu'à son prochain tour.", true)
+	_ajouter(ActionCombat.Type.PREPARER, "Attendre",
+		"R : se prépare et finit le tour tout de suite. Réduit un peu les dégâts reçus jusqu'à son prochain tour.", true)
 	if p.forme != null:
 		_ajouter(ActionCombat.Type.QUITTER, "Quitter la posture",
 			"Finit le tour et met fin à : %s." % p.forme.nom, true)
@@ -92,16 +94,11 @@ func _remplir() -> void:
 		ancien.free()
 	for i: int in _choix.size():
 		var x := _choix[i]
-		var bouton := Button.new()
+		var bouton := BOUTON.instantiate() as BoutonAction
 		bouton.text = x.nom
-		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		bouton.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-		bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		bouton.clip_text = true
 		bouton.disabled = not x.possible
 		if x.variante != null and x.variante.magique():
-			bouton.text += "  [%d]" % x.variante.cout
-			bouton.add_theme_color_override("font_color", Color("cdb3ff"))
+			bouton.cout = x.variante.cout
 		bouton.pressed.connect(func() -> void:
 			# sinon le même appui sur Entrée confirmerait aussi la visée qui s'ouvre
 			get_viewport().set_input_as_handled()
@@ -114,6 +111,15 @@ func _remplir() -> void:
 				bouton.grab_focus()
 			action_survolee.emit(x))
 		_grille.add_child(bouton)
+	_ajuster()
+
+
+## Petits caractères si la grille ne tient pas dans le cadre.
+func _ajuster() -> void:
+	var voulu := _grille.get_combined_minimum_size()
+	if voulu.x > size.x - 8.0 or _choix.size() > 3 * _grille.columns:
+		for b: BoutonAction in _grille.get_children():
+			b.serrer(true)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -158,7 +164,7 @@ func _decrire(m: MoteurCombat, v: VarianteAttaque) -> String:
 				parties.append("laisse : " + str(m.donnees.effets[e["type"]]["nom"]).to_lower()
 					+ (", autour aussi" if e["ou"] == "croix" else ""))
 			if v.touche_allies:
-				parties.append("touche aussi les alliés")
+				parties.append("alliés compris")
 		"posture":
 			if v.esquive:
 				parties.append("esquive la prochaine attaque")
