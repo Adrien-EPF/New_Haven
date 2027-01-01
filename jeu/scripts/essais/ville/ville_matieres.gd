@@ -34,6 +34,21 @@ static func uni() -> ShaderMaterial:
 	return _matiere("uni", null, null, 0.0, 0.0)
 
 
+## Toutes les matières de VilleAtelier (bois, fer, pierre, toile…) en une seule surface.
+## au_sol : pour ce qu'on foule (bordures, pavés), sans trou devant Maewa.
+static func atelier(au_sol: bool = false) -> ShaderMaterial:
+	var cle := "atelier_sol" if au_sol else "atelier"
+	var nouvelle := not _toutes.has(cle)
+	var m := _matiere(cle, null, null, 0.0, 0.0)
+	if nouvelle:
+		m.set_shader_parameter("grains", VilleGrains.tableau())
+		m.set_shader_parameter("a_grains", 1.0)
+		if au_sol:
+			m.set_shader_parameter("rayon_percee", 0.0)
+			m.set_meta("sans_percee", true)
+	return m
+
+
 ## Verre, braises, lanternes : brille un peu le jour, beaucoup la nuit.
 static func lueur() -> ShaderMaterial:
 	return _matiere("lueur", null, null, 0.15, 0.75)

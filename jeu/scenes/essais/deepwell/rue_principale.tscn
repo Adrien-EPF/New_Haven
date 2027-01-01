@@ -1675,6 +1675,7 @@ longueur = 0.9
 position = Vector3(32.3, 0.0, -2.75)
 script = ExtResource("dec")
 type = "wagonnet"
+contenu = "rails"
 graine = 3
 
 [node name="Panneau" type="Node3D" parent="Objets"]
@@ -1685,7 +1686,7 @@ contenu = "EMBAUCHE"
 longueur = 0.9
 
 [node name="Outils" type="Node3D" parent="Objets"]
-position = Vector3(34.0, 0.0, -2.55)
+position = Vector3(34.0, 0.0, -2.3)
 script = ExtResource("dec")
 type = "outils"
 longueur = 1.3
@@ -1876,7 +1877,7 @@ graine = 63
 regard = 0
 
 [node name="Apprentie" type="Node3D" parent="Habitants"]
-position = Vector3(34.3, 0.0, -1.95)
+position = Vector3(34.3, 0.0, -1.7)
 script = ExtResource("pnj")
 nom = "Apprentie"
 sprite = "habitant_12_apprentie"

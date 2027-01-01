@@ -139,10 +139,9 @@ func _toiture(l: float, p: float, hf: float, hb: float) -> void:
 		var c := _sur_le_toit(cx + 0.3, cz - 0.32, l, p, hf, hb)
 		var d := _sur_le_toit(cx - 0.3, cz - 0.32, l, p, hf, hb)
 		_b.quad(autre, a, b, c, d, Color.WHITE, Vector2(0.6, 0.64))
-	var uni := VilleMatieres.uni()
 	for i: int in _alea.randi_range(1, 4):
 		var q := _sur_le_toit(_alea.randf_range(-l / 2 + 0.2, l / 2 - 0.2), _alea.randf_range(-p / 2 + 0.2, p / 2 - 0.2), l, p, hf, hb)
-		_b.boule(uni, q.x, q.y + 0.04, q.z, _alea.randf_range(0.06, 0.1), Color("8a8780").darkened(_alea.randf() * 0.3), 5)
+		VilleAtelier.neuf(_b, graine + i).caillou(VilleAtelier.PIERRE, Vector3(q.x, q.y + 0.03, q.z), _alea.randf_range(0.075, 0.12), Color("8a8780").darkened(_alea.randf() * 0.3))
 
 
 func _ouvertures(l: float, p: float, hf: float) -> void:
@@ -155,7 +154,9 @@ func _ouvertures(l: float, p: float, hf: float) -> void:
 		if _alea.randf() < 0.35:
 			# rideau de toile à la place de la porte
 			var toile: Color = TOILES[_alea.randi() % TOILES.size()]
-			_b.boite(uni, x, 0.02, z, 0.5, 0.8, 0.02, toile)
+			# plis, et un coin relevé
+			VilleAtelier.neuf(_b, graine).toile(func(u: float, v: float) -> Vector3: return Vector3(x + (u - 0.5) * 0.52 + 0.05 * v * u, 0.8 - v * (0.77 - 0.14 * u * u), z + 0.02 + (sin(u * TAU * 2.5) * 0.018 + 0.03) * (0.3 + v)),
+				10, 3, func(u: float) -> Color: return toile.darkened(0.12) if int(u * 10) % 2 else toile)
 			_b.boite(uni, x, 0.8, z, 0.6, 0.04, 0.05, BOIS)
 		else:
 			_b.panneau(VilleMatieres.fenetre("door_wood"), x, 0.02, z, 0.48, 0.78)
@@ -174,25 +175,48 @@ func _ouvertures(l: float, p: float, hf: float) -> void:
 		break
 
 
+## Bâche tendue devant la porte : elle pend, rapiécée, nouée à deux perches et haubanée.
 func _toile(l: float, p: float, hf: float) -> void:
-	var uni := VilleMatieres.uni()
 	var large := minf(l - 0.2, 1.7)
 	var x := 0.0 if portes != 1 else clampf(-l / 2 + l * 0.5, -l / 2 + large / 2, l / 2 - large / 2)
 	var z := p / 2
 	var y0 := hf - 0.12
 	var y1 := 0.92
 	var avance := 0.85
-	_b.quad(uni, Vector3(x - large / 2, y1, z + avance), Vector3(x + large / 2, y1, z + avance), Vector3(x + large / 2, y0, z), Vector3(x - large / 2, y0, z), auvent)
-	_b.quad(uni, Vector3(x + large / 2, y1 - 0.01, z + avance), Vector3(x - large / 2, y1 - 0.01, z + avance), Vector3(x - large / 2, y0 - 0.01, z), Vector3(x + large / 2, y0 - 0.01, z), auvent.darkened(0.35))
+	var a := VilleAtelier.neuf(_b, graine)
+	var forme := func(u: float, v: float) -> Vector3:
+		var creux := sin(v * PI) * 0.05 + sin(u * PI) * v * 0.07
+		return Vector3(x + (u - 0.5) * large, lerpf(y0, y1, v) - creux, z + avance * v)
+	a.toile(forme, 6, 4, func(u: float) -> Color: return auvent.darkened(0.07) if int(u * 6) % 2 else auvent)
+	for i: int in a.alea.randi_range(1, 3):
+		var u := a.alea.randf_range(0.1, 0.72)
+		var v := a.alea.randf_range(0.15, 0.6)
+		var c: Color = TOILES[a.alea.randi() % TOILES.size()]
+		var coins: Array[Vector3] = []
+		for d: Vector2 in [Vector2(0, 0), Vector2(0.17, 0), Vector2(0.17, 0.26), Vector2(0, 0.26)]:
+			coins.append((forme.call(u + d.x, v + d.y) as Vector3) + Vector3(0, 0.022, 0.008))
+		a.feuille(VilleAtelier.TOILE, coins, c)
+	# bord effrangé
+	for i: int in 9:
+		var q0: Vector3 = forme.call(i / 9.0, 1.0)
+		var q1: Vector3 = forme.call((i + 1) / 9.0, 1.0)
+		a.feuille(VilleAtelier.TOILE, [q0, (q0 + q1) / 2 + Vector3.DOWN * a.alea.randf_range(0.04, 0.09), q1], auvent.darkened(0.12))
 	for s: int in [-1, 1]:
-		_b.boite(uni, x + s * (large / 2 - 0.03), 0, z + avance, 0.05, y1 + 0.03, 0.05, BOIS)
+		var px := x + s * (large / 2 - 0.02)
+		a.tube(VilleAtelier.BOIS, Vector3(px, 0, z + avance + 0.01), Vector3(px, y1 + 0.07, z + avance), 0.03, 0.024, VilleAtelier.C_BOIS, 6)
+		a.cercle(VilleAtelier.TOILE, px, y1 - 0.02, z + avance, 0.026, 0.045, VilleAtelier.C_CORDE, 6, 0.012)
+		a.corde(Vector3(px, y1, z + avance), Vector3(px + s * 0.1, 0.03, z + avance + 0.2), 0.01, 0.007, VilleAtelier.C_CORDE, 3)
 
 
 func _tuyau(l: float, p: float, hf: float, hb: float) -> void:
 	var q := _sur_le_toit(l * 0.25, -p * 0.2, l, p, hf, hb)
-	var uni := VilleMatieres.uni()
-	_b.cylindre(uni, q.x, q.y - 0.05, q.z, 0.06, 0.06, 0.55, Color("3c3c40"), 6)
-	_b.cylindre(uni, q.x, q.y + 0.5, q.z, 0.1, 0.1, 0.05, Color("2c2c30"), 6)
+	var a := VilleAtelier.neuf(_b, graine)
+	a.tour(VilleAtelier.ROUILLE, q + Vector3.DOWN * 0.05, [Vector2(0.11, 0), Vector2(0.065, 0.07), Vector2(0.062, 0.25), Vector2(0.075, 0.26), Vector2(0.075, 0.3), Vector2(0.06, 0.31), Vector2(0.058, 0.54)], Color("6a6468"), 8)
+	a.tour(VilleAtelier.ROUILLE, q + Vector3.UP * 0.53, [Vector2(0.13, 0), Vector2(0.03, 0.07), Vector2(0, 0.075)], Color("54505a"), 8)
+	for i: int in 3:
+		var t := TAU * i / 3
+		var d := Vector3(cos(t), 0, sin(t))
+		a.barre(VilleAtelier.METAL, q + d * 0.055 + Vector3.UP * 0.47, q + d * 0.08 + Vector3.UP * 0.55, 0.01, VilleAtelier.C_FER)
 	if not Engine.is_editor_hint():
 		var fumee := VilleAccessoire.fumee(Color(0.7, 0.7, 0.72, 0.5), 7, 0.24)
 		fumee.position = Vector3(q.x, q.y + 0.6, q.z)

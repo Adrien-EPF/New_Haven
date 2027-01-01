@@ -19,6 +19,7 @@ extends Node3D
 @export var graine: int = 1
 @export var solide: bool = true
 
+const A := preload("res://scripts/essais/ville/ville_atelier.gd")
 const BOIS := Color("6b4a35")
 const BOIS_CLAIR := Color("9a7350")
 const FER := Color("343a48")
@@ -38,6 +39,7 @@ const MODELES: Dictionary[String, String] = {
 static var _scenes: Dictionary[String, PackedScene] = {}
 
 var _b: VilleBatisseur
+var _a: VilleAtelier
 var _uni: ShaderMaterial
 var _lueur: ShaderMaterial
 var _alea: RandomNumberGenerator
@@ -56,6 +58,7 @@ func construire() -> void:
 	_lueur = VilleMatieres.lueur()
 	_alea = RandomNumberGenerator.new()
 	_alea.seed = graine * 104729
+	_a = VilleAtelier.new(_b, _alea)
 	_emprise = Vector2.ZERO
 	call("_" + type)
 	if not _b.vide():
@@ -194,24 +197,47 @@ func _buisson() -> void:
 
 func _lampadaire() -> void:
 	var bleu := contenu == "bleu"
-	_cy(0, 0, 0, 0.11, 0.09, 0.16, FER)
-	_cy(0, 0.16, 0, 0.05, 0.035, 1.25, FER, 6)
-	_bo(0, 1.22, 0, 0.3, 0.03, 0.03, FER)
-	_b.cylindre(_lueur, 0, 1.4, 0, 0.065, 0.11, 0.22, LUMERITE if bleu else Color("fff0c0"), 6)
-	_b.tour(_uni, Vector3(0, 1.62, 0), [Vector2(0.15, 0), Vector2(0.05, 0.1), Vector2(0, 0.18)], 6, FER)
+	var c: Color = A.C_FER
+	_a.tour(A.PIERRE, Vector3.ZERO, [Vector2(0.15, 0), Vector2(0.15, 0.03), Vector2(0.12, 0.05), Vector2(0, 0.05)], PIERRE, 8)
+	_a.tour(A.METAL, Vector3(0, 0.05, 0), [Vector2(0.1, 0), Vector2(0.1, 0.05), Vector2(0.07, 0.09), Vector2(0.075, 0.2), Vector2(0.05, 0.25), Vector2(0.038, 0.27), Vector2(0.03, 1.2)], c, 8)
+	for y: float in [0.29, 0.72, 1.14]:
+		_a.cercle(A.METAL, 0, y, 0, 0.034, 0.03, LAITON if y > 1.0 else c.lightened(0.12), 8)
+	# traverse de l'allumeur et volutes
+	_a.tube(A.METAL, Vector3(-0.16, 1.22, 0), Vector3(0.16, 1.22, 0), 0.011, 0.011, c, 5)
+	for s: int in [-1, 1]:
+		_a.boule(A.METAL, s * 0.165, 1.22, 0, 0.02, LAITON, 6)
+		_a.anse(A.METAL, Vector3(s * 0.055, 1.3, 0), 0.05, PI if s < 0 else 0.0, PI * 1.5, 0.008, c, 5)
+	# lanterne : verre, montants, couronne et chapeau
+	_a.tour(A.METAL, Vector3(0, 1.35, 0), [Vector2(0.03, 0), Vector2(0.075, 0.035), Vector2(0.075, 0.05), Vector2(0, 0.05)], c, 6)
+	_b.cylindre(_lueur, 0, 1.4, 0, 0.06, 0.1, 0.22, LUMERITE if bleu else Color("fff0c0"), 6)
+	for i: int in 6:
+		var t := TAU * i / 6
+		var d := Vector3(sin(t), 0, cos(t))
+		_a.barre(A.METAL, Vector3(0, 1.395, 0) + d * 0.066, Vector3(0, 1.63, 0) + d * 0.108, 0.011, c)
+	_a.tour(A.METAL, Vector3(0, 1.62, 0), [Vector2(0.14, 0), Vector2(0.14, 0.018), Vector2(0.09, 0.06), Vector2(0.05, 0.1), Vector2(0.05, 0.13), Vector2(0.065, 0.14), Vector2(0.015, 0.18), Vector2(0, 0.2)], c, 6)
+	_a.boule(A.METAL, 0, 1.83, 0, 0.022, LAITON, 6)
 	_halo(0, 0, 1.5, LUMERITE if bleu else CHAUD)
 	_emprise = Vector2(0.16, 0.16)
 
 
 func _banc() -> void:
+	for i: int in 4:
+		_a.piece(A.BOIS, 0, 0.215, -0.1 + i * 0.07, 0.88, 0.025, 0.058, _a.varier(A.C_BOIS_CLAIR), 0.006)
 	for i: int in 3:
-		_bo(0, 0.2, -0.09 + i * 0.09, 0.85, 0.03, 0.07, BOIS_CLAIR)
-	for i: int in 2:
-		_bo(0, 0.3 + i * 0.1, -0.15, 0.85, 0.07, 0.03, BOIS_CLAIR)
+		_a.pousser(Vector3(0, 0.29 + i * 0.078, -0.145 - i * 0.014), Vector3(-0.18, 0, 0))
+		_a.piece(A.BOIS, 0, 0, 0, 0.88, 0.06, 0.022, _a.varier(A.C_BOIS_CLAIR), 0.006)
+		_a.tirer()
 	for s: int in [-1, 1]:
-		_bo(s * 0.36, 0, 0, 0.05, 0.22, 0.28, FER)
-		_bo(s * 0.36, 0.2, -0.16, 0.05, 0.28, 0.04, FER)
-		_bo(s * 0.36, 0.33, 0.02, 0.05, 0.03, 0.24, FER)
+		var x := s * 0.37
+		# piètement de fonte : deux jambes courbes, dossier et accoudoir
+		_a.fil(A.METAL, [Vector3(x, 0.0, 0.14), Vector3(x, 0.07, 0.1), Vector3(x, 0.15, 0.09), Vector3(x, 0.21, 0.12)], 0.017, FER, 5)
+		_a.fil(A.METAL, [Vector3(x, 0.0, -0.17), Vector3(x, 0.08, -0.12), Vector3(x, 0.21, -0.13), Vector3(x, 0.5, -0.19)], 0.017, FER, 5)
+		_a.barre(A.METAL, Vector3(x, 0.2, -0.14), Vector3(x, 0.2, 0.13), 0.026, FER)
+		_a.barre(A.METAL, Vector3(x, 0.08, -0.12), Vector3(x, 0.08, 0.1), 0.014, FER)
+		_a.fil(A.METAL, [Vector3(x, 0.37, -0.16), Vector3(x, 0.38, 0.0), Vector3(x, 0.37, 0.11), Vector3(x, 0.32, 0.14), Vector3(x, 0.22, 0.12)], 0.015, FER, 5)
+		_a.boule(A.METAL, x, 0.52, -0.195, 0.022, LAITON, 6)
+		for z: float in [0.13, -0.17]:
+			_a.piece(A.METAL, x, 0, z, 0.05, 0.015, 0.05, FER)
 	_emprise = Vector2(0.85, 0.32)
 
 
@@ -277,33 +303,82 @@ func _statue() -> void:
 
 func _obelisque() -> void:
 	var m := VilleMatieres.texture("floor_stone_sand_random")
-	_b.boite(m, 0, 0, 0, 1.6, 0.2, 1.6)
-	_b.boite(m, 0, 0.2, 0, 1.1, 0.6, 1.1)
-	_b.tronc(_uni, 0.8, 4.2, 0.66, 0.66, 0.4, 0.4, PIERRE)
+	_b.boite(m, 0, 0, 0, 1.6, 0.12, 1.6)
+	_a.piece(A.PIERRE, 0, 0.1, 0, 1.56, 0.1, 1.56, PIERRE, 0.03)
+	_b.boite(m, 0, 0.2, 0, 1.1, 0.5, 1.1)
+	_a.piece(A.PIERRE, 0, 0.2, 0, 1.2, 0.07, 1.2, PIERRE, 0.025)
+	_a.piece(A.PIERRE, 0, 0.7, 0, 1.22, 0.05, 1.22, PIERRE, 0.015)
+	_a.piece(A.PIERRE, 0, 0.75, 0, 1.1, 0.06, 1.1, PIERRE.darkened(0.06), 0.02)
+	_a.piece(A.PIERRE, 0, 0.8, 0, 0.8, 0.07, 0.8, PIERRE, 0.025)
+	# fût en assises de pierre, filets creux entre elles
+	var n := 7
+	for i: int in n:
+		var y0 := 0.87 + 3.33 * i / n
+		var y1 := 0.87 + 3.33 * (i + 1) / n - 0.018
+		var l0 := lerpf(0.66, 0.4, float(i) / n)
+		var l1 := lerpf(0.66, 0.4, float(i + 1) / n)
+		var c := _a.varier(PIERRE, 0.04)
+		for k: int in 4:
+			var r := Basis(Vector3.UP, k * PI / 2)
+			_a.poly(A.PIERRE, [r * Vector3(-l0 / 2, y0, l0 / 2), r * Vector3(l0 / 2, y0, l0 / 2), r * Vector3(l1 / 2, y1, l1 / 2), r * Vector3(-l1 / 2, y1, l1 / 2)], c)
+		_a.piece(A.PIERRE, 0, y1, 0, l1 - 0.03, 0.02, l1 - 0.03, PIERRE.darkened(0.35))
+	_a.cercle(A.METAL, 0, 4.16, 0, 0.27, 0.05, LAITON, 4, 0.03)
 	_b.tronc(_lueur, 4.2, 4.65, 0.4, 0.4, 0.01, 0.01, LUMERITE)
-	for c: int in 4:
-		_b.repere = Transform3D(Basis(Vector3.UP, c * PI / 2), Vector3.ZERO)
-		_b.panneau(_uni, 0, 0.32, 0.56, 0.7, 0.36, LAITON)
-	_b.repere = Transform3D.IDENTITY
+	for k: int in 4:
+		# plaque gravée, pic et pelle croisés au-dessus
+		_a.pousser(Vector3.ZERO, Vector3(0, k * PI / 2, 0))
+		_a.piece(A.METAL, 0, 0.3, 0.555, 0.76, 0.38, 0.02, LAITON.darkened(0.25), 0.006)
+		_a.piece(A.METAL, 0, 0.33, 0.565, 0.68, 0.32, 0.015, LAITON)
+		for i: int in 4:
+			_a.piece(A.METAL, 0, 0.38 + i * 0.06, 0.574, [0.34, 0.56, 0.5, 0.42][i], 0.018, 0.004, LAITON.darkened(0.5))
+		for s: int in [-1, 1]:
+			for y: float in [0.315, 0.655]:
+				_a.piece(A.METAL, s * 0.36, y, 0.572, 0.02, 0.02, 0.012, LAITON.lightened(0.3))
+			_a.pousser(Vector3(s * 0.16, 0.95, 0.345), Vector3(-0.04, 0, s * 0.62), 0.75)
+			if s > 0:
+				_a.pioche(LAITON.darkened(0.2), LAITON)
+			else:
+				_a.pelle(LAITON.darkened(0.2), LAITON)
+			_a.tirer()
+		_a.tirer()
 	_halo(0, 0, 2.2, LUMERITE)
 	_emprise = Vector2(1.6, 1.6)
 
 
 func _etal() -> void:
 	var l := maxf(longueur, 1.4)
-	_b.boite(VilleMatieres.texture("floor_wood_planks"), 0, 0, 0.1, l, 0.42, 0.6)
-	_bo(0, 0.42, 0.1, l + 0.08, 0.04, 0.68, BOIS_CLAIR)
-	for x: int in [-1, 1]:
-		_bo(x * (l / 2 - 0.04), 0, -0.4, 0.06, 1.5, 0.06, BOIS)
-		_bo(x * (l / 2 - 0.04), 0, 0.42, 0.06, 1.2, 0.06, BOIS)
-	var n := int(l / 0.2)
+	# comptoir : planches debout, plateau, tréteaux et jupe de toile
+	var n := int(l / 0.13)
 	for i: int in n:
-		var x0 := -l / 2 - 0.1 + (l + 0.2) * i / n
-		var x1 := -l / 2 - 0.1 + (l + 0.2) * (i + 1) / n
-		var c := couleur if i % 2 == 0 else PAPIER
-		_b.quad(_uni, Vector3(x0, 1.15, 0.62), Vector3(x1, 1.15, 0.62), Vector3(x1, 1.55, -0.5), Vector3(x0, 1.55, -0.5), c)
-		_b.quad(_uni, Vector3(x0, 1.04, 0.62), Vector3(x1, 1.04, 0.62), Vector3(x1, 1.15, 0.62), Vector3(x0, 1.15, 0.62), c.darkened(0.15))
-		_b.quad(_uni, Vector3(x1, 1.55, -0.5), Vector3(x0, 1.55, -0.5), Vector3(x0, 1.15, 0.62), Vector3(x1, 1.15, 0.62), c.darkened(0.4))
+		_a.piece(A.BOIS, -l / 2 + l * (i + 0.5) / n, 0.03, 0.385, l / n - 0.008, 0.38, 0.025, _a.varier(A.C_BOIS, 0.16))
+	for s: int in [-1, 1]:
+		_a.piece(A.PLANCHES, s * (l / 2 - 0.02), 0, 0.1, 0.03, 0.42, 0.56, A.C_BOIS.darkened(0.1))
+	_a.piece(A.BOIS, 0, 0.1, 0.402, l, 0.04, 0.015, A.C_BOIS_SOMBRE)
+	for i: int in 4:
+		_a.piece(A.BOIS, 0, 0.41, -0.17 + i * 0.172, l + 0.08, 0.045, 0.165, _a.varier(A.C_BOIS_CLAIR), 0.008)
+	_a.piece(A.PLANCHES, 0, 0.16, -0.05, l - 0.06, 0.03, 0.4, A.C_BOIS_SOMBRE)
+	for s: int in [-1, 1]:
+		var x := s * (l / 2 - 0.02)
+		_a.barre(A.BOIS, Vector3(x, 0, -0.42), Vector3(x, 1.6, -0.42), 0.055, A.C_BOIS_SOMBRE, 0.0, 0.008)
+		_a.barre(A.BOIS, Vector3(x, 0, 0.47), Vector3(x, 1.26, 0.47), 0.05, A.C_BOIS_SOMBRE, 0.0, 0.008)
+		_a.barre(A.BOIS, Vector3(x, 1.2, 0.47), Vector3(x, 1.53, -0.44), 0.03, A.C_BOIS)
+		_a.barre(A.BOIS, Vector3(x, 0.95, -0.42), Vector3(x, 1.3, -0.1), 0.03, A.C_BOIS)
+	# auvent : toile rayée qui pend un peu, lambrequin à festons
+	var large := l + 0.24
+	var bandes := int(large / 0.17)
+	var rayure := func(u: float) -> Color: return couleur if int(u * bandes) % 2 == 0 else PAPIER
+	_a.toile(func(u: float, v: float) -> Vector3: return Vector3((u - 0.5) * large, lerpf(1.63, 1.28, v) - sin(v * PI) * 0.03 - sin(u * PI * 3.0) * sin(v * PI) * 0.015, lerpf(-0.5, 0.56, v)),
+		bandes, 4, rayure)
+	for i: int in bandes:
+		var x0 := (float(i) / bandes - 0.5) * large
+		var x1 := (float(i + 1) / bandes - 0.5) * large
+		var xm := (x0 + x1) / 2
+		_a.feuille(A.TOILE, [Vector3(x0, 1.28, 0.56), Vector3(x0, 1.2, 0.565), Vector3(xm, 1.155, 0.57), Vector3(x1, 1.2, 0.565), Vector3(x1, 1.28, 0.56)], (rayure.call((i + 0.5) / bandes) as Color).darkened(0.12))
+	_a.tube(A.BOIS, Vector3(-large / 2, 1.272, 0.55), Vector3(large / 2, 1.272, 0.55), 0.014, 0.014, A.C_BOIS, 5)
+	# une lanterne sous l'auvent
+	_a.pousser(Vector3(l / 2 - 0.16, 1.05, 0.36), Vector3.ZERO, 0.8)
+	_a.lampe(CHAUD)
+	_a.tirer()
 	var bacs := int(l / 0.36)
 	for i: int in bacs:
 		_marchandise(-l / 2 + l * (i + 0.5) / bacs, i)
@@ -311,49 +386,131 @@ func _etal() -> void:
 
 
 func _marchandise(x: float, i: int) -> void:
+	var y := 0.455
+	_a.pousser(Vector3(x, y, 0.09))
 	match contenu:
 		"tissus":
-			for k: int in 3:
-				_bo(x, 0.46 + k * 0.07, 0.08, 0.3, 0.065, 0.42, Color.from_hsv(_alea.randf(), 0.45, 0.75))
+			if i % 2 == 0:
+				for k: int in 4:
+					# étoffes pliées, tranche visible
+					var c := Color.from_hsv(_alea.randf(), _alea.randf_range(0.3, 0.55), 0.78)
+					_a.piece(A.TOILE, _alea.randf_range(-0.01, 0.01), k * 0.055, 0, 0.29, 0.052, 0.38, c, 0.014)
+					_a.piece(A.TOILE, 0, k * 0.055 + 0.022, 0.188, 0.27, 0.007, 0.008, c.darkened(0.4))
+			else:
+				for k: int in 3:
+					# rouleaux avec leur pan déroulé
+					var c := Color.from_hsv(_alea.randf(), _alea.randf_range(0.35, 0.6), 0.75)
+					var cx := -0.1 + k * 0.1
+					_a.tube(A.TOILE, Vector3(cx, 0.05, -0.2), Vector3(cx, 0.05, 0.2), 0.048, 0.048, c, 8)
+					_a.tube(A.BOIS, Vector3(cx, 0.05, 0.19), Vector3(cx, 0.05, 0.225), 0.016, 0.016, BOIS_CLAIR, 6)
+				var d := Color.from_hsv(_alea.randf(), 0.5, 0.8)
+				_a.feuille(A.TOILE, [Vector3(-0.1, 0.1, 0.2), Vector3(0.1, 0.1, 0.2), Vector3(0.1, 0.0, 0.345), Vector3(-0.1, 0.0, 0.345)], d)
+				_a.feuille(A.TOILE, [Vector3(-0.1, 0.0, 0.345), Vector3(0.1, 0.0, 0.345), Vector3(0.1, -0.2, 0.36), Vector3(-0.1, -0.17, 0.36)], d)
 		"fleurs":
-			_cy(x, 0.46, 0.1, 0.1, 0.13, 0.16, Color("7d8796"), 7)
+			_a.seau(Color("7d8796"), Color("5b4636"), 0.13)
 			var teinte: float = [0.0, 0.13, 0.92, 0.62, 0.08][i % 5]
-			for k: int in 7:
-				var a := TAU * k / 7
-				_b.boule(_uni, x + cos(a) * 0.08, 0.72 + (k % 3) * 0.04, 0.1 + sin(a) * 0.08, 0.055, Color.from_hsv(teinte, 0.6, 0.92), 5)
-		"poisson":
-			_bo(x, 0.46, 0.1, 0.32, 0.06, 0.5, Color("cfe3ec"))
-			for k: int in 3:
-				_bo(x - 0.1 + k * 0.1, 0.52, 0.1, 0.06, 0.04, 0.32, Color("8397ad") if k % 2 else Color("b5866f"))
-		"pain":
-			_bo(x, 0.46, 0.1, 0.32, 0.07, 0.48, BOIS)
-			for k: int in 4:
-				_b.boule(_uni, x - 0.07 + (k % 2) * 0.14, 0.57, -0.02 + floorf(k / 2.0) * 0.22, 0.085, Color("c98d4b"), 6)
-		"bibelots":
-			for k: int in 3:
-				var c: Color = [LAITON, LUMERITE, Color("a14d3d"), Color("6a8f7a")][_alea.randi() % 4]
-				_cy(x - 0.08 + k * 0.08, 0.46, -0.05 + k * 0.14, 0.05, 0.03, _alea.randf_range(0.1, 0.26), c, 6)
-		_:
-			_bo(x, 0.46, 0.1, 0.32, 0.08, 0.52, BOIS)
-			var fruit: Color = [Color("c2453a"), Color("e09a3c"), Color("7ba045"), Color("d9c04a"), Color("c9783d")][(i + graine) % 5]
+			_a.touffe(Vector3(0, 0.2, 0), 0.13, VERT, 8)
 			for k: int in 8:
-				_b.boule(_uni, x - 0.1 + (k % 3) * 0.1, 0.57 + (0.05 if k == 4 else 0.0), -0.06 + floorf(k / 3.0) * 0.15, 0.062, fruit, 5)
+				var t := TAU * k / 8
+				var r := 0.03 if k % 4 == 0 else 0.1
+				_a.fleur(Vector3(cos(t) * r, 0.2, sin(t) * r), _alea.randf_range(0.11, 0.2), 0.05, Color.from_hsv(teinte, 0.55, 0.95))
+		"poisson":
+			_a.bac(A.PLANCHES, 0.0, 0.07, 0.3, 0.46, 0.32, 0.48, 0.015, Color("9fb0b8"))
+			_a.tas(A.SABLE, Vector3(0, 0.045, 0), 0.15, 0.23, 0.04, Color("e4f1f6"), true, 10)
+			for k: int in 3:
+				var c := Color("8fa6bc") if (k + i) % 2 else Color("c08a72")
+				_a.pousser(Vector3(-0.09 + k * 0.09, 0.1, _alea.randf_range(-0.03, 0.03)), Vector3(0, _alea.randf_range(-0.2, 0.2), 0))
+				_a.pousser(Vector3.ZERO, Vector3(PI / 2, 0, 0))
+				_a.tour(A.METAL, Vector3(0, -0.14, 0), [Vector2(0.006, 0.0), Vector2(0.02, 0.06), Vector2(0.036, 0.15), Vector2(0.028, 0.24), Vector2(0, 0.28)], c, 6)
+				_a.tirer()
+				_a.feuille(A.METAL, [Vector3(0, 0.0, -0.13), Vector3(-0.035, 0.005, -0.19), Vector3(0, 0.0, -0.17), Vector3(0.035, 0.005, -0.19)], c.darkened(0.2))
+				_a.feuille(A.METAL, [Vector3(0, 0.03, 0.02), Vector3(0, 0.055, -0.03), Vector3(0, 0.028, -0.06)], c.darkened(0.3))
+				for s: int in [-1, 1]:
+					_a.piece(A.UNI, s * 0.022, 0.008, 0.098, 0.008, 0.01, 0.01, Color("1e1e26"))
+				_a.tirer()
+		"pain":
+			_a.bac(A.OSIER, 0.0, 0.085, 0.27, 0.42, 0.32, 0.48, 0.018, Color("b98d55"))
+			_a.feuille(A.TOILE, [Vector3(-0.13, 0.06, 0.2), Vector3(0.13, 0.06, 0.2), Vector3(0.13, 0.06, -0.2), Vector3(-0.13, 0.06, -0.2)], PAPIER)
+			for k: int in 5:
+				var croute := _a.varier(Color("c98d4b"))
+				if i % 2:
+					_a.tour(A.SABLE, Vector3(-0.07 + (k % 2) * 0.14, 0.06, -0.14 + (k / 2) * 0.14), [Vector2(0.05, 0), Vector2(0.078, 0.03), Vector2(0.055, 0.068), Vector2(0, 0.082)], croute, 8)
+					_a.piece(A.UNI, -0.07 + (k % 2) * 0.14, 0.135, -0.14 + (k / 2) * 0.14, 0.07, 0.008, 0.012, Color("f0d49a"))
+				else:
+					_a.pousser(Vector3(-0.1 + k * 0.05, 0.09, 0), Vector3(0.12, _alea.randf_range(-0.12, 0.12), 0))
+					_a.pousser(Vector3.ZERO, Vector3(PI / 2, 0, 0))
+					_a.tour(A.SABLE, Vector3(0, -0.2, 0), [Vector2(0, 0), Vector2(0.026, 0.04), Vector2(0.032, 0.2), Vector2(0.026, 0.36), Vector2(0, 0.4)], croute, 6)
+					_a.tirer()
+					for q: int in 4:
+						_a.pousser(Vector3(0, 0.028, -0.12 + q * 0.08), Vector3(0, 0.6, 0))
+						_a.piece(A.UNI, 0, 0, 0, 0.04, 0.007, 0.01, Color("f0d49a"))
+						_a.tirer()
+					_a.tirer()
+		"bibelots":
+			_a.feuille(A.TOILE, [Vector3(-0.16, 0.002, 0.24), Vector3(0.16, 0.002, 0.24), Vector3(0.16, 0.002, -0.2), Vector3(-0.16, 0.002, -0.2)], Color("6a3a44"))
+			match i % 4:
+				0:
+					_a.pousser(Vector3(-0.06, 0, 0.08))
+					_a.lampe()
+					_a.tirer()
+					_a.bouteille(Color("5a8a6a"), 0.2)
+					_a.tour(A.METAL, Vector3(0.09, 0, 0.08), [Vector2(0.05, 0), Vector2(0.02, 0.02), Vector2(0.02, 0.08), Vector2(0.055, 0.1), Vector2(0.06, 0.16), Vector2(0.05, 0.16), Vector2(0, 0.11)], LAITON, 8)
+				1:
+					# horloge de table
+					_a.piece(A.BOIS, 0, 0, 0, 0.2, 0.03, 0.1, BOIS, 0.008)
+					_a.piece(A.BOIS, 0, 0.03, 0, 0.16, 0.2, 0.08, A.C_BOIS, 0.02)
+					_a.pousser(Vector3(0, 0.14, 0.041), Vector3(PI / 2, 0, 0))
+					_a.tour(A.METAL, Vector3.ZERO, [Vector2(0.065, 0), Vector2(0.065, 0.008), Vector2(0.052, 0.008)], LAITON, 10)
+					_a.tour(A.UNI, Vector3.ZERO, [Vector2(0.054, 0.005), Vector2(0, 0.006)], PAPIER, 10)
+					_a.tirer()
+					_a.barre(A.UNI, Vector3(0, 0.14, 0.05), Vector3(0, 0.18, 0.05), 0.007, Color("20202a"))
+					_a.barre(A.UNI, Vector3(0, 0.14, 0.05), Vector3(0.028, 0.15, 0.05), 0.007, Color("20202a"))
+				2:
+					# coffret ouvert et ses éclats
+					_a.bac(A.BOIS, 0.0, 0.08, 0.2, 0.14, 0.2, 0.14, 0.012, A.C_BOIS)
+					_a.pousser(Vector3(0, 0.08, -0.07), Vector3(-0.5, 0, 0))
+					_a.piece(A.BOIS, 0, 0, 0, 0.2, 0.12, 0.015, A.C_BOIS.lightened(0.1))
+					_a.tirer()
+					for k: int in 5:
+						_b.boule(_lueur, -0.07 + k * 0.035, 0.075, _alea.randf_range(-0.03, 0.03), 0.022, LUMERITE, 4)
+				3:
+					# livres empilés et théière
+					for k: int in 3:
+						var c: Color = [Color("7a3434"), Color("3a5670"), Color("5f6a3a")][k]
+						_a.pousser(Vector3(-0.05, k * 0.04, 0), Vector3(0, _alea.randf_range(-0.3, 0.3), 0))
+						_a.piece(A.CUIR, 0, 0, 0, 0.16, 0.038, 0.12, c)
+						_a.piece(A.PAPIER, 0.006, 0.006, 0.004, 0.152, 0.026, 0.12, PAPIER)
+						_a.tirer()
+					_a.tour(A.METAL, Vector3(0.1, 0, 0.09), [Vector2(0.04, 0), Vector2(0.065, 0.05), Vector2(0.045, 0.1), Vector2(0, 0.115)], Color("b0705a"), 8)
+					_a.tube(A.METAL, Vector3(0.1, 0.05, 0.14), Vector3(0.1, 0.1, 0.2), 0.016, 0.009, Color("b0705a"), 5)
+					_a.boule(A.METAL, 0.1, 0.125, 0.09, 0.013, LAITON, 5)
+		_:
+			_a.bac(A.PLANCHES, 0.0, 0.09, 0.3, 0.48, 0.32, 0.5, 0.015, A.C_BOIS_CLAIR)
+			_legumes((i + graine) % 5, 0.06)
+	_a.tirer()
 
 
 func _massif() -> void:
 	var r := longueur
-	_b.tour(VilleMatieres.texture("wall_stone"), Vector3.ZERO, [Vector2(r, 0), Vector2(r, 0.16), Vector2(r - 0.12, 0.16), Vector2(r - 0.12, 0.1)], 12, Color.WHITE, 8.0)
-	_b.cylindre(VilleMatieres.texture("floor_ground_dirt"), 0, 0.06, 0, r - 0.1, r - 0.1, 0.05, Color.WHITE, 12, 4.0)
-	var teintes: Array[Color] = [couleur, Color("f0e3d0"), couleur.lightened(0.25)]
+	var n := maxi(12, int(r * 14))
+	# bordure de pierres taillées, une par une
+	for i: int in n:
+		var t := TAU * (i + 0.5) / n
+		_a.pousser(Vector3(sin(t) * (r - 0.06), 0, cos(t) * (r - 0.06)), Vector3(0, t, 0))
+		_a.piece(A.PIERRE, 0, 0, 0, TAU * r / n - 0.015, 0.16 + _alea.randf_range(-0.01, 0.015), 0.13, _a.varier(PIERRE, 0.08), 0.018)
+		_a.tirer()
+	_a.tour(A.TERRE, Vector3(0, 0.06, 0), [Vector2(r - 0.1, 0.02), Vector2(r * 0.5, 0.07), Vector2(0, 0.09)], Color("6b4a35"), 12)
+	var teintes: Array[Color] = [couleur, Color("f4e8d6"), couleur.lightened(0.25)]
 	for anneau: int in int(r / 0.2):
 		var ra := r - 0.24 - anneau * 0.2
 		if ra < 0.05:
 			break
-		var n := maxi(3, int(TAU * ra / 0.19))
-		for i: int in n:
-			var a := TAU * i / n + anneau
-			_b.boule(_uni, cos(a) * ra, 0.14, sin(a) * ra, 0.09, VERT.darkened(0.1 * (i % 2)), 5)
-			_b.boule(_uni, cos(a) * ra, 0.25 + 0.03 * (i % 2), sin(a) * ra, 0.06, teintes[anneau % 3], 5)
+		var nb := maxi(3, int(TAU * ra / 0.19))
+		for i: int in nb:
+			var t := TAU * i / nb + anneau
+			var ou := Vector3(cos(t) * ra, 0.1, sin(t) * ra)
+			_a.touffe(ou, 0.15, VERT.darkened(0.08 * (i % 2)), 6)
+			_a.fleur(ou, 0.17 + 0.05 * (i % 2), 0.075, teintes[anneau % 3])
 	_emprise = Vector2(r * 1.7, r * 1.7)
 
 
@@ -365,25 +522,46 @@ func _haie() -> void:
 
 
 func _jardiniere() -> void:
-	_bo(0, 0, 0, longueur, 0.24, 0.32, PIERRE.darkened(0.1))
-	for i: int in int(longueur / 0.16):
-		var x := -longueur / 2 + 0.1 + i * 0.16
-		_b.boule(_uni, x, 0.28, _alea.randf_range(-0.05, 0.05), 0.1, VERT, 5)
-		_b.boule(_uni, x, 0.39, _alea.randf_range(-0.07, 0.07), 0.055, couleur if i % 3 else PAPIER, 5)
-	_emprise = Vector2(longueur, 0.32)
+	var l := longueur
+	var c := PIERRE.darkened(0.05)
+	_a.piece(A.PIERRE, 0, 0, 0, l, 0.05, 0.34, c.darkened(0.08), 0.012)
+	_a.piece(A.PIERRE, 0, 0.05, 0, l - 0.05, 0.16, 0.28, c)
+	# panneaux en relief et lèvre du bac
+	var n := maxi(1, roundi(l / 0.42))
+	for i: int in n:
+		for s: int in [-1, 1]:
+			_a.piece(A.PIERRE, -l / 2 + 0.03 + (l - 0.06) * (i + 0.5) / n, 0.075, s * 0.143, (l - 0.06) / n - 0.06, 0.11, 0.014, c.lightened(0.12), 0.006)
+	for s: int in [-1, 1]:
+		_a.piece(A.PIERRE, 0, 0.2, s * 0.145, l, 0.045, 0.05, c.lightened(0.06), 0.01)
+		_a.piece(A.PIERRE, s * (l / 2 - 0.025), 0.2, 0, 0.05, 0.045, 0.24, c.lightened(0.06), 0.01)
+	_a.piece(A.TERRE, 0, 0.19, 0, l - 0.08, 0.03, 0.25, Color("5f4230"))
+	for i: int in int(l / 0.1):
+		var x := -l / 2 + 0.1 + i * 0.1
+		if x > l / 2 - 0.07:
+			break
+		var z := 0.055 if i % 2 else -0.055
+		_a.touffe(Vector3(x, 0.215, z), 0.125, _a.varier(VERT), 6)
+		_a.fleur(Vector3(x, 0.22, z), _alea.randf_range(0.14, 0.21), 0.062, couleur if i % 3 else Color("f4e8d6"))
+		if i % 3 == 1:
+			# feuillage qui retombe devant
+			_a.touffe(Vector3(x, 0.2, 0.15), 0.1, VERT.darkened(0.15), 5)
+	_emprise = Vector2(l, 0.32)
 
 
 func _un_tonneau(x: float, z: float, y: float = 0.0) -> void:
-	_b.tour(VilleMatieres.texture("floor_wood_planks"), Vector3(x, y, z), [Vector2(0.14, 0), Vector2(0.18, 0.18), Vector2(0.14, 0.38), Vector2(0, 0.37)], 9, Color(1.0, 0.95, 0.88), 2.0)
-	for h: float in [0.07, 0.28]:
-		_cy(x, y + h, z, 0.172, 0.172, 0.03, FER, 9)
+	_a.pousser(Vector3(x, y, z), Vector3(0, _alea.randf() * TAU, 0))
+	_a.tonneau(0.38, _a.varier(A.C_BOIS.lightened(0.06), 0.08))
+	_a.tirer()
 
 
 func _tonneaux() -> void:
 	_un_tonneau(-0.2, 0.05)
 	_un_tonneau(0.2, 0.0)
 	_un_tonneau(0.0, -0.3)
-	_un_tonneau(0.02, -0.08, 0.38)
+	# celui du dessus est couché, calé entre les trois
+	_a.pousser(Vector3(-0.19, 0.54, -0.08), Vector3(0, 0.15, -PI / 2))
+	_a.tonneau(0.38, A.C_BOIS.lightened(0.1), 0.17)
+	_a.tirer()
 	_emprise = Vector2(0.75, 0.75)
 
 
@@ -393,10 +571,21 @@ func _tonneau() -> void:
 
 
 func _caisses() -> void:
-	var m := VilleMatieres.texture("timber_square_planks_cross")
-	_b.boite(m, -0.24, 0, 0, 0.44, 0.44, 0.44, Color.WHITE, 0.44)
-	_b.boite(m, 0.26, 0, 0.06, 0.4, 0.4, 0.4, Color.WHITE, 0.4)
-	_b.boite(m, -0.02, 0.44, -0.02, 0.36, 0.36, 0.36, Color.WHITE, 0.36)
+	_a.pousser(Vector3(-0.24, 0, 0))
+	_a.caisse(0.44, A.C_BOIS.lightened(0.08))
+	_a.tirer()
+	_a.pousser(Vector3(0.26, 0, 0.05), Vector3(0, 0.12, 0))
+	_a.caisse(0.37, A.C_BOIS, true)
+	# ouverte : paille et bouteilles
+	_a.tas(A.PAILLE, Vector3(0, 0.27, 0), 0.16, 0.16, 0.07, Color("d9ba6c"), true, 10)
+	for i: int in 3:
+		_a.pousser(Vector3(-0.09 + i * 0.09, 0.27, 0.04 - (i % 2) * 0.1), Vector3(_alea.randf_range(-0.2, 0.2), 0, _alea.randf_range(-0.25, 0.25)))
+		_a.bouteille([Color("4f7a5a"), Color("8a5a34"), Color("4f7a5a")][i], 0.2)
+		_a.tirer()
+	_a.tirer()
+	_a.pousser(Vector3(-0.22, 0.45, -0.02), Vector3(0, 0.35, 0))
+	_a.caisse(0.3, A.C_BOIS_CLAIR)
+	_a.tirer()
 	_emprise = Vector2(0.95, 0.46)
 
 
@@ -423,28 +612,93 @@ func _kiosque_musique() -> void:
 
 
 func _colonne_affiches() -> void:
-	_cy(0, 0, 0, 0.34, 0.32, 0.14, FER, 12)
-	_cy(0, 0.14, 0, 0.28, 0.28, 1.1, Color("53654f"), 12)
-	_b.tour(_uni, Vector3(0, 1.24, 0), [Vector2(0.38, 0), Vector2(0.38, 0.07), Vector2(0.2, 0.24), Vector2(0.06, 0.3), Vector2(0, 0.5)], 12, Color("2f4a3a"))
+	var vert := Color("45634f")
+	_a.tour(A.PIERRE, Vector3.ZERO, [Vector2(0.38, 0), Vector2(0.38, 0.04), Vector2(0.35, 0.06), Vector2(0, 0.06)], PIERRE, 14)
+	_a.tour(A.METAL, Vector3(0, 0.06, 0), [Vector2(0.34, 0), Vector2(0.34, 0.06), Vector2(0.3, 0.1), Vector2(0.3, 0.16), Vector2(0.28, 0.18), Vector2(0.28, 1.1), Vector2(0.31, 1.13), Vector2(0.31, 1.18)], vert, 14)
+	_a.cercle(A.METAL, 0, 0.2, 0, 0.28, 0.025, LAITON, 14)
+	_a.cercle(A.METAL, 0, 1.12, 0, 0.3, 0.025, LAITON, 14)
+	# corniche à denticules, dôme d'écailles, fleuron
+	for i: int in 16:
+		_a.pousser(Vector3.ZERO, Vector3(0, TAU * i / 16, 0))
+		_a.piece(A.METAL, 0, 1.17, 0.33, 0.05, 0.05, 0.05, vert.lightened(0.15))
+		_a.tirer()
+	var toit := Color("2f4a3a")
+	_a.tour(A.METAL, Vector3(0, 1.22, 0), [Vector2(0.4, 0), Vector2(0.4, 0.045), Vector2(0.36, 0.06), Vector2(0.33, 0.13), Vector2(0.25, 0.21), Vector2(0.13, 0.27), Vector2(0.06, 0.29), Vector2(0.05, 0.35), Vector2(0.07, 0.37), Vector2(0.02, 0.42), Vector2(0, 0.5)], toit, 14, true)
+	_a.boule(A.METAL, 0, 1.73, 0, 0.03, LAITON, 7)
 	for i: int in 5:
-		_b.repere = Transform3D(Basis(Vector3.UP, TAU * i / 5), Vector3.ZERO)
+		_a.pousser(Vector3.ZERO, Vector3(0, TAU * i / 5 + 0.1, _alea.randf_range(-0.03, 0.03)))
 		var c: Color = [Color("b8453a"), Color("e0b24e"), Color("3c5f95"), PAPIER, Color("7a9a5a")][(i + graine) % 5]
-		_b.panneau(_uni, 0, 0.42, 0.285, 0.27, 0.6, c)
-		_b.panneau(_uni, 0, 0.66, 0.29, 0.14, 0.22, c.darkened(0.55))
-		_b.panneau(_uni, 0, 0.5, 0.29, 0.2, 0.05, PAPIER)
-	_b.repere = Transform3D.IDENTITY
+		var encre := c.darkened(0.6) if c.get_luminance() > 0.45 else PAPIER
+		_a.piece(A.UNI, 0, 0.36, 0.28, 0.27, 0.66, 0.012, c.lightened(0.12))
+		_a.piece(A.UNI, 0, 0.38, 0.283, 0.24, 0.62, 0.012, c)
+		_a.piece(A.UNI, 0, 0.9, 0.287, 0.2, 0.05, 0.012, encre)
+		_a.piece(A.UNI, 0, 0.855, 0.287, 0.14, 0.022, 0.012, encre)
+		match i % 3:
+			0:
+				# combattant : buste et tête
+				_a.piece(A.UNI, 0, 0.58, 0.287, 0.15, 0.1, 0.012, encre)
+				_a.piece(A.UNI, 0, 0.68, 0.287, 0.09, 0.05, 0.012, encre)
+				_a.piece(A.UNI, 0, 0.74, 0.287, 0.06, 0.07, 0.012, encre)
+			1:
+				# éclat de Lumérite
+				_a.poly(A.UNI, [Vector3(-0.07, 0.69, 0.296), Vector3(0, 0.57, 0.296), Vector3(0.07, 0.69, 0.296), Vector3(0, 0.82, 0.296)], LUMERITE)
+				_a.poly(A.UNI, [Vector3(0, 0.57, 0.297), Vector3(0.07, 0.69, 0.297), Vector3(0, 0.72, 0.297)], LUMERITE.darkened(0.3))
+			2:
+				_a.piece(A.UNI, 0, 0.58, 0.287, 0.17, 0.22, 0.012, encre)
+				_a.piece(A.UNI, 0, 0.61, 0.29, 0.1, 0.13, 0.012, c.lightened(0.3))
+		for k: int in 3:
+			_a.piece(A.UNI, 0, 0.43 + k * 0.035, 0.287, 0.18 - k * 0.03, 0.014, 0.012, encre)
+		_a.tirer()
 	_emprise = Vector2(0.55, 0.55)
 
 
 func _kiosque_journaux() -> void:
-	var vert := Color("2f5546")
-	_bo(0, 0, -0.1, 1.3, 1.35, 0.8, vert)
-	_bo(0, 0, 0.35, 1.3, 0.5, 0.25, vert.lightened(0.08))
-	_bo(0, 0.5, 0.36, 1.36, 0.04, 0.34, BOIS_CLAIR)
+	var vert := Color("3a6a55")
+	var clair := vert.lightened(0.12)
+	_a.piece(A.PIERRE, 0, 0, 0.05, 1.42, 0.05, 1.16, PIERRE, 0.015)
+	_a.piece(A.PEINT, 0, 0.05, -0.1, 1.3, 1.3, 0.8, vert)
+	_a.piece(A.PEINT, 0, 0.05, 0.35, 1.26, 0.45, 0.22, vert)
+	for s: int in [-1, 1]:
+		for z: float in [0.3, -0.5]:
+			_a.piece(A.BOIS, s * 0.635, 0.05, z, 0.07, 1.3, 0.07, clair, 0.012)
+		_a.piece(A.BOIS, s * 0.655, 0.6, -0.1, 0.02, 0.05, 0.74, clair)
+		_a.piece(A.BOIS, s * 0.655, 1.28, -0.1, 0.03, 0.07, 0.86, clair)
+	# panneaux moulurés sous le comptoir
+	for i: int in 3:
+		_a.piece(A.BOIS, -0.41 + i * 0.41, 0.1, 0.465, 0.35, 0.34, 0.014, clair, 0.005)
+		_a.piece(A.BOIS, -0.41 + i * 0.41, 0.14, 0.474, 0.27, 0.26, 0.008, vert.darkened(0.12))
+	_a.piece(A.BOIS, 0, 0.5, 0.36, 1.38, 0.04, 0.36, A.C_BOIS_CLAIR, 0.01)
 	_b.panneau(_lueur, 0, 0.56, 0.31, 1.1, 0.6, Color("e8c27a"))
-	_b.tronc(_uni, 1.35, 1.75, 1.6, 1.3, 0.5, 0.3, vert.darkened(0.2))
+	_a.piece(A.BOIS, 0, 0.86, 0.315, 1.14, 0.022, 0.02, A.C_BOIS_SOMBRE)
+	for x: float in [-0.56, 0.56]:
+		_a.piece(A.BOIS, x, 0.54, 0.32, 0.03, 0.64, 0.03, clair)
+	# enseigne et toit de zinc à lambrequin découpé
+	_a.piece(A.BOIS, 0, 1.17, 0.3, 1.24, 0.18, 0.02, Color("234236"), 0.006)
+	_b.tronc(VilleMatieres.texture("roof_clay_grey_center"), 1.36, 1.75, 1.6, 1.3, 0.5, 0.3, Color(0.62, 0.86, 0.74))
+	_a.piece(A.METAL, 0, 1.33, 0, 1.62, 0.035, 1.32, vert.darkened(0.3))
+	for i: int in 13:
+		for s: int in [-1, 1]:
+			var x := -0.75 + i * 0.125
+			_a.feuille(A.METAL, [Vector3(x - 0.06, 1.335, s * 0.655), Vector3(x, 1.27, s * 0.66), Vector3(x + 0.06, 1.335, s * 0.655)], LAITON)
+	_a.piece(A.METAL, 0, 1.74, 0, 0.54, 0.03, 0.34, vert.darkened(0.3), 0.008)
+	_a.tour(A.METAL, Vector3(0, 1.77, 0), [Vector2(0.05, 0), Vector2(0.03, 0.05), Vector2(0.05, 0.09), Vector2(0, 0.17)], LAITON, 7)
+	# piles de journaux, magazines pincés sur un fil
 	for i: int in 5:
-		_bo(-0.5 + i * 0.25, 0.54, 0.36, 0.2, 0.05 + 0.02 * (i % 3), 0.26, PAPIER if i % 2 else Color("d8cfb4"))
+		var h := 0.03 + 0.018 * (i % 3)
+		_a.pousser(Vector3(-0.5 + i * 0.25, 0.54, 0.38), Vector3(0, _alea.randf_range(-0.08, 0.08), 0))
+		_a.piece(A.UNI, 0, 0, 0, 0.2, h, 0.25, PAPIER.darkened(0.12))
+		_a.piece(A.PAPIER, 0, h, 0, 0.2, 0.01, 0.25, PAPIER)
+		_a.piece(A.UNI, 0, h + 0.01, -0.085, 0.17, 0.002, 0.035, Color("2a2a34"))
+		_a.piece(A.UNI, 0.045, h + 0.01, 0.0, 0.07, 0.002, 0.08, Color("8a8a8e"))
+		_a.tirer()
+	_a.corde(Vector3(-0.56, 1.14, 0.35), Vector3(0.56, 1.14, 0.35), 0.03, 0.005)
+	for i: int in 6:
+		var c: Color = [Color("b8453a"), Color("3c5f95"), Color("d9a944"), Color("6f8f5a"), Color("8a5a8a"), Color("c9763c")][i]
+		var x := -0.45 + i * 0.18
+		_a.piece(A.UNI, x, 0.94, 0.352, 0.12, 0.17, 0.008, c)
+		_a.piece(A.UNI, x, 1.06, 0.356, 0.1, 0.03, 0.006, PAPIER)
+		_a.piece(A.UNI, x, 0.96, 0.356, 0.07, 0.08, 0.006, c.darkened(0.4))
+		_a.piece(A.BOIS, x, 1.1, 0.354, 0.014, 0.035, 0.016, A.C_BOIS_CLAIR)
 	_texte("THE HAVEN LANTERN", Vector3(0, 1.26, 0.32), 0.0034, Color("f2cf6b"))
 	_halo(0, 0.7, 1.2, CHAUD)
 	_emprise = Vector2(1.35, 1.1)
@@ -465,14 +719,85 @@ func _caleche() -> void:
 	_emprise = Vector2(0.8, 2.5)
 
 
+## Charrette à bras. contenu : sable (par défaut), charbon, minerai, sacs, foin ou malles.
 func _charrette() -> void:
-	_bo(0, 0.28, 0, 0.7, 0.05, 1.1, BOIS_CLAIR)
-	for s: int in [-1, 1]:
-		_bo(s * 0.34, 0.3, 0, 0.04, 0.2, 1.1, BOIS)
-		_roue(s * 0.4, 0, 0.28, BOIS)
-		_bo(s * 0.26, 0.28, 0.85, 0.04, 0.04, 0.7, BOIS)
 	for i: int in 5:
-		_b.boule(_uni, -0.18 + (i % 2) * 0.34, 0.42, -0.38 + i * 0.19, 0.16, Color("2c2c36") if contenu == "charbon" else Color("b59a62"), 6)
+		_a.piece(A.BOIS, -0.27 + i * 0.135, 0.28, 0, 0.128, 0.035, 1.08, _a.varier(A.C_BOIS_CLAIR, 0.14), 0.006)
+	for s: int in [-1, 1]:
+		_a.barre(A.BOIS, Vector3(s * 0.25, 0.265, -0.52), Vector3(s * 0.25, 0.265, 0.55), 0.045, A.C_BOIS_SOMBRE)
+		# ridelles : deux planches tenues par trois montants ferrés
+		for k: int in 2:
+			_a.piece(A.BOIS, s * 0.335, 0.325 + k * 0.1, 0, 0.024, 0.088, 1.08, _a.varier(A.C_BOIS, 0.12), 0.005)
+		for z: float in [-0.46, 0.0, 0.46]:
+			_a.piece(A.BOIS, s * 0.358, 0.27, z, 0.03, 0.29, 0.045, A.C_BOIS_SOMBRE, 0.006)
+			for y: float in [0.36, 0.46]:
+				_a.piece(A.METAL, s * 0.376, y, z, 0.008, 0.016, 0.016, FER)
+		_a.roue(Vector3(s * 0.42, 0.28, 0), 0.28, A.C_BOIS_CLAIR)
+		# brancards usés, poignées, béquille
+		_a.barre(A.BOIS, Vector3(s * 0.25, 0.27, 0.5), Vector3(s * 0.24, 0.33, 1.12), 0.04, A.C_BOIS, 0.0, 0.007)
+		_a.tube(A.BOIS, Vector3(s * 0.24, 0.33, 1.1), Vector3(s * 0.238, 0.342, 1.24), 0.017, 0.02, A.C_BOIS_CLAIR, 6)
+		_a.barre(A.BOIS, Vector3(s * 0.25, 0.0, 0.68), Vector3(s * 0.25, 0.29, 0.6), 0.03, A.C_BOIS_SOMBRE)
+	_a.barre(A.BOIS, Vector3(-0.25, 0.1, 0.655), Vector3(0.25, 0.1, 0.655), 0.024, A.C_BOIS_SOMBRE)
+	_a.tube(A.METAL, Vector3(-0.4, 0.255, 0), Vector3(0.4, 0.255, 0), 0.02, 0.02, FER, 6)
+	for s: int in [-1, 1]:
+		for k: int in 2:
+			_a.piece(A.BOIS, 0, 0.325 + k * 0.1, s * 0.525, 0.65, 0.088, 0.024, _a.varier(A.C_BOIS, 0.12), 0.005)
+	var y := 0.4
+	match contenu:
+		"charbon", "minerai":
+			var noir := contenu == "charbon"
+			var c := Color("3a3a44") if noir else Color("85858e")
+			_a.tas(A.ROCHE, Vector3(0, y, 0), 0.325, 0.51, 0.2, c, true)
+			for i: int in 46:
+				var z := _alea.randf_range(-0.44, 0.44)
+				var x := _alea.randf_range(-0.26, 0.26)
+				var h := 0.23 * (1.0 - pow(Vector2(x / 0.32, z / 0.5).length(), 1.5))
+				_a.caillou(A.ROCHE, Vector3(x, y + maxf(h, 0.04), z), _alea.randf_range(0.04, 0.085), _a.varier(c.lightened(0.1)))
+				if not noir and i % 6 == 0:
+					_b.boule(_lueur, x + 0.03, y + maxf(h, 0.04) + 0.065, z + 0.02, 0.026, LUMERITE, 4)
+		"sacs":
+			for i: int in 4:
+				_a.pousser(Vector3(0.14 if i % 2 else -0.14, 0.315, -0.36 + i * 0.23), Vector3(0, _alea.randf() * TAU, _alea.randf_range(-0.1, 0.1)))
+				_a.sac(_a.varier(Color("bfa474")), 0.36)
+				_a.tirer()
+			_a.pousser(Vector3(0, 0.5, 0.0), Vector3(0, 1.2, 0))
+			_a.sac_couche(Color("a98c60"))
+			_a.tirer()
+		"foin":
+			_a.tas(A.PAILLE, Vector3(0, y, 0), 0.315, 0.5, 0.42, Color("bf9f55"), true, 14)
+			for i: int in 26:
+				var t := _alea.randf() * TAU
+				var r := _alea.randf_range(0.4, 0.95)
+				var p := Vector3(cos(t) * 0.31 * r, y + 0.42 * (1.0 - pow(r, 1.5)), sin(t) * 0.49 * r)
+				_a.barre(A.PAILLE, p, p + Vector3(cos(t) * 0.09, _alea.randf_range(-0.04, 0.08), sin(t) * 0.09), 0.012, _a.varier(Color("d3b560")))
+			_a.pousser(Vector3(0.1, 0.55, -0.1), Vector3(-0.5, 0, -0.35))
+			_a.tube(A.BOIS, Vector3.ZERO, Vector3(0, 0.6, 0), 0.014, 0.014, A.C_BOIS_CLAIR, 6)
+			_a.tirer()
+		"malles":
+			for i: int in 3:
+				_a.pousser(Vector3([-0.1, 0.06, -0.04][i], [0.315, 0.315, 0.53][i], [-0.27, 0.22, -0.02][i]), Vector3(0, [0.05, -0.1, 0.3][i], 0))
+				var c: Color = [Color("7a4630"), Color("46604f"), Color("8a6a3e")][i]
+				_a.piece(A.CUIR, 0, 0, 0, 0.44, 0.21, 0.32, c, 0.02)
+				for s: int in [-1, 1]:
+					_a.piece(A.CUIR, s * 0.12, -0.002, 0, 0.035, 0.216, 0.33, c.darkened(0.4))
+					_a.piece(A.METAL, s * 0.12, 0.12, 0.167, 0.03, 0.03, 0.01, LAITON)
+					for z: int in [-1, 1]:
+						_a.piece(A.METAL, s * 0.205, 0.0, z * 0.145, 0.04, 0.215, 0.04, LAITON.darkened(0.2))
+				_a.piece(A.METAL, 0, 0.13, 0.163, 0.05, 0.05, 0.01, LAITON)
+				_a.tirer()
+		_:
+			# sable : tas creusé d'un côté, pelle plantée, seau accroché derrière
+			_a.tas(A.SABLE, Vector3(0, y, -0.02), 0.325, 0.51, 0.27, Color("c6a877"), true, 16)
+			_a.tas(A.SABLE, Vector3(0.06, y + 0.05, 0.24), 0.2, 0.2, 0.16, Color("cfb283"), false, 10)
+			for i: int in 7:
+				_a.caillou(A.PIERRE, Vector3(_alea.randf_range(-0.22, 0.22), y + 0.08 + _alea.randf() * 0.05, _alea.randf_range(0.28, 0.42)), 0.02, Color("b9a58a"))
+			_a.pousser(Vector3(-0.08, y + 0.12, -0.12), Vector3(-0.35, 0.5, 0.28))
+			_a.pelle()
+			_a.tirer()
+			_a.pousser(Vector3(0.2, 0.17, -0.64), Vector3(0, 0.4, 0), 0.8)
+			_a.seau(Color("8b9099"), Color("c6a877"), 0.12)
+			_a.tirer()
+			_a.barre(A.METAL, Vector3(0.2, 0.34, -0.64), Vector3(0.2, 0.42, -0.53), 0.01, FER)
 	_emprise = Vector2(0.85, 1.3)
 
 
@@ -493,31 +818,69 @@ func _arret_tram() -> void:
 
 
 func _boite_lettres() -> void:
-	var rouge := Color("a8342f")
-	_cy(0, 0, 0, 0.17, 0.17, 0.08, FER)
-	_cy(0, 0.08, 0, 0.14, 0.14, 0.56, rouge, 10)
-	_b.tour(_uni, Vector3(0, 0.64, 0), [Vector2(0.18, 0), Vector2(0.18, 0.05), Vector2(0, 0.14)], 10, rouge.darkened(0.15))
-	_bo(0, 0.5, 0.13, 0.14, 0.03, 0.03, Color("20202a"))
+	var rouge := Color("b53a33")
+	var noir := Color("2b2b34")
+	_a.tour(A.METAL, Vector3.ZERO, [Vector2(0.18, 0), Vector2(0.18, 0.05), Vector2(0.155, 0.08), Vector2(0.15, 0.11)], noir, 12)
+	_a.tour(A.METAL, Vector3(0, 0.1, 0), [Vector2(0.145, 0), Vector2(0.14, 0.5), Vector2(0.15, 0.52)], rouge, 12)
+	_a.tour(A.METAL, Vector3(0, 0.61, 0), [Vector2(0.15, 0), Vector2(0.185, 0.03), Vector2(0.185, 0.065), Vector2(0.15, 0.08), Vector2(0.13, 0.115), Vector2(0.06, 0.145), Vector2(0, 0.15)], rouge, 12)
+	_a.cercle(A.METAL, 0, 0.655, 0, 0.185, 0.015, LAITON, 12, 0.005)
+	_a.cercle(A.METAL, 0, 0.13, 0, 0.144, 0.018, LAITON, 12, 0.006)
+	_a.boule(A.METAL, 0, 0.775, 0, 0.022, LAITON, 7)
+	# fente, volet, plaque des levées, porte et serrure
+	_a.piece(A.METAL, 0, 0.5, 0.135, 0.17, 0.06, 0.03, rouge.lightened(0.1), 0.008)
+	_a.piece(A.UNI, 0, 0.515, 0.146, 0.13, 0.022, 0.01, Color("15151c"))
+	_a.piece(A.METAL, 0, 0.545, 0.16, 0.16, 0.012, 0.035, LAITON)
+	_a.piece(A.METAL, 0, 0.17, 0.132, 0.17, 0.29, 0.02, rouge.darkened(0.12), 0.006)
+	_a.piece(A.UNI, 0, 0.34, 0.14, 0.1, 0.09, 0.012, PAPIER)
+	for i: int in 3:
+		_a.piece(A.UNI, 0, 0.355 + i * 0.022, 0.1415, 0.07, 0.008, 0.012, Color("4a4a55"))
+	_a.piece(A.METAL, 0.055, 0.25, 0.14, 0.025, 0.035, 0.014, LAITON)
 	_emprise = Vector2(0.3, 0.3)
 
 
 func _panneau() -> void:
-	_bo(0, 0, 0, 0.07, 1.0, 0.07, BOIS)
-	_bo(0, 0.62, 0.05, longueur, 0.4, 0.05, BOIS_CLAIR)
-	_texte(contenu, Vector3(0, 0.82, 0.08), 0.0034, Color("2a2028"), (longueur - 0.08) / 0.0034)
+	var l := longueur
+	_a.caillou(A.PIERRE, Vector3(-0.07, 0.01, 0.05), 0.06, PIERRE.darkened(0.15))
+	_a.caillou(A.PIERRE, Vector3(0.07, 0.01, 0.03), 0.07, PIERRE.darkened(0.1))
+	_a.piece(A.BOIS, 0, 0, 0, 0.08, 1.07, 0.08, A.C_BOIS, 0.012)
+	_a.piece(A.BOIS, 0, 1.06, 0, 0.12, 0.03, 0.12, A.C_BOIS_SOMBRE, 0.01)
+	for i: int in 3:
+		_a.piece(A.BOIS, 0, 0.625 + i * 0.13, 0.055, l, 0.125, 0.03, _a.varier(A.C_BOIS_CLAIR.lightened(0.14), 0.05), 0.005)
+	# cadre, équerres et clous
+	for y: float in [0.6, 1.005]:
+		_a.piece(A.BOIS, 0, y, 0.06, l + 0.06, 0.035, 0.05, A.C_BOIS_SOMBRE, 0.008)
+	for s: int in [-1, 1]:
+		_a.piece(A.BOIS, s * (l / 2 + 0.01), 0.6, 0.06, 0.035, 0.44, 0.045, A.C_BOIS_SOMBRE, 0.008)
+		for y: float in [0.605, 0.995]:
+			_a.piece(A.METAL, s * (l / 2 - 0.005), y, 0.087, 0.075, 0.045, 0.006, FER.lightened(0.1))
+			_a.piece(A.METAL, s * (l / 2 - 0.02), y + 0.015, 0.092, 0.014, 0.014, 0.006, A.C_ACIER)
+		_a.barre(A.BOIS, Vector3(s * 0.03, 0.42, 0.02), Vector3(s * 0.24, 0.61, 0.03), 0.03, A.C_BOIS)
+	_texte(contenu, Vector3(0, 0.82, 0.08), 0.0034, Color("2a2028"), (l - 0.08) / 0.0034)
 	_emprise = Vector2(0.16, 0.14)
 
 
 func _grille() -> void:
-	_bo(0, 0, 0, longueur, 0.14, 0.14, PIERRE.darkened(0.1))
-	_bo(0, 0.24, 0, longueur, 0.03, 0.03, FER)
-	_bo(0, 0.62, 0, longueur, 0.03, 0.03, FER)
-	var n := maxi(1, int(longueur / 0.16))
+	var l := longueur
+	_a.piece(A.PIERRE, 0, 0, 0, l, 0.11, 0.14, PIERRE.darkened(0.12))
+	_a.piece(A.PIERRE, 0, 0.11, 0, l, 0.035, 0.17, PIERRE, 0.01)
+	for y: float in [0.23, 0.61]:
+		_a.piece(A.METAL, 0, y, 0, l, 0.022, 0.032, FER)
+	var n := maxi(1, int(l / 0.16))
 	for i: int in n + 1:
-		_bo(-longueur / 2 + longueur * i / n, 0.14, 0, 0.022, 0.6, 0.022, FER)
+		var x := -l / 2 + l * i / n
+		_a.piece(A.METAL, x, 0.14, 0, 0.02, 0.56, 0.02, FER)
+		_a.tour(A.METAL, Vector3(x, 0.69, 0), [Vector2(0.01, 0), Vector2(0.026, 0.035), Vector2(0, 0.11)], FER.lightened(0.12), 4)
+		if i < n:
+			_a.piece(A.METAL, x + l / n / 2, 0.24, 0, 0.014, 0.17, 0.014, FER)
+			_a.boule(A.METAL, x + l / n / 2, 0.425, 0, 0.019, LAITON.darkened(0.15), 5)
 	for s: int in [-1, 1]:
-		_bo(s * longueur / 2, 0, 0, 0.16, 0.82, 0.18, PIERRE)
-	_emprise = Vector2(longueur, 0.16)
+		var x := s * l / 2
+		_a.piece(A.PIERRE, x, 0, 0, 0.2, 0.1, 0.22, PIERRE.darkened(0.1), 0.014)
+		_a.piece(A.PIERRE, x, 0.1, 0, 0.16, 0.64, 0.18, PIERRE)
+		_a.piece(A.PIERRE, x, 0.4, 0, 0.17, 0.014, 0.19, PIERRE.darkened(0.3))
+		_a.piece(A.PIERRE, x, 0.74, 0, 0.22, 0.05, 0.24, PIERRE.lightened(0.05), 0.014)
+		_a.boule(A.PIERRE, x, 0.85, 0, 0.07, PIERRE, 8)
+	_emprise = Vector2(l, 0.16)
 
 
 func _portail() -> void:
@@ -542,32 +905,76 @@ func _portail() -> void:
 
 
 func _table_parasol() -> void:
-	_cy(0, 0, 0, 0.16, 0.14, 0.04, FER)
-	_cy(0, 0, 0, 0.025, 0.02, 1.25, FER, 5)
-	_cy(0, 0.34, 0, 0.3, 0.3, 0.03, PAPIER, 10)
+	_a.tour(A.METAL, Vector3.ZERO, [Vector2(0.18, 0), Vector2(0.18, 0.025), Vector2(0.06, 0.06), Vector2(0.035, 0.1)], FER, 10)
+	_a.tube(A.BOIS, Vector3(0, 0.05, 0), Vector3(0, 1.42, 0), 0.018, 0.016, A.C_BOIS_CLAIR, 6)
+	_a.tour(A.TOILE, Vector3(0, 0.345, 0), [Vector2(0.3, 0), Vector2(0.305, 0.03), Vector2(0, 0.032)], PAPIER, 12)
+	# nappe : pans tombants
+	for i: int in 12:
+		var a0 := TAU * i / 12
+		var a1 := TAU * (i + 1) / 12
+		var d0 := Vector3(sin(a0), 0, cos(a0))
+		var d1 := Vector3(sin(a1), 0, cos(a1))
+		_a.feuille(A.TOILE, [d0 * 0.325 + Vector3.UP * (0.24 if i % 2 else 0.2), d1 * 0.325 + Vector3.UP * (0.2 if i % 2 else 0.24), d1 * 0.306 + Vector3.UP * 0.376, d0 * 0.306 + Vector3.UP * 0.376], couleur.lightened(0.15) if i % 2 else PAPIER)
+	# parasol : huit pans qui se creusent entre les baleines, festons
 	for i: int in 8:
+		var c := couleur if i % 2 == 0 else PAPIER
 		var a0 := TAU * i / 8
 		var a1 := TAU * (i + 1) / 8
-		_b.face(_uni, [Vector3(sin(a0) * 0.68, 1.05, cos(a0) * 0.68), Vector3(sin(a1) * 0.68, 1.05, cos(a1) * 0.68), Vector3(0, 1.36, 0)],
-			[Vector2.ZERO, Vector2.ZERO, Vector2.ZERO], couleur if i % 2 == 0 else PAPIER)
-	_cy(0.1, 0.37, 0.06, 0.035, 0.045, 0.06, Color.WHITE, 6)
-	_cy(-0.12, 0.37, -0.04, 0.035, 0.045, 0.06, Color.WHITE, 6)
+		var am := (a0 + a1) / 2
+		var d0 := Vector3(sin(a0), 0, cos(a0))
+		var d1 := Vector3(sin(a1), 0, cos(a1))
+		var dm := Vector3(sin(am), 0, cos(am))
+		var cime := Vector3(0, 1.38, 0)
+		var m0 := d0 * 0.38 + Vector3.UP * 1.25
+		var m1 := d1 * 0.38 + Vector3.UP * 1.25
+		var b0 := d0 * 0.7 + Vector3.UP * 1.06
+		var b1 := d1 * 0.7 + Vector3.UP * 1.06
+		var bm := dm * 0.655 + Vector3.UP * 1.075
+		_a.feuille(A.TOILE, [m0, m1, cime], c)
+		_a.feuille(A.TOILE, [b0, bm, m0], c)
+		_a.feuille(A.TOILE, [bm, m1, m0], c.darkened(0.03))
+		_a.feuille(A.TOILE, [bm, b1, m1], c.darkened(0.06))
+		_a.feuille(A.TOILE, [b0, d0.lerp(dm, 0.5) * 0.7 + Vector3.UP * 0.98, bm], c.darkened(0.12))
+		_a.feuille(A.TOILE, [bm, dm.lerp(d1, 0.5) * 0.7 + Vector3.UP * 0.98, b1], c.darkened(0.12))
+		_a.barre(A.BOIS, Vector3(0, 1.0, 0) + d0 * 0.02, d0 * 0.38 + Vector3.UP * 1.235, 0.009, A.C_BOIS)
+		_a.barre(A.BOIS, d0 * 0.03 + Vector3.UP * 1.37, d0 * 0.715 + Vector3.UP * 1.05, 0.01, A.C_BOIS)
+	_a.boule(A.METAL, 0, 1.43, 0, 0.03, LAITON, 7)
+	for p: Vector3 in [Vector3(0.14, 0.377, 0.1), Vector3(-0.15, 0.377, 0.04)]:
+		_a.tour(A.UNI, p, [Vector2(0.03, 0), Vector2(0.06, 0.008), Vector2(0, 0.006)], Color("f4f0e6"), 9)
+		_a.tour(A.UNI, p + Vector3.UP * 0.008, [Vector2(0.018, 0), Vector2(0.034, 0.045), Vector2(0.028, 0.045), Vector2(0, 0.03)], Color("f4f0e6"), 8)
+		_a.anse(A.UNI, p + Vector3(0.036, 0.03, 0), 0.014, -PI / 2, PI / 2, 0.004, Color("f4f0e6"), 4)
+		_a.tour(A.UNI, p + Vector3.UP * 0.036, [Vector2(0.029, 0), Vector2(0, 0.001)], Color("5a3626"), 8)
+	_a.pousser(Vector3(0.0, 0.377, 0.17))
+	_a.assiette()
+	_a.tour(A.SABLE, Vector3(0, 0.01, 0), [Vector2(0.045, 0), Vector2(0.05, 0.02), Vector2(0, 0.04)], Color("d79a52"), 7)
+	_a.tirer()
 	for s: int in [-1, 1]:
-		_chaise_en(s * 0.48, 0.05, -s * PI / 2, FER)
+		_chaise_en(s * 0.5, 0.05, -s * PI / 2, FER)
 	_emprise = Vector2(0.6, 0.6)
 
 
 func _guirlande() -> void:
 	for s: int in [-1, 1]:
-		_cy(s * longueur / 2, 0, 0, 0.05, 0.04, 2.2, BOIS, 6)
+		var x := s * longueur / 2
+		_a.tour(A.PIERRE, Vector3(x, 0, 0), [Vector2(0.12, 0), Vector2(0.1, 0.1), Vector2(0, 0.1)], PIERRE, 8)
+		_a.tube(A.BOIS, Vector3(x, 0.08, 0), Vector3(x, 2.24, 0), 0.045, 0.034, A.C_BOIS, 7)
+		_a.boule(A.METAL, x, 2.28, 0, 0.045, LAITON, 7)
+		for y: float in [0.3, 2.1]:
+			_a.cercle(A.METAL, x, y, 0, 0.04, 0.03, FER, 7)
 	var n := int(longueur / 0.35)
 	var teintes: Array[Color] = [Color("ffd27a"), Color("ff9a6a"), Color("9fdcff"), Color("ffe9b0")]
-	for i: int in n:
-		var a := Vector3(-longueur / 2 + longueur * i / n, 2.15 - sin(PI * i / n) * 0.4, 0)
-		var b := Vector3(-longueur / 2 + longueur * (i + 1) / n, 2.15 - sin(PI * (i + 1) / n) * 0.4, 0)
-		_b.quad(_uni, a, b, b + Vector3.UP * 0.02, a + Vector3.UP * 0.02, FER)
-		if i > 0:
-			_b.boule(_lueur, a.x, a.y - 0.09, 0, 0.075, teintes[i % 4], 6)
+	var points: Array[Vector3] = []
+	for i: int in n + 1:
+		points.append(Vector3(-longueur / 2 + longueur * i / n, 2.15 - sin(PI * i / n) * 0.4, 0))
+	_a.fil(A.METAL, points, 0.009, FER, 3)
+	for i: int in range(1, n):
+		var p := points[i]
+		_a.tour(A.METAL, p + Vector3.DOWN * 0.055, [Vector2(0.03, 0), Vector2(0.024, 0.045), Vector2(0, 0.05)], LAITON, 6)
+		_b.boule(_lueur, p.x, p.y - 0.1, 0, 0.062, teintes[i % 4], 7)
+		if i % 2 == 0:
+			# fanion entre deux ampoules
+			var q := (p + points[i + 1]) / 2
+			_a.feuille(A.TOILE, [q + Vector3(-0.07, 0, 0), q + Vector3(0, -0.15, 0.01), q + Vector3(0.07, 0, 0)], [Color("b8453a"), PAPIER, Color("3c5f95")][(i / 2) % 3])
 
 
 func _drapeau() -> void:
@@ -588,20 +995,55 @@ func _drapeau() -> void:
 
 func _barriere() -> void:
 	for s: int in [-1, 1]:
-		_bo(s * (longueur / 2 - 0.1), 0, 0, 0.08, 0.6, 0.08, BOIS)
-		_bo(s * (longueur / 2 - 0.1), 0, 0, 0.08, 0.06, 0.4, BOIS)
+		var x := s * (longueur / 2 - 0.12)
+		for z: int in [-1, 1]:
+			_a.barre(A.BOIS, Vector3(x, 0, z * 0.17), Vector3(x, 0.6, z * 0.015), 0.045, A.C_BOIS, 0.06, 0.007)
+		_a.piece(A.BOIS, x, 0.16, 0, 0.03, 0.045, 0.27, A.C_BOIS_SOMBRE)
+		_a.piece(A.METAL, x, 0.55, 0, 0.07, 0.05, 0.09, FER)
+		# falot rouge de chantier
+		_a.pousser(Vector3(x, 0.6, 0), Vector3.ZERO, 0.75)
+		_a.lampe(Color("ff6a4a"))
+		_a.tirer()
 	var n := maxi(1, int(longueur / 0.25))
-	for i: int in n:
-		_bo(-longueur / 2 + longueur * (i + 0.5) / n, 0.36, 0, longueur / n, 0.17, 0.05, Color("b8382f") if i % 2 else PAPIER)
+	for k: int in 2:
+		var y := 0.38 if k == 0 else 0.18
+		var h := 0.15 if k == 0 else 0.075
+		for i: int in n:
+			var c := Color("c2423a") if i % 2 else PAPIER
+			_a.piece(A.PEINT if k == 0 else A.BOIS, -longueur / 2 + longueur * (i + 0.5) / n, y, 0.045, longueur / n, h, 0.03, c if k == 0 else A.C_BOIS_CLAIR)
 	_emprise = Vector2(longueur, 0.2)
 
 
 func _puits() -> void:
-	_b.tour(VilleMatieres.texture("wall_stone"), Vector3.ZERO, [Vector2(0.5, 0), Vector2(0.5, 0.45), Vector2(0.36, 0.45), Vector2(0.36, 0.1)], 10, Color.WHITE, 4.0)
+	# margelle de pierres posées une à une, sur trois rangs
+	for rang: int in 3:
+		for i: int in 11:
+			var t := TAU * (i + 0.5 * (rang % 2)) / 11
+			_a.pousser(Vector3(sin(t) * 0.44, rang * 0.14, cos(t) * 0.44), Vector3(0, t, 0))
+			_a.piece(A.PIERRE, 0, 0, 0, 0.255, 0.135, 0.14 + _alea.randf() * 0.02, _a.varier(Color("9a9ca6"), 0.13), 0.02)
+			_a.tirer()
+	for i: int in 9:
+		var t := TAU * i / 9
+		_a.pousser(Vector3(sin(t) * 0.44, 0.415, cos(t) * 0.44), Vector3(0, t, 0))
+		_a.piece(A.PIERRE, 0, 0, 0, 0.325, 0.06, 0.2, _a.varier(PIERRE, 0.06), 0.018)
+		_a.tirer()
+	_b.cylindre(VilleMatieres.eau(), 0, 0.1, 0, 0.37, 0.37, 0.03, Color(0.6, 0.7, 0.8), 10)
 	for s: int in [-1, 1]:
-		_bo(s * 0.45, 0.4, 0, 0.07, 0.8, 0.07, BOIS)
+		_a.piece(A.BOIS, s * 0.45, 0.4, 0, 0.075, 0.85, 0.075, A.C_BOIS, 0.01)
+		_a.barre(A.BOIS, Vector3(s * 0.45, 1.02, 0), Vector3(s * 0.45, 1.2, 0.26), 0.035, A.C_BOIS_SOMBRE)
+		_a.barre(A.BOIS, Vector3(s * 0.45, 1.02, 0), Vector3(s * 0.45, 1.2, -0.26), 0.035, A.C_BOIS_SOMBRE)
 	_b.tronc(VilleMatieres.texture("roof_clay_red_center"), 1.2, 1.55, 1.2, 0.8, 1.0, 0.02)
-	_bo(0, 1.0, 0, 0.9, 0.06, 0.06, BOIS)
+	_a.piece(A.BOIS, 0, 1.18, 0, 1.18, 0.03, 0.78, A.C_BOIS_SOMBRE)
+	_a.piece(A.BOIS, 0, 1.535, 0, 1.06, 0.04, 0.06, A.C_BOIS, 0.01)
+	# treuil, manivelle, corde et seau
+	_a.tube(A.BOIS, Vector3(-0.42, 1.0, 0), Vector3(0.42, 1.0, 0), 0.05, 0.05, A.C_BOIS_CLAIR, 8)
+	for i: int in 7:
+		_a.tube(A.TOILE, Vector3(-0.1 + i * 0.03, 1.0, 0), Vector3(-0.072 + i * 0.03, 1.0, 0), 0.064, 0.064, _a.varier(A.C_CORDE), 8)
+	_a.fil(A.METAL, [Vector3(0.44, 1.0, 0), Vector3(0.55, 1.0, 0), Vector3(0.55, 0.86, 0.05), Vector3(0.65, 0.86, 0.05)], 0.014, FER, 5)
+	_a.tube(A.TOILE, Vector3(0.0, 0.97, 0.06), Vector3(0.0, 0.74, 0.06), 0.009, 0.009, A.C_CORDE, 4)
+	_a.pousser(Vector3(0, 0.5, 0.06), Vector3.ZERO, 0.9)
+	_a.seau(A.C_BOIS_CLAIR, Color.TRANSPARENT, 0.13, A.BOIS)
+	_a.tirer()
 	_emprise = Vector2(0.95, 0.95)
 
 
@@ -658,40 +1100,82 @@ func _comptoir() -> void:
 
 
 func _chope(x: float, y: float, z: float) -> void:
-	_cy(x, y, z, 0.04, 0.04, 0.1, Color("b5762e"), 6)
-	_cy(x, y + 0.1, z, 0.045, 0.04, 0.03, PAPIER, 6)
+	_a.pousser(Vector3(x, y, z), Vector3(0, _alea.randf() * TAU, 0))
+	_a.chope()
+	_a.tirer()
 
 
 func _table() -> void:
 	var ronde := contenu == "ronde"
+	var c := couleur if couleur != Color("a33b3b") else A.C_BOIS_CLAIR
 	if ronde:
-		_cy(0, 0, 0, 0.14, 0.05, 0.1, BOIS)
-		_cy(0, 0.05, 0, 0.05, 0.05, 0.36, BOIS, 6)
-		_cy(0, 0.4, 0, 0.42, 0.42, 0.04, couleur if couleur != Color("a33b3b") else BOIS_CLAIR, 12)
+		for i: int in 3:
+			_a.pousser(Vector3.ZERO, Vector3(0, TAU * i / 3, 0))
+			_a.fil(A.BOIS, [Vector3(0.19, 0.0, 0), Vector3(0.12, 0.06, 0), Vector3(0.03, 0.12, 0)], 0.022, A.C_BOIS, 5)
+			_a.tirer()
+		_a.tour(A.BOIS, Vector3(0, 0.07, 0), [Vector2(0.045, 0), Vector2(0.055, 0.06), Vector2(0.032, 0.12), Vector2(0.05, 0.18), Vector2(0.032, 0.25), Vector2(0.07, 0.33)], A.C_BOIS, 8)
+		_a.tour(A.BOIS, Vector3(0, 0.395, 0), [Vector2(0.38, 0), Vector2(0.41, 0.008), Vector2(0.41, 0.04)], c.darkened(0.2), 14)
+		# plateau en planches, cerclé de fer
+		for i: int in 6:
+			var z0 := -0.405 + i * 0.135
+			var z1 := z0 + 0.13
+			var x0 := sqrt(maxf(0.0, 0.168 - z0 * z0))
+			var x1 := sqrt(maxf(0.0, 0.168 - z1 * z1))
+			_a.poly(A.BOIS, [Vector3(-x1, 0.441, z1), Vector3(x1, 0.441, z1), Vector3(x0, 0.441, z0), Vector3(-x0, 0.441, z0)], _a.varier(c, 0.12), Vector3.RIGHT, Vector3.UP)
+		_a.tour(A.BOIS, Vector3(0, 0.434, 0), [Vector2(0.41, 0), Vector2(0, 0.002)], c.darkened(0.45), 14)
+		_a.cercle(A.METAL, 0, 0.41, 0, 0.405, 0.022, FER, 14, 0.01)
 		_emprise = Vector2(0.65, 0.65)
 	else:
-		_b.boite(VilleMatieres.texture("floor_wood_planks"), 0, 0.38, 0, longueur, 0.05, 0.62)
+		for i: int in 4:
+			_a.piece(A.BOIS, 0, 0.385, -0.235 + i * 0.157, longueur, 0.045, 0.15, _a.varier(A.C_BOIS_CLAIR, 0.12), 0.008)
 		for s: int in [-1, 1]:
+			var x := s * (longueur / 2 - 0.1)
 			for t: int in [-1, 1]:
-				_bo(s * (longueur / 2 - 0.07), 0, t * 0.24, 0.07, 0.38, 0.07, BOIS)
+				_a.barre(A.BOIS, Vector3(x, 0, t * 0.26), Vector3(x, 0.39, t * 0.16), 0.055, A.C_BOIS, 0.0, 0.008)
+			_a.piece(A.BOIS, x, 0.35, 0, 0.05, 0.04, 0.5, A.C_BOIS_SOMBRE)
+			_a.piece(A.BOIS, x, 0.13, 0, 0.035, 0.05, 0.42, A.C_BOIS_SOMBRE)
+		_a.piece(A.BOIS, 0, 0.14, 0, longueur - 0.16, 0.035, 0.05, A.C_BOIS)
 		_emprise = Vector2(longueur, 0.6)
 	for i: int in maxi(2, int(longueur * 1.6)):
 		var x := _alea.randf_range(-0.3, 0.3) * (1.0 if ronde else longueur)
 		var z := _alea.randf_range(-0.18, 0.18)
 		match i % 3:
-			0: _chope(x, 0.44, z)
-			1: _cy(x, 0.44, z, 0.1, 0.12, 0.025, PAPIER, 8)
-			2: _b.cylindre(_lueur, x, 0.44, z, 0.025, 0.015, 0.1, CHAUD, 5)
+			0: _chope(x, 0.442, z)
+			1:
+				_a.pousser(Vector3(x, 0.442, z))
+				_a.assiette()
+				_a.tour(A.SABLE, Vector3(-0.015, 0.008, 0), [Vector2(0.04, 0), Vector2(0.042, 0.025), Vector2(0, 0.035)], Color("c98d4b"), 7)
+				_a.boule(A.UNI, 0.04, 0.02, 0.02, 0.014, Color("b8453a"), 5)
+				_a.piece(A.METAL, 0.12, 0.0, 0, 0.012, 0.005, 0.1, A.C_ACIER)
+				_a.tirer()
+			2:
+				_a.tour(A.METAL, Vector3(x, 0.442, z), [Vector2(0.045, 0), Vector2(0.05, 0.012), Vector2(0.018, 0.014), Vector2(0.018, 0.03), Vector2(0, 0.03)], LAITON, 8)
+				_a.tube(A.UNI, Vector3(x, 0.465, z), Vector3(x, 0.54, z), 0.014, 0.012, Color("f2e9d2"), 6)
+				_b.tour(_lueur, Vector3(x, 0.54, z), [Vector2(0.004, 0), Vector2(0.012, 0.014), Vector2(0, 0.045)], 5, CHAUD)
 
 
 func _chaise_en(x: float, z: float, angle: float, c: Color) -> void:
-	_b.repere = Transform3D(Basis(Vector3.UP, angle), Vector3(x, 0, z))
-	_bo(0, 0.22, 0, 0.28, 0.04, 0.28, c.lightened(0.15))
+	var fer := c == FER
+	var g: int = A.METAL if fer else A.BOIS
+	var t := c if fer else A.C_BOIS
+	_a.pousser(Vector3(x, 0, z), Vector3(0, angle, 0))
 	for s: int in [-1, 1]:
-		_bo(s * 0.12, 0, 0.12, 0.035, 0.22, 0.035, c)
-		_bo(s * 0.12, 0, -0.12, 0.035, 0.56, 0.035, c)
-	_bo(0, 0.42, -0.12, 0.24, 0.12, 0.03, c)
-	_b.repere = Transform3D.IDENTITY
+		_a.barre(g, Vector3(s * 0.13, 0, 0.13), Vector3(s * 0.115, 0.225, 0.115), 0.022 if fer else 0.032, t)
+		_a.barre(g, Vector3(s * 0.125, 0, -0.145), Vector3(s * 0.115, 0.23, -0.115), 0.022 if fer else 0.032, t)
+		_a.barre(g, Vector3(s * 0.115, 0.22, -0.115), Vector3(s * 0.12, 0.56, -0.165), 0.02 if fer else 0.03, t)
+		_a.barre(g, Vector3(s * 0.122, 0.1, -0.125), Vector3(s * 0.122, 0.1, 0.12), 0.014, t)
+		_a.boule(g, s * 0.12, 0.575, -0.167, 0.019, LAITON if fer else t.lightened(0.1), 6)
+	_a.barre(g, Vector3(-0.12, 0.13, 0.122), Vector3(0.12, 0.13, 0.122), 0.014, t)
+	if fer:
+		_a.tour(A.METAL, Vector3(0, 0.22, 0), [Vector2(0.15, 0), Vector2(0.155, 0.02), Vector2(0, 0.025)], t.lightened(0.2), 10)
+		_a.anse(A.METAL, Vector3(0, 0.42, -0.15), 0.1, 0.0, PI, 0.01, t, 8)
+		_a.anse(A.METAL, Vector3(0, 0.37, -0.14), 0.055, 0.0, TAU, 0.008, t, 9)
+	else:
+		_a.piece(A.BOIS, 0, 0.215, 0, 0.275, 0.025, 0.275, t, 0.006)
+		_a.piece(A.PAILLE, 0, 0.24, 0, 0.235, 0.016, 0.235, Color("d9ba74"), 0.006)
+		for k: int in 3:
+			_a.piece(A.BOIS, 0, 0.3 + k * 0.085, -0.127 - k * 0.013, 0.23, 0.045, 0.016, _a.varier(t.lightened(0.15)), 0.004)
+	_a.tirer()
 
 
 func _chaise() -> void:
@@ -873,50 +1357,158 @@ func _lampe() -> void:
 
 
 func _mannequin() -> void:
-	_cy(0, 0, 0, 0.16, 0.12, 0.04, BOIS)
-	_cy(0, 0.04, 0, 0.025, 0.025, 0.4, BOIS, 5)
-	_b.tour(_uni, Vector3(0, 0.4, 0), [Vector2(0.2, 0), Vector2(0.13, 0.2), Vector2(0.18, 0.42), Vector2(0.06, 0.5), Vector2(0.05, 0.56), Vector2(0, 0.58)], 8, couleur)
-	_b.tour(_uni, Vector3(0, 0.12, 0), [Vector2(0.24, 0), Vector2(0.13, 0.45)], 8, couleur.darkened(0.18))
-	_bo(0, 0.6, 0.15, 0.05, 0.22, 0.05, PAPIER)
+	# pieu croisé, corps de paille cousu, heaume cabossé et bouclier de bois
+	for s: int in [-1, 1]:
+		_a.barre(A.BOIS, Vector3(s * 0.19, 0, 0), Vector3(0, 0.16, 0), 0.035, A.C_BOIS_SOMBRE)
+		_a.barre(A.BOIS, Vector3(0, 0, s * 0.19), Vector3(0, 0.16, 0), 0.035, A.C_BOIS_SOMBRE)
+	_a.tube(A.BOIS, Vector3.ZERO, Vector3(0, 0.95, 0), 0.03, 0.026, A.C_BOIS, 7)
+	_a.tube(A.BOIS, Vector3(-0.31, 0.77, 0), Vector3(0.31, 0.77, 0), 0.023, 0.023, A.C_BOIS, 6)
+	_a.tour(A.TOILE, Vector3(0, 0.3, 0), [Vector2(0.1, 0), Vector2(0.17, 0.08), Vector2(0.15, 0.24), Vector2(0.19, 0.42), Vector2(0.12, 0.53), Vector2(0.05, 0.57)], couleur, 10, false, 0.05)
+	for y: float in [0.4, 0.57]:
+		_a.cercle(A.CUIR, 0, y, 0, 0.165, 0.03, Color("5f4030"), 10, 0.012)
+	for s: int in [-1, 1]:
+		_a.tube(A.TOILE, Vector3(s * 0.12, 0.77, 0), Vector3(s * 0.27, 0.765, 0), 0.055, 0.045, couleur.darkened(0.08), 7)
+		for i: int in 6:
+			var t := TAU * i / 6
+			_a.barre(A.PAILLE, Vector3(s * 0.26, 0.765 + sin(t) * 0.03, cos(t) * 0.03), Vector3(s * 0.34, 0.755 + sin(t) * 0.06, cos(t) * 0.06), 0.012, _a.varier(Color("dcc070")))
+	for i: int in 9:
+		var t := TAU * i / 9
+		var d := Vector3(sin(t), 0, cos(t))
+		_a.barre(A.PAILLE, Vector3(0, 0.31, 0) + d * 0.09, Vector3(0, 0.21, 0) + d * 0.14, 0.016, _a.varier(Color("dcc070")))
+	# couture et cible peinte
+	for i: int in 4:
+		_a.piece(A.UNI, 0.075, 0.45 + i * 0.05, 0.15, 0.03, 0.008, 0.02, Color("4a3628"))
+	_a.pousser(Vector3(0, 0.67, 0.19), Vector3(PI / 2 - 0.1, 0, 0))
+	for k: int in 3:
+		_a.tour(A.TOILE, Vector3(0, k * 0.005, 0), [Vector2(0.085 - k * 0.03, 0), Vector2(0, 0.001)], [Color("b8453a"), PAPIER, Color("b8453a")][k], 10)
+	_a.tirer()
+	_a.tour(A.TOILE, Vector3(0, 0.87, 0), [Vector2(0.05, 0), Vector2(0.085, 0.05), Vector2(0.08, 0.12), Vector2(0, 0.17)], couleur.lightened(0.1), 9)
+	_a.tour(A.ROUILLE, Vector3(0, 0.94, 0), [Vector2(0.115, 0), Vector2(0.095, 0.015), Vector2(0.09, 0.07), Vector2(0.05, 0.12), Vector2(0, 0.135)], A.C_ACIER, 10)
+	for s: int in [-1, 1]:
+		_a.piece(A.UNI, s * 0.03, 0.905, 0.08, 0.016, 0.016, 0.01, Color("2a2028"))
+	_a.pousser(Vector3(-0.3, 0.68, 0.06), Vector3(PI / 2, 0, 0))
+	_a.tour(A.BOIS, Vector3.ZERO, [Vector2(0.13, 0), Vector2(0.13, 0.02), Vector2(0, 0.03)], A.C_BOIS_CLAIR, 10, true)
+	_a.cercle(A.METAL, 0, 0, 0, 0.122, 0.028, FER, 10, 0.012)
+	_a.boule(A.METAL, 0, 0.03, 0, 0.032, A.C_ACIER, 7)
+	_a.tirer()
 	_emprise = Vector2(0.36, 0.36)
 
 
 func _enclume() -> void:
-	_cy(0, 0, 0, 0.2, 0.18, 0.24, BOIS)
-	_bo(0, 0.24, 0, 0.16, 0.1, 0.14, FER)
-	_bo(0, 0.34, 0, 0.44, 0.1, 0.18, FER.lightened(0.12))
-	_b.boite(_lueur, 0.05, 0.44, 0, 0.34, 0.025, 0.05, Color("ff9a4a"))
+	_a.tour(A.BOIS, Vector3.ZERO, [Vector2(0.21, 0), Vector2(0.19, 0.1), Vector2(0.185, 0.23), Vector2(0.17, 0.24), Vector2(0, 0.24)], A.C_BOIS, 10, true, 0.03)
+	_a.cercle(A.METAL, 0, 0.15, 0, 0.188, 0.03, FER, 10)
+	var c := FER.lightened(0.1)
+	_a.piece(A.METAL, 0, 0.24, 0, 0.24, 0.035, 0.18, c, 0.01)
+	_a.piece(A.METAL, 0, 0.275, 0, 0.13, 0.055, 0.1, c)
+	_a.piece(A.METAL, 0, 0.33, 0, 0.28, 0.085, 0.14, c.lightened(0.08), 0.012)
+	_a.piece(A.METAL, 0, 0.412, 0, 0.27, 0.006, 0.13, A.C_ACIER)
+	# bigorne ronde d'un côté, talon de l'autre
+	_a.tube(A.METAL, Vector3(0.13, 0.372, 0), Vector3(0.31, 0.392, 0), 0.05, 0.008, c.lightened(0.12), 8)
+	_a.piece(A.METAL, -0.17, 0.355, 0, 0.09, 0.06, 0.1, c, 0.01)
+	# fer rouge en cours et marteau posé
+	_b.boite(_lueur, 0.03, 0.418, 0.02, 0.26, 0.018, 0.035, Color("ff8a3a"))
+	_a.pousser(Vector3(-0.08, 0.43, -0.03), Vector3(0, 0.5, -PI / 2), 0.45)
+	_a.masse()
+	_a.tirer()
+	# pinces appuyées contre le billot
+	for s: int in [-1, 1]:
+		_a.fil(A.METAL, [Vector3(0.19 + s * 0.02, 0.0, 0.14), Vector3(0.17, 0.2, 0.13), Vector3(0.155 - s * 0.018, 0.29, 0.12)], 0.008, FER, 4)
 	_emprise = Vector2(0.42, 0.36)
 
 
 func _forge() -> void:
 	var m := VilleMatieres.texture("wall_brick_small_stone")
-	_b.boite(m, 0, 0, 0, 1.5, 0.5, 0.8)
+	_b.boite(m, 0, 0, 0, 1.5, 0.45, 0.8)
+	_a.piece(A.PIERRE, 0, 0, 0, 1.56, 0.07, 0.86, Color("8a8c96"), 0.02)
+	# plan de travail en dalles, rebord du foyer
+	for i: int in 4:
+		for s: int in [-1, 1]:
+			_a.piece(A.PIERRE, -0.57 + i * 0.38, 0.45, s * 0.335, 0.37, 0.07, 0.16, _a.varier(Color("9a9ca6"), 0.1), 0.014)
+	for s: int in [-1, 1]:
+		_a.piece(A.PIERRE, s * 0.62, 0.45, 0, 0.27, 0.07, 0.5, _a.varier(Color("9a9ca6"), 0.1), 0.014)
+	# niche à bois sous le foyer
+	_a.piece(A.UNI, -0.3, 0.1, 0.402, 0.5, 0.26, 0.006, Color("1c1a20"))
+	for i: int in 5:
+		_a.buche(Vector3(-0.47 + (i % 3) * 0.16 + (i / 3) * 0.08, 0.16 + (i / 3) * 0.12, 0.36), 0.14, 0.06, _a.varier(A.C_BOIS))
+	_a.piece(A.METAL, -0.3, 0.36, 0.41, 0.58, 0.05, 0.03, FER, 0.008)
 	_b.boite(m, 0, 0.5, -0.3, 1.5, 1.6, 0.2)
 	_b.tronc(m, 1.3, 2.1, 1.5, 0.75, 0.6, 0.4)
-	_b.boite(_lueur, 0, 0.5, 0.05, 0.9, 0.06, 0.45, Color("ff7a2c"))
-	_bo(0.95, 0.2, 0, 0.34, 0.4, 0.5, Color("7a3b2c"))
+	_a.piece(A.BOIS, 0, 1.24, 0.06, 1.56, 0.09, 0.72, A.C_BOIS_SOMBRE, 0.014)
+	# braises et charbon
+	_b.boite(_lueur, 0, 0.46, 0.0, 0.92, 0.05, 0.48, Color("ff6a24"))
+	for i: int in 26:
+		var x := _alea.randf_range(-0.42, 0.42)
+		var z := _alea.randf_range(-0.2, 0.2)
+		if i % 3 == 0:
+			_b.boule(_lueur, x, 0.53, z, 0.035, Color("ffb04a"), 4)
+		else:
+			_a.caillou(A.ROCHE, Vector3(x, 0.52, z), _alea.randf_range(0.03, 0.05), Color("34323a"))
+	# soufflet
+	_a.pousser(Vector3(0.96, 0.24, 0.05))
+	for s: int in [-1, 1]:
+		_a.barre(A.BOIS, Vector3(s * 0.12, -0.24, -0.16), Vector3(s * 0.12, 0.0, -0.16), 0.035, A.C_BOIS_SOMBRE)
+		_a.barre(A.BOIS, Vector3(s * 0.12, -0.24, 0.16), Vector3(s * 0.12, 0.0, 0.16), 0.035, A.C_BOIS_SOMBRE)
+	_a.piece(A.BOIS, 0, 0, 0, 0.3, 0.03, 0.46, A.C_BOIS, 0.008)
+	for i: int in 4:
+		_a.piece(A.CUIR, 0, 0.03 + i * 0.04, 0, 0.23 + 0.04 * (i % 2), 0.04, 0.38 + 0.04 * (i % 2), Color("8a4a34"))
+	_a.piece(A.BOIS, 0, 0.19, 0, 0.3, 0.03, 0.46, A.C_BOIS, 0.008)
+	_a.tube(A.BOIS, Vector3(0, 0.21, 0.2), Vector3(0, 0.3, 0.42), 0.016, 0.016, A.C_BOIS_CLAIR, 6)
+	_a.tube(A.METAL, Vector3(-0.14, 0.1, 0), Vector3(-0.34, 0.24, 0), 0.03, 0.016, FER, 7)
+	_a.tirer()
+	# outils pendus au manteau
+	for i: int in 4:
+		_a.pousser(Vector3(-0.5 + i * 0.2, 1.25, 0.44), Vector3(PI, 0, 0), 0.5)
+		if i % 2:
+			_a.masse()
+		else:
+			_a.pioche()
+		_a.tirer()
 	_feu(0.58, 0.05, 1.5)
 	_emprise = Vector2(1.6, 0.85)
 
 
 func _ratelier() -> void:
-	_bo(0, 0.2, 0, longueur, 0.06, 0.16, BOIS)
-	_bo(0, 0.85, -0.04, longueur, 0.06, 0.08, BOIS)
-	for i: int in int(longueur / 0.2):
-		var x := -longueur / 2 + 0.12 + i * 0.2
-		match i % 3:
+	var l := longueur
+	for s: int in [-1, 1]:
+		_a.piece(A.BOIS, s * (l / 2 - 0.02), 0, -0.06, 0.055, 1.02, 0.055, A.C_BOIS, 0.01)
+		_a.piece(A.BOIS, s * (l / 2 - 0.02), 0, 0, 0.06, 0.05, 0.3, A.C_BOIS_SOMBRE, 0.01)
+		_a.barre(A.BOIS, Vector3(s * (l / 2 - 0.02), 0.04, 0.12), Vector3(s * (l / 2 - 0.02), 0.3, -0.05), 0.03, A.C_BOIS_SOMBRE)
+	_a.piece(A.BOIS, 0, 0.14, 0.02, l, 0.04, 0.16, A.C_BOIS, 0.008)
+	for y: float in [0.45, 0.85]:
+		_a.piece(A.BOIS, 0, y, -0.05, l, 0.06, 0.035, _a.varier(A.C_BOIS), 0.008)
+	var n := int(l / 0.2)
+	for i: int in n:
+		var x := -l / 2 + 0.12 + i * 0.2
+		for s: int in [-1, 1]:
+			_a.tube(A.BOIS, Vector3(x + s * 0.035, 0.89, -0.04), Vector3(x + s * 0.035, 0.91, 0.06), 0.009, 0.009, A.C_BOIS_CLAIR, 5)
+		match i % 4:
 			0:
-				_bo(x, 0.1, 0.03, 0.03, 1.25, 0.03, BOIS_CLAIR)
-				_b.tour(_uni, Vector3(x, 1.35, 0.03), [Vector2(0.02, 0), Vector2(0.05, 0.07), Vector2(0, 0.24)], 4, ACIER)
+				# lance
+				_a.tube(A.BOIS, Vector3(x, 0.18, 0.03), Vector3(x, 1.32, 0.0), 0.015, 0.013, A.C_BOIS_CLAIR, 6)
+				_a.cercle(A.CUIR, x, 1.25, 0.002, 0.015, 0.06, Color("8a3a30"), 6, 0.008)
+				_a.feuille(A.METAL, [Vector3(x, 1.31, 0.0), Vector3(x + 0.04, 1.37, 0.0), Vector3(x, 1.56, 0.0), Vector3(x - 0.04, 1.37, 0.0)], ACIER)
+				_a.barre(A.METAL, Vector3(x, 1.31, 0.0), Vector3(x, 1.5, 0.0), 0.014, ACIER.darkened(0.2))
 			1:
-				_bo(x, 0.24, 0.03, 0.05, 0.7, 0.02, ACIER)
-				_bo(x, 0.9, 0.03, 0.16, 0.03, 0.04, LAITON)
-				_bo(x, 0.93, 0.03, 0.03, 0.14, 0.03, BOIS)
+				# épée, pointe en bas
+				_a.feuille(A.METAL, [Vector3(x, 0.19, 0.03), Vector3(x + 0.028, 0.27, 0.03), Vector3(x + 0.03, 0.88, 0.03), Vector3(x - 0.03, 0.88, 0.03), Vector3(x - 0.028, 0.27, 0.03)], ACIER)
+				_a.piece(A.METAL, x, 0.3, 0.03, 0.012, 0.58, 0.012, ACIER.lightened(0.3))
+				_a.piece(A.METAL, x, 0.88, 0.03, 0.17, 0.028, 0.035, LAITON, 0.008)
+				_a.tube(A.CUIR, Vector3(x, 0.9, 0.03), Vector3(x, 1.02, 0.03), 0.015, 0.015, Color("5f3a2c"), 6)
+				_a.boule(A.METAL, x, 1.04, 0.03, 0.025, LAITON, 7)
 			2:
-				_bo(x, 0.2, 0.03, 0.03, 0.95, 0.03, BOIS)
-				_bo(x + 0.06, 0.98, 0.03, 0.14, 0.2, 0.03, ACIER.darkened(0.15))
-	_emprise = Vector2(longueur, 0.22)
+				# hache
+				_a.tube(A.BOIS, Vector3(x, 0.18, 0.03), Vector3(x, 1.15, 0.02), 0.016, 0.014, A.C_BOIS, 6)
+				_a.piece(A.METAL, x, 0.98, 0.022, 0.045, 0.12, 0.045, FER)
+				for z: float in [0.01, 0.034]:
+					_a.feuille(A.METAL, [Vector3(x + 0.02, 1.0, z), Vector3(x + 0.13, 0.92, 0.022), Vector3(x + 0.15, 1.04, 0.022), Vector3(x + 0.13, 1.15, 0.022), Vector3(x + 0.02, 1.08, z)], ACIER.darkened(0.1))
+			3:
+				# bouclier accroché
+				_a.pousser(Vector3(x, 0.66, 0.0), Vector3(PI / 2, 0, 0))
+				_a.tour(A.BOIS, Vector3.ZERO, [Vector2(0.15, 0), Vector2(0.15, 0.02), Vector2(0, 0.045)], Color("7a3a34"), 12, true)
+				_a.cercle(A.METAL, 0, 0, 0, 0.142, 0.028, ACIER.darkened(0.2), 12, 0.014)
+				_a.boule(A.METAL, 0, 0.045, 0, 0.038, LAITON, 8)
+				_a.tirer()
+	_emprise = Vector2(l, 0.22)
 
 
 func _autel() -> void:
@@ -1101,3 +1693,44 @@ func _set_longueur(v: float) -> void:
 func _set_contenu(v: String) -> void:
 	contenu = v
 	_refaire()
+
+
+## Fruits ou légumes dans un bac de 0,3 × 0,48, à la hauteur y.
+func _legumes(sorte: int, y: float) -> void:
+	VilleAccessoire.legumes(_a, sorte, y)
+
+
+## Cinq récoltes : pommes, carottes, choux, oignons, pommes de terre. Dans un carré de 0,28 × 0,44.
+static func legumes(a: VilleAtelier, sorte: int, y: float, profondeur: float = 0.44) -> void:
+	var rangs := maxi(2, roundi(profondeur / 0.11))
+	for k: int in rangs * 3:
+		var x := -0.095 + (k % 3) * 0.095 + a.alea.randf_range(-0.008, 0.008)
+		var z := -profondeur / 2 + 0.055 + (k / 3) * (profondeur - 0.11) / maxi(1, rangs - 1)
+		var h := y + 0.035 + (0.028 if (k + k / 3) % 2 else 0.0)
+		match sorte:
+			0:
+				a.tour(A.UNI, Vector3(x, h - 0.045, z), [Vector2(0.025, 0), Vector2(0.052, 0.035), Vector2(0.046, 0.07), Vector2(0.012, 0.08), Vector2(0, 0.07)], a.varier(Color("c2453a") if k % 4 else Color("c9a03c")), 7)
+				a.barre(A.BOIS, Vector3(x, h + 0.025, z), Vector3(x + 0.012, h + 0.055, z), 0.006, A.C_BOIS_SOMBRE)
+				if k % 2 == 0:
+					a.feuille(A.FEUILLE, [Vector3(x, h + 0.04, z), Vector3(x + 0.03, h + 0.055, z + 0.015), Vector3(x + 0.045, h + 0.045, z)], Color("6f9a4a"))
+			1:
+				if k % 3 == 2:
+					continue
+				var xx := -0.07 + (k % 3) * 0.14
+				a.tube(A.TERRE, Vector3(xx, h, z - 0.05), Vector3(xx + 0.01, h - 0.01, z + 0.08), 0.026, 0.004, a.varier(Color("ea8a34")), 6)
+				a.touffe(Vector3(xx, h, z - 0.05), 0.055, Color("6f9a4a"), 5)
+			2:
+				if k % 3 == 2 or (k / 3) % 2 == 1:
+					continue
+				var xc := -0.07 + (k % 3) * 0.14
+				a.tour(A.FEUILLE, Vector3(xc, h - 0.04, z), [Vector2(0.03, 0), Vector2(0.066, 0.04), Vector2(0.05, 0.09), Vector2(0, 0.105)], a.varier(Color("a8c47a")), 7)
+				for q: int in 5:
+					var t := TAU * q / 5 + k
+					var d := Vector3(cos(t), 0, sin(t))
+					var c := Vector3(-d.z, 0, d.x) * 0.045
+					var o := Vector3(xc, h - 0.03, z)
+					a.feuille(A.FEUILLE, [o + d * 0.03, o + d * 0.075 + c + Vector3.UP * 0.03, o + d * 0.08 + Vector3.UP * 0.085, o + d * 0.075 - c + Vector3.UP * 0.03], a.varier(Color("7fa257")))
+			3:
+				a.tour(A.PAILLE, Vector3(x, h - 0.04, z), [Vector2(0.015, 0), Vector2(0.048, 0.03), Vector2(0.034, 0.062), Vector2(0.01, 0.082), Vector2(0.014, 0.1)], a.varier(Color("c98a4a") if k % 3 else Color("a85a6a")), 7)
+			_:
+				a.caillou(A.TERRE, Vector3(x, h, z), 0.05, a.varier(Color("c4a06a")))
