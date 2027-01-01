@@ -41,6 +41,12 @@ Claude fait tout ; l'auteur teste et commente, et ajuste dans l'éditeur si ses 
 - Objets 3D du décor : ils se modèlent avec `ville_atelier.gd` (pièces aux arêtes cassées, tubes, cordes, toiles, tas, cailloux, et objets tout faits : roue, pelle, seau, caisse, tonneau…), au niveau de détail de la calèche ; pas de simple boîte unie pour un objet vu de près. Une seule matière pour tous, dont les textures en pixels sont calculées au lancement par `ville_grains.gd` (aucune image à fournir). Le champ `contenu` change le chargement : charrette (`sable`, `charbon`, `minerai`, `sacs`, `foin`, `malles`), wagonnet (`rails` : posé sur un bout de voie ; `voie` : sur une voie de la gare). Dans un bâtiment, passer par `VilleAtelier.neuf(...)`, qui a son propre hasard et ne change pas les tirages existants.
 - `scenes/essais/petite_ville/petite_ville.tscn` (F6) : petite ville de test (Grand-Rue, trois commerces avec intérieur, petit parc) où ont été choisis les réglages de référence. Réutilise les scripts et discussions de l'essai de ville.
 
+## Interface
+
+- **Suivre `charte-interface.md`** (choix de l'auteur, 1er janvier 2027) : laiton et police « gravure » partout, papier seulement pour les écrits que Maewa trouve, violet réservé à la Lumérite.
+- `scenes/interface/vitrine_interface.tscn` (F6) montre tous les composants. Les vrais écrans n'y sont pas encore reliés.
+- Conversion d'une police en pixels : `outils/polices/bdf_vers_ttf.py`.
+
 ## Sprites, sons, histoire
 
 - Copier les sprites validés de `conception/` vers `assets/`, sans jamais modifier l'original. Combat : `assets/combat/<id>/<attaque>.png`, en bande de frames 96 × 96 tournées vers la droite (une attaque qui déborde : frames carrées de la hauteur de la bande, par exemple 128 × 128, pieds à 16 px du bas, voir `Planches.animations`) ; `fixe.png` s'il n'y a pas d'animation.
