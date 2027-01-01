@@ -16,8 +16,6 @@
 nom_lieu = "Bidonville de Deepwell"
 bornes_plan = Rect2(-27, -21, 54, 42)
 fichier_dialogues = "res://donnees/dialogues/deepwell.json"
-plongee = 37.0
-distance = 6.6
 
 [node name="Sols" type="Node3D" parent="."]
 
@@ -439,8 +437,6 @@ position = Vector3(-1.0, 0.0, 0.0)
 script = ExtResource("zone")
 nom = "Bidonville de Deepwell"
 taille = Vector2(54.0, 44.0)
-plongee = 37.0
-distance = 6.6
 
 [node name="Courahuvea" type="Node3D" parent="Zones"]
 position = Vector3(12.438, 0.0, -13.062)
@@ -448,8 +444,6 @@ script = ExtResource("zone")
 nom = "Cour ahuvéa"
 taille = Vector2(10.625, 10.625)
 priorite = 1
-plongee = 37.0
-distance = 6.6
 
 [node name="Courpikea" type="Node3D" parent="Zones"]
 position = Vector3(12.75, 0.0, 0.125)
@@ -457,17 +451,13 @@ script = ExtResource("zone")
 nom = "Cour pikéa"
 taille = Vector2(10.0, 9.25)
 priorite = 1
-plongee = 37.0
-distance = 6.6
 
-[node name="Habitationsnavaru" type="Node3D" parent="Zones"]
+[node name="Courmaneva" type="Node3D" parent="Zones"]
 position = Vector3(-3.5, 0.0, 6.312)
 script = ExtResource("zone")
-nom = "Habitations navaru"
+nom = "Cour manéva"
 taille = Vector2(7.5, 9.375)
 priorite = 1
-plongee = 37.0
-distance = 6.6
 
 [node name="Placedescommerces" type="Node3D" parent="Zones"]
 position = Vector3(-8.875, 0.0, -8.375)
@@ -475,8 +465,6 @@ script = ExtResource("zone")
 nom = "Place des commerces"
 taille = Vector2(23.25, 16.25)
 priorite = 1
-plongee = 37.0
-distance = 6.6
 
 [node name="Terraindentrainement" type="Node3D" parent="Zones"]
 position = Vector3(-15.438, 0.0, 16.625)
@@ -484,8 +472,6 @@ script = ExtResource("zone")
 nom = "Terrain d'entraînement"
 taille = Vector2(7.375, 6.25)
 priorite = 1
-plongee = 37.0
-distance = 6.6
 
 [node name="Douane" type="Node3D" parent="Zones"]
 position = Vector3(23.688, 0.0, -5.562)
@@ -493,8 +479,6 @@ script = ExtResource("zone")
 nom = "Douane"
 taille = Vector2(4.375, 10.625)
 priorite = 1
-plongee = 37.0
-distance = 6.6
 
 [node name="Limites" type="Node3D" parent="Interactions"]
 script = ExtResource("lim")
@@ -3421,7 +3405,7 @@ contenu = ">Douane|<Forge"
 position = Vector3(-7.75, 0.0, 7.9)
 script = ExtResource("dec")
 type = "fleche"
-contenu = ">Navaru|<Terrain"
+contenu = ">Cour manéva|<Terrain"
 
 [node name="MarchandDeTissus" type="Node3D" parent="Habitants"]
 position = Vector3(-15.7, 0.0, -11.75)
@@ -3452,11 +3436,11 @@ graine = 3
 regard = 0
 dialogue = "troqueur"
 
-[node name="PoissonnièreNavaru" type="Node3D" parent="Habitants"]
+[node name="MarchandeDePoisson" type="Node3D" parent="Habitants"]
 position = Vector3(-8.2, 0.0, -11.75)
 script = ExtResource("pnj")
-nom = "Poissonnière navaru"
-sprite = "lisiere_19_colporteuse"
+nom = "Marchande de poisson séché"
+sprite = "habitant_17_marchande_louche"
 modele = "ouvrier"
 graine = 4
 regard = 0
@@ -3485,7 +3469,7 @@ regard = 3
 position = Vector3(-14.4, 0.0, -8.55)
 script = ExtResource("pnj")
 nom = "Marchande de légumes"
-sprite = "lisiere_12_cueilleuse"
+sprite = "habitant_18_marchande_fruits"
 modele = "ouvrier"
 graine = 7
 regard = 0
@@ -3494,7 +3478,7 @@ regard = 0
 position = Vector3(-9.3, 0.0, -6.6)
 script = ExtResource("pnj")
 nom = "Chineur"
-sprite = "lisiere_11_trappeur"
+sprite = "habitant_30_vieil_homme"
 modele = "ouvrier"
 graine = 8
 regard = 3
@@ -3700,7 +3684,7 @@ sprite = "habitant_10_mineur"
 modele = "ouvrier"
 graine = 28
 regard = 2
-parcours = PackedVector2Array(0, 0, 16, 0.3)
+parcours = PackedVector2Array(0, 0, 13, 0.3)
 vitesse = 0.75
 pause = 2.5
 
@@ -3799,21 +3783,22 @@ parcours = PackedVector2Array(0, 0, 0, -4.6)
 vitesse = 0.55
 pause = 2.5
 
-[node name="BatelierNavaru" type="Node3D" parent="Habitants"]
+[node name="TrappeurManeva" type="Node3D" parent="Habitants"]
 position = Vector3(-1.5, 0.0, 5.2)
 script = ExtResource("pnj")
-nom = "Batelier navaru"
-sprite = "lisiere_18_batelier"
+nom = "Trappeur manéva"
+sprite = "lisiere_11_trappeur"
 modele = "ouvrier"
 graine = 38
 regard = 1
-dialogue = "batelier"
+dialogue = "trappeur"
 
-[node name="PiloteNavaru" type="Node3D" parent="Habitants"]
+[node name="CueilleuseManeva" type="Node3D" parent="Habitants"]
 position = Vector3(-2.6, 0.0, 3.6)
 script = ExtResource("pnj")
-nom = "Pilote navaru"
-sprite = "habitant_56_pilote_port_navaru"
+nom = "Cueilleuse manéva"
+dialogue = "cueilleuse"
+sprite = "lisiere_12_cueilleuse"
 modele = "ouvrier"
 graine = 39
 regard = 0

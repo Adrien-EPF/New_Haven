@@ -7,9 +7,9 @@ extends Node3D
 @export var nom_lieu: String = ""
 @export var exterieur: bool = true
 @export_group("Caméra")
-## Valeurs de référence (petite ville, 18 décembre 2026) : 40 et 6 dehors, 50 et 6,5 à l'intérieur.
-@export_range(15.0, 80.0, 1.0) var plongee: float = 40.0
-@export_range(3.0, 30.0, 0.1) var distance: float = 6.0
+## Valeurs de référence (Deepwell, 1er janvier 2027) : 37 et 6,6 dehors, 50 et 6,5 à l'intérieur.
+@export_range(15.0, 80.0, 1.0) var plongee: float = 37.0
+@export_range(3.0, 30.0, 0.1) var distance: float = 6.6
 @export var hauteur_visee: float = 0.35
 @export var vitesse_suivi: float = 6.0
 @export var rotation_permise: bool = true

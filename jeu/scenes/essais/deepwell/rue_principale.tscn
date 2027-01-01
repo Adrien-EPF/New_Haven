@@ -9,10 +9,9 @@
 [ext_resource type="Script" path="res://scripts/essais/ville/ville_limites.gd" id="lim"]
 [ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_cabane.gd" id="cab"]
 [ext_resource type="Script" path="res://scripts/essais/deepwell/deepwell_decor.gd" id="dec"]
+[ext_resource type="Script" path="res://scripts/essais/ville/ville_pnj.gd" id="pnj"]
 
 [node name="GrandRueDeepwell" instance=ExtResource("1")]
-plongee = 37.0
-distance = 6.6
 nom_lieu = "Deepwell"
 bornes_plan = Rect2(-6, -13, 76, 26)
 fichier_dialogues = "res://donnees/dialogues/deepwell.json"
@@ -28,6 +27,8 @@ fichier_dialogues = "res://donnees/dialogues/deepwell.json"
 [node name="Vegetation" type="Node3D" parent="."]
 
 [node name="Interactions" type="Node3D" parent="."]
+
+[node name="Habitants" type="Node3D" parent="."]
 
 [node name="Zones" type="Node3D" parent="."]
 
@@ -986,16 +987,12 @@ solide = false
 [node name="DeepwellGrandRue" type="Node3D" parent="Zones"]
 position = Vector3(23.0, 0.0, 0.0)
 script = ExtResource("zone")
-plongee = 37.0
-distance = 6.6
 nom = "Deepwell · Grand-Rue"
 taille = Vector2(47.0, 7.0)
 
 [node name="PlacedelaGare" type="Node3D" parent="Zones"]
 position = Vector3(52.5, 0.0, 0.0)
 script = ExtResource("zone")
-plongee = 37.0
-distance = 6.6
 nom = "Place de la Gare"
 taille = Vector2(13.0, 15.0)
 priorite = 1
@@ -1007,3 +1004,339 @@ fin = Vector2(59.0, 5.95)
 
 [node name="Maewa" parent="."]
 position = Vector3(1.3, 0.0, 0.0)
+
+[node name="GardeDeLaDouane" type="Node3D" parent="Habitants"]
+position = Vector3(1.0, 0.0, -1.6)
+script = ExtResource("pnj")
+nom = "Garde de la douane"
+sprite = "habitant_26_garde"
+modele = "ouvrier"
+graine = 1
+regard = 2
+dialogue = "rue_garde"
+
+[node name="CrieurDeJournaux" type="Node3D" parent="Habitants"]
+position = Vector3(5.2, 0.0, 1.9)
+script = ExtResource("pnj")
+nom = "Crieur de journaux"
+sprite = "habitant_21_crieur_journaux"
+modele = "ouvrier"
+graine = 2
+regard = 0
+dialogue = "rue_crieur"
+bulle = "Demandez le Courrier !"
+
+[node name="Boulangère" type="Node3D" parent="Habitants"]
+position = Vector3(7.9, 0.0, -2.7)
+script = ExtResource("pnj")
+nom = "Boulangère"
+sprite = "habitant_20_boulangere"
+modele = "ouvrier"
+graine = 3
+regard = 0
+dialogue = "rue_boulangere"
+
+[node name="Cliente" type="Node3D" parent="Habitants"]
+position = Vector3(7.2, 0.0, -2.1)
+script = ExtResource("pnj")
+nom = "Cliente"
+sprite = "habitant_39_mere_panier"
+modele = "ouvrier"
+graine = 4
+regard = 3
+
+[node name="Policier" type="Node3D" parent="Habitants"]
+position = Vector3(10.0, 0.0, -2.5)
+script = ExtResource("pnj")
+nom = "Policier"
+sprite = "habitant_05_officiere"
+modele = "ouvrier"
+graine = 5
+regard = 0
+dialogue = "rue_policier"
+
+[node name="Policier2" type="Node3D" parent="Habitants"]
+position = Vector3(11.4, 0.0, 2.5)
+script = ExtResource("pnj")
+nom = "Policier"
+sprite = "habitant_26_garde"
+modele = "ouvrier"
+graine = 6
+regard = 0
+
+[node name="VendeurDeTourtes" type="Node3D" parent="Habitants"]
+position = Vector3(14.9, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Vendeur de tourtes"
+sprite = "habitant_37_vendeur"
+modele = "ouvrier"
+graine = 7
+regard = 0
+dialogue = "rue_tourtes"
+bulle = "Tourtes chaudes !"
+
+[node name="Mineur" type="Node3D" parent="Habitants"]
+position = Vector3(14.1, 0.0, -1.9)
+script = ExtResource("pnj")
+nom = "Mineur"
+sprite = "habitant_10_mineur"
+modele = "ouvrier"
+graine = 8
+regard = 3
+
+[node name="Ouvrier" type="Node3D" parent="Habitants"]
+position = Vector3(15.7, 0.0, -1.8)
+script = ExtResource("pnj")
+nom = "Ouvrier"
+sprite = "habitant_31_ouvrier"
+modele = "ouvrier"
+graine = 9
+regard = 3
+
+[node name="PatronDuRouvéIvre" type="Node3D" parent="Habitants"]
+position = Vector3(19.2, 0.0, -2.7)
+script = ExtResource("pnj")
+nom = "Patron du Rouvé Ivre"
+sprite = "habitant_44_patron"
+modele = "ouvrier"
+graine = 10
+regard = 0
+dialogue = "rue_patron"
+
+[node name="Habituée" type="Node3D" parent="Habitants"]
+position = Vector3(21.0, 0.0, -2.5)
+script = ExtResource("pnj")
+nom = "Habituée"
+sprite = "habitant_48_habituee_ivre"
+modele = "ouvrier"
+graine = 11
+regard = 0
+dialogue = "rue_habituee"
+
+[node name="Violoneux" type="Node3D" parent="Habitants"]
+position = Vector3(22.3, 0.0, -2.4)
+script = ExtResource("pnj")
+nom = "Violoneux"
+sprite = "habitant_47_violoneux"
+modele = "ouvrier"
+graine = 12
+regard = 0
+dialogue = "rue_violoneux"
+
+[node name="Docker" type="Node3D" parent="Habitants"]
+position = Vector3(22.0, 0.0, 1.4)
+script = ExtResource("pnj")
+nom = "Docker"
+sprite = "habitant_16_docker"
+modele = "ouvrier"
+graine = 13
+regard = 1
+
+[node name="VieilleHabituée" type="Node3D" parent="Habitants"]
+position = Vector3(25.6, 0.0, 2.6)
+script = ExtResource("pnj")
+nom = "Vieille habituée"
+sprite = "habitant_33_vieille_habituee"
+modele = "ouvrier"
+graine = 14
+regard = 3
+dialogue = "rue_vieille"
+
+[node name="CommisDesMines" type="Node3D" parent="Habitants"]
+position = Vector3(30.1, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Commis des mines"
+sprite = "habitant_32_commis"
+modele = "ouvrier"
+graine = 15
+regard = 0
+dialogue = "rue_commis"
+
+[node name="Mineuse" type="Node3D" parent="Habitants"]
+position = Vector3(29.2, 0.0, -2.3)
+script = ExtResource("pnj")
+nom = "Mineuse"
+sprite = "saleo_09_mineuse"
+modele = "ouvrier"
+graine = 16
+regard = 2
+
+[node name="Mineur2" type="Node3D" parent="Habitants"]
+position = Vector3(28.5, 0.0, -2.4)
+script = ExtResource("pnj")
+nom = "Mineur"
+sprite = "saleo_08_mineur"
+modele = "ouvrier"
+graine = 17
+regard = 2
+
+[node name="Quincaillier" type="Node3D" parent="Habitants"]
+position = Vector3(35.1, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Quincaillier"
+sprite = "habitant_08_mecanicien"
+modele = "ouvrier"
+graine = 18
+regard = 0
+
+[node name="Parieur" type="Node3D" parent="Habitants"]
+position = Vector3(37.1, 0.0, 2.1)
+script = ExtResource("pnj")
+nom = "Parieur"
+sprite = "habitant_36_parieur"
+modele = "ouvrier"
+graine = 19
+regard = 0
+dialogue = "rue_parieur"
+
+[node name="Épicier" type="Node3D" parent="Habitants"]
+position = Vector3(39.3, 0.0, -2.6)
+script = ExtResource("pnj")
+nom = "Épicier"
+sprite = "habitant_52_epicier"
+modele = "ouvrier"
+graine = 20
+regard = 0
+dialogue = "rue_epicier"
+
+[node name="ColporteuseNavaru" type="Node3D" parent="Habitants"]
+position = Vector3(40.9, 0.0, -2.2)
+script = ExtResource("pnj")
+nom = "Colporteuse navaru"
+sprite = "lisiere_19_colporteuse"
+modele = "ouvrier"
+graine = 21
+regard = 1
+dialogue = "rue_navaru"
+
+[node name="Bourgeoise" type="Node3D" parent="Habitants"]
+position = Vector3(43.2, 0.0, -1.1)
+script = ExtResource("pnj")
+nom = "Bourgeoise"
+sprite = "habitant_35_femme_manteau_rouge"
+modele = "ouvrier"
+graine = 22
+regard = 0
+dialogue = "rue_bourgeoise"
+parcours = PackedVector2Array(0, 0, -38, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Passant" type="Node3D" parent="Habitants"]
+position = Vector3(3.0, 0.0, -0.4)
+script = ExtResource("pnj")
+nom = "Passant"
+sprite = "habitant_42_riche_haut_de_forme"
+modele = "ouvrier"
+graine = 23
+regard = 0
+parcours = PackedVector2Array(0, 0, 42, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Facteur" type="Node3D" parent="Habitants"]
+position = Vector3(31.9, 0.0, -1.5)
+script = ExtResource("pnj")
+nom = "Facteur"
+sprite = "habitant_50_facteur"
+modele = "ouvrier"
+graine = 24
+regard = 0
+parcours = PackedVector2Array(0, 0, -28, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Étudiant" type="Node3D" parent="Habitants"]
+position = Vector3(33.0, 0.0, 2.4)
+script = ExtResource("pnj")
+nom = "Étudiant"
+sprite = "habitant_29_etudiant"
+modele = "ouvrier"
+graine = 25
+regard = 0
+parcours = PackedVector2Array(0, 0, -6.5, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Ramoneur" type="Node3D" parent="Habitants"]
+position = Vector3(44.5, 0.0, 0.3)
+script = ExtResource("pnj")
+nom = "Ramoneur"
+sprite = "habitant_11_ramoneur"
+modele = "ouvrier"
+graine = 26
+regard = 0
+parcours = PackedVector2Array(0, 0, -40, 0.1)
+vitesse = 0.75
+pause = 2.0
+
+[node name="MarchandeDeJournaux" type="Node3D" parent="Habitants"]
+position = Vector3(49.5, 0.0, 3.4)
+script = ExtResource("pnj")
+nom = "Marchande de journaux"
+sprite = "habitant_34_jeune_femme"
+modele = "ouvrier"
+graine = 27
+regard = 3
+
+[node name="VeuveDeMineur" type="Node3D" parent="Habitants"]
+position = Vector3(52.5, 0.0, 1.2)
+script = ExtResource("pnj")
+nom = "Veuve de mineur"
+sprite = "habitant_23_herboriste"
+modele = "ouvrier"
+graine = 28
+regard = 3
+dialogue = "rue_veuve"
+
+[node name="Contremaîtresse" type="Node3D" parent="Habitants"]
+position = Vector3(50.3, 0.0, -3.2)
+script = ExtResource("pnj")
+nom = "Contremaîtresse"
+sprite = "habitant_09_contremaitresse"
+modele = "ouvrier"
+graine = 29
+regard = 2
+
+[node name="Cocher" type="Node3D" parent="Habitants"]
+position = Vector3(53.3, 0.0, -4.2)
+script = ExtResource("pnj")
+nom = "Cocher"
+sprite = "habitant_02_majordome"
+modele = "ouvrier"
+graine = 30
+regard = 2
+dialogue = "rue_cocher"
+
+[node name="Photographe" type="Node3D" parent="Habitants"]
+position = Vector3(49.9, 0.0, 0.9)
+script = ExtResource("pnj")
+nom = "Photographe"
+sprite = "habitant_53_photographe"
+modele = "ouvrier"
+graine = 31
+regard = 2
+
+[node name="Voyageuse" type="Node3D" parent="Habitants"]
+position = Vector3(48.0, 0.0, -2.2)
+script = ExtResource("pnj")
+nom = "Voyageuse"
+sprite = "habitant_51_secretaire"
+modele = "ouvrier"
+graine = 32
+regard = 0
+parcours = PackedVector2Array(0, 0, 8.2, 0)
+vitesse = 0.75
+pause = 2.0
+
+[node name="Orphelin" type="Node3D" parent="Habitants"]
+position = Vector3(54.0, 0.0, 3.6)
+script = ExtResource("pnj")
+nom = "Orphelin"
+sprite = "foyer_04_orphelin"
+modele = "enfant"
+graine = 33
+regard = 0
+parcours = PackedVector2Array(0, 0, -3, 0.3, -2.4, -1.0)
+vitesse = 0.75
+pause = 2.0
